@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: PR #4 aberto
+
+**O que foi feito** — aberto o PR #4 (`docs/fase-0-pontos-de-validacao` → `develop`), da tarefa 0.12, e registrado em `markdown/pull-requests.md` com status `aberto`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #4; depois, validar `develop` para promover a `main`.
+
 ## 2026-12-08 — Fase 0 fechada: pontos da seção 13 validados
 
 **O que foi feito** (tarefa 0.12 do roadmap)
