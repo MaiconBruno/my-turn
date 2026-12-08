@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: PR #8 em develop
+
+**O que foi feito** — o PR #8 (login, UC01) foi mergeado em `develop` pela pessoa responsável. Em `markdown/pull-requests.md`, passou para `em develop`. Registrado o PR #9, desta atualização.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — o #8 entrou sem as correções da [segunda revisão](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7531457303): senha com surrogate isolado devolve 500; recusa de origem grava na auditoria sem limite; 429 em `/auth/me` esconde a tela de login. Seguem também a ADR 0006 sem apontar para a 0013 e o limite de login por IP (BE-30). A promoção de `develop` para `main` depende de validação.
+
 ## 2026-12-08 — Painel de PRs: PR #7 em develop
 
 **O que foi feito** — o PR #7 (fase 2) foi mergeado em `develop` pela pessoa responsável. Em `markdown/pull-requests.md`, passou para `em develop`.
