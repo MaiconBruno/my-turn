@@ -1,11 +1,18 @@
 import { createFileRoute, redirect } from '@tanstack/react-router';
 import { LoginForm } from '@/features/auth/components/LoginForm';
-import { sessionQuery } from '@/features/auth/queries';
+import { loadSession } from '@/features/auth/queries';
 
 export const Route = createFileRoute('/login')({
   beforeLoad: async ({ context }) => {
+    const { user, rateLimited } = await loadSession(context.queryClient);
     // Quem já tem sessão não precisa ver o login.
-    if (await context.queryClient.query(sessionQuery)) redirect({ to: '/', throw: true });
+    if (user) redirect({ to: '/', throw: true });
+    return { rateLimited };
   },
-  component: LoginForm,
+  component: LoginPage,
 });
+
+function LoginPage() {
+  const { rateLimited } = Route.useRouteContext();
+  return <LoginForm rateLimited={rateLimited} />;
+}

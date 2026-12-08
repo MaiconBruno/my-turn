@@ -2,6 +2,7 @@
 
 - **Status:** aceita
 - **Data:** 2026-12-08
+- **Substituída em parte:** o trecho sobre o conteúdo do token ("apenas o id do usuário") foi substituído pela [ADR 0013](0013-versao-da-sessao-no-token.md).
 
 ## Contexto
 
@@ -15,7 +16,7 @@ E o front é uma SPA no mesmo domínio da API (ADR 0001).
 
 ## Decisão
 
-- Login devolve um **JWT assinado em cookie `httpOnly`**, `SameSite=Lax`, `Secure` em HTTPS, validade de **8 horas**. O token carrega **apenas o id do usuário**.
+- Login devolve um **JWT assinado em cookie `httpOnly`**, `SameSite=Lax`, `Secure` em HTTPS, validade de **8 horas**. O token carrega **apenas o id do usuário** (substituído pela ADR 0013).
 - O guard **lê o usuário no banco a cada requisição**. Papel, bloqueio, anonimização e `must_change_password` vêm sempre do banco, nunca do token.
 - Trocar ou redefinir a senha incrementa `USERS.session_version`, o que **encerra as outras sessões abertas**.
 - Autorização em duas etapas: o guard de perfil confere o nível que a rota exige; o service confere o escopo de equipe com `common/access`.

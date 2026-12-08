@@ -208,6 +208,45 @@ describe('acesso', () => {
     expect(queryClient.getQueryData(authKeys.session)).toBeNull();
   });
 
+  it.each(['/login', '/'])(
+    'arquitetura 6.1: 429 na consulta da sessão em %s mantém a tela de login, com a mensagem',
+    async (path) => {
+      server.use(http.get('/api/auth/me', () => refuse('RATE_LIMITED', 429)));
+
+      const { router } = await renderRoute(path);
+
+      expect(await screen.findByRole('button', { name: 'Entrar' })).toBeInTheDocument();
+      expect(screen.getByRole('alert')).toHaveTextContent(
+        'Muitas tentativas. Tente novamente em alguns minutos.',
+      );
+      expect(router.state.location.pathname).toBe('/login');
+    },
+  );
+
+  it('arquitetura 6.1: com a consulta limitada, ainda dá para entrar', async () => {
+    server.use(
+      http.get('/api/auth/me', () => refuse('RATE_LIMITED', 429)),
+      http.post('/api/auth/login', () => HttpResponse.json(admin)),
+    );
+
+    await fillLogin();
+
+    expect(await screen.findByRole('heading', { name: 'Olá, Ana' })).toBeInTheDocument();
+  });
+
+  it('arquitetura 6.1: 429 não derruba quem já está com a sessão aberta', async () => {
+    signedIn({ ...admin, mustChangePassword: true });
+    const { router, queryClient } = await renderRoute('/trocar-senha');
+    await screen.findByLabelText('Nova senha');
+    server.use(http.get('/api/auth/me', () => refuse('RATE_LIMITED', 429)));
+    await queryClient.invalidateQueries({ queryKey: authKeys.session });
+
+    await router.navigate({ to: '/' });
+
+    expect(router.state.location.pathname).toBe('/trocar-senha');
+    expect(screen.getByLabelText('Nova senha')).toBeInTheDocument();
+  });
+
   it('RNF16: falha do servidor ao ler a sessão não é tratada como "sem sessão"', async () => {
     server.use(http.get('/api/auth/me', () => refuse('INTERNAL_ERROR', 500)));
 

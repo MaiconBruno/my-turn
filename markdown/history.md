@@ -6,6 +6,48 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: #8 em develop e #9 fechado
+
+**O que foi feito** — registrado o merge do PR #8 em `develop`. O PR #9, que só atualizava o painel, foi fechado a pedido da pessoa responsável, e o conteúdo veio para o #10.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #10.
+
+## 2026-12-08 — Limite do `/me` sem sessão mantido em 30 por minuto
+
+**O que foi feito** — a pessoa responsável decidiu manter o limite da arquitetura 6.1 (30 por minuto por IP) para o `/auth/me` sem sessão válida. Sem mudança de código. Com o limite excedido, a tela de login continua disponível, com a mensagem de `RATE_LIMITED`.
+
+**Decisões e ADRs** — limite mantido; a proposta de 120 por minuto foi descartada.
+
+**Arquivos principais** — `markdown/`.
+
+**Pendente** — revisão e merge do PR #10; limite de login por IP (BE-30).
+
+## 2026-12-08 — Login: três problemas da segunda revisão do PR #8 corrigidos
+
+**O que foi feito**
+
+- Senha com surrogate isolado devolvia 500 e gravava erro na auditoria. Validador próprio com `Buffer.byteLength(value) <= 72` no login e na troca de senha (UC01, RF78). O e-mail do login falhava do mesmo jeito (o `IsEmail` também usa `encodeURI`) e agora é recusado com `VALIDATION_ERROR`.
+- A recusa de origem fica só no log técnico, com e-mail mascarado; a resposta continua 403 `FORBIDDEN_ROLE` (RNF30).
+- 429 em `/auth/me` não esconde mais a tela de login, que mostra a mensagem de `RATE_LIMITED`; quem já está com a sessão aberta continua nela (arquitetura 6.1).
+- ADR 0006 aponta que o trecho sobre o conteúdo do token foi substituído pela ADR 0013.
+
+**Decisões e ADRs**
+
+- `docs/arquitetura.md` 5.6: a recusa de origem entra na tabela como "só no log técnico". O RF77 fala em recusa por regra ou falta de permissão, e nenhum documento cita a de origem; a leitura aqui é que ela é proteção contra CSRF. A confirmar na revisão.
+- O limite do `/me` anônimo **não mudou** (30 por minuto por IP, arquitetura 6.1): é mudança de regra e depende de aprovação.
+
+**Arquivos principais** — `api/src/modules/auth/dto/`, `api/src/common/errors/`, `web/src/features/auth/`, `web/src/routes/`. Entregue no [PR #10](https://github.com/MaiconBruno/my-turn/pull/10), registrado em `markdown/pull-requests.md`.
+
+**Pendente**
+
+- Decidir o limite do `/me` anônimo. Proposta: limite próprio de 120 por minuto por IP, igual ao das rotas com login.
+- Limite de login por IP (BE-30).
+- Resíduo da máscara de e-mail: endereços com `/` ou `=` ainda expõem quase tudo.
+
 ## 2026-12-08 — Painel de PRs: PR #7 em develop
 
 **O que foi feito** — o PR #7 (fase 2) foi mergeado em `develop` pela pessoa responsável. Em `markdown/pull-requests.md`, passou para `em develop`.

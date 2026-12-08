@@ -2,7 +2,7 @@ import { type CanActivate, type ExecutionContext, Inject, Injectable } from '@ne
 import { ConfigService } from '@nestjs/config';
 import type { Request } from 'express';
 import type { AppConfigService } from '../../config/types';
-import { BusinessRuleError } from '../errors/business-rule.error';
+import { ForeignOriginError } from '../errors/business-rule.error';
 
 const READS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
@@ -18,7 +18,7 @@ export class OriginGuard implements CanActivate {
   canActivate(context: ExecutionContext): boolean {
     const { method, headers } = context.switchToHttp().getRequest<Request>();
     if (READS.has(method) || this.isOwnOrigin(headers)) return true;
-    throw new BusinessRuleError('FORBIDDEN_ROLE');
+    throw new ForeignOriginError();
   }
 
   private isOwnOrigin(headers: Request['headers']): boolean {

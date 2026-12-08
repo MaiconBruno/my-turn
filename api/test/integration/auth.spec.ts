@@ -86,6 +86,18 @@ describe('acesso pela API', () => {
     });
   });
 
+  it('RNF29: surrogate isolado no login não vira erro técnico', async () => {
+    const password = await login('\ud800', 'surrogate@falqon.test').expect(401);
+    expect(bodyOf(password).code).toBe('INVALID_CREDENTIALS');
+
+    const address = await login('x', '\ud800@falqon.test').expect(422);
+    expect(address.body).toMatchObject({
+      code: 'VALIDATION_ERROR',
+      details: { fields: ['email'] },
+    });
+    await expect(db.prisma.auditLog.count({ where: { type: 'error' } })).resolves.toBe(0);
+  });
+
   it('UC01: sair limpa o cookie', async () => {
     const response = await request(server()).post('/api/auth/logout').expect(204);
 
@@ -93,6 +105,8 @@ describe('acesso pela API', () => {
   });
 
   it.each(['login', 'logout'])('RNF02: recusa %s vindo de outro site', async (route) => {
+    const audited = await db.prisma.auditLog.count();
+
     const response = await request(server())
       .post(`/api/auth/${route}`)
       .set('Sec-Fetch-Site', 'cross-site')
@@ -101,6 +115,7 @@ describe('acesso pela API', () => {
 
     expect(bodyOf(response).code).toBe('FORBIDDEN_ROLE');
     expect(response.get('Set-Cookie')).toBeUndefined();
+    await expect(db.prisma.auditLog.count()).resolves.toBe(audited);
   });
 
   it('RF47: duas trocas ao mesmo tempo, uma vale e a outra não vira erro técnico', async () => {

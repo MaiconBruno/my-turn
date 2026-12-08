@@ -6,14 +6,15 @@ import {
 import { ThrottlerException } from '@nestjs/throttler';
 import type { AuditService } from '../../modules/audit/audit.service';
 import type { JsonLogger } from '../logging/json-logger';
-import { BusinessRuleError } from './business-rule.error';
+import { BusinessRuleError, ForeignOriginError } from './business-rule.error';
 import { ErrorFilter } from './error.filter';
 
 function setup(path = '/api/x') {
   const audit = { record: jest.fn().mockResolvedValue(undefined) };
   const logger = { warn: jest.fn(), error: jest.fn() };
   const response = { status: jest.fn().mockReturnThis(), json: jest.fn() };
-  const request = { method: 'POST', path, user: { id: 'u1' } };
+  const headers = { origin: 'http://joana@empresa.com' };
+  const request = { method: 'POST', path, headers, user: { id: 'u1' } };
   const host = {
     switchToHttp: () => ({ getRequest: () => request, getResponse: () => response }),
   } as unknown as ArgumentsHost;
@@ -75,6 +76,24 @@ describe('ErrorFilter', () => {
     expect(response.status).toHaveBeenCalledWith(429);
     expect(response.json).toHaveBeenCalledWith(expect.objectContaining({ code: 'RATE_LIMITED' }));
     expect(logger.warn).toHaveBeenCalled();
+    expect(audit.record).not.toHaveBeenCalled();
+  });
+
+  it('RNF30: recusa de origem fica só no log técnico, com o e-mail mascarado', async () => {
+    const { filter, host, audit, logger, response } = setup('/api/x/joana@empresa.com');
+
+    await filter.catch(new ForeignOriginError(), host);
+
+    expect(response.status).toHaveBeenCalledWith(403);
+    expect(response.json).toHaveBeenCalledWith(expect.objectContaining({ code: 'FORBIDDEN_ROLE' }));
+    expect(logger.warn).toHaveBeenCalledWith(
+      {
+        message: 'foreign origin refused',
+        path: '/api/x/jo***@empresa.com',
+        origin: 'http://jo***@empresa.com',
+      },
+      'ErrorFilter',
+    );
     expect(audit.record).not.toHaveBeenCalled();
   });
 
