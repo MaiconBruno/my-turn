@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: #12 aberto
+
+**O que foi feito** — aberto o PR #12 (painel administrativo) para `develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão por subagente, a pedido da pessoa responsável, e depois a revisão dela.
+
 ## 2026-12-08 — Painel administrativo: ponta a ponta, cards e roadmap
 
 **O que foi feito**

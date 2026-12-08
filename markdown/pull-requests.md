@@ -59,7 +59,9 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 ## Fase 4 — Pessoas e equipes
 
-Nenhum PR ainda.
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#12](https://github.com/MaiconBruno/my-turn/pull/12) | `feat/painel-administrativo` | `develop` | painel do admin: partes das fases 3 a 7 (3.2, 3.9, 4.1 a 4.6, 5.1, 5.2, 5.4, 5.9, 5.16, 6.1 a 6.8, 7.1 a 7.4) | aberto | listado só aqui, embora atravesse as fases 3 a 7 |
 
 ## Fase 5 — Recursos, configurações e reservas
 
