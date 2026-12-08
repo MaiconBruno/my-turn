@@ -71,6 +71,8 @@ services:
     depends_on:
       api:
         condition: service_healthy
+        # O Nginx guarda o IP da API ao subir: se a API for recriada, o web reinicia junto.
+        restart: true
     healthcheck:
       test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:${WEB_PORT:-47080}/']
       interval: 5s

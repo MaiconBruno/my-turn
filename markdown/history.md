@@ -6,6 +6,22 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Correções achadas ao subir a pilha de verdade
+
+**O que foi feito** — a pilha (db, mailpit, api, web) foi montada à mão pelo Podman, com as imagens dos Dockerfiles e as mesmas variáveis do compose, e revelou três defeitos, corrigidos aqui:
+
+- `MAIL_FROM` entre aspas no `.env.example`: o `include` do make e o `--env-file` do Podman mantêm as aspas, e a API se recusava a subir. Agora sem aspas, que todos leem igual.
+- O erro de subida (variável de ambiente inválida) saía no formato padrão do Nest, não em JSON: a API agora é criada já com o `JsonLogger` e passa ao `LOG_LEVEL` configurado depois de validar o ambiente (RNF29).
+- O Nginx guarda o IP da API ao subir; se só a API fosse recriada, o `/api` respondia 502. O `web` agora tem `restart: true` na dependência da API.
+
+Conferido depois das correções: healthcheck da API, `db:migrate` dentro do container, `/api/health` pelo Nginx com o mesmo `X-Request-Id` no log da API, rota da SPA aberta direto devolvendo o `index.html`, e o Mailpit no ar.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `.env.example`, `api/src/main.ts`, `docker-compose.yml`.
+
+**Pendente** — o `docker compose` em si continua sem execução nesta máquina (sem Docker); o que foi provado é o conteúdo de cada serviço.
+
 ## 2026-12-08 — Makefile com os comandos únicos (tarefa 1.3)
 
 **O que foi feito** — `Makefile` na raiz com `help` (padrão), `install`, `env`, `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `lint`, `typecheck`, `test` e `check` (lint + tipos + testes de `api/` e `web/`). `up` cria o `.env` a partir do `.env.example` se faltar e espera os quatro serviços ficarem prontos (`--wait`). `migrate`, `seed` e `seed-dev` rodam dentro do container da API. CLI do Prisma 7.10 na API, com `prisma.config.ts` e um `schema.prisma` só com a conexão (sem nenhum model), e os scripts `db:migrate`, `db:migrate:dev`, `db:seed` e `db:seed-dev`. Conferido num Postgres 16 real (via Podman): `db:migrate` responde "No pending migrations" e o `btree_gist` é criado pelo script de inicialização.
