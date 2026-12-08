@@ -48,6 +48,8 @@ Decisões, alternativas descartadas e fluxos: [`docs/arquitetura.md`](docs/arqui
 | Infra local | Docker Compose: `web`, `api`, `db`, `mailpit` |
 | Publicação | Cloudflare Pages (front) + API no mesmo domínio em `/api/*` |
 | Qualidade | ESLint, Prettier, TypeScript estrito, `make check` |
+| Testes | Jest (API), Vitest + React Testing Library + MSW (front), Playwright (E2E), cobertura mínima de 95% |
+| Commits | Conventional Commits validados por commitlint + husky |
 
 ## Portas
 
@@ -109,7 +111,9 @@ Comandos previstos do `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed
 
 - **Código em inglês** (arquivos, classes, tabelas, rotas da API); **interface, documentação e mensagens de commit em português**. A ponte entre os dois é o [glossário](docs/glossario.md).
 - **Rastreabilidade:** todo commit e nome de teste cita o UC/RF/RNF de origem.
-- **Commits:** Conventional Commits em português, por exemplo `feat(reservas): aprovar reserva pendente (UC16)`.
+- **Commits:** Conventional Commits em português, cabeçalho de até 100 caracteres, por exemplo `feat(reservas): aprovar reserva pendente (UC16)`. Validado por commitlint ao commitar: rode `npm install` na raiz depois de clonar.
+- **Testes:** toda feature nova nasce com teste; cobertura mínima de 95% em `api/` e `web/` ([ADR 0009](docs/adr/0009-estrategia-de-testes-e-cobertura.md)).
+- **Histórico:** toda alteração ou definição gera uma entrada em [`markdown/history.md`](markdown/history.md).
 - **Branches:** `develop` é a branch de trabalho; `main` recebe o que está pronto.
 - **Fuso:** regras e exibição em `America/Sao_Paulo`; o banco grava em UTC.
 

@@ -9,6 +9,7 @@ src/routes/      só montam a tela: layout, guarda de sessão, parâmetros de UR
 src/features/    a lógica de cada área
 src/components/  ui/ (gerado pelo Shadcn) e shared/ (nossos componentes reaproveitados)
 src/lib/         http, query client, erros, datas
+src/test/        setup do Vitest, render com providers, handlers do MSW
 ```
 
 **Rota não tem regra nem chamada de API.** Ela lê os parâmetros e renderiza o componente da feature.
@@ -21,7 +22,9 @@ features/<nome>/
 ├── queries.ts      chaves do Query e hooks (useX, useCreateX…)
 ├── schemas.ts      schemas zod dos formulários
 ├── types.ts        tipos de resposta da API
-└── components/     telas e pedaços de tela da área
+├── components/     telas e pedaços de tela da área
+│   └── X.test.tsx  teste de cada componente, ao lado dele
+└── *.test.ts       testes de queries.ts e schemas.ts
 ```
 
 ## Regras não negociáveis
@@ -67,6 +70,22 @@ _app/
 
 O sininho consulta o contador de não lidas a cada 30 segundos e ao voltar para a aba (polling do Query, sem WebSocket). O aviso mostra até 5 itens, e o resto fica na timeline. O popup de mudança de equipe só sai da tela com confirmação explícita (RF76).
 
+## Testes (ADR 0009)
+
+Vitest + **React Testing Library** + `@testing-library/user-event` + `@testing-library/jest-dom`, ambiente `jsdom`, API simulada com **MSW**. Cobertura com `@vitest/coverage-v8`, **mínimo de 95%** em linhas, ramos, funções e instruções.
+
+- **Teste do jeito que a pessoa usa.** Busque por papel e texto: `getByRole('button', { name: 'Reservar' })`, `getByLabelText`. `getByTestId` só quando não há papel nem texto acessível.
+- **`userEvent`, não `fireEvent`.** Sempre `const user = userEvent.setup()` e `await user.click(...)`.
+- **Espera assíncrona com `findBy*` ou `waitFor`.** Nunca `setTimeout` no teste.
+- **Nunca mockar Axios, `lib/http` ou hook do Query.** A API é simulada no nível de rede pelo MSW (`src/test/msw/handlers.ts`), com resposta no formato `{ code, message }` do catálogo. Cenário de erro: `server.use(...)` dentro do próprio teste.
+- **Render sempre por `src/test/render.tsx`**, que monta `QueryClient` novo por teste (com `retry: false`) e o router. Nada de cache vazando entre testes.
+- **Todo componente de tela testa os quatro estados:** carregando, vazio, erro e com dados.
+- **Formulário:** teste o envio válido, cada mensagem de erro do schema zod e o erro vindo da API (409/422 no formulário, 403 `USER_BLOCKED`, 429).
+- **Mutação:** afirme a invalidação — depois de criar a reserva, a agenda e "minhas reservas" mostram a reserva nova.
+- **Acessibilidade mínima:** o teste falha se o controle não tem nome acessível (é o que o `getByRole` já cobra).
+- **Fora da cobertura:** `src/components/ui/` (gerado pelo Shadcn) e `src/routeTree.gen.ts`. Nossos componentes em `components/shared/` **entram** e são testados.
+- Nome do teste cita o requisito: `RF40: colaborador vê "ocupado" no lugar do nome de quem reservou`.
+
 ## Scripts
 
-`dev`, `build`, `lint`, `typecheck`, `test`. Na raiz, `make check` roda todos.
+`dev`, `build`, `lint`, `typecheck`, `test`, `test:cov` (falha abaixo de 95%). Na raiz, `make check` roda todos.

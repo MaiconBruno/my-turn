@@ -10,9 +10,13 @@ Este arquivo diz **como trabalhar aqui**. Ele aponta para `docs/`, e nunca copia
 docs/        o quê e por quê (regras, requisitos, modelagem, decisões)
 markdown/    acompanhamento (roadmap e histórico)
 .claude/     settings e skills do projeto
+.husky/      hooks de git: commitlint e histórico obrigatório (ADR 0010)
 api/         back-end Nest.js      → leia api/CLAUDE.md
 web/         front-end React       → leia web/CLAUDE.md
+e2e/         testes de ponta a ponta com Playwright (ADR 0009, a criar na fase 1)
 ```
+
+Na raiz há um `package.json` **só com ferramentas de repositório** (husky, commitlint). Depois de clonar: `npm install` na raiz.
 
 ## Onde procurar cada coisa
 
@@ -27,6 +31,7 @@ web/         front-end React       → leia web/CLAUDE.md
 | Que erro devolver, com que mensagem? | `docs/codigos-de-erro.md` |
 | Como se chama isso no código? | `docs/glossario.md` |
 | Por que não fizemos de outro jeito? | `docs/adr/` |
+| Como testar e quanto cobrir? | `docs/adr/0009-estrategia-de-testes-e-cobertura.md` |
 | O que falta? | `markdown/roadmap.md` |
 | Onde paramos? | `markdown/history.md` |
 
@@ -43,14 +48,16 @@ React + TypeScript + Vite (SPA), TanStack Router e Query, Shadcn/ui, react-hook-
 Um comando único para cada coisa, no `Makefile` da raiz (a criar na fase 1):
 
 ```
-make up | down | logs | migrate | seed | seed-dev | test | lint | check
+make up | down | logs | migrate | seed | seed-dev | test | test-cov | test-e2e | lint | check
 ```
 
-`make check` roda lint, verificação de tipos e testes nas duas pastas. **É o critério objetivo de "terminei".**
+`make check` roda lint, verificação de tipos e testes **com cobertura** nas duas pastas, e falha abaixo de 95%. **É o critério objetivo de "terminei".** `make test-e2e` roda o Playwright contra o ambiente do `make up`.
 
 ## Regras de trabalho
 
 - **Não criar feature que não está nos requisitos.** Se parecer necessária, proponha e registre antes de codar.
+- **Toda feature nova nasce com teste, na mesma tarefa.** Sem teste, a feature não existe. Veja "Testes" abaixo.
+- **Toda alteração ou definição gera histórico.** Código, documento, regra, ADR, configuração ou decisão tomada em conversa: entrada nova no topo de `markdown/history.md`, no mesmo commit. O hook `pre-commit` recusa commit sem ela.
 - **Não mudar decisão registrada em `docs/adr/`** sem propor uma nova ADR que substitua a anterior.
 - **Validar estrutura e modelagem antes de gerar código em lote.** Primeiro o `schema.prisma`, depois os módulos.
 - **Nada é apagado:** recurso é inativado, usuário é bloqueado ou anonimizado (RNF11).
@@ -74,19 +81,50 @@ Cite o UC/RF/RNF de origem em:
 - mensagens de commit — `feat(reservas): aprovar reserva pendente (UC16)`;
 - entradas do `history.md` e tarefas do `roadmap.md`.
 
-## Commits e branches
+## Testes (ADR 0009)
 
-- **Formato:** Conventional Commits em português. Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
-  Escopos: `reservas`, `recursos`, `equipes`, `usuarios`, `acesso`, `notificacoes`, `auditoria`, `configuracoes`, `infra`, `docs`.
+| Camada | Onde | Ferramenta |
+|---|---|---|
+| Unitário da API | `api/src/**/*.spec.ts`, ao lado do arquivo | Jest |
+| Unitário e componente do front | `web/src/**/*.test.ts(x)`, ao lado do arquivo | Vitest + React Testing Library + MSW |
+| Integração | `api/test/integration/` | Jest + Postgres real do Docker |
+| Ponta a ponta | `e2e/` | Playwright |
+
+- **Cobertura mínima de 95%** em linhas, ramos, funções e instruções, **em `api/` e em `web/` separadamente**. Abaixo disso o teste falha, e `make check` falha junto.
+- **E2E cobre caso de uso, não linha:** todo UC marcado `feito` no roadmap tem ao menos um teste em `e2e/` com o UC no nome.
+- **O que cada feature nova exige:**
+
+  | Se a tarefa cria | Então cria também |
+  |---|---|
+  | regra, helper, service | teste unitário de cada regra e de cada recusa |
+  | comando de reserva ou trava | teste de integração (skill `teste-de-concorrencia`) |
+  | tela, formulário ou componente | teste com React Testing Library (skill `nova-tela-web`) |
+  | fluxo completo de um UC | teste E2E em `e2e/` |
+  | correção de bug | teste que falhava antes da correção |
+
+- **Proibido:** baixar o limite de cobertura, acrescentar exclusão de cobertura fora da lista da ADR 0009, `it.skip`/`test.only` no commit, teste sem asserção que importe.
+
+## Commits e branches (ADR 0010)
+
+- **Formato:** Conventional Commits em português, `tipo(escopo): descrição (UC/RF)`. **Cabeçalho com no máximo 100 caracteres**; corpo e rodapé com linhas de até 100. Escopo obrigatório, descrição sem ponto final.
+- **Tipos:** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf`, `style`, `revert`.
+- **Escopos:** `reservas`, `recursos`, `equipes`, `usuarios`, `acesso`, `notificacoes`, `auditoria`, `configuracoes`, `infra`, `docs`, `testes`, `ui`. Escopo novo muda `commitlint.config.mjs` e esta lista juntos.
+- **Conferido pela máquina:** o hook `commit-msg` roda o commitlint; o `pre-commit` exige `markdown/history.md` no commit. **Nunca `--no-verify`.**
 - **Branches:** trabalho em `develop`; `main` recebe o que está pronto. Nada de commit direto na `main`.
+
+## Histórico
+
+`markdown/history.md` é a memória do projeto. **Uma entrada por alteração ou definição**, a mais recente no topo — não por sessão. Vale para código, documentação, ADR, configuração, dependência e decisão tomada em conversa que ainda não virou código.
+
+Formato (o mesmo da skill `fechar-tarefa`): data e título · o que foi feito (com UC/RF) · decisões e ADRs · arquivos principais · pendente. Várias entradas no mesmo dia são normais.
 
 ## Definição de pronto
 
 Uma tarefa só está pronta quando:
 
-1. `make check` passa;
-2. existe teste da regra que a tarefa implementa, citando o RF/RNF;
-3. `markdown/history.md` e `markdown/roadmap.md` estão atualizados;
+1. `make check` passa, com cobertura ≥ 95% em `api/` e `web/`;
+2. existe teste de toda feature nova da tarefa, citando o UC/RF/RNF — unitário, componente, integração ou E2E, conforme a tabela de "Testes";
+3. `markdown/history.md` tem a entrada nova no topo e `markdown/roadmap.md` está atualizado;
 4. `docs/` está atualizado se a regra ou a modelagem mudou;
 5. existe ADR nova se houve decisão de arquitetura.
 

@@ -537,7 +537,7 @@ Pragmáticos e concentrados no que mais pode quebrar:
 - **Unitários** nas regras puras de `reservations/rules` (funcionamento, antecedência, duração, fuso) e nos helpers de escopo.
 - **Integração com banco real** (Postgres no Docker) para concorrência: dois pedidos simultâneos para o mesmo recurso, conflito de pessoa, unidades de equipamento, repetição de `command_id` e alteração simultânea.
 - Nomes dos testes citam a regra de origem (ex.: `RF26: recusa sala no horário de outra reserva da mesma pessoa`).
-- Sem testes de ponta a ponta no front no MVP.
+- ~~Sem testes de ponta a ponta no front no MVP.~~ **Substituído pela ADR 0009:** teste de componente no front com Vitest + React Testing Library + MSW, ponta a ponta com Playwright em `e2e/`, e cobertura mínima de 95% (linhas, ramos, funções e instruções) em `api/` e em `web/`.
 
 ## 12. Fora do MVP (infraestrutura)
 

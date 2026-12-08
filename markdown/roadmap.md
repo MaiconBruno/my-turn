@@ -29,7 +29,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 
 ## Fase 1 — Infraestrutura local
 
-**Objetivo:** `make up` sobe tudo, e `make check` roda sem erro num projeto vazio.
+**Objetivo:** `make up` sobe tudo, e `make check` roda sem erro num projeto vazio — com o limite de cobertura de 95% já ligado.
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
@@ -40,6 +40,11 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 | 1.5 | `web/`: Vite, React, TypeScript estrito, Tailwind, Shadcn, Dockerfile, `nginx.conf` | a fazer | arquitetura 2 |
 | 1.6 | `common/config`: leitura e validação das variáveis de ambiente | a fazer | arquitetura 3.2 |
 | 1.7 | Logger em JSON na saída padrão, com `request_id` por requisição | a fazer | RNF29 |
+| 1.8 | Commitlint + husky na raiz: cabeçalho até 100, escopo obrigatório, histórico no commit | feito | ADR 0010 |
+| 1.9 | `api/`: Jest com `test:cov` e limite de 95% nas quatro métricas | a fazer | ADR 0009 |
+| 1.10 | `web/`: Vitest + React Testing Library + user-event + jest-dom + MSW, `src/test/` com setup, render e handlers, `test:cov` com limite de 95% | a fazer | ADR 0009 |
+| 1.11 | `e2e/`: Playwright apontando para o ambiente do `make up`, com seed próprio | a fazer | ADR 0009 |
+| 1.12 | `Makefile`: `test-cov` e `test-e2e`; `make check` roda com cobertura | a fazer | ADR 0009 |
 
 ---
 
