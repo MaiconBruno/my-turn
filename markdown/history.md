@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — API: esqueleto Nest.js (tarefa 1.4)
+
+**O que foi feito** — `api/` passou a ser um projeto Nest.js 12 com TypeScript estrito (`strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`), ESLint com `strictTypeChecked`, Prettier e Dockerfile em dois estágios (build e execução só com dependências de produção, usuário `node`). Prefixo global `/api` e rota `GET /api/health`, usada pelo healthcheck do Docker e pelo E2E. `.editorconfig` na raiz (arquitetura 3.1).
+
+**Decisões e ADRs** — TypeScript fixado em `~6.0`: o 7.0 já saiu, mas ts-jest, typescript-eslint e o CLI do Nest ainda não o aceitam. Node 24 nas imagens. Sem ADR: é versão de ferramenta, não muda a arquitetura.
+
+**Arquivos principais** — `api/package.json`, `api/tsconfig.json`, `api/eslint.config.mjs`, `api/Dockerfile`, `api/src/main.ts`, `api/src/health/`, `.editorconfig`.
+
+**Pendente** — testes e cobertura (1.9), variáveis de ambiente (1.6) e logger (1.7). `npm audit` aponta avisos em dependências de desenvolvimento, a revisar.
+
 ## 2026-12-08 — Painel de PRs: PR #4 aberto
 
 **O que foi feito** — aberto o PR #4 (`docs/fase-0-pontos-de-validacao` → `develop`), da tarefa 0.12, e registrado em `markdown/pull-requests.md` com status `aberto`.
