@@ -6,6 +6,30 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Login e troca obrigatória de senha (UC01, RF47)
+
+**O que foi feito** (tarefas 2.9, 3.1, 3.3, 3.4, 3.7, 3.11 e partes da 3.6 e 3.12)
+
+- API: catálogo de erros e filtro global, máscara de e-mail, gravação da auditoria, sessão em cookie, guard de nível, limite de requisições e rotas `login`, `logout`, `me` e `change-required-password`.
+- Front: telas de login e de troca obrigatória, área logada com guarda de sessão e página inicial provisória.
+- E2E do UC01 com usuários próprios (`api/prisma/seed-e2e.ts`).
+
+**Decisões e ADRs** — sem ADR nova.
+
+- O recorte do piloto pulou a 3.2 e a 3.5, que o login não usa. Fase 3 começou antes do merge da fase 2, por pedido da pessoa responsável.
+- O JWT leva o id e o `session_version`: sem a versão não há como a troca de senha encerrar as outras sessões (ADR 0006).
+- Variável nova `JWT_SECRET`, no `.env.example` e no `.env` local.
+- Os componentes Shadcn atuais trazem os pacotes `cn`, `radix-ui` e `class-variance-authority`.
+
+**Arquivos principais** — `api/src/common/`, `api/src/modules/{auth,audit}/`, `web/src/features/auth/`, `web/src/routes/`, `e2e/tests/`.
+
+**Pendente**
+
+- 3.2, 3.5, 3.8, 3.9, 3.10; limites das rotas que ainda não existem (3.6); telas restantes da 3.12.
+- Tratamento global de 401 em `lib/http.ts` (hoje a guarda de rota resolve ao navegar).
+- A arquitetura 6.1 diz que o e-mail na chave do login impede trocar de IP, mas a chave "IP + e-mail" da tabela não impede. Seguida a tabela; decidir.
+- Leitura de `CF-Connecting-IP` fica para a publicação (8.6).
+
 ## 2026-12-08 — Painel de PRs: PR #7 da fase 2 aberto
 
 **O que foi feito** — aberto o PR #7 (`feat/fase-2-banco` → `develop`) e registrado no painel.

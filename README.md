@@ -76,6 +76,7 @@ make migrate       # aplica as migrações do banco
 - Aplicação: <http://localhost:47080>
 - Caixa de entrada de teste (Mailpit): <http://localhost:47025>
 - Credenciais do primeiro administrador: definidas no `.env` (`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`). A troca de senha é obrigatória no primeiro acesso.
+- `JWT_SECRET` (mínimo de 32 caracteres) assina o cookie de sessão. Um `.env` criado antes do login precisa receber essa linha.
 
 Comandos do `Makefile` (`make` sozinho lista todos):
 

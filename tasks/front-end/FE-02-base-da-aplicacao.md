@@ -1,6 +1,6 @@
 # FE-02 · Base da aplicação: HTTP, erros, layout
 
-- **Status:** a fazer
+- **Status:** em andamento
 - **Área:** Front-end
 - **Fase:** 3
 - **Roadmap:** —

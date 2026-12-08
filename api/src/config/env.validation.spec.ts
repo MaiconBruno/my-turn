@@ -3,6 +3,7 @@ import { LogLevel, NodeEnv, validateEnv } from './env.validation';
 const required = {
   DATABASE_URL: 'postgresql://falqon:falqon@db:5432/falqon',
   APP_URL: 'http://localhost:47080',
+  JWT_SECRET: 'segredo-de-teste-com-mais-de-32-caracteres',
   SMTP_HOST: 'mailpit',
   SMTP_PORT: '47125',
   MAIL_FROM: 'Falqon <nao-responda@falqon.local>',

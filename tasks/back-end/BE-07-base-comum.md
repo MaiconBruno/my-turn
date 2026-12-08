@@ -1,6 +1,6 @@
 # BE-07 · Erros, tempo e privacidade
 
-- **Status:** a fazer
+- **Status:** em andamento
 - **Área:** Back-end
 - **Fase:** 3
 - **Roadmap:** 3.1, 3.2, 3.3
@@ -9,9 +9,9 @@
 
 ## Entregas
 
-- [ ] `common/errors`: `BusinessRuleError`, catálogo e filtro global
+- [x] `common/errors`: `BusinessRuleError`, catálogo e filtro global
 - [ ] `common/time`: UTC ↔ `America/Sao_Paulo`
-- [ ] `common/privacy`: máscara de e-mail
+- [x] `common/privacy`: máscara de e-mail
 
 ## Pronto quando
 

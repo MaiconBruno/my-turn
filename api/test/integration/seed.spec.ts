@@ -1,5 +1,6 @@
 import { compare } from 'bcrypt';
 import { seed } from '../../prisma/seed';
+import { seedE2e } from '../../prisma/seed-e2e';
 import { seedDev } from '../../prisma/seed-dev';
 import { createTestDatabase, type TestDatabase } from '../helpers/database';
 
@@ -92,5 +93,18 @@ describe('seed', () => {
 
     expect(first).toEqual([7, 2, 2, 6]);
     await expect(totals()).resolves.toEqual(first);
+  });
+
+  it('ADR 0009: o seed do E2E cria os usuários pedidos, com troca obrigatória', async () => {
+    await seedE2e(db.prisma, {
+      E2E_EMAILS: 'a@e2e.test,b@e2e.test',
+      E2E_PASSWORD: env.SEED_DEV_PASSWORD,
+    });
+
+    await expect(
+      db.prisma.user.count({
+        where: { email: { endsWith: '@e2e.test' }, mustChangePassword: true },
+      }),
+    ).resolves.toBe(2);
   });
 });

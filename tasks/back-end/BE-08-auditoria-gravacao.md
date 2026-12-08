@@ -1,6 +1,6 @@
 # BE-08 · Gravação da auditoria
 
-- **Status:** a fazer
+- **Status:** em revisão
 - **Área:** Back-end
 - **Fase:** 3
 - **Roadmap:** 3.11
@@ -9,9 +9,9 @@
 
 ## Entregas
 
-- [ ] Ação de usuário e ação automática na mesma transação
-- [ ] Recusa por regra e erro técnico em transação separada, pelo filtro global
-- [ ] E-mail mascarado e `request_id` em `details`
+- [x] Ação de usuário e ação automática na mesma transação
+- [x] Recusa por regra e erro técnico em transação separada, pelo filtro global
+- [x] E-mail mascarado e `request_id` em `details`
 
 ## Pronto quando
 

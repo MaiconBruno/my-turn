@@ -1,6 +1,6 @@
 # BE-09 · Sessão, perfil, escopo e limite de requisições
 
-- **Status:** a fazer
+- **Status:** em andamento
 - **Área:** Back-end
 - **Fase:** 3
 - **Roadmap:** 3.4, 3.5, 3.6
@@ -9,7 +9,7 @@
 
 ## Entregas
 
-- [ ] Guard de sessão, guard de perfil e `@CurrentUser`
+- [x] Guard de sessão, guard de perfil e `@CurrentUser`
 - [ ] `isManagerOf`, `canActOnUser`, `canAddParticipant`
 - [ ] Throttler com as chaves e limites por rota
 

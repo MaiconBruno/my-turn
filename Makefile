@@ -17,6 +17,8 @@ WEB_PORT ?= 47080
 MAILPIT_WEB_PORT ?= 47025
 # Exportadas para o Playwright (`make test-e2e`) testar as mesmas portas do `make up`.
 export WEB_PORT MAILPIT_WEB_PORT
+# O E2E cria os próprios usuários pelo mesmo motor do compose.
+export COMPOSE
 
 .PHONY: help install env up down logs migrate seed seed-dev lint typecheck test test-cov test-e2e check
 

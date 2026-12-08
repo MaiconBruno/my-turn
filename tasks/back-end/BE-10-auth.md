@@ -1,6 +1,6 @@
 # BE-10 · Autenticação e senhas
 
-- **Status:** a fazer
+- **Status:** em andamento
 - **Área:** Back-end
 - **Fase:** 3
 - **Roadmap:** 3.7, 3.8
@@ -9,10 +9,10 @@
 
 ## Entregas
 
-- [ ] Login, logout e sessão atual
-- [ ] Troca obrigatória de senha
+- [x] Login, logout e sessão atual
+- [x] Troca obrigatória de senha
 - [ ] Esqueci minha senha e redefinir
-- [ ] Troca de senha encerra as outras sessões
+- [x] Troca de senha encerra as outras sessões
 
 ## Pronto quando
 

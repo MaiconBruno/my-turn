@@ -13,6 +13,7 @@ const channel = process.env.E2E_BROWSER_CHANNEL;
 
 export default defineConfig({
   testDir: './tests',
+  globalSetup: './tests/global-setup.ts',
   fullyParallel: true,
   forbidOnly: true,
   retries: process.env.CI ? 2 : 0,

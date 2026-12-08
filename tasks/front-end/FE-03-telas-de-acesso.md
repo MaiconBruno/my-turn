@@ -1,6 +1,6 @@
 # FE-03 · Telas de login e senha
 
-- **Status:** a fazer
+- **Status:** em andamento
 - **Área:** Front-end
 - **Fase:** 3
 - **Roadmap:** 3.12
@@ -9,9 +9,9 @@
 
 ## Entregas
 
-- [ ] Login
+- [x] Login
 - [ ] Esqueci minha senha e redefinir
-- [ ] Troca obrigatória
+- [x] Troca obrigatória
 
 ## Pronto quando
 

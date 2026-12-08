@@ -9,6 +9,7 @@ import {
   IsUrl,
   Max,
   Min,
+  MinLength,
   validateSync,
 } from 'class-validator';
 
@@ -49,6 +50,11 @@ export class EnvironmentVariables {
 
   @IsUrl({ require_tld: false })
   APP_URL!: string;
+
+  // Assina o cookie de sessão (ADR 0006).
+  @IsString()
+  @MinLength(32)
+  JWT_SECRET!: string;
 
   @IsString()
   @IsNotEmpty()
