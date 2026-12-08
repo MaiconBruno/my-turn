@@ -110,7 +110,7 @@ Cite o UC/RF/RNF de origem em:
 - **Tipos:** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf`, `style`, `revert`.
 - **Escopos:** `reservas`, `recursos`, `equipes`, `usuarios`, `acesso`, `notificacoes`, `auditoria`, `configuracoes`, `infra`, `docs`, `testes`, `ui`. Escopo novo muda `commitlint.config.mjs` e esta lista juntos.
 - **Conferido pela máquina:** o hook `commit-msg` roda o commitlint; o `pre-commit` exige `markdown/history.md` no commit. **Nunca `--no-verify`.**
-- **Branches:** trabalho em `develop`; `main` recebe o que está pronto. Nada de commit direto na `main`.
+- **Branches:** cada entrega sai de `develop` numa branch própria e volta por PR para `develop`. O PR de `develop` para `main` só é aberto depois que as alterações forem validadas pela pessoa responsável. Nada de commit direto na `main`.
 
 ## Histórico
 
