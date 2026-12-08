@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — API: logger em JSON com request_id (tarefa 1.7)
+
+**O que foi feito** — `api/src/common/logging/`: `JsonLogger` (implementa o `LoggerService` do Nest e escreve uma linha JSON por evento na saída padrão, com `timestamp`, `level`, `context`, `message` e `request_id`), `RequestIdMiddleware` (aceita o `X-Request-Id` que chega do Nginx se tiver formato seguro, senão gera um UUID; devolve o id no cabeçalho e registra cada requisição ao terminar, com método, caminho sem query string, status e duração) e o contexto da requisição em `AsyncLocalStorage`. `LOG_LEVEL` escolhe o nível. Testes citando o RNF29.
+
+**Decisões e ADRs** — sem biblioteca de log (pino e afins): o próprio `LoggerService` do Nest atende à arquitetura 5.6 ("logger do Nest em JSON, sem ferramenta extra"). Caminho registrado sem query string, porque ela pode levar token. Jest dos testes compila o programa inteiro (sem `isolatedModules`) para não contar, na cobertura, o ramo que o TypeScript gera no metadado de injeção; a config foi para `api/jest.config.mjs`, com o motivo comentado. Regra `no-unsafe-class-instance-assignment` do typescript-eslint desligada: as opções do Nest são classes, mas recebem objeto literal. Sem ADR.
+
+**Arquivos principais** — `api/src/common/logging/`, `api/src/main.ts`, `api/src/app.module.ts`, `api/jest.config.mjs`, `api/CLAUDE.md` (pasta `logging/` em `common/`).
+
+**Pendente** — a máscara de e-mail no log técnico (RNF30) entra com `common/privacy`, quando houver e-mail para registrar.
+
 ## 2026-12-08 — API: validação das variáveis de ambiente (tarefa 1.6)
 
 **O que foi feito** — `@nestjs/config` global com validação por class-validator em `api/src/config/`. Obrigatórias: `DATABASE_URL` (só `postgres`/`postgresql`), `APP_URL`, `SMTP_HOST`, `SMTP_PORT` e `MAIL_FROM`. Com padrão: `NODE_ENV`, `API_PORT` (47300), `LOG_LEVEL` e os doze limites de requisições da arquitetura 6.1 (`THROTTLE_*_LIMIT` e `THROTTLE_*_TTL_SECONDS`). Variável faltando ou inválida impede a subida e lista o que corrigir (RNF23). `AppConfigService` tipado para ler com `infer: true`. Testes unitários citando o RNF23.
