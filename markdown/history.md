@@ -6,6 +6,76 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: PR #7 em develop
+
+**O que foi feito** — o PR #7 (fase 2) foi mergeado em `develop` pela pessoa responsável. Em `markdown/pull-requests.md`, passou para `em develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — ajustes do PR #8. A promoção de `develop` para `main` depende de validação.
+
+## 2026-12-08 — Nova revisão do PR #8: em ajuste
+
+**O que foi feito** — o PR #8 foi revisado de novo no commit `6f1f697` e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7531457303). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — senha com surrogate isolado devolve 500; recusa de origem grava na auditoria sem limite; 429 em `/auth/me` esconde a tela de login; ADR 0006 sem apontar para a 0013; limite de login por IP (BE-30).
+
+## 2026-12-08 — ADR 0013 aceita
+
+**O que foi feito** — a ADR 0013 passou de `proposta` para `aceita`: o token leva a `session_version` e `/auth/me` fica liberado com troca de senha pendente (RF47). Sem mudança de código.
+
+**Decisões e ADRs** — ADR 0013 aceita pela pessoa responsável; complementa a 0006.
+
+**Arquivos principais** — `docs/adr/`, `markdown/`.
+
+**Pendente** — BE-30; nova revisão e merge do #7 e depois do #8.
+
+## 2026-12-08 — Revisão do PR #8: pontos corrigidos
+
+**O que foi feito**
+
+- Máscara de e-mail com acento e símbolos antes do `@` (RNF30).
+- 401 com sessão aberta limpa a sessão e leva ao login, em `lib/http.ts` (ADR 0006).
+- O guard de sessão só identifica; as recusas saíram para o `AccessGuard`, depois do limite de requisições (arquitetura 6.1).
+- Escrita vinda de outra origem é recusada, inclusive login e logout (`OriginGuard`).
+- Senha limitada a 72 bytes na API e no front (RF78).
+- A API não sobe em produção com o `JWT_SECRET` de exemplo (RNF23).
+- A auditoria de recusa e erro grava a área da rota (RF45).
+- Troca de senha concorrente respondia 500 (confirmado em teste); agora `SESSION_REVOKED` (RF47).
+- O login do front aceita os mesmos e-mails que a API, como `admin@localhost` (UC01).
+- `seed-e2e` recusa `NODE_ENV=production`, como o `seed-dev`. No compose local o `.env` define `development`.
+- Testes sem origem passaram a citá-la; o do pipe de validação agora exercita o pipe.
+- Conferido: `make check` com Postgres temporário e os 10 testes E2E num compose separado.
+
+**Decisões e ADRs**
+
+- ADR 0013, **proposta**: `sv` no token e `/me` liberado com troca pendente.
+- O limite por IP antes da sessão não foi criado como limite à parte: rota logada segue por usuário (arquitetura 6.1), e só pedido sem sessão válida conta por IP.
+- Limite de login por IP não foi feito: segue a decisão de corrigir o limite de login depois (BE-30).
+
+**Arquivos principais** — `api/src/common/`, `api/src/modules/auth/`, `web/src/lib/http.ts`, `web/src/router.tsx`, `docs/arquitetura.md`.
+
+**Pendente**
+
+- BE-30; aceitar ou não a ADR 0013; nova revisão e merge do #7 e depois do #8.
+- Agora `/auth/me` sem sessão conta nos 30 por minuto por IP. Num escritório com um IP só, vale rever o valor antes de publicar.
+
+## 2026-12-08 — Correções da revisão do PR #7 trazidas para a fase 3
+
+**O que foi feito** — `feat/fase-2-banco` mesclada em `feat/fase-3-login`. No `.env.example`, `SEED_DEV_PASSWORD` fica vazia e o `JWT_SECRET` é mantido.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `.env.example`, `markdown/`, `tasks/`.
+
+**Pendente** — pontos da revisão do #8; merge do #7 e depois do #8.
+
 ## 2026-12-08 — Revisão do PR #7: pontos corrigidos
 
 **O que foi feito**
@@ -24,6 +94,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Pendente** — nova revisão e merge do #7; levar as correções para `feat/fase-3-login`.
 
+## 2026-12-08 — Revisão do PR #8: em ajuste
+
+**O que foi feito** — o PR #8 foi revisado e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7530758254). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste` (o do #7 também).
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — tratar os pontos importantes e menores listados no comentário.
+
 ## 2026-12-08 — Revisão do PR #7: em ajuste
 
 **O que foi feito** — o PR #7 foi revisado e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/7#issuecomment-7530757680). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
@@ -33,6 +113,53 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 **Arquivos principais** — `markdown/pull-requests.md`.
 
 **Pendente** — tratar os pontos importantes e menores listados no comentário.
+
+## 2026-12-08 — Correção do limite de login pendente e cards atualizados
+
+**O que foi feito**
+
+- Registrada como pendente a correção do limite de login (roadmap 3.13, card BE-30): a chave "IP + e-mail" não barra tentativas de IPs diferentes na mesma conta.
+- Cards atualizados com a situação real: PR #7 (BE-03 a BE-06), PR #8 (BE-07 a BE-10, FE-02, FE-03, INF-05) e o que falta em cada um. INF-07: instruções do agente marcadas como no repositório.
+
+**Decisões e ADRs** — por pedido da pessoa responsável, o limite de login fica para corrigir depois; o PR #8 segue como está.
+
+**Arquivos principais** — `tasks/`, `markdown/roadmap.md`.
+
+**Pendente** — BE-30; merge do #7 e do #8; decidir se o próximo passo completa a fase 3 ou vai direto até a primeira reserva.
+
+## 2026-12-08 — Painel de PRs: PR #8 do login aberto
+
+**O que foi feito** — aberto o PR #8 (`feat/fase-3-login` → `develop`) e registrado no painel.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — merge do #7 e depois do #8.
+
+## 2026-12-08 — Login e troca obrigatória de senha (UC01, RF47)
+
+**O que foi feito** (tarefas 2.9, 3.1, 3.3, 3.4, 3.7, 3.11 e partes da 3.6 e 3.12)
+
+- API: catálogo de erros e filtro global, máscara de e-mail, gravação da auditoria, sessão em cookie, guard de nível, limite de requisições e rotas `login`, `logout`, `me` e `change-required-password`.
+- Front: telas de login e de troca obrigatória, área logada com guarda de sessão e página inicial provisória.
+- E2E do UC01 com usuários próprios (`api/prisma/seed-e2e.ts`).
+
+**Decisões e ADRs** — sem ADR nova.
+
+- O recorte do piloto pulou a 3.2 e a 3.5, que o login não usa. Fase 3 começou antes do merge da fase 2, por pedido da pessoa responsável.
+- O JWT leva o id e o `session_version`: sem a versão não há como a troca de senha encerrar as outras sessões (ADR 0006).
+- Variável nova `JWT_SECRET`, no `.env.example` e no `.env` local.
+- Os componentes Shadcn atuais trazem os pacotes `cn`, `radix-ui` e `class-variance-authority`.
+
+**Arquivos principais** — `api/src/common/`, `api/src/modules/{auth,audit}/`, `web/src/features/auth/`, `web/src/routes/`, `e2e/tests/`.
+
+**Pendente**
+
+- 3.2, 3.5, 3.8, 3.9, 3.10; limites das rotas que ainda não existem (3.6); telas restantes da 3.12.
+- Tratamento global de 401 em `lib/http.ts` (hoje a guarda de rota resolve ao navegar).
+- A arquitetura 6.1 diz que o e-mail na chave do login impede trocar de IP, mas a chave "IP + e-mail" da tabela não impede. Seguida a tabela; decidir.
+- Leitura de `CF-Connecting-IP` fica para a publicação (8.6).
 
 ## 2026-12-08 — Painel de PRs: PR #7 da fase 2 aberto
 

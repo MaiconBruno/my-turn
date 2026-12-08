@@ -97,6 +97,7 @@ A URL fica em português (é o que o usuário vê); a pasta da feature, em ingl�
 | Tela | Rota (URL) | Feature |
 |---|---|---|
 | entrar | `/login` | `auth` |
+| troca obrigatória de senha | `/trocar-senha` | `auth` |
 | esqueci minha senha | `/esqueci-senha` | `auth` |
 | redefinir senha | `/redefinir-senha/$token` | `auth` |
 | aceitar convite | `/convite/$token` | `auth` |

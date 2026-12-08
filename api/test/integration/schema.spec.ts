@@ -60,7 +60,7 @@ describe('esquema do banco', () => {
     });
   }
 
-  it('o schema.prisma e as migrações descrevem o mesmo banco', () => {
+  it('RNF06: o schema.prisma e as migrações descrevem o mesmo banco', () => {
     const diff = runPrisma(
       db.url,
       'migrate',
@@ -196,7 +196,7 @@ describe('esquema do banco', () => {
     await expect(transfer('pending')).rejects.toMatchObject({ code: 'P2002' });
   });
 
-  it('só um pedido pendente por equipe e gerente de destino', async () => {
+  it('arquitetura 5.3: só um pedido pendente por equipe e gerente de destino', async () => {
     const request = () =>
       db.prisma.teamManagerRequest.create({
         data: { teamId, fromManagerId: userId, toManagerId: userId, type: 'join' },

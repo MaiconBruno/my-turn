@@ -439,6 +439,7 @@ Mailpit no Docker (seção 1.1). A API envia por SMTP; em produção bastaria tr
 
 - **Login e e-mails mais restritos:** são os pontos de força bruta e de envio de e-mails em massa. O e-mail na chave do login impede que alguém tente várias senhas da mesma conta trocando de IP.
 - **Rotas logadas por usuário, não por IP:** numa empresa, muita gente sai pelo mesmo IP.
+- **Recusas contam:** o limite é aplicado antes de a API recusar o pedido por falta de sessão, troca de senha pendente, nível ou origem. Pedido sem sessão válida conta por IP, como rota sem login.
 - **Resposta:** HTTP 429, código `RATE_LIMITED`, mensagem "muitas tentativas, tente novamente em alguns minutos" e cabeçalho `Retry-After`. O front mostra a mensagem.
 - **IP real:** a API confia no proxy à frente dela e lê o IP de `X-Forwarded-For` (Nginx local) ou `CF-Connecting-IP` (Cloudflare). Sem isso, todos os usuários pareceriam um só IP.
 - Os valores ficam em variáveis de ambiente.
@@ -446,9 +447,10 @@ Mailpit no Docker (seção 1.1). A API envia por SMTP; em produção bastaria tr
 
 ### 6.2 Autenticação, sessão e autorização
 
-- **Sessão:** login devolve um JWT assinado em cookie `httpOnly`, `SameSite=Lax` (e `Secure` em HTTPS), validade de 8 horas. O token carrega só o id do usuário.
+- **Sessão:** login devolve um JWT assinado em cookie `httpOnly`, `SameSite=Lax` (e `Secure` em HTTPS), validade de 8 horas. O token carrega só o id do usuário e a `session_version` do momento do login (ADR 0013).
 - **Usuário carregado a cada requisição:** o guard lê o usuário no banco a cada chamada (volume de até 500 usuários). Assim, mudança de nível, bloqueio e anonimização valem na hora, sem novo login (RNF05, RF80).
-- **Troca obrigatória (RF47):** com `must_change_password` verdadeiro, a API só aceita a rota de troca de senha e a de logout.
+- **Troca obrigatória (RF47):** com `must_change_password` verdadeiro, a API só aceita a rota de troca de senha, a de sessão atual (`/auth/me`) e a de logout (ADR 0013).
+- **Origem das escritas:** pedido que não é de leitura, vindo de outra origem, é recusado com 403 `FORBIDDEN_ROLE`, inclusive login e logout. A API confere `Sec-Fetch-Site` e, sem ele, `Origin` contra `APP_URL`.
 - **Bloqueado (RF80):** acessa consultas; qualquer comando de reserva é recusado com 403 e o código `USER_BLOCKED`. Anonimizado: não autentica.
 - **Autorização em duas etapas:** o guard de perfil confere o nível exigido pela rota; o service confere o escopo de equipe com os helpers de `common/access` (ex.: o gerente só aprova reserva de membro das equipes dele).
 - **Tokens de convite e recuperação:** gerados aleatoriamente, enviados por e-mail, guardados só como hash (RNF04).

@@ -62,7 +62,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 | 2.6 | `seed.ts`: primeiro admin, `BUSINESS_HOURS` e `CATEGORY_RULES` | feito | RF46, RF20 |
 | 2.7 | `seed-dev.ts`: usuários, equipes e recursos de exemplo | feito | arquitetura 3.2 |
 | 2.8 | `common/prisma`: `PrismaService` e helper de transação | feito | arquitetura 3.2 |
-| 2.9 | Seed próprio do E2E, separado do `seed-dev` (pendente da 1.11) | a fazer | ADR 0009 |
+| 2.9 | Seed próprio do E2E, separado do `seed-dev` (pendente da 1.11) | feito | ADR 0009 |
 
 ---
 
@@ -72,18 +72,19 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 3.1 | `common/errors`: `BusinessRuleError`, catálogo, filtro global | a fazer | RNF16 |
+| 3.1 | `common/errors`: `BusinessRuleError`, catálogo, filtro global | feito | RNF16 |
 | 3.2 | `common/time`: UTC ↔ `America/Sao_Paulo` | a fazer | RNF19 |
-| 3.3 | `common/privacy`: máscara de e-mail | a fazer | RF82, RNF30 |
-| 3.4 | `common/auth`: guard de sessão, guard de perfil, `@CurrentUser` | a fazer | ADR 0006 |
+| 3.3 | `common/privacy`: máscara de e-mail | feito | RF82, RNF30 |
+| 3.4 | `common/auth`: guard de sessão, guard de perfil, `@CurrentUser` | feito | ADR 0006 |
 | 3.5 | `common/access`: `isManagerOf`, `canActOnUser`, `canAddParticipant` | a fazer | RNF02 |
-| 3.6 | `common/rate-limit`: throttler com as chaves e os limites por rota | a fazer | arquitetura 6.1 |
-| 3.7 | `modules/auth`: login, logout, sessão atual, troca obrigatória | a fazer | UC01, RF47 |
+| 3.6 | `common/rate-limit`: throttler com as chaves e os limites por rota | em andamento | arquitetura 6.1 |
+| 3.7 | `modules/auth`: login, logout, sessão atual, troca obrigatória | feito | UC01, RF47 |
 | 3.8 | `modules/auth`: esqueci minha senha, redefinir senha | a fazer | UC24, RF48 |
 | 3.9 | `modules/mail` + `modules/invitations`: convidar, reenviar, cancelar, validar, aceitar | a fazer | UC02, UC03, UC31 |
 | 3.10 | `modules/profile`: nome e senha do próprio usuário | a fazer | UC33 |
-| 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | a fazer | RF77 |
-| 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | a fazer | UC01, UC03, UC24, UC33 |
+| 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | feito | RF77 |
+| 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | em andamento | UC01, UC03, UC24, UC33 |
+| 3.13 | Correção: o limite de login precisa valer para o mesmo e-mail vindo de IPs diferentes e para vários e-mails do mesmo IP | a fazer | arquitetura 6.1 |
 
 ---
 

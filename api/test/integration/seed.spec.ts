@@ -1,5 +1,6 @@
 import { compare } from 'bcrypt';
 import { seed } from '../../prisma/seed';
+import { seedE2e } from '../../prisma/seed-e2e';
 import { seedDev } from '../../prisma/seed-dev';
 import { createTestDatabase, type TestDatabase } from '../helpers/database';
 
@@ -21,7 +22,7 @@ describe('seed', () => {
     await db.drop();
   });
 
-  it('o seed de desenvolvimento exige o administrador', async () => {
+  it('ADR 0009: o seed de desenvolvimento exige o administrador', async () => {
     await expect(seedDev(db.prisma, env)).rejects.toThrow('não há administrador');
   });
 
@@ -87,14 +88,14 @@ describe('seed', () => {
     await expect(db.prisma.businessHours.count()).resolves.toBe(0);
   });
 
-  it('o seed de desenvolvimento recusa rodar em produção', async () => {
+  it('ADR 0009: o seed de desenvolvimento recusa rodar em produção', async () => {
     await expect(seedDev(db.prisma, { ...env, NODE_ENV: 'production' })).rejects.toThrow(
       'produção',
     );
     await expect(db.prisma.user.count()).resolves.toBe(1);
   });
 
-  it('o seed de desenvolvimento cria exemplos sem duplicar na segunda vez', async () => {
+  it('ADR 0009: o seed de desenvolvimento cria exemplos sem duplicar na segunda vez', async () => {
     const totals = async () => [
       await db.prisma.user.count(),
       await db.prisma.team.count(),
@@ -108,5 +109,31 @@ describe('seed', () => {
 
     expect(first).toEqual([7, 2, 2, 6]);
     await expect(totals()).resolves.toEqual(first);
+  });
+
+  it('ADR 0009: o seed do E2E recusa rodar em produção', async () => {
+    const before = await db.prisma.user.count();
+
+    await expect(
+      seedE2e(db.prisma, {
+        NODE_ENV: 'production',
+        E2E_EMAILS: 'p@e2e.test',
+        E2E_PASSWORD: env.SEED_DEV_PASSWORD,
+      }),
+    ).rejects.toThrow('produção');
+    await expect(db.prisma.user.count()).resolves.toBe(before);
+  });
+
+  it('ADR 0009: o seed do E2E cria os usuários pedidos, com troca obrigatória', async () => {
+    await seedE2e(db.prisma, {
+      E2E_EMAILS: 'a@e2e.test,b@e2e.test',
+      E2E_PASSWORD: env.SEED_DEV_PASSWORD,
+    });
+
+    await expect(
+      db.prisma.user.count({
+        where: { email: { endsWith: '@e2e.test' }, mustChangePassword: true },
+      }),
+    ).resolves.toBe(2);
   });
 });

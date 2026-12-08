@@ -1,8 +1,10 @@
+import { readFileSync } from 'node:fs';
 import { LogLevel, NodeEnv, validateEnv } from './env.validation';
 
 const required = {
   DATABASE_URL: 'postgresql://falqon:falqon@db:5432/falqon',
   APP_URL: 'http://localhost:47080',
+  JWT_SECRET: 'segredo-de-teste-com-mais-de-32-caracteres',
   SMTP_HOST: 'mailpit',
   SMTP_PORT: '47125',
   MAIL_FROM: 'Falqon <nao-responda@falqon.local>',
@@ -32,6 +34,16 @@ describe('validateEnv', () => {
     delete semBanco.DATABASE_URL;
 
     expect(() => validateEnv(semBanco)).toThrow(/DATABASE_URL/);
+  });
+
+  it('RNF23: em produção, recusa o JWT_SECRET de exemplo do .env.example', () => {
+    const example = readFileSync('../.env.example', 'utf8').match(/^JWT_SECRET=(.+)$/m)?.[1];
+
+    expect(() => validateEnv({ ...required, NODE_ENV: 'production', JWT_SECRET: example })).toThrow(
+      /JWT_SECRET/,
+    );
+    expect(validateEnv({ ...required, JWT_SECRET: example }).JWT_SECRET).toBe(example);
+    expect(validateEnv({ ...required, NODE_ENV: 'production' }).NODE_ENV).toBe(NodeEnv.Production);
   });
 
   it('RNF23: recusa porta fora do intervalo e ambiente desconhecido', () => {

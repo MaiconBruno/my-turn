@@ -9,6 +9,7 @@ import {
   IsUrl,
   Max,
   Min,
+  MinLength,
   validateSync,
 } from 'class-validator';
 
@@ -26,6 +27,9 @@ export enum LogLevel {
   Debug = 'debug',
   Verbose = 'verbose',
 }
+
+/** Valor do `.env.example`: é público, então não assina sessão em produção. */
+const EXAMPLE_JWT_SECRET = 'troque-este-segredo-somente-para-uso-local';
 
 /**
  * Variáveis de ambiente lidas pela API. A lista completa, com exemplos, fica no `.env.example`
@@ -49,6 +53,11 @@ export class EnvironmentVariables {
 
   @IsUrl({ require_tld: false })
   APP_URL!: string;
+
+  // Assina o cookie de sessão (ADR 0006).
+  @IsString()
+  @MinLength(32)
+  JWT_SECRET!: string;
 
   @IsString()
   @IsNotEmpty()
@@ -95,6 +104,12 @@ export function validateEnv(config: Record<string, unknown>): EnvironmentVariabl
       )
       .join('\n');
     throw new Error(`Variáveis de ambiente inválidas:\n${details}`);
+  }
+
+  if (env.NODE_ENV === NodeEnv.Production && env.JWT_SECRET === EXAMPLE_JWT_SECRET) {
+    throw new Error(
+      'Variáveis de ambiente inválidas:\n  - JWT_SECRET: troque o valor de exemplo em produção',
+    );
   }
 
   return env;
