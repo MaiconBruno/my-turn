@@ -4,6 +4,9 @@ import { createClient } from './client';
 import { hashPasswordFromEnv, requireEnv } from './password';
 
 export async function seedE2e(prisma: PrismaClient, env: NodeJS.ProcessEnv): Promise<void> {
+  if (env.NODE_ENV === 'production') {
+    throw new Error('O seed do E2E não roda em produção (NODE_ENV=production).');
+  }
   const passwordHash = await hashPasswordFromEnv(env, 'E2E_PASSWORD');
   const emails = requireEnv(env, 'E2E_EMAILS').split(',');
   for (const email of emails) {

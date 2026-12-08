@@ -5,6 +5,7 @@ import {
   HttpException,
   Injectable,
 } from '@nestjs/common';
+import type { AuditArea } from '@prisma/client';
 import { ThrottlerException } from '@nestjs/throttler';
 import type { Response } from 'express';
 import { AuditService } from '../../modules/audit/audit.service';
@@ -16,6 +17,18 @@ import { ERROR_CATALOG } from './catalog';
 
 /** Recusas por regra ou permissão vão para a auditoria (arquitetura 5.6). */
 const REFUSAL_STATUSES = new Set([403, 409, 422]);
+
+/** Grupos de rotas (arquitetura 4.2) fora da área de usuários, para o filtro da RF45. */
+const ROUTE_AREAS: Record<string, AuditArea> = {
+  teams: 'teams',
+  'team-transfers': 'teams',
+  'team-manager-requests': 'teams',
+  resources: 'resources',
+  reservations: 'reservations',
+  settings: 'settings',
+};
+
+const auditArea = (path: string): AuditArea => ROUTE_AREAS[String(path.split('/')[2])] ?? 'users';
 
 /**
  * Devolve todo erro no formato `{ code, message, details? }` e registra, fora da transação já
@@ -78,7 +91,7 @@ export class ErrorFilter implements ExceptionFilter {
     try {
       await this.audit.record({
         type,
-        area: 'users',
+        area: auditArea(request.path),
         actorId: request.user?.id,
         action: code,
         entity: 'request',

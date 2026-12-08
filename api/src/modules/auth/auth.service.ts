@@ -1,5 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import type { User } from '@prisma/client';
+import { Prisma, type User } from '@prisma/client';
 import type { SessionUser } from '../../common/auth/types';
 import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService } from '../../common/prisma/prisma.service';
@@ -49,7 +49,7 @@ export class AuthService {
     }
     const passwordHash = await hashPassword(newPassword);
 
-    const updated = await this.prisma.transaction(async (tx) => {
+    const change = this.prisma.transaction(async (tx) => {
       const user = await tx.user.update({
         where: { id: userId, mustChangePassword: true },
         data: { passwordHash, mustChangePassword: false, sessionVersion: { increment: 1 } },
@@ -66,6 +66,13 @@ export class AuthService {
         tx,
       );
       return user;
+    });
+    // Outra requisição trocou a senha no meio do caminho: esta sessão já foi encerrada.
+    const updated = await change.catch((error: unknown) => {
+      if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
+        throw new BusinessRuleError('SESSION_REVOKED');
+      }
+      throw error;
     });
     return { user: toSessionUser(updated), sessionVersion: updated.sessionVersion };
   }

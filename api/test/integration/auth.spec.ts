@@ -92,6 +92,51 @@ describe('acesso pela API', () => {
     expect(cookieOf(response)).toContain('falqon_session=;');
   });
 
+  it.each(['login', 'logout'])('RNF02: recusa %s vindo de outro site', async (route) => {
+    const response = await request(server())
+      .post(`/api/auth/${route}`)
+      .set('Sec-Fetch-Site', 'cross-site')
+      .send({ email, password: 'NovaSenha1' })
+      .expect(403);
+
+    expect(bodyOf(response).code).toBe('FORBIDDEN_ROLE');
+    expect(response.get('Set-Cookie')).toBeUndefined();
+  });
+
+  it('RF47: duas trocas ao mesmo tempo, uma vale e a outra não vira erro técnico', async () => {
+    const address = 'dupla@falqon.test';
+    await db.prisma.user.create({
+      data: {
+        name: 'Dupla',
+        email: address,
+        role: 'collaborator',
+        mustChangePassword: true,
+        passwordHash: await hashPassword('Provisoria1'),
+      },
+    });
+    const cookie = cookieOf(await login('Provisoria1', address).expect(200));
+    const change = (newPassword: string) =>
+      request(server())
+        .post('/api/auth/change-required-password')
+        .set('Cookie', cookie)
+        .send({ newPassword });
+
+    const responses = await Promise.all([change('NovaSenha1'), change('NovaSenha2')]);
+
+    expect(responses.map((response) => response.status).sort()).toEqual([200, 401]);
+  });
+
+  it('arquitetura 6.1: recusas por falta de sessão também são limitadas por IP', async () => {
+    const anonymous = () =>
+      request(server()).get('/api/auth/me').set('X-Forwarded-For', '203.0.113.7');
+    for (let attempt = 0; attempt < 30; attempt += 1) {
+      await anonymous().expect(401);
+    }
+
+    const blocked = await anonymous().expect(429);
+    expect(bodyOf(blocked).code).toBe('RATE_LIMITED');
+  });
+
   it('arquitetura 6.1: a sexta tentativa de login responde 429 com Retry-After', async () => {
     for (let attempt = 0; attempt < 5; attempt += 1) {
       await login('Errada123', 'outra@falqon.test').expect(401);

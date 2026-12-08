@@ -43,13 +43,13 @@ async function ruleFor(profile: string | undefined, request: object) {
 }
 
 describe('limite de requisições (arquitetura 6.1)', () => {
-  it('login: 5 a cada 15 min por IP + e-mail', async () => {
+  it('UC01: login: 5 a cada 15 min por IP + e-mail', async () => {
     await expect(
       ruleFor('login', { ip: '10.0.0.1', body: { email: ' Ana@Falqon.test ' } }),
     ).resolves.toEqual([5, 900_000, '10.0.0.1:ana@falqon.test']);
   });
 
-  it('login sem corpo ainda é limitado', async () => {
+  it('UC01: login sem corpo ainda é limitado', async () => {
     await expect(ruleFor('login', { ip: '10.0.0.1' })).resolves.toEqual([
       5,
       900_000,
@@ -57,7 +57,7 @@ describe('limite de requisições (arquitetura 6.1)', () => {
     ]);
   });
 
-  it('com sessão: 120 por minuto por usuário', async () => {
+  it('arquitetura 6.1: com sessão: 120 por minuto por usuário', async () => {
     await expect(ruleFor(undefined, { ip: '1', user: { id: 'u1' } })).resolves.toEqual([
       120,
       60_000,
@@ -65,11 +65,11 @@ describe('limite de requisições (arquitetura 6.1)', () => {
     ]);
   });
 
-  it('sem sessão: 30 por minuto por IP', async () => {
+  it('arquitetura 6.1: sem sessão: 30 por minuto por IP', async () => {
     await expect(ruleFor(undefined, { ip: '10.0.0.2' })).resolves.toEqual([30, 60_000, '10.0.0.2']);
   });
 
-  it('marca a rota com o perfil de limite', () => {
+  it('arquitetura 6.1: marca a rota com o perfil de limite', () => {
     class Alvo {}
     RateLimit('login')(Alvo);
 

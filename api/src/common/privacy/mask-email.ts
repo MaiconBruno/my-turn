@@ -6,7 +6,11 @@ export function maskEmail(email: string): string {
   return `${visible}***${email.slice(at)}`;
 }
 
-const EMAIL = /[\w.+-]+@[\w-]+(?:\.[\w-]+)*/g;
+// Aceita acento e os símbolos válidos antes do `@`. `/`, `=` e `?` ficam de fora para a máscara
+// não engolir o caminho ou o nome do parâmetro que vem antes do e-mail.
+const LOCAL = String.raw`[\p{L}\p{M}\p{N}._%+\-'!#$&*~^|{}\x60]+`;
+const LABEL = String.raw`[\p{L}\p{M}\p{N}_\-]+`;
+const EMAIL = new RegExp(`${LOCAL}@${LABEL}(?:\\.${LABEL})*`, 'gu');
 
 /** Mascara todo e-mail que aparecer num texto livre, como a mensagem de um erro técnico. */
 export function maskEmailsIn(text: string): string {

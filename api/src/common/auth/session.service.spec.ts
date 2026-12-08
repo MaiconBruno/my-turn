@@ -30,7 +30,7 @@ describe('SessionService', () => {
     },
   );
 
-  it('limpa o cookie ao sair', () => {
+  it('UC01: limpa o cookie ao sair', () => {
     const clearCookie = jest.fn();
 
     service.end({ req: { secure: false }, clearCookie } as unknown as Response);

@@ -11,7 +11,7 @@ function createService(): PrismaService {
 }
 
 describe('PrismaService', () => {
-  it('conecta quando o módulo sobe e desconecta quando desce', async () => {
+  it('infra: conecta quando o módulo sobe e desconecta quando desce', async () => {
     const service = createService();
     const connect = jest.spyOn(service, '$connect').mockResolvedValue();
     const disconnect = jest.spyOn(service, '$disconnect').mockResolvedValue();

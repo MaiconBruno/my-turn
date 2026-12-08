@@ -11,4 +11,7 @@ export interface SessionUser {
   mustChangePassword: boolean;
 }
 
-export type AuthenticatedRequest = Request & { user?: SessionUser };
+/** Motivo para não haver sessão válida, guardado até o `AccessGuard` recusar. */
+export type SessionError = 'NOT_AUTHENTICATED' | 'USER_ANONYMIZED' | 'SESSION_REVOKED';
+
+export type AuthenticatedRequest = Request & { user?: SessionUser; sessionError?: SessionError };

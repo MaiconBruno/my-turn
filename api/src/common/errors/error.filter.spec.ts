@@ -9,11 +9,11 @@ import type { JsonLogger } from '../logging/json-logger';
 import { BusinessRuleError } from './business-rule.error';
 import { ErrorFilter } from './error.filter';
 
-function setup() {
+function setup(path = '/api/x') {
   const audit = { record: jest.fn().mockResolvedValue(undefined) };
   const logger = { warn: jest.fn(), error: jest.fn() };
   const response = { status: jest.fn().mockReturnThis(), json: jest.fn() };
-  const request = { method: 'POST', path: '/api/x', user: { id: 'u1' } };
+  const request = { method: 'POST', path, user: { id: 'u1' } };
   const host = {
     switchToHttp: () => ({ getRequest: () => request, getResponse: () => response }),
   } as unknown as ArgumentsHost;
@@ -38,6 +38,24 @@ describe('ErrorFilter', () => {
     );
   });
 
+  it.each([
+    ['/api/auth/change-required-password', 'users'],
+    ['/api/users/u2/block', 'users'],
+    ['/api/teams', 'teams'],
+    ['/api/team-transfers', 'teams'],
+    ['/api/team-manager-requests', 'teams'],
+    ['/api/resources/r1', 'resources'],
+    ['/api/reservations', 'reservations'],
+    ['/api/settings', 'settings'],
+    ['/api/x', 'users'],
+  ])('RF45: a recusa em %s é gravada na área %s', async (path, area) => {
+    const { filter, host, audit } = setup(path);
+
+    await filter.catch(new BusinessRuleError('FORBIDDEN_ROLE'), host);
+
+    expect(audit.record).toHaveBeenCalledWith(expect.objectContaining({ area }));
+  });
+
   it.each(['INVALID_CREDENTIALS', 'VALIDATION_ERROR'] as const)(
     'RF77: %s não é registrado',
     async (code) => {
@@ -60,7 +78,7 @@ describe('ErrorFilter', () => {
     expect(audit.record).not.toHaveBeenCalled();
   });
 
-  it('mantém o status dos erros 4xx do framework', async () => {
+  it('RNF16: mantém o status dos erros 4xx do framework', async () => {
     const { filter, host, response } = setup();
 
     await filter.catch(new NotFoundException(), host);
@@ -92,7 +110,7 @@ describe('ErrorFilter', () => {
     },
   );
 
-  it('responde mesmo com a auditoria fora do ar', async () => {
+  it('RNF29: responde mesmo com a auditoria fora do ar', async () => {
     const { filter, host, audit, logger, response } = setup();
     audit.record.mockRejectedValue(new Error('sem banco'));
 

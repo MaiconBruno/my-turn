@@ -1,14 +1,14 @@
 import { type CanActivate, type ExecutionContext, Injectable } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { BusinessRuleError } from '../errors/business-rule.error';
 import { PrismaService } from '../prisma/prisma.service';
-import { ALLOW_PASSWORD_CHANGE, IS_PUBLIC, ROLES } from './decorators';
+import { IS_PUBLIC } from './decorators';
 import { SessionService } from './session.service';
-import type { AuthenticatedRequest } from './types';
+import type { AuthenticatedRequest, SessionError } from './types';
 
 /**
- * Confere a sessão, relê o usuário no banco e aplica a troca obrigatória (RF47) e o nível da
- * rota. Toda rota exige sessão, a menos que seja marcada com `@Public()`.
+ * Identifica quem chama, relendo o usuário no banco (ADR 0006). Não recusa nada: guarda o motivo
+ * para o `AccessGuard`, que roda depois do limite de requisições. Assim, quem insiste sem sessão
+ * válida também é limitado (arquitetura 6.1).
  */
 @Injectable()
 export class SessionGuard implements CanActivate {
@@ -19,32 +19,28 @@ export class SessionGuard implements CanActivate {
   ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
-    if (this.metadata(IS_PUBLIC, context)) return true;
-
-    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
-    const token = await this.sessions.read(request);
-    if (!token) throw new BusinessRuleError('NOT_AUTHENTICATED');
-
-    const user = await this.prisma.user.findUnique({ where: { id: token.sub } });
-    if (!user) throw new BusinessRuleError('NOT_AUTHENTICATED');
-    if (user.anonymizedAt) throw new BusinessRuleError('USER_ANONYMIZED');
-    if (user.sessionVersion !== token.sv) throw new BusinessRuleError('SESSION_REVOKED');
-
-    const { id, name, email, role, isBlocked, mustChangePassword } = user;
-    request.user = { id, name, email, role, isBlocked, mustChangePassword };
-
-    if (mustChangePassword && !this.metadata(ALLOW_PASSWORD_CHANGE, context)) {
-      throw new BusinessRuleError('PASSWORD_CHANGE_REQUIRED');
-    }
-    const roles = this.metadata(ROLES, context) as string[] | undefined;
-    if (roles && !roles.includes(role)) throw new BusinessRuleError('FORBIDDEN_ROLE');
-    return true;
-  }
-
-  private metadata(key: string, context: ExecutionContext): unknown {
-    return this.reflector.getAllAndOverride<unknown>(key, [
+    const isPublic = this.reflector.getAllAndOverride<boolean>(IS_PUBLIC, [
       context.getHandler(),
       context.getClass(),
     ]);
+    if (isPublic) return true;
+
+    const request = context.switchToHttp().getRequest<AuthenticatedRequest>();
+    request.sessionError = await this.identify(request);
+    return true;
+  }
+
+  private async identify(request: AuthenticatedRequest): Promise<SessionError | undefined> {
+    const token = await this.sessions.read(request);
+    if (!token) return 'NOT_AUTHENTICATED';
+
+    const user = await this.prisma.user.findUnique({ where: { id: token.sub } });
+    if (!user) return 'NOT_AUTHENTICATED';
+    if (user.anonymizedAt) return 'USER_ANONYMIZED';
+    if (user.sessionVersion !== token.sv) return 'SESSION_REVOKED';
+
+    const { id, name, email, role, isBlocked, mustChangePassword } = user;
+    request.user = { id, name, email, role, isBlocked, mustChangePassword };
+    return undefined;
   }
 }

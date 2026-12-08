@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { fetchSession } from '@/features/auth/api';
+import { authKeys } from '@/features/auth/queries';
 import { server } from '@/test/msw/server';
 import { renderRoute } from '@/test/render';
 
@@ -176,6 +177,35 @@ describe('acesso', () => {
     await fillLogin();
 
     expect(await screen.findByLabelText('Nova senha')).toBeInTheDocument();
+  });
+
+  it('ADR 0006: sessão que expira com a tela aberta leva ao login', async () => {
+    signedIn();
+    const { router, queryClient } = await renderRoute('/');
+    await screen.findByRole('heading', { name: 'Olá, Ana' });
+    server.use(http.get('/api/auth/me', () => refuse('NOT_AUTHENTICATED', 401)));
+
+    await queryClient.refetchQueries({ queryKey: authKeys.session });
+
+    expect(await screen.findByRole('button', { name: 'Entrar' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/login');
+    expect(screen.queryByRole('heading', { name: /Olá/ })).not.toBeInTheDocument();
+  });
+
+  it('ADR 0006: 401 em qualquer chamada limpa a sessão e leva ao login', async () => {
+    server.use(
+      http.post('/api/auth/change-required-password', () => {
+        server.use(http.get('/api/auth/me', () => refuse('SESSION_REVOKED', 401)));
+        return refuse('SESSION_REVOKED', 401);
+      }),
+    );
+
+    const { router, queryClient } = await fillNewPassword('NovaSenha1');
+
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/login');
+    });
+    expect(queryClient.getQueryData(authKeys.session)).toBeNull();
   });
 
   it('RNF16: falha do servidor ao ler a sessão não é tratada como "sem sessão"', async () => {

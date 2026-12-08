@@ -28,6 +28,9 @@ export enum LogLevel {
   Verbose = 'verbose',
 }
 
+/** Valor do `.env.example`: é público, então não assina sessão em produção. */
+const EXAMPLE_JWT_SECRET = 'troque-este-segredo-somente-para-uso-local';
+
 /**
  * Variáveis de ambiente lidas pela API. A lista completa, com exemplos, fica no `.env.example`
  * da raiz. Valores com padrão são opcionais; os demais derrubam a subida se faltarem (RNF23).
@@ -101,6 +104,12 @@ export function validateEnv(config: Record<string, unknown>): EnvironmentVariabl
       )
       .join('\n');
     throw new Error(`Variáveis de ambiente inválidas:\n${details}`);
+  }
+
+  if (env.NODE_ENV === NodeEnv.Production && env.JWT_SECRET === EXAMPLE_JWT_SECRET) {
+    throw new Error(
+      'Variáveis de ambiente inválidas:\n  - JWT_SECRET: troque o valor de exemplo em produção',
+    );
   }
 
   return env;

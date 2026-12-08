@@ -6,6 +6,36 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Revisão do PR #8: pontos corrigidos
+
+**O que foi feito**
+
+- Máscara de e-mail com acento e símbolos antes do `@` (RNF30).
+- 401 com sessão aberta limpa a sessão e leva ao login, em `lib/http.ts` (ADR 0006).
+- O guard de sessão só identifica; as recusas saíram para o `AccessGuard`, depois do limite de requisições (arquitetura 6.1).
+- Escrita vinda de outra origem é recusada, inclusive login e logout (`OriginGuard`).
+- Senha limitada a 72 bytes na API e no front (RF78).
+- A API não sobe em produção com o `JWT_SECRET` de exemplo (RNF23).
+- A auditoria de recusa e erro grava a área da rota (RF45).
+- Troca de senha concorrente respondia 500 (confirmado em teste); agora `SESSION_REVOKED` (RF47).
+- O login do front aceita os mesmos e-mails que a API, como `admin@localhost` (UC01).
+- `seed-e2e` recusa `NODE_ENV=production`, como o `seed-dev`. No compose local o `.env` define `development`.
+- Testes sem origem passaram a citá-la; o do pipe de validação agora exercita o pipe.
+- Conferido: `make check` com Postgres temporário e os 10 testes E2E num compose separado.
+
+**Decisões e ADRs**
+
+- ADR 0013, **proposta**: `sv` no token e `/me` liberado com troca pendente.
+- O limite por IP antes da sessão não foi criado como limite à parte: rota logada segue por usuário (arquitetura 6.1), e só pedido sem sessão válida conta por IP.
+- Limite de login por IP não foi feito: segue a decisão de corrigir o limite de login depois (BE-30).
+
+**Arquivos principais** — `api/src/common/`, `api/src/modules/auth/`, `web/src/lib/http.ts`, `web/src/router.tsx`, `docs/arquitetura.md`.
+
+**Pendente**
+
+- BE-30; aceitar ou não a ADR 0013; nova revisão e merge do #7 e depois do #8.
+- Agora `/auth/me` sem sessão conta nos 30 por minuto por IP. Num escritório com um IP só, vale rever o valor antes de publicar.
+
 ## 2026-12-08 — Correções da revisão do PR #7 trazidas para a fase 3
 
 **O que foi feito** — `feat/fase-2-banco` mesclada em `feat/fase-3-login`. No `.env.example`, `SEED_DEV_PASSWORD` fica vazia e o `JWT_SECRET` é mantido.

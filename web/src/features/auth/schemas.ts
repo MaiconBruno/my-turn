@@ -2,7 +2,8 @@ import { z } from 'zod';
 import { messageFor } from '@/lib/errors';
 
 export const loginSchema = z.object({
-  email: z.email('Informe um e-mail válido.'),
+  // A API aceita acento e domínio sem ponto, como `admin@localhost`.
+  email: z.email({ pattern: z.regexes.unicodeEmail, error: 'Informe um e-mail válido.' }),
   password: z.string().min(1, 'Informe a senha.'),
 });
 
@@ -11,7 +12,11 @@ export const newPasswordSchema = z
   .object({
     newPassword: z
       .string()
-      .max(72, 'Use no máximo 72 caracteres.')
+      // O limite do bcrypt é em bytes: acento e emoji contam mais de um.
+      .refine(
+        (value) => new TextEncoder().encode(value).length <= 72,
+        'Senha longa demais: o máximo é 72 caracteres, e acentos contam mais.',
+      )
       .refine(
         (value) => value.length >= 8 && /\p{L}/u.test(value) && /\d/.test(value),
         messageFor('WEAK_PASSWORD'),

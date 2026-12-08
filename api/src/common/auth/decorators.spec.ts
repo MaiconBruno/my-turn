@@ -2,7 +2,7 @@ import type { ExecutionContext } from '@nestjs/common';
 import { currentUserFrom, Roles, ROLES } from './decorators';
 
 describe('decorators de acesso', () => {
-  it('@CurrentUser devolve o usuário da requisição', () => {
+  it('RNF02: @CurrentUser devolve o usuário da requisição', () => {
     const user = { id: 'u1' };
     const context = {
       switchToHttp: () => ({ getRequest: () => ({ user }) }),

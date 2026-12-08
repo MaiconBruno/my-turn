@@ -1,3 +1,4 @@
+import { Prisma } from '@prisma/client';
 import type { PrismaService } from '../../common/prisma/prisma.service';
 import type { AuditService } from '../audit/audit.service';
 import { AuthService } from './auth.service';
@@ -82,6 +83,25 @@ describe('AuthService', () => {
   ])('RF78: %s', async (code, password) => {
     await expect(service.changeRequiredPassword('u1', password)).rejects.toMatchObject({ code });
     expect(tx.user.update).not.toHaveBeenCalled();
+  });
+
+  it('RF47: troca concorrente que chega depois recebe SESSION_REVOKED, não erro técnico', async () => {
+    tx.user.update.mockRejectedValue(
+      new Prisma.PrismaClientKnownRequestError('registro não encontrado', {
+        code: 'P2025',
+        clientVersion: 'x',
+      }),
+    );
+
+    await expect(service.changeRequiredPassword('u1', 'NovaSenha1')).rejects.toMatchObject({
+      code: 'SESSION_REVOKED',
+    });
+  });
+
+  it('RNF29: outra falha do banco continua sendo erro técnico', async () => {
+    tx.user.update.mockRejectedValue(new Error('sem banco'));
+
+    await expect(service.changeRequiredPassword('u1', 'NovaSenha1')).rejects.toThrow('sem banco');
   });
 
   it('RNF26: sem troca pendente, não troca a senha sem a atual', async () => {

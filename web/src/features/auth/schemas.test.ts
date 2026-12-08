@@ -10,6 +10,18 @@ describe('schemas de acesso', () => {
     expect(loginSchema.safeParse({ email: 'a', password: '' }).success).toBe(false);
   });
 
+  it('UC01: o login aceita os mesmos e-mails que a API', () => {
+    for (const email of ['admin@localhost', 'josé@empresa.com']) {
+      expect(loginSchema.safeParse({ email, password: 'x' }).success).toBe(true);
+    }
+    expect(loginSchema.safeParse({ email: 'sem espaço@a.com', password: 'x' }).success).toBe(false);
+  });
+
+  it('RF78: o máximo é de 72 bytes, como na API', () => {
+    expect(password(`a1${'é'.repeat(35)}`)).toBe(true);
+    expect(password(`a1${'é'.repeat(36)}`)).toBe(false);
+  });
+
   it('RF78: exige 8 caracteres, letra, número e confirmação igual', () => {
     expect(password('Senha123')).toBe(true);
     expect(password('curta1')).toBe(false);
