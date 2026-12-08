@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Portas do ambiente local restritas a 127.0.0.1
+
+**O que foi feito** — no `docker-compose.yml`, as portas publicadas de `web` (47080), `db` (47432) e Mailpit (47025) passaram a escutar só em `127.0.0.1`. Antes ficavam abertas para a rede local, com o banco usando a senha de exemplo. Conferido com `make up`, `make test-e2e` (8 de 8) e `make check`.
+
+**Decisões e ADRs** — decisão da pessoa responsável, em conversa. Consequência: outro aparelho (por exemplo um celular) não acessa o ambiente local; o teste de tela de celular segue pelo projeto `celular` do Playwright (RNF14). Sem ADR: os números das portas não mudam (ADR 0008).
+
+**Arquivos principais** — `docker-compose.yml`, `README.md`.
+
+**Pendente** — nada.
+
 ## 2026-12-08 — Fase 1 validada com Docker de verdade
 
 **O que foi feito** — com o Docker 29 e o Compose instalados na máquina: `make up` subiu `web`, `api`, `db` e `mailpit` saudáveis; `btree_gist` criada; `make migrate`, `seed` e `seed-dev` rodaram dentro do container; recriar só a API manteve o `/api` respondendo pelo Nginx; `make test-e2e` passou os 8 testes (desktop e celular); `make check` passou com 100% de cobertura. Isso encerra as pendências de execução registradas nas entradas das tarefas 1.1, 1.3, 1.11 e 1.12.

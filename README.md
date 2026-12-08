@@ -53,7 +53,7 @@ Decisões, alternativas descartadas e fluxos: [`docs/arquitetura.md`](docs/arqui
 
 ## Portas
 
-Todas fora do padrão e configuráveis no `.env`:
+Todas fora do padrão e configuráveis no `.env`. As expostas escutam só em `127.0.0.1`, então não são acessíveis pela rede local:
 
 | Serviço | Porta | Exposta na máquina |
 |---|---|---|
