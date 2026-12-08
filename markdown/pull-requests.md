@@ -47,13 +47,13 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
-| [#7](https://github.com/MaiconBruno/my-turn/pull/7) | `feat/fase-2-banco` | `develop` | 2.1 a 2.8 | aberto | também recupera o histórico da fase 1; a 2.9 fica para a fase 3 |
+| [#7](https://github.com/MaiconBruno/my-turn/pull/7) | `feat/fase-2-banco` | `develop` | 2.1 a 2.8 | em ajuste | também recupera o histórico da fase 1; a 2.9 fica para a fase 3; [revisão](https://github.com/MaiconBruno/my-turn/pull/7#issuecomment-7530757680) |
 
 ## Fase 3 — Acesso
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
-| [#8](https://github.com/MaiconBruno/my-turn/pull/8) | `feat/fase-3-login` | `develop` | 2.9, 3.1, 3.3, 3.4, 3.7, 3.11, partes da 3.6 e 3.12 | aberto | depende do #7 |
+| [#8](https://github.com/MaiconBruno/my-turn/pull/8) | `feat/fase-3-login` | `develop` | 2.9, 3.1, 3.3, 3.4, 3.7, 3.11, partes da 3.6 e 3.12 | em ajuste | depende do #7; [revisão](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7530758254) |
 
 ## Fase 4 — Pessoas e equipes
 

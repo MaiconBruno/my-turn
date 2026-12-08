@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Revisão do PR #8: em ajuste
+
+**O que foi feito** — o PR #8 foi revisado e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7530758254). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste` (o do #7 também).
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — tratar os pontos importantes e menores listados no comentário.
+
 ## 2026-12-08 — Correção do limite de login pendente e cards atualizados
 
 **O que foi feito**
