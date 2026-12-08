@@ -1,0 +1,86 @@
+# Controle de pull requests
+
+Todos os PRs do projeto, por fase do roadmap. É o painel de "o que está em revisão, o que entrou em `develop` e o que já foi para `main`".
+
+**Regra:** toda execução de fase, ou de tarefa dentro dela, atualiza este documento no mesmo commit: PR aberto, mudança de status, merge, fechamento ou promoção para `main`. Quem mantém é a sessão responsável pelos PRs; quem desenvolve avisa quando uma entrega está pronta.
+
+## Fluxo
+
+```
+branch da entrega ──PR──▶ develop ──(validado pela pessoa responsável)──PR──▶ main
+```
+
+1. Cada entrega sai de `develop` numa branch própria: `<tipo>/fase-<n>-<descricao>`, por exemplo `feat/fase-3-login`.
+2. O PR vai para `develop`, com título no formato de commit (até 100 caracteres) e as tarefas do roadmap que entrega.
+3. Merge em `develop` só depois da revisão da pessoa responsável.
+4. PR de `develop` para `main` só quando a pessoa disser que validou. Nunca automático.
+
+## Status
+
+| Status | Significado |
+|---|---|
+| `aberto` | aguardando revisão |
+| `em ajuste` | revisão pediu mudança |
+| `em develop` | merge feito em `develop`, aguardando validação |
+| `em main` | promovido para `main` |
+| `fechado` | fechado sem merge (o motivo vai na coluna de observação) |
+
+---
+
+## Fase 0 — Contexto e documentação
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#1](https://github.com/MaiconBruno/my-turn/pull/1) | `docs/fase-0-contexto-e-documentacao` | `develop` | 1.8, regras de teste, commits, histórico e fluxo de PR | em develop | mergeado em 2026-12-08; inclui o commit do #2, o fluxo de PRs e este painel |
+| [#2](https://github.com/MaiconBruno/my-turn/pull/2) | `chore/commits-testes-historico` | `develop` | 1.8 | em develop | mergeado em 2026-12-08, antes do #1; o commit é o mesmo que está no #1 |
+| [#3](https://github.com/MaiconBruno/my-turn/pull/3) | `docs/fase-0-painel-de-prs` | `develop` | controle de PRs | em develop | mergeado em 2026-12-08; atualizou este painel: #1 e #2 em `develop` |
+| [#4](https://github.com/MaiconBruno/my-turn/pull/4) | `docs/fase-0-pontos-de-validacao` | `develop` | 0.12 | em develop | mergeado; fecha os 9 pontos da seção 13; ADRs 0011 e 0012 |
+| [#6](https://github.com/MaiconBruno/my-turn/pull/6) | `docs/fase-0-board-de-tarefas` | `develop` | board em `tasks/` e prompts do projeto | em develop | só documentação |
+
+## Fase 1 — Infraestrutura local
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#5](https://github.com/MaiconBruno/my-turn/pull/5) | `feat/fase-1-infraestrutura` | `develop` | 1.1 a 1.7, 1.9 a 1.12 | em develop | ambiente Docker, esqueletos de `api/`, `web/` e `e2e/`, cobertura de 95%; [revisão](https://github.com/MaiconBruno/my-turn/pull/5#issuecomment-7529104845): `make check` falhava no lint do `web/` em clone limpo; itens corrigidos e mergeado |
+
+## Fase 2 — Banco
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#7](https://github.com/MaiconBruno/my-turn/pull/7) | `feat/fase-2-banco` | `develop` | 2.1 a 2.8 | em develop | mergeado em 2026-12-08; também recupera o histórico da fase 1; a 2.9 fica para a fase 3; [revisão](https://github.com/MaiconBruno/my-turn/pull/7#issuecomment-7530757680): pontos corrigidos |
+
+## Fase 3 — Acesso
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#8](https://github.com/MaiconBruno/my-turn/pull/8) | `feat/fase-3-login` | `develop` | 2.9, 3.1, 3.3, 3.4, 3.7, 3.11, partes da 3.6 e 3.12 | em develop | mergeado em 2026-12-08, depois do #7; [revisão](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7530758254): pontos corrigidos, limite de login por IP adiado (BE-30); ADR 0013 aceita; [nova revisão](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7531457303): três problemas novos, corrigidos no #10 |
+| [#9](https://github.com/MaiconBruno/my-turn/pull/9) | `docs/fase-3-painel-de-prs` | `develop` | controle de PRs | fechado | sem merge: a atualização do painel foi junto no #10 |
+| [#10](https://github.com/MaiconBruno/my-turn/pull/10) | `fix/fase-3-login-revisao` | `develop` | correções da segunda revisão do #8 | em develop | surrogate no login, recusa de origem fora da auditoria e 429 em `/auth/me`; limite do `/me` anônimo mantido em 30 por minuto |
+
+## Fase 4 — Pessoas e equipes
+
+Nenhum PR ainda.
+
+## Fase 5 — Recursos, configurações e reservas
+
+Nenhum PR ainda.
+
+## Fase 6 — Impacto em reservas
+
+Nenhum PR ainda.
+
+## Fase 7 — Pendências, notificações e auditoria
+
+Nenhum PR ainda.
+
+## Fase 8 — Fechamento
+
+Nenhum PR ainda.
+
+---
+
+## Promoções para `main`
+
+| PR | De → para | Inclui | Validado por | Data |
+|---|---|---|---|---|
+| [#11](https://github.com/MaiconBruno/my-turn/pull/11) | `develop` → `main` | fases 0 a 2 e login (#1 a #8 e #10); **aberto, aguarda merge** | pessoa responsável (pediu a abertura) | 2026-12-08 |

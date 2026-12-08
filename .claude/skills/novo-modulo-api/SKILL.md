@@ -27,7 +27,7 @@ Nome da pasta em inglês, do glossário (`docs/glossario.md`). Registre o módul
 - Prefixo `/api` já é global; a rota aqui é só o recurso (`@Controller('teams')`).
 - Perfil exigido pelo guard de perfil; `@CurrentUser()` para pegar quem está agindo.
 - DTO de entrada com class-validator. Nenhuma regra de negócio, nenhum Prisma.
-- `@ApiTags` e `@ApiResponse` do Swagger: o contrato gerado é o que a IA lê para construir o front.
+- `@ApiTags` e `@ApiResponse` (do `@nestjs/swagger`, que só gera o OpenAPI): o contrato aparece no Scalar em `/api/docs` e é o que a IA lê para construir o front (ADR 0012).
 
 ## 3. Service — regra, escopo, transação
 
@@ -59,6 +59,8 @@ Nunca invente mensagem no service.
 - `*.spec.ts` ao lado, cobrindo cada regra e cada recusa de escopo.
 - Nome cita o requisito: `RF55: recusa vincular gerente que já tem 3 equipes`.
 - Precisa de banco real (concorrência, trava, idempotência)? Vai para `api/test/integration/`.
+- **Obrigatório na mesma tarefa**: módulo sem teste não está pronto. Cada `code` que o service lança tem um teste que o provoca.
+- `npm run test:cov` em `api/` precisa ficar em 95% ou mais (ADR 0009).
 
 ## 7. Fechar
 

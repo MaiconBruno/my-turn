@@ -1,0 +1,139 @@
+import { compare } from 'bcrypt';
+import { seed } from '../../prisma/seed';
+import { seedE2e } from '../../prisma/seed-e2e';
+import { seedDev } from '../../prisma/seed-dev';
+import { createTestDatabase, type TestDatabase } from '../helpers/database';
+
+const env = {
+  SEED_ADMIN_EMAIL: 'admin@falqon.test',
+  // Espaços nas pontas de propósito: a senha é gravada como foi informada.
+  SEED_ADMIN_PASSWORD: ` Teste-${Date.now()} `,
+  SEED_DEV_PASSWORD: `Dev-${Date.now()}`,
+};
+
+describe('seed', () => {
+  let db: TestDatabase;
+
+  beforeAll(async () => {
+    db = await createTestDatabase();
+  });
+
+  afterAll(async () => {
+    await db.drop();
+  });
+
+  it('ADR 0009: o seed de desenvolvimento exige o administrador', async () => {
+    await expect(seedDev(db.prisma, env)).rejects.toThrow('não há administrador');
+  });
+
+  it('RNF23: recusa criar o admin sem credencial no ambiente', async () => {
+    await expect(seed(db.prisma, {})).rejects.toThrow('SEED_ADMIN_EMAIL');
+    await expect(seed(db.prisma, { SEED_ADMIN_EMAIL: env.SEED_ADMIN_EMAIL })).rejects.toThrow(
+      'SEED_ADMIN_PASSWORD',
+    );
+    await expect(db.prisma.user.count()).resolves.toBe(0);
+  });
+
+  it('RF46, RF47: cria o primeiro admin com troca de senha obrigatória e só o hash', async () => {
+    await seed(db.prisma, env);
+
+    const admin = await db.prisma.user.findUniqueOrThrow({
+      where: { email: env.SEED_ADMIN_EMAIL },
+    });
+    expect(admin).toMatchObject({ role: 'admin', mustChangePassword: true });
+    expect(admin.passwordHash).not.toBe(env.SEED_ADMIN_PASSWORD);
+    await expect(compare(env.SEED_ADMIN_PASSWORD, admin.passwordHash)).resolves.toBe(true);
+  });
+
+  it('RF20: cria funcionamento de segunda a sexta e as regras por categoria', async () => {
+    const hours = await db.prisma.businessHours.findMany({ orderBy: { weekday: 'asc' } });
+    const rules = await db.prisma.categoryRules.findMany();
+
+    expect(hours.map((day) => day.weekday)).toEqual([1, 2, 3, 4, 5]);
+    expect(hours[0]?.opensAt.toISOString()).toContain('T08:00:00');
+    expect(hours[0]?.closesAt.toISOString()).toContain('T18:00:00');
+    expect(rules).toEqual(
+      expect.arrayContaining([
+        { category: 'room', maxAdvanceDays: 30, maxActiveReservations: 5 },
+        { category: 'workstation', maxAdvanceDays: 14, maxActiveReservations: 3 },
+        { category: 'equipment', maxAdvanceDays: 30, maxActiveReservations: 5 },
+        { category: 'vehicle', maxAdvanceDays: 90, maxActiveReservations: 1 },
+      ]),
+    );
+    expect(rules).toHaveLength(4);
+  });
+
+  it('RF46: rodar de novo não duplica nem desfaz o que o admin mudou', async () => {
+    await db.prisma.businessHours.delete({ where: { weekday: 5 } });
+    await db.prisma.categoryRules.update({
+      where: { category: 'room' },
+      data: { maxAdvanceDays: 10 },
+    });
+
+    // Sem credenciais: já existe admin, então elas não são lidas.
+    await seed(db.prisma, {});
+
+    await expect(db.prisma.user.count({ where: { role: 'admin' } })).resolves.toBe(1);
+    await expect(db.prisma.businessHours.count()).resolves.toBe(4);
+    await expect(
+      db.prisma.categoryRules.findUniqueOrThrow({ where: { category: 'room' } }),
+    ).resolves.toMatchObject({ maxAdvanceDays: 10 });
+  });
+
+  it('RF20: fechar todos os dias continua valendo depois de reiniciar', async () => {
+    await db.prisma.businessHours.deleteMany();
+
+    await seed(db.prisma, env);
+
+    await expect(db.prisma.businessHours.count()).resolves.toBe(0);
+  });
+
+  it('ADR 0009: o seed de desenvolvimento recusa rodar em produção', async () => {
+    await expect(seedDev(db.prisma, { ...env, NODE_ENV: 'production' })).rejects.toThrow(
+      'produção',
+    );
+    await expect(db.prisma.user.count()).resolves.toBe(1);
+  });
+
+  it('ADR 0009: o seed de desenvolvimento cria exemplos sem duplicar na segunda vez', async () => {
+    const totals = async () => [
+      await db.prisma.user.count(),
+      await db.prisma.team.count(),
+      await db.prisma.teamManager.count(),
+      await db.prisma.resource.count(),
+    ];
+
+    await seedDev(db.prisma, env);
+    const first = await totals();
+    await seedDev(db.prisma, env);
+
+    expect(first).toEqual([7, 2, 2, 6]);
+    await expect(totals()).resolves.toEqual(first);
+  });
+
+  it('ADR 0009: o seed do E2E recusa rodar em produção', async () => {
+    const before = await db.prisma.user.count();
+
+    await expect(
+      seedE2e(db.prisma, {
+        NODE_ENV: 'production',
+        E2E_EMAILS: 'p@e2e.test',
+        E2E_PASSWORD: env.SEED_DEV_PASSWORD,
+      }),
+    ).rejects.toThrow('produção');
+    await expect(db.prisma.user.count()).resolves.toBe(before);
+  });
+
+  it('ADR 0009: o seed do E2E cria os usuários pedidos, com troca obrigatória', async () => {
+    await seedE2e(db.prisma, {
+      E2E_EMAILS: 'a@e2e.test,b@e2e.test',
+      E2E_PASSWORD: env.SEED_DEV_PASSWORD,
+    });
+
+    await expect(
+      db.prisma.user.count({
+        where: { email: { endsWith: '@e2e.test' }, mustChangePassword: true },
+      }),
+    ).resolves.toBe(2);
+  });
+});

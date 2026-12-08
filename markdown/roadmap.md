@@ -23,23 +23,28 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 | 0.9 | `docs/glossario.md` | feito | arquitetura 3.4.4 |
 | 0.10 | `docs/adr/` 0001 a 0008 | feito | arquitetura 3.4.4 |
 | 0.11 | `.claude/settings.json` e as 6 skills do projeto | feito | arquitetura 3.4.2 |
-| 0.12 | Fechar os 9 pontos da seção 13 da arquitetura com o time | **a fazer** | arquitetura 13 |
+| 0.12 | Fechar os 9 pontos da seção 13 da arquitetura com o time | feito | arquitetura 13, ADR 0011, ADR 0012 |
 
 ---
 
 ## Fase 1 — Infraestrutura local
 
-**Objetivo:** `make up` sobe tudo, e `make check` roda sem erro num projeto vazio.
+**Objetivo:** `make up` sobe tudo, e `make check` roda sem erro num projeto vazio — com o limite de cobertura de 95% já ligado.
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 1.1 | `docker-compose.yml` com `web`, `api`, `db` e `mailpit`, nas portas 47080/47300/47432/47025/47125 | a fazer | RNF17, ADR 0008 |
-| 1.2 | `.env.example` com portas, credenciais do seed, SMTP e limites | a fazer | RNF23 |
-| 1.3 | `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `test`, `lint`, `check` | a fazer | arquitetura 3.1 |
-| 1.4 | `api/`: Nest.js, TypeScript estrito, ESLint, Prettier, Dockerfile | a fazer | arquitetura 2 |
-| 1.5 | `web/`: Vite, React, TypeScript estrito, Tailwind, Shadcn, Dockerfile, `nginx.conf` | a fazer | arquitetura 2 |
-| 1.6 | `common/config`: leitura e validação das variáveis de ambiente | a fazer | arquitetura 3.2 |
-| 1.7 | Logger em JSON na saída padrão, com `request_id` por requisição | a fazer | RNF29 |
+| 1.1 | `docker-compose.yml` com `web`, `api`, `db` e `mailpit`, nas portas 47080/47300/47432/47025/47125 | feito | RNF17, ADR 0008 |
+| 1.2 | `.env.example` com portas, credenciais do seed, SMTP e limites | feito | RNF23 |
+| 1.3 | `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `test`, `lint`, `check` | feito | arquitetura 3.1 |
+| 1.4 | `api/`: Nest.js, TypeScript estrito, ESLint, Prettier, Dockerfile | feito | arquitetura 2 |
+| 1.5 | `web/`: Vite, React, TypeScript estrito, Tailwind, Shadcn, Dockerfile, `nginx.conf` | feito | arquitetura 2 |
+| 1.6 | `common/config`: leitura e validação das variáveis de ambiente | feito | arquitetura 3.2 |
+| 1.7 | Logger em JSON na saída padrão, com `request_id` por requisição | feito | RNF29 |
+| 1.8 | Commitlint + husky na raiz: cabeçalho até 100, escopo obrigatório, histórico no commit | feito | ADR 0010 |
+| 1.9 | `api/`: Jest com `test:cov` e limite de 95% nas quatro métricas | feito | ADR 0009 |
+| 1.10 | `web/`: Vitest + React Testing Library + user-event + jest-dom + MSW, `src/test/` com setup, render e handlers, `test:cov` com limite de 95% | feito | ADR 0009 |
+| 1.11 | `e2e/`: Playwright apontando para o ambiente do `make up` (o seed próprio passou para a 2.9) | feito | ADR 0009 |
+| 1.12 | `Makefile`: `test-cov` e `test-e2e`; `make check` roda com cobertura | feito | ADR 0009 |
 
 ---
 
@@ -49,14 +54,15 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 2.1 | `schema.prisma` completo, a partir de `docs/modelagem.md` | a fazer | modelagem 1, 2 |
-| 2.2 | Enums do Postgres | a fazer | ADR 0005 |
-| 2.3 | Migração com `btree_gist` e a restrição de exclusão | a fazer | ADR 0003 |
-| 2.4 | Migração com os índices únicos parciais (convite, transferência, pedido de equipe) | a fazer | modelagem 4.1 |
-| 2.5 | Índices de leitura | a fazer | RNF12 |
-| 2.6 | `seed.ts`: primeiro admin, `BUSINESS_HOURS` e `CATEGORY_RULES` | a fazer | RF46, RF20 |
-| 2.7 | `seed-dev.ts`: usuários, equipes e recursos de exemplo | a fazer | arquitetura 3.2 |
-| 2.8 | `common/prisma`: `PrismaService` e helper de transação | a fazer | arquitetura 3.2 |
+| 2.1 | `schema.prisma` completo, a partir de `docs/modelagem.md` | feito | modelagem 1, 2 |
+| 2.2 | Enums do Postgres | feito | ADR 0005 |
+| 2.3 | Migração com `btree_gist` e a restrição de exclusão | feito | ADR 0003 |
+| 2.4 | Migração com os índices únicos parciais (convite, transferência, pedido de equipe) | feito | modelagem 4.1 |
+| 2.5 | Índices de leitura | feito | RNF12 |
+| 2.6 | `seed.ts`: primeiro admin, `BUSINESS_HOURS` e `CATEGORY_RULES` | feito | RF46, RF20 |
+| 2.7 | `seed-dev.ts`: usuários, equipes e recursos de exemplo | feito | arquitetura 3.2 |
+| 2.8 | `common/prisma`: `PrismaService` e helper de transação | feito | arquitetura 3.2 |
+| 2.9 | Seed próprio do E2E, separado do `seed-dev` (pendente da 1.11) | feito | ADR 0009 |
 
 ---
 
@@ -66,18 +72,19 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 3.1 | `common/errors`: `BusinessRuleError`, catálogo, filtro global | a fazer | RNF16 |
+| 3.1 | `common/errors`: `BusinessRuleError`, catálogo, filtro global | feito | RNF16 |
 | 3.2 | `common/time`: UTC ↔ `America/Sao_Paulo` | a fazer | RNF19 |
-| 3.3 | `common/privacy`: máscara de e-mail | a fazer | RF82, RNF30 |
-| 3.4 | `common/auth`: guard de sessão, guard de perfil, `@CurrentUser` | a fazer | ADR 0006 |
+| 3.3 | `common/privacy`: máscara de e-mail | feito | RF82, RNF30 |
+| 3.4 | `common/auth`: guard de sessão, guard de perfil, `@CurrentUser` | feito | ADR 0006 |
 | 3.5 | `common/access`: `isManagerOf`, `canActOnUser`, `canAddParticipant` | a fazer | RNF02 |
-| 3.6 | `common/rate-limit`: throttler com as chaves e os limites por rota | a fazer | arquitetura 6.1 |
-| 3.7 | `modules/auth`: login, logout, sessão atual, troca obrigatória | a fazer | UC01, RF47 |
+| 3.6 | `common/rate-limit`: throttler com as chaves e os limites por rota | em andamento | arquitetura 6.1 |
+| 3.7 | `modules/auth`: login, logout, sessão atual, troca obrigatória | feito | UC01, RF47 |
 | 3.8 | `modules/auth`: esqueci minha senha, redefinir senha | a fazer | UC24, RF48 |
 | 3.9 | `modules/mail` + `modules/invitations`: convidar, reenviar, cancelar, validar, aceitar | a fazer | UC02, UC03, UC31 |
 | 3.10 | `modules/profile`: nome e senha do próprio usuário | a fazer | UC33 |
-| 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | a fazer | RF77 |
-| 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | a fazer | UC01, UC03, UC24, UC33 |
+| 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | feito | RF77 |
+| 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | em andamento | UC01, UC03, UC24, UC33 |
+| 3.13 | Correção: o limite de login precisa valer para o mesmo e-mail vindo de IPs diferentes e para vários e-mails do mesmo IP | a fazer | arquitetura 6.1 |
 
 ---
 
@@ -116,7 +123,8 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 5.12 | Consultas: agenda do recurso, minhas reservas, reservas da equipe | a fazer | UC13, UC20, UC21 |
 | 5.13 | `modules/jobs`: cancelamento automático a cada minuto | a fazer | RF73, RNF27 |
 | 5.14 | Testes de integração de concorrência | a fazer | RNF06, RNF07, RNF08 |
-| 5.15 | Telas: recursos, agenda, criar/alterar reserva, minhas reservas, reservas da equipe | a fazer | UC13, UC14, UC20, UC21 |
+| 5.15 | Calendário próprio em `components/shared/agenda/`: dia, semana, mês, lista no celular, unidades de equipamento | a fazer | RF22, ADR 0011 |
+| 5.16 | Telas: recursos, agenda, criar/alterar reserva, minhas reservas, reservas da equipe | a fazer | UC13, UC14, UC20, UC21 |
 
 ---
 
@@ -156,7 +164,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 8.2 | Revisão das mensagens de erro contra o catálogo | a fazer | RNF16 |
 | 8.3 | Conferência de desempenho das consultas principais | a fazer | RNF12 |
 | 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | a fazer | RNF20, RNF30 |
-| 8.5 | Contrato da API em `/api/docs` (só em desenvolvimento) | a fazer | arquitetura 3.4.4 |
+| 8.5 | Contrato da API em `/api/docs` com Scalar (só em desenvolvimento) | a fazer | arquitetura 3.4.4, ADR 0012 |
 | 8.6 | Publicação no Cloudflare Pages | a fazer | ADR 0008 |
 
 ---

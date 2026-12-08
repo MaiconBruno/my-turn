@@ -13,11 +13,15 @@ A tarefa não está pronta porque o código funciona. Está pronta quando esta l
 make check
 ```
 
-Lint, verificação de tipos e testes das duas pastas. **Falhou, não fechou.** Não comente teste, não afrouxe regra de lint e não use `any` para passar: corrija o que quebrou.
+Lint, verificação de tipos e testes das duas pastas **com cobertura**. **Falhou, não fechou.** Cobertura abaixo de 95% em `api/` ou `web/` é falha. Não comente teste, não afrouxe regra de lint, não baixe o limite de cobertura, não acrescente exclusão de cobertura e não use `any` para passar: corrija o que quebrou ou escreva o teste que falta.
 
-## 2. Teste da regra
+Fechou um UC inteiro? Rode também `make test-e2e`.
 
-Toda regra implementada tem teste, com o nome citando o requisito:
+## 2. Teste de toda feature nova
+
+**Toda feature nova da tarefa tem teste**, criado na mesma tarefa. Confira pela tabela de "Testes" do `CLAUDE.md` da raiz: regra → unitário; comando ou trava → integração; tela ou componente → React Testing Library; UC completo → E2E em `e2e/`; bug → teste que falhava antes.
+
+O nome cita o requisito:
 
 ```
 RF55: recusa vincular gerente que já tem 3 equipes
@@ -43,9 +47,13 @@ Mexeu em comando de reserva ou em trava? Precisa de teste de integração — ve
 
 Em `markdown/roadmap.md`, marque a tarefa como `feito`. Surgiu trabalho novo? Acrescente na fase certa, com o UC/RF de origem — não deixe só no seu raciocínio.
 
+## 4.1 Controle de PRs
+
+Em `markdown/pull-requests.md`, na seção da fase: acrescente a linha do PR da entrega (branch, destino, tarefas, status) ou atualize o status de um PR existente. Promoção de `develop` para `main` vai na tabela "Promoções para `main`".
+
 ## 5. Histórico
 
-Em `markdown/history.md`, uma entrada **no topo**:
+**Toda alteração ou definição gera entrada** — código, documento, ADR, configuração, dependência ou decisão de conversa. Em `markdown/history.md`, uma entrada nova **no topo**, no mesmo commit (o hook `pre-commit` recusa sem ela):
 
 ```markdown
 ## AAAA-MM-DD — Título curto
@@ -60,7 +68,7 @@ O campo **Pendente** é o mais importante: é o que a próxima sessão lê prime
 
 ## 6. Commit
 
-Conventional Commits em português, citando o UC/RF:
+Conventional Commits em português, citando o UC/RF. **Cabeçalho com no máximo 100 caracteres**, escopo obrigatório, sem ponto final. O hook `commit-msg` confere (ADR 0010); nunca use `--no-verify`.
 
 ```
 feat(reservas): aprovar reserva pendente (UC16)
@@ -68,17 +76,20 @@ fix(equipes): reconferir limite de 3 equipes no aceite (RNF24)
 docs(modelagem): restrição de exclusão e índices parciais
 ```
 
-Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`.
-Escopos: `reservas`, `recursos`, `equipes`, `usuarios`, `acesso`, `notificacoes`, `auditoria`, `configuracoes`, `infra`, `docs`.
+Tipos: `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf`, `style`, `revert`.
+Escopos: `reservas`, `recursos`, `equipes`, `usuarios`, `acesso`, `notificacoes`, `auditoria`, `configuracoes`, `infra`, `docs`, `testes`, `ui`.
 
 Na branch `develop`. Nunca direto na `main`.
 
 ## 7. Última checagem
 
-- [ ] `make check` passou
-- [ ] teste da regra existe e cita o requisito
+- [ ] `make check` passou, com cobertura ≥ 95% em `api/` e `web/`
+- [ ] toda feature nova tem teste, e o nome cita o requisito
+- [ ] UC completo tem teste E2E em `e2e/`
 - [ ] `docs/` atualizado se a regra ou a modelagem mudou
 - [ ] ADR nova se houve decisão de arquitetura
 - [ ] `roadmap.md` com a tarefa marcada
-- [ ] `history.md` com a entrada no topo, inclusive o que ficou pendente
+- [ ] `pull-requests.md` com o PR da entrega e o status atual
+- [ ] `history.md` com a entrada nova no topo, inclusive o que ficou pendente
+- [ ] mensagem de commit com cabeçalho de até 100 caracteres
 - [ ] nada de segredo, `.env` ou credencial no commit

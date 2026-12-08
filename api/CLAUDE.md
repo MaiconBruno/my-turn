@@ -38,6 +38,7 @@ modules/reservations/
 | `errors/` | `BusinessRuleError`, catálogo de códigos, filtro global |
 | `time/` | conversão UTC ↔ `America/Sao_Paulo`, início e fim de dia |
 | `privacy/` | máscara de e-mail (RF82, RNF30) |
+| `logging/` | logger JSON na saída padrão e `request_id` por requisição (RNF29) |
 
 ## Regras não negociáveis
 
@@ -76,7 +77,10 @@ Formato único: `{ code, message, details? }`.
 - **Unitários** (`*.spec.ts`, ao lado do arquivo): regras puras de `reservations/rules` e helpers de `common/access`.
 - **Integração** (`test/integration/`), com Postgres real do Docker: concorrência no mesmo recurso, conflito de pessoa, unidades de equipamento, `command_id` repetido e alteração simultânea.
 - Nome do teste cita o requisito: `RF27: recusa equipamento sem unidade disponível no período`.
+- **Toda feature nova nasce com teste**, na mesma tarefa: cada regra, cada recusa de escopo e cada `code` de erro que o service pode lançar.
+- **Cobertura mínima de 95%** em linhas, ramos, funções e instruções (`coverageThreshold.global` do Jest), somando unitário e integração (ADR 0009). Fora da conta só: `main.ts`, `*.module.ts`, `*.dto.ts`, `prisma/` e `test/`.
+- O fluxo HTTP completo de cada UC é provado em `e2e/` (Playwright, na raiz), não aqui.
 
 ## Scripts
 
-`dev`, `build`, `lint`, `typecheck`, `test`, `test:integration`. Na raiz, `make check` roda todos.
+`dev`, `build`, `lint`, `typecheck`, `test`, `test:integration`, `test:cov` (falha abaixo de 95%). Na raiz, `make check` roda todos.
