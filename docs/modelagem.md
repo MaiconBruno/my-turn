@@ -379,6 +379,16 @@ ALTER TABLE reservation_status_control
 | `AUDIT_LOGS` | `(type, area, created_at DESC)` |
 | `USERS` | `(team_id)` |
 
+### 4.4 Restrições `CHECK` de reforço
+
+| Tabela | Regra | Origem |
+|---|---|---|
+| `RESERVATION_STATUS_CONTROL` | `period_end > period_start` | período vazio escaparia da exclusão (RNF06) |
+| `RESERVATION_STATUS_CONTROL` | `occupies_slot = (status IN ('pending', 'confirmed'))` | RF29 |
+| `BUSINESS_HOURS` | `weekday BETWEEN 0 AND 6` | RF20 |
+
+Também entram como SQL manual na migração.
+
 ## 5. Tempo e fuso
 
 - Toda coluna de data é `timestamptz`, gravada em **UTC** (RNF19).
@@ -393,9 +403,9 @@ ALTER TABLE reservation_status_control
 | `prisma/seed.ts` | a cada subida da API, sem efeito colateral | o primeiro admin, **só se não existir nenhum** (RF46), com `must_change_password = true`; `BUSINESS_HOURS` e `CATEGORY_RULES` padrão |
 | `prisma/seed-dev.ts` | só por `make seed-dev` | usuários, equipes e recursos de exemplo para testar as telas |
 
-As credenciais do admin inicial vêm de variáveis de ambiente e nunca do código (RNF23): `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` e, opcional, `SEED_ADMIN_NAME`. O `seed-dev.ts` usa `SEED_DEV_PASSWORD` para os usuários de exemplo.
+As credenciais do admin inicial vêm de variáveis de ambiente e nunca do código (RNF23): `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` e, opcional, `SEED_ADMIN_NAME`. O `seed-dev.ts` usa `SEED_DEV_PASSWORD` para os usuários de exemplo e recusa rodar com `NODE_ENV=production`.
 
-Horário de funcionamento padrão: **segunda a sexta, 08:00–18:00** (a validar). O seed só o grava com a tabela vazia, porque dia sem linha é dia fechado pelo admin.
+Horário de funcionamento padrão: **segunda a sexta, 08:00–18:00** (a validar). O seed só o grava na primeira inicialização, na mesma transação que cria o admin: depois disso, dia sem linha (ou a tabela inteira vazia) é dia fechado pelo admin.
 
 ## 7. Pendências da modelagem
 

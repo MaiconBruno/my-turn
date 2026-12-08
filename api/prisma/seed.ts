@@ -21,34 +21,32 @@ function timeOfDay(value: string): Date {
   return new Date(`1970-01-01T${value}:00Z`);
 }
 
-async function seedFirstAdmin(prisma: PrismaClient, env: NodeJS.ProcessEnv): Promise<void> {
+/**
+ * Primeira inicialização: o admin e o horário padrão entram juntos, numa transação só. Depois
+ * disso o horário é do admin, inclusive com todos os dias fechados (tabela vazia).
+ */
+async function seedFirstRun(prisma: PrismaClient, env: NodeJS.ProcessEnv): Promise<void> {
   if (await prisma.user.findFirst({ where: { role: 'admin' } })) {
     return;
   }
-  await prisma.user.create({
-    data: {
-      name: env.SEED_ADMIN_NAME?.trim() || 'Administrador',
-      email: requireEnv(env, 'SEED_ADMIN_EMAIL'),
-      passwordHash: await hashPasswordFromEnv(env, 'SEED_ADMIN_PASSWORD'),
-      role: 'admin',
-      mustChangePassword: true,
-    },
-  });
-}
-
-async function seedBusinessHours(prisma: PrismaClient): Promise<void> {
-  // Só com a tabela vazia: dia sem linha é dia fechado pelo admin, não dado faltando.
-  if ((await prisma.businessHours.count()) > 0) {
-    return;
-  }
-  await prisma.businessHours.createMany({
-    data: BUSINESS_WEEKDAYS.map((weekday) => ({
-      weekday,
-      opensAt: timeOfDay('08:00'),
-      closesAt: timeOfDay('18:00'),
-    })),
-    skipDuplicates: true,
-  });
+  const admin = {
+    name: env.SEED_ADMIN_NAME?.trim() || 'Administrador',
+    email: requireEnv(env, 'SEED_ADMIN_EMAIL'),
+    passwordHash: await hashPasswordFromEnv(env, 'SEED_ADMIN_PASSWORD'),
+    role: 'admin' as const,
+    mustChangePassword: true,
+  };
+  await prisma.$transaction([
+    prisma.user.create({ data: admin }),
+    prisma.businessHours.createMany({
+      data: BUSINESS_WEEKDAYS.map((weekday) => ({
+        weekday,
+        opensAt: timeOfDay('08:00'),
+        closesAt: timeOfDay('18:00'),
+      })),
+      skipDuplicates: true,
+    }),
+  ]);
 }
 
 async function seedCategoryRules(prisma: PrismaClient): Promise<void> {
@@ -62,8 +60,7 @@ async function seedCategoryRules(prisma: PrismaClient): Promise<void> {
 }
 
 export async function seed(prisma: PrismaClient, env: NodeJS.ProcessEnv): Promise<void> {
-  await seedFirstAdmin(prisma, env);
-  await seedBusinessHours(prisma);
+  await seedFirstRun(prisma, env);
   await seedCategoryRules(prisma);
 }
 

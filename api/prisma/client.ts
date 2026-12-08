@@ -6,5 +6,7 @@ export function createClient(connectionString = process.env.DATABASE_URL): Prism
   if (!connectionString) {
     throw new Error('DATABASE_URL não definida.');
   }
-  return new PrismaClient({ adapter: new PrismaPg({ connectionString }) });
+  // A sessão fica em UTC: o adaptador grava os instantes errados em outro fuso (RNF19).
+  const adapter = new PrismaPg({ connectionString, options: '-c timezone=UTC' });
+  return new PrismaClient({ adapter });
 }

@@ -6,7 +6,8 @@ import { createTestDatabase, type TestDatabase } from '../helpers/database';
 
 const env = {
   SEED_ADMIN_EMAIL: 'admin@falqon.test',
-  SEED_ADMIN_PASSWORD: `Teste-${Date.now()}`,
+  // Espaços nas pontas de propósito: a senha é gravada como foi informada.
+  SEED_ADMIN_PASSWORD: ` Teste-${Date.now()} `,
   SEED_DEV_PASSWORD: `Dev-${Date.now()}`,
 };
 
@@ -77,6 +78,21 @@ describe('seed', () => {
     await expect(
       db.prisma.categoryRules.findUniqueOrThrow({ where: { category: 'room' } }),
     ).resolves.toMatchObject({ maxAdvanceDays: 10 });
+  });
+
+  it('RF20: fechar todos os dias continua valendo depois de reiniciar', async () => {
+    await db.prisma.businessHours.deleteMany();
+
+    await seed(db.prisma, env);
+
+    await expect(db.prisma.businessHours.count()).resolves.toBe(0);
+  });
+
+  it('o seed de desenvolvimento recusa rodar em produção', async () => {
+    await expect(seedDev(db.prisma, { ...env, NODE_ENV: 'production' })).rejects.toThrow(
+      'produção',
+    );
+    await expect(db.prisma.user.count()).resolves.toBe(1);
   });
 
   it('o seed de desenvolvimento cria exemplos sem duplicar na segunda vez', async () => {

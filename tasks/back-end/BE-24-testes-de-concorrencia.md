@@ -12,7 +12,7 @@
 - [ ] Mesmo recurso em paralelo e conflito de pessoa
 - [ ] Unidades de equipamento
 - [ ] `command_id` repetido e alteração simultânea
-- [ ] Rodar `test:integration` (hoje fora do `make check`)
+- [x] Rodar `test:integration` no `make check` (feito na revisão do PR #7)
 
 ## Pronto quando
 

@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { ConfigService } from '@nestjs/config';
 import type { ResourceCategory } from '@prisma/client';
+import { createClient } from '../../prisma/client';
 import { PrismaService } from '../../src/common/prisma/prisma.service';
 import type { EnvironmentVariables } from '../../src/config/env.validation';
 import { createTestDatabase, runPrisma, type TestDatabase } from '../helpers/database';
@@ -49,7 +50,7 @@ describe('esquema do banco', () => {
             resourceId,
             periodStart: startAt,
             periodEnd: endAt,
-            status: 'confirmed',
+            status: (options.occupiesSlot ?? true) ? 'confirmed' : 'canceled',
             occupiesSlot: options.occupiesSlot ?? true,
             isExclusive: options.isExclusive ?? true,
             commandId: options.commandId ?? randomUUID(),
@@ -88,6 +89,53 @@ describe('esquema do banco', () => {
     await expect(
       occupy(resourceId, '10:00', '11:00', { occupiesSlot: false }),
     ).resolves.toBeUndefined();
+  });
+
+  it('RNF06: o banco recusa período vazio, que escaparia da restrição de exclusão', async () => {
+    await expect(occupy(await createResource(), '10:00', '10:00')).rejects.toThrow(
+      'reservation_status_control_period_check',
+    );
+  });
+
+  it('RF29: o banco recusa occupies_slot que contradiz o status', async () => {
+    const resourceId = await createResource();
+    await occupy(resourceId, '10:00', '11:00');
+
+    await expect(
+      db.prisma.reservationStatusControl.updateMany({
+        where: { resourceId },
+        data: { status: 'canceled' },
+      }),
+    ).rejects.toThrow('reservation_status_control_occupies_slot_check');
+  });
+
+  it('RF20: o banco recusa dia da semana fora de 0 a 6', async () => {
+    const time = new Date('1970-01-01T08:00:00Z');
+
+    await expect(
+      db.prisma.businessHours.create({ data: { weekday: 9, opensAt: time, closesAt: time } }),
+    ).rejects.toThrow('business_hours_weekday_check');
+  });
+
+  it('RNF19: grava o instante em UTC mesmo com o servidor em outro fuso', async () => {
+    const name = new URL(db.url).pathname.slice(1);
+    await db.prisma.$executeRawUnsafe(`ALTER DATABASE ${name} SET timezone = 'America/Sao_Paulo'`);
+    const config = new ConfigService<EnvironmentVariables, true>({ DATABASE_URL: db.url });
+    const clients = [createClient(db.url), new PrismaService(config)];
+    const expiresAt = new Date('2027-06-01T12:00:00Z');
+
+    for (const [index, client] of clients.entries()) {
+      const { id } = await client.passwordReset.create({
+        data: { userId, tokenHash: `fuso-${index}`, expiresAt },
+      });
+
+      // Lê o instante como o banco o guardou, sem a conversão de datas do Prisma.
+      await expect(
+        client.$queryRaw`SELECT extract(epoch FROM expires_at)::int AS epoch
+          FROM password_resets WHERE id = ${id}::uuid`,
+      ).resolves.toEqual([{ epoch: expiresAt.getTime() / 1000 }]);
+      await client.$disconnect();
+    }
   });
 
   it('RF27: equipamento aceita períodos sobrepostos, controlados por quantidade', async () => {

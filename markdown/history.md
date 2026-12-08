@@ -6,9 +6,47 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Correções da revisão do PR #7 trazidas para a fase 3
+
+**O que foi feito** — `feat/fase-2-banco` mesclada em `feat/fase-3-login`. No `.env.example`, `SEED_DEV_PASSWORD` fica vazia e o `JWT_SECRET` é mantido.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `.env.example`, `markdown/`, `tasks/`.
+
+**Pendente** — pontos da revisão do #8; merge do #7 e depois do #8.
+
+## 2026-12-08 — Revisão do PR #7: pontos corrigidos
+
+**O que foi feito**
+
+- O horário padrão só é semeado na primeira inicialização, na mesma transação do admin: fechar todos os dias continua valendo depois de reiniciar (RF20, RF46).
+- Conexões do Prisma em UTC: com o servidor em `America/Sao_Paulo`, o instante era gravado com 3 h de erro, reproduzido em teste (RNF19).
+- `seed-dev` recusa `NODE_ENV=production`; o `.env.example` não traz mais senha pronta.
+- Nova migração com `CHECK`s de período, `occupies_slot` e `weekday` (RNF06, RF29, RF20).
+- A senha dos seeds é gravada como informada, sem `trim()`.
+- `make check` passa a rodar os testes de integração (`make test-integration`).
+- Cards BE-03 a BE-06 apontam para o PR #7.
+
+**Decisões e ADRs** — nenhuma ADR. O `make check` passa a precisar de um Postgres no ar.
+
+**Arquivos principais** — `api/prisma/`, `api/src/common/prisma/prisma.service.ts`, `api/test/integration/`, `Makefile`, `docs/modelagem.md`.
+
+**Pendente** — nova revisão e merge do #7; levar as correções para `feat/fase-3-login`.
+
 ## 2026-12-08 — Revisão do PR #8: em ajuste
 
 **O que foi feito** — o PR #8 foi revisado e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7530758254). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste` (o do #7 também).
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — tratar os pontos importantes e menores listados no comentário.
+
+## 2026-12-08 — Revisão do PR #7: em ajuste
+
+**O que foi feito** — o PR #7 foi revisado e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/7#issuecomment-7530757680). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
 
 **Decisões e ADRs** — nenhuma.
 
