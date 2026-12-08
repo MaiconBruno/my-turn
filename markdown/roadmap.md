@@ -41,7 +41,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 | 1.6 | `common/config`: leitura e validação das variáveis de ambiente | a fazer | arquitetura 3.2 |
 | 1.7 | Logger em JSON na saída padrão, com `request_id` por requisição | a fazer | RNF29 |
 | 1.8 | Commitlint + husky na raiz: cabeçalho até 100, escopo obrigatório, histórico no commit | feito | ADR 0010 |
-| 1.9 | `api/`: Jest com `test:cov` e limite de 95% nas quatro métricas | a fazer | ADR 0009 |
+| 1.9 | `api/`: Jest com `test:cov` e limite de 95% nas quatro métricas | feito | ADR 0009 |
 | 1.10 | `web/`: Vitest + React Testing Library + user-event + jest-dom + MSW, `src/test/` com setup, render e handlers, `test:cov` com limite de 95% | a fazer | ADR 0009 |
 | 1.11 | `e2e/`: Playwright apontando para o ambiente do `make up`, com seed próprio | a fazer | ADR 0009 |
 | 1.12 | `Makefile`: `test-cov` e `test-e2e`; `make check` roda com cobertura | a fazer | ADR 0009 |

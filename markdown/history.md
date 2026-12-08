@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — API: Jest com cobertura mínima de 95% (tarefa 1.9)
+
+**O que foi feito** — Jest 30 + ts-jest na API, com `coverageThreshold.global` em 95 nas quatro métricas (linhas, ramos, funções e instruções). Scripts `test`, `test:cov` e `test:integration` (pasta `test/integration/`, banco real, a partir da fase 2). Exclusões de cobertura só as da ADR 0009: `main.ts`, `*.module.ts`, `*.dto.ts`, `types.ts` e `*.d.ts` (`prisma/` e `test/` ficam fora por não estarem em `src/`). Teste mínimo do `HealthController`. Conferido que uma função sem teste derruba o `test:cov` (saída 1).
+
+**Decisões e ADRs** — o Nest 12 é distribuído só como ESM; o Jest roda com `node --experimental-vm-modules` e `isolatedModules`, como no template oficial do Nest 12. Sem ADR nova: segue a ADR 0009.
+
+**Arquivos principais** — `api/package.json` (bloco `jest`), `api/test/jest-integration.json`, `api/tsconfig.json`, `api/src/health/health.controller.spec.ts`.
+
+**Pendente** — nada desta tarefa.
+
 ## 2026-12-08 — API: esqueleto Nest.js (tarefa 1.4)
 
 **O que foi feito** — `api/` passou a ser um projeto Nest.js 12 com TypeScript estrito (`strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`), ESLint com `strictTypeChecked`, Prettier e Dockerfile em dois estágios (build e execução só com dependências de produção, usuário `node`). Prefixo global `/api` e rota `GET /api/health`, usada pelo healthcheck do Docker e pelo E2E. `.editorconfig` na raiz (arquitetura 3.1).
