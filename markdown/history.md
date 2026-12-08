@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Revisão do PR #7: em ajuste
+
+**O que foi feito** — o PR #7 foi revisado e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/7#issuecomment-7530757680). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — tratar os pontos importantes e menores listados no comentário.
+
 ## 2026-12-08 — Painel de PRs: PR #7 da fase 2 aberto
 
 **O que foi feito** — aberto o PR #7 (`feat/fase-2-banco` → `develop`) e registrado no painel.
