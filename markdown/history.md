@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: PR #8 do login aberto
+
+**O que foi feito** — aberto o PR #8 (`feat/fase-3-login` → `develop`) e registrado no painel.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — merge do #7 e depois do #8.
+
 ## 2026-12-08 — Login e troca obrigatória de senha (UC01, RF47)
 
 **O que foi feito** (tarefas 2.9, 3.1, 3.3, 3.4, 3.7, 3.11 e partes da 3.6 e 3.12)
