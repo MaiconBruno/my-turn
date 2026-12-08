@@ -12,7 +12,7 @@ import { AuditService } from '../../modules/audit/audit.service';
 import type { AuthenticatedRequest } from '../auth/types';
 import { JsonLogger } from '../logging/json-logger';
 import { maskEmailsIn } from '../privacy/mask-email';
-import { BusinessRuleError } from './business-rule.error';
+import { BusinessRuleError, ForeignOriginError } from './business-rule.error';
 import { ERROR_CATALOG } from './catalog';
 
 /** Recusas por regra ou permissão vão para a auditoria (arquitetura 5.6). */
@@ -51,6 +51,14 @@ export class ErrorFilter implements ExceptionFilter {
     if (exception instanceof ThrottlerException) {
       this.logger.warn({ message: 'rate limited', path: request.path }, 'ErrorFilter');
       this.send(response, new BusinessRuleError('RATE_LIMITED'));
+      return;
+    }
+
+    if (exception instanceof ForeignOriginError) {
+      const origin = maskEmailsIn(String(request.headers.origin));
+      const path = maskEmailsIn(request.path);
+      this.logger.warn({ message: 'foreign origin refused', path, origin }, 'ErrorFilter');
+      this.send(response, exception);
       return;
     }
 

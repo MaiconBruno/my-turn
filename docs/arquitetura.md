@@ -412,11 +412,13 @@ Não é necessário um cabeçalho de idempotência genérico além do `command_i
 | Recusa por regra ou permissão | `AUDIT_LOGS` tipo recusa, com o `code` da regra | Separada, depois do rollback, pelo filtro global de exceções |
 | Erro técnico | `AUDIT_LOGS` tipo erro (resumo, e-mail mascarado) **e** log técnico da aplicação (pilha completa) | Separada, pelo filtro global |
 | Limite de requisições excedido | Só no log técnico | — |
+| Escrita vinda de outra origem (6.2) | Só no log técnico | — |
 
 - Cada requisição recebe um identificador (`request_id`) que vai no log técnico e no `details` da auditoria, ligando os dois.
 - Log técnico: logger do Nest em JSON na saída padrão, lido com `docker compose logs`. Sem ferramenta extra.
 - A máscara de e-mail é aplicada antes de gravar `details`.
 - O excesso de requisições não vai para a auditoria do admin: não é recusa por regra de negócio, e um ataque encheria o log.
+- A recusa de origem também não: é proteção contra CSRF, não tentativa de uma pessoa sem permissão, e pode ser repetida sem sessão.
 
 ### 5.7 E-mail de teste (RNF25)
 

@@ -13,3 +13,13 @@ export class BusinessRuleError extends Error {
     this.status = ERROR_CATALOG[code].status;
   }
 }
+
+/**
+ * Escrita pedida por outra origem. A resposta é a de falta de permissão, mas o registro fica só no
+ * log técnico: quem recusa é a proteção contra CSRF, e um ataque encheria a auditoria.
+ */
+export class ForeignOriginError extends BusinessRuleError {
+  constructor() {
+    super('FORBIDDEN_ROLE');
+  }
+}

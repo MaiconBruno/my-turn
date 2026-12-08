@@ -13,6 +13,11 @@ export async function fetchSession(): Promise<SessionUser | null> {
   }
 }
 
+/** Limite de requisições excedido (arquitetura 6.1). */
+export function isRateLimited(error: unknown): boolean {
+  return isAxiosError(error) && error.response?.status === 429;
+}
+
 export async function login(input: { email: string; password: string }): Promise<SessionUser> {
   const { data } = await http.post<SessionUser>('/auth/login', input);
   return data;

@@ -21,4 +21,25 @@ describe('DTOs de acesso', () => {
     expect(invalid(LoginDto, { email: 'a@a.com', password: over })).toEqual(['password']);
     expect(invalid(LoginDto, { email: 'a@a.com', password: '' })).toEqual(['password']);
   });
+
+  // Surrogate isolado é JSON válido; medir os bytes com `encodeURI` lançava `URI malformed`.
+  it.each(['\ud800', 'senha\udfff'])(
+    'UC01: surrogate isolado na senha não vira erro (%j)',
+    (text) => {
+      expect(invalid(LoginDto, { email: 'a@a.com', password: text })).toEqual([]);
+      expect(invalid(ChangePasswordDto, { newPassword: text })).toEqual([]);
+    },
+  );
+
+  it.each(['\ud800@a.com', 'a@\ud800.com'])(
+    'UC01: e-mail com surrogate isolado é inválido (%j)',
+    (email) => {
+      expect(invalid(LoginDto, { email, password: 'x' })).toEqual(['email']);
+    },
+  );
+
+  it('UC01: senha e e-mail que não são texto são inválidos', () => {
+    expect(invalid(LoginDto, { email: 1, password: 1 })).toEqual(['email', 'password']);
+    expect(invalid(ChangePasswordDto, {})).toEqual(['newPassword']);
+  });
 });

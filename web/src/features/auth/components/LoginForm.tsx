@@ -1,14 +1,18 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { errorMessage } from '@/lib/errors';
+import { errorMessage, messageFor } from '@/lib/errors';
 import { useLogin } from '../queries';
 import { loginSchema, type LoginValues } from '../schemas';
 import { AuthCard } from './AuthCard';
 import { Field } from './Field';
 
-export function LoginForm() {
+export function LoginForm({ rateLimited }: { rateLimited: boolean }) {
   const login = useLogin();
+  // O aviso da consulta da sessão dá lugar à resposta assim que a pessoa tenta entrar.
+  const alert = login.isIdle
+    ? rateLimited && messageFor('RATE_LIMITED')
+    : login.error && errorMessage(login.error);
   const { register, handleSubmit, formState } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
@@ -25,9 +29,9 @@ export function LoginForm() {
           })(event)
         }
       >
-        {login.error && (
+        {alert && (
           <p role="alert" className="text-sm text-destructive">
-            {errorMessage(login.error)}
+            {alert}
           </p>
         )}
         <Field

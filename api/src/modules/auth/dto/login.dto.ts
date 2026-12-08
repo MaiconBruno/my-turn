@@ -1,12 +1,12 @@
-import { IsByteLength, IsEmail, IsNotEmpty, IsString, MaxLength } from 'class-validator';
+import { IsNotEmpty, MaxLength } from 'class-validator';
+import { FitsBcrypt, IsEmailAddress } from './validators';
 
 export class LoginDto {
-  @IsEmail({ require_tld: false })
+  @IsEmailAddress()
   @MaxLength(254)
   email!: string;
 
-  @IsString()
   @IsNotEmpty()
-  @IsByteLength(0, 72)
+  @FitsBcrypt()
   password!: string;
 }
