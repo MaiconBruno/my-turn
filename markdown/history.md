@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Revisão do PR #5: em ajuste
+
+**O que foi feito** — o PR #5 foi revisado no commit `e07845b` e a revisão foi postada como comentário no PR. Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — bloqueante: o `lint` do `web/` precisa rodar `tsr generate` antes do ESLint. Importante: exportar `WEB_PORT` e `MAILPIT_WEB_PORT` no `Makefile` para o Playwright. Três pontos menores estão no comentário do PR.
+
 ## 2026-12-08 — Painel de PRs: PR #5 da fase 1 aberto
 
 **O que foi feito** — aberto o PR #5 (`feat/fase-1-infraestrutura` → `develop`), com as tarefas da fase 1, e registrado em `markdown/pull-requests.md`. No mesmo painel, o PR #4 passou de `aberto` para `em develop`, porque já estava mergeado.
