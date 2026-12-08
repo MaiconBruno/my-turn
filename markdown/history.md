@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Fase 1 validada com Docker de verdade
+
+**O que foi feito** — com o Docker 29 e o Compose instalados na máquina: `make up` subiu `web`, `api`, `db` e `mailpit` saudáveis; `btree_gist` criada; `make migrate`, `seed` e `seed-dev` rodaram dentro do container; recriar só a API manteve o `/api` respondendo pelo Nginx; `make test-e2e` passou os 8 testes (desktop e celular); `make check` passou com 100% de cobertura. Isso encerra as pendências de execução registradas nas entradas das tarefas 1.1, 1.3, 1.11 e 1.12.
+
+**Decisões e ADRs** — `E2E_BROWSER_CHANNEL` (opcional) faz o Playwright usar um navegador já instalado, por exemplo `chrome`, em vez de baixar o Chromium. Sem ADR.
+
+**Arquivos principais** — `e2e/playwright.config.ts`, `README.md`.
+
+**Pendente** — Scalar em `/api/docs` (ADR 0012), com a primeira rota documentada; decidir se migrações e seed rodam na subida da API (arquitetura 1.2).
+
 ## 2026-12-08 — make check com cobertura, test-cov e test-e2e (tarefa 1.12) e fase 1 fechada
 
 **O que foi feito** — `Makefile`: `test-cov` (cobertura em `api/` e `web/`, falha abaixo de 95% em qualquer uma) e `test-e2e` (Playwright contra o `make up`); `make check` passou a ser lint + tipos + `test-cov`; lint e tipos agora cobrem também `e2e/`. Conferido: `make check` passa no projeto e sai com erro quando uma função sem teste derruba a cobertura do `web/` para menos de 95%. `README.md` e `CLAUDE.md` da raiz atualizados com os comandos e o jeito de subir. Roadmap: nova tarefa 2.9 para o seed próprio do E2E.
