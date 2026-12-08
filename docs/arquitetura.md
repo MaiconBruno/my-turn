@@ -343,7 +343,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | Grupo | Rotas principais | UC |
 |---|---|---|
 | `auth` | login, logout, sessão atual, troca obrigatória, esqueci a senha, redefinir senha | UC01, UC24 |
-| `invitations` | criar, listar pendentes, reenviar, cancelar, validar token, aceitar | UC02, UC03, UC31 |
+| `invitations` e `invitation-links` | criar, listar pendentes, reenviar, cancelar; validar token e aceitar (sem sessão, em `invitation-links`) | UC02, UC03, UC31 |
 | `profile` | ver, editar nome, trocar senha | UC33 |
 | `users` | listar (filtro por equipe), mudar nível, bloquear, desbloquear, anonimizar | UC04, UC05, UC27, UC34 |
 | `teams` | criar, editar, gerentes, adicionar/remover membro, mover (admin) | UC06, UC25, UC28 |

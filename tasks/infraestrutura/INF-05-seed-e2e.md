@@ -1,13 +1,13 @@
 # INF-05 · Seed próprio do E2E
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Infraestrutura
 - **Fase:** 2
 - **Roadmap:** 2.9
 - **Origem:** ADR 0009
 - **Depende de:** [INF-04](../infraestrutura/INF-04-e2e-playwright.md), [BE-06](../back-end/BE-06-seeds.md)
 
-> Em revisão no PR #8: `api/prisma/seed-e2e.ts`, chamado pelo global-setup do Playwright.
+> Em `develop` pelo PR #8. O painel acrescentou contas de admin ao seed do E2E.
 
 ## Entregas
 

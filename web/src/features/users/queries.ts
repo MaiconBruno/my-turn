@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { LIVE } from '@/lib/query';
 import { fetchInvitations, fetchUsers } from './api';
 
 export const userKeys = {
@@ -8,7 +9,7 @@ export const userKeys = {
 };
 
 export const useUsers = (teamId?: string) =>
-  useQuery({ queryKey: userKeys.list(teamId), queryFn: () => fetchUsers(teamId) });
+  useQuery({ queryKey: userKeys.list(teamId), queryFn: () => fetchUsers(teamId), ...LIVE });
 
 export const useInvitations = () =>
-  useQuery({ queryKey: userKeys.invitations, queryFn: fetchInvitations });
+  useQuery({ queryKey: userKeys.invitations, queryFn: fetchInvitations, ...LIVE });

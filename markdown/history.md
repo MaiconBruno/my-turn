@@ -6,6 +6,24 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel administrativo: ponta a ponta, cards e roadmap
+
+**O que foi feito**
+
+- E2E do painel (UC02, UC03, UC10, UC11, UC12, UC23, UC25), no desktop e no celular; o seed do E2E passou a criar também um admin.
+- Correção achada pelo E2E: as listas que mudam por ação de outras pessoas são buscadas de novo ao entrar na tela.
+- `make check` e `make test-e2e` passaram. Cards, quadro e roadmap atualizados; cards dos PRs #7 e #8 passaram a `feito`; o #10 passou a `em develop` no painel de PRs.
+
+**Decisões e ADRs** — `docs/arquitetura.md` 4.2 registra o grupo `invitation-links`.
+
+**Arquivos principais** — `e2e/tests/admin.spec.ts`, `tasks/`, `markdown/`.
+
+**Pendente**
+
+- Telas e ações do gerente, perfil (UC33), "esqueci minha senha" (UC24), notificações (UC22) e as reservas.
+- Limite de login por IP (BE-30).
+- Auditoria mostra o código da ação em inglês (`resource_deactivated`); falta um texto em português.
+
 ## 2026-12-08 — Telas do painel administrativo
 
 **O que foi feito** — telas do admin: usuários e convites (UC02, UC04, UC05, UC27, UC31, UC34), equipes (UC06, UC25, UC28), recursos (UC10, UC11, UC30), pendências (UC08, UC16, UC26, UC29), configurações (UC12) e auditoria (UC23); criação de conta pelo link do convite (UC03); menu por perfil e um componente único de confirmação com a lista afetada (RNF28).

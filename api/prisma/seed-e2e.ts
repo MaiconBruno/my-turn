@@ -8,17 +8,15 @@ export async function seedE2e(prisma: PrismaClient, env: NodeJS.ProcessEnv): Pro
     throw new Error('O seed do E2E não roda em produção (NODE_ENV=production).');
   }
   const passwordHash = await hashPasswordFromEnv(env, 'E2E_PASSWORD');
-  const emails = requireEnv(env, 'E2E_EMAILS').split(',');
-  for (const email of emails) {
-    await prisma.user.create({
-      data: {
-        name: 'Pessoa do E2E',
-        email,
-        passwordHash,
-        role: 'collaborator',
-        mustChangePassword: true,
-      },
+  const create = (email: string, name: string, role: 'collaborator' | 'admin') =>
+    prisma.user.create({
+      data: { name, email, passwordHash, role, mustChangePassword: true },
     });
+  for (const email of requireEnv(env, 'E2E_EMAILS').split(',')) {
+    await create(email, 'Pessoa do E2E', 'collaborator');
+  }
+  for (const email of env.E2E_ADMIN_EMAILS?.split(',') ?? []) {
+    await create(email, 'Admin do E2E', 'admin');
   }
 }
 

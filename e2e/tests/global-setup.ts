@@ -10,6 +10,7 @@ export default function globalSetup(config: FullConfig): void {
   process.env.E2E_PASSWORD = `E2e-${randomUUID().slice(0, 12)}-1`;
 
   const emails = config.projects.map((project) => accountFor(project.name).email);
+  const admins = config.projects.map((project) => accountFor(project.name, 'e2e-admin').email);
   const [command = 'docker', ...args] = (process.env.COMPOSE ?? 'docker compose').split(' ');
 
   execFileSync(
@@ -20,6 +21,8 @@ export default function globalSetup(config: FullConfig): void {
       '-T',
       '-e',
       `E2E_EMAILS=${emails.join(',')}`,
+      '-e',
+      `E2E_ADMIN_EMAILS=${admins.join(',')}`,
       '-e',
       'E2E_PASSWORD',
       'api',

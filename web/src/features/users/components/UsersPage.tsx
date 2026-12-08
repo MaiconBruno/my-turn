@@ -1,4 +1,4 @@
-import { useQuery, useSuspenseQuery } from '@tanstack/react-query';
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
@@ -7,8 +7,7 @@ import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
 import { sessionQuery } from '@/features/auth/queries';
-import { fetchTeams } from '@/features/teams/api';
-import { teamKeys } from '@/features/teams/queries';
+import { teamKeys, useTeams } from '@/features/teams/queries';
 import { useAction } from '@/lib/use-action';
 import { applyImpact, changeRole, previewImpact, unblockUser } from '../api';
 import { userKeys, useUsers } from '../queries';
@@ -33,7 +32,7 @@ interface Props {
 export function UsersPage({ teamId, onTeamChange }: Props) {
   const { data: me } = useSuspenseQuery(sessionQuery);
   const users = useUsers(teamId);
-  const teams = useQuery({ queryKey: teamKeys.all, queryFn: fetchTeams });
+  const teams = useTeams();
   const [pending, setPending] = useState<{ user: User; action: 'block' | 'anonymize' }>();
   const role = useAction(
     (input: { id: string; role: Role }) => changeRole(input.id, input.role),

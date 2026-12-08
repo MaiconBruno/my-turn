@@ -1,11 +1,13 @@
 # BE-14 · Equipes e membros
 
-- **Status:** a fazer
+- **Status:** em andamento
 - **Área:** Back-end
 - **Fase:** 4
 - **Roadmap:** 4.2, 4.5
 - **Origem:** UC06, UC07, UC25, UC28, RF09, RF10, RF14, RF52–RF55, RF79
 - **Depende de:** [BE-13](../back-end/BE-13-usuarios.md), [BE-27](../back-end/BE-27-notificacoes.md)
+
+> No PR do painel administrativo: tudo o que o admin faz. Faltam as ações do gerente (RF52, RF54).
 
 ## Entregas
 

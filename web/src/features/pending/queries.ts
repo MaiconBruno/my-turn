@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query';
+import { LIVE } from '@/lib/query';
 import { fetchPending } from './api';
 import type { PendingType } from './types';
 
@@ -8,4 +9,4 @@ export const pendingKeys = {
 };
 
 export const usePending = (type?: PendingType) =>
-  useQuery({ queryKey: pendingKeys.list(type), queryFn: () => fetchPending(type) });
+  useQuery({ queryKey: pendingKeys.list(type), queryFn: () => fetchPending(type), ...LIVE });
