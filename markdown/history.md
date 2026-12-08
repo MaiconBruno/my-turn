@@ -6,6 +6,34 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Fase 2: banco de dados
+
+**O que foi feito** (tarefas 2.1 a 2.8)
+
+- `schema.prisma` completo, com enums do Postgres e índices de leitura (RNF12).
+- Três migrações: esquema inicial (com `citext`), restrição de exclusão com `btree_gist` (RNF06) e índices únicos parciais (RF64, RF68).
+- `seed.ts` (primeiro admin, funcionamento e regras por categoria; RF46, RF20) e `seed-dev.ts`.
+- `common/prisma`: `PrismaService` e helper `transaction`.
+- Testes de integração em Postgres 16 real, um banco descartável por suíte.
+- A imagem da API roda `migrate deploy` e o seed antes de subir (arquitetura 1.2 e modelagem 6), o que
+  resolve o ponto deixado em aberto na tarefa 1.3.
+
+**Decisões e ADRs** — sem ADR nova.
+
+- Prisma 7.10 com o gerador `prisma-client-js`: o cliente fica em `node_modules`, sem código gerado dentro de `src/` e sem nova exclusão de cobertura (ADR 0009).
+- `prisma` e `tsx` são dependências de produção, por causa da migração e do seed na subida.
+- Horário de funcionamento padrão: segunda a sexta, 08:00–18:00. **A validar.**
+- Fase 2 feita em paralelo com a fase 1, por pedido da pessoa responsável, na branch `feat/fase-2-banco`.
+
+**Arquivos principais** — `api/prisma/`, `api/prisma.config.ts`, `api/src/common/prisma/`, `api/test/`, `api/Dockerfile`, `docs/modelagem.md` (v1.1).
+
+**Pendente**
+
+- `SEED_DEV_PASSWORD` precisa existir no `.env` para o `make seed-dev`.
+- `make check` não roda `test:integration`: precisa de um Postgres no ar.
+- O seed não aplica a regra de força na senha provisória; quem aplica é a troca obrigatória (fase 3).
+- Abrir o PR depois do da fase 1.
+
 ## 2026-12-08 — make check com cobertura, test-cov e test-e2e (tarefa 1.12) e fase 1 fechada
 
 **O que foi feito** — `Makefile`: `test-cov` (cobertura em `api/` e `web/`, falha abaixo de 95% em qualquer uma) e `test-e2e` (Playwright contra o `make up`); `make check` passou a ser lint + tipos + `test-cov`; lint e tipos agora cobrem também `e2e/`. Conferido: `make check` passa no projeto e sai com erro quando uma função sem teste derruba a cobertura do `web/` para menos de 95%. `README.md` e `CLAUDE.md` da raiz atualizados com os comandos e o jeito de subir. Roadmap: nova tarefa 2.9 para o seed próprio do E2E.

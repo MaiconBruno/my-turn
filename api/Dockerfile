@@ -4,7 +4,7 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-RUN npm run build && npm prune --omit=dev
+RUN npm run build && npm prune --omit=dev && npx prisma generate
 
 FROM node:24-alpine AS runtime
 ENV NODE_ENV=production
@@ -12,8 +12,8 @@ WORKDIR /app
 COPY --from=build /app/package.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
-# CLI do Prisma para `make migrate` rodar dentro do container.
+# Migrações e seed rodam na subida (arquitetura, seção 1).
 COPY --from=build /app/prisma ./prisma
 COPY --from=build /app/prisma.config.ts ./
 USER node
-CMD ["node", "dist/main.js"]
+CMD ["sh", "-c", "npx prisma migrate deploy && npx tsx prisma/seed.ts && exec node dist/main.js"]

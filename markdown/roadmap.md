@@ -54,15 +54,15 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 2.1 | `schema.prisma` completo, a partir de `docs/modelagem.md` | a fazer | modelagem 1, 2 |
-| 2.2 | Enums do Postgres | a fazer | ADR 0005 |
-| 2.3 | Migração com `btree_gist` e a restrição de exclusão | a fazer | ADR 0003 |
-| 2.4 | Migração com os índices únicos parciais (convite, transferência, pedido de equipe) | a fazer | modelagem 4.1 |
-| 2.5 | Índices de leitura | a fazer | RNF12 |
-| 2.6 | `seed.ts`: primeiro admin, `BUSINESS_HOURS` e `CATEGORY_RULES` | a fazer | RF46, RF20 |
-| 2.7 | `seed-dev.ts`: usuários, equipes e recursos de exemplo | a fazer | arquitetura 3.2 |
-| 2.8 | `common/prisma`: `PrismaService` e helper de transação | a fazer | arquitetura 3.2 |
-| 2.9 | Seed próprio do E2E, separado do `seed-dev` (pendente da 1.11) | a fazer | ADR 0009 |
+| 2.1 | `schema.prisma` completo, a partir de `docs/modelagem.md` | feito | modelagem 1, 2 |
+| 2.2 | Enums do Postgres | feito | ADR 0005 |
+| 2.3 | Migração com `btree_gist` e a restrição de exclusão | feito | ADR 0003 |
+| 2.4 | Migração com os índices únicos parciais (convite, transferência, pedido de equipe) | feito | modelagem 4.1 |
+| 2.5 | Índices de leitura | feito | RNF12 |
+| 2.6 | `seed.ts`: primeiro admin, `BUSINESS_HOURS` e `CATEGORY_RULES` | feito | RF46, RF20 |
+| 2.7 | `seed-dev.ts`: usuários, equipes e recursos de exemplo | feito | arquitetura 3.2 |
+| 2.8 | `common/prisma`: `PrismaService` e helper de transação | feito | arquitetura 3.2 |
+| 2.9 | Seed próprio do E2E, separado do `seed-dev` (pendente da 1.11) | feito | ADR 0009 |
 
 ---
 
