@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — docker-compose.yml do ambiente local (tarefa 1.1)
+
+**O que foi feito** — `docker-compose.yml` com os quatro serviços da arquitetura 1.1: `db` (PostgreSQL 16 alpine, porta 47432 na máquina, volume próprio e `btree_gist` criada na primeira subida por `docker/db/init/01-btree-gist.sql`), `mailpit` (v1.34, caixa de entrada em 47025 e SMTP em 47125 só dentro da rede; RNF25), `api` (build de `api/`, porta 47300 só dentro da rede) e `web` (build de `web/`, Nginx em 47080, repassa `/api`). Todos com healthcheck; a ordem de subida espera o banco e o Mailpit prontos antes da API, e a API pronta antes do web (RNF17, ADR 0008).
+
+**Decisões e ADRs** — a API não é exposta na máquina, como na tabela da arquitetura 1.1: o navegador e o E2E chegam a ela pelo Nginx, em `http://localhost:47080/api`. Dentro do Docker, o compose sobrescreve `DATABASE_URL` e o SMTP para os serviços `db` e `mailpit`. Pasta nova `docker/` na raiz para os arquivos de apoio do compose, registrada no mapa de pastas do `CLAUDE.md`. Sem ADR.
+
+**Arquivos principais** — `docker-compose.yml`, `docker/db/init/01-btree-gist.sql`, `CLAUDE.md`.
+
+**Pendente** — subir de fato (`make up`) não foi possível nesta máquina: não há Docker nem provedor de compose instalado (só Podman sem `podman-compose`). Compose escrito e conferido como YAML, ainda não executado.
+
 ## 2026-12-08 — .env.example (tarefa 1.2)
 
 **O que foi feito** — `.env.example` na raiz com as portas (47080, 47300, 47432, 47025, 47125), as credenciais do banco, a `DATABASE_URL` vista do host, `NODE_ENV`, `LOG_LEVEL`, `APP_URL`, SMTP do Mailpit, as credenciais do primeiro admin do seed (RF46, RF47) e os doze limites de requisições da arquitetura 6.1 (RNF23). A imagem do Nginx do front ficou fixada em `1.30-alpine` (versão estável atual).
