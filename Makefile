@@ -6,18 +6,20 @@ SHELL := /bin/bash
 
 # Troque o motor do compose sem editar o arquivo: `make up COMPOSE="podman compose"`.
 COMPOSE ?= docker compose
-# Pastas com package.json próprio que o lint, os tipos e os testes percorrem.
+# Pastas com testes unitários e cobertura própria (95% em cada uma; ADR 0009).
 PROJECTS := api web
+# Pastas que passam por lint e verificação de tipos.
+CODE_PROJECTS := $(PROJECTS) e2e
 
 # Portas para as mensagens do `make up`. O .env é lido se existir; nunca é criado sozinho.
 -include .env
 WEB_PORT ?= 47080
 MAILPIT_WEB_PORT ?= 47025
 
-.PHONY: help install env up down logs migrate seed seed-dev lint typecheck test check
+.PHONY: help install env up down logs migrate seed seed-dev lint typecheck test test-cov test-e2e check
 
 help: ## lista os comandos
-	@grep -hE '^[a-z-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-10s %s\n", $$1, $$2}'
+	@grep -hE '^[a-z0-9-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-10s %s\n", $$1, $$2}'
 
 # Dependências de cada pasta: reinstala quando o package-lock.json muda.
 %/node_modules/.installed: %/package-lock.json
@@ -28,7 +30,7 @@ node_modules/.installed: package-lock.json
 	npm ci
 	@touch $@
 
-install: node_modules/.installed $(PROJECTS:%=%/node_modules/.installed) ## instala as dependências da raiz, api/ e web/
+install: node_modules/.installed $(CODE_PROJECTS:%=%/node_modules/.installed) ## instala as dependências da raiz, api/, web/ e e2e/
 
 env: ## cria o .env a partir do .env.example, se ainda não existir
 	@if [ ! -f .env ]; then cp .env.example .env; echo "Criado .env a partir de .env.example. Revise os valores."; fi
@@ -53,14 +55,20 @@ seed: ## cria o primeiro admin e as configurações padrão (RF46)
 seed-dev: ## carrega dados de exemplo para desenvolvimento (nunca usado pelo E2E)
 	$(COMPOSE) exec api npm run db:seed-dev
 
-lint: install ## ESLint e Prettier em api/ e web/
-	@set -e; for p in $(PROJECTS); do echo "== lint: $$p"; npm --prefix $$p run lint; done
+lint: install ## ESLint e Prettier em api/, web/ e e2e/
+	@set -e; for p in $(CODE_PROJECTS); do echo "== lint: $$p"; npm --prefix $$p run lint; done
 
-typecheck: install ## verificação de tipos em api/ e web/
-	@set -e; for p in $(PROJECTS); do echo "== typecheck: $$p"; npm --prefix $$p run typecheck; done
+typecheck: install ## verificação de tipos em api/, web/ e e2e/
+	@set -e; for p in $(CODE_PROJECTS); do echo "== typecheck: $$p"; npm --prefix $$p run typecheck; done
 
 test: install ## testes unitários e de componente de api/ e web/
 	@set -e; for p in $(PROJECTS); do echo "== test: $$p"; npm --prefix $$p run test; done
 
-check: lint typecheck test ## critério de "terminei": lint, tipos e testes
+test-cov: install ## testes com cobertura; falha abaixo de 95% em api/ ou em web/
+	@set -e; for p in $(PROJECTS); do echo "== test:cov: $$p"; npm --prefix $$p run test:cov; done
+
+test-e2e: install ## Playwright contra o ambiente do `make up` (suba antes)
+	npm --prefix e2e run test
+
+check: lint typecheck test-cov ## critério de "terminei": lint, tipos e testes com cobertura de 95%
 	@echo "make check: tudo certo."

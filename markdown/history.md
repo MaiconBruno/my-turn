@@ -6,6 +6,21 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — make check com cobertura, test-cov e test-e2e (tarefa 1.12) e fase 1 fechada
+
+**O que foi feito** — `Makefile`: `test-cov` (cobertura em `api/` e `web/`, falha abaixo de 95% em qualquer uma) e `test-e2e` (Playwright contra o `make up`); `make check` passou a ser lint + tipos + `test-cov`; lint e tipos agora cobrem também `e2e/`. Conferido: `make check` passa no projeto e sai com erro quando uma função sem teste derruba a cobertura do `web/` para menos de 95%. `README.md` e `CLAUDE.md` da raiz atualizados com os comandos e o jeito de subir. Roadmap: nova tarefa 2.9 para o seed próprio do E2E.
+
+**Decisões e ADRs** — o `make check` não depende do Docker nem do E2E: roda no host, e o E2E é um passo à parte (`make test-e2e`), como diz a ADR 0009. Sem ADR nova.
+
+**Arquivos principais** — `Makefile`, `README.md`, `CLAUDE.md`, `markdown/roadmap.md`.
+
+**Pendente**
+
+- `make up` não rodou nesta máquina: não há Docker nem provedor de compose (há só Podman, sem `podman-compose`). Os serviços foram provados um a um pelo Podman, com as mesmas imagens e variáveis.
+- Os testes E2E de página precisam do Chromium do Playwright (`npm --prefix e2e run browsers`); os de API e Mailpit passaram.
+- Scalar em `/api/docs` (ADR 0012) ainda não foi ligado: entra com a primeira rota documentada.
+- Decidir se migrações e seed rodam na subida da API (proposta da arquitetura 1.2).
+
 ## 2026-12-08 — E2E com Playwright contra o ambiente do make up (tarefa 1.11)
 
 **O que foi feito** — pasta `e2e/` com Playwright 1.65, TypeScript estrito, ESLint e Prettier. `playwright.config.ts` aponta para `http://localhost:${WEB_PORT}` (47080) e para o Mailpit em `${MAILPIT_WEB_PORT}` (47025), com `locale` pt-BR e fuso `America/Sao_Paulo`, em dois projetos: `desktop` e `celular` (RNF14). Testes de fumaça em `tests/infra.spec.ts`: página inicial pelo Nginx, rota da SPA aberta direto, `/api/health` pelo Nginx com `X-Request-Id` (RNF29) e Mailpit no ar (RNF25). Os dois testes sem navegador (API e Mailpit) passaram contra a pilha montada pelo Podman, nos dois projetos.

@@ -4,8 +4,8 @@ Sistema web interno para **gerenciamento e reserva de recursos compartilhados** 
 
 O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *quem pode reservar o quê* e *quem precisa aprovar*. Tudo com histórico, e sem apagar nada.
 
-> **Estado atual: fase de contexto e documentação.**
-> Este commit traz a estrutura de pastas e os documentos do projeto. Ainda **não há código, telas, nem banco**. O que vale como fonte de verdade está em [`docs/`](docs/), e o que falta fazer está em [`markdown/roadmap.md`](markdown/roadmap.md).
+> **Estado atual: infraestrutura local (fase 1).**
+> O ambiente sobe com `make up` e o `make check` roda com cobertura mínima de 95%, mas ainda **não há telas nem tabelas**: elas chegam a partir da fase 2. O que vale como fonte de verdade está em [`docs/`](docs/), e o que falta fazer está em [`markdown/roadmap.md`](markdown/roadmap.md).
 
 ## O que o sistema faz
 
@@ -65,18 +65,30 @@ Todas fora do padrão e configuráveis no `.env`:
 
 ## Como rodar
 
-> Ainda não aplicável: `docker-compose.yml`, `Makefile` e o código das pastas `api/` e `web/` entram nas fases 1 e 2 do roadmap. Quando entrarem, o fluxo será este:
+Pré-requisitos: Docker com Compose (ou Podman com um provedor de compose) e Node 24.
 
 ```bash
-cp .env.example .env
-make up
+npm install        # na raiz: hooks de commit (commitlint e histórico)
+make up            # cria o .env a partir do .env.example, se faltar, e sobe tudo
+make migrate       # aplica as migrações do banco
 ```
 
 - Aplicação: <http://localhost:47080>
 - Caixa de entrada de teste (Mailpit): <http://localhost:47025>
 - Credenciais do primeiro administrador: definidas no `.env` (`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`). A troca de senha é obrigatória no primeiro acesso.
 
-Comandos previstos do `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `test`, `lint`, `check`.
+Comandos do `Makefile` (`make` sozinho lista todos):
+
+| Comando | O que faz |
+|---|---|
+| `make up` / `down` / `logs` | sobe, derruba e acompanha os containers |
+| `make migrate` / `seed` / `seed-dev` | migrações, dados iniciais e dados de exemplo, dentro do container da API |
+| `make lint` / `typecheck` / `test` | qualidade e testes, no host |
+| `make test-cov` | testes com cobertura; falha abaixo de 95% em `api/` ou `web/` |
+| `make check` | lint, tipos e testes com cobertura: o critério de "terminei" |
+| `make test-e2e` | Playwright contra o ambiente do `make up` (antes, uma vez: `npm --prefix e2e run browsers`) |
+
+Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 
 ## Estrutura do repositório
 
@@ -87,8 +99,13 @@ Comandos previstos do `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed
 ├── .claude/         # settings e skills do projeto
 ├── docs/            # o quê e por quê: regras, requisitos, modelagem, decisões
 ├── markdown/        # acompanhamento: roadmap e histórico de sessões
-├── api/             # back-end Nest.js (estrutura criada, código pendente)
-└── web/             # front-end React (estrutura criada, código pendente)
+├── docker-compose.yml
+├── Makefile         # comandos únicos
+├── .env.example     # variáveis do ambiente local (copie para .env)
+├── docker/          # apoio ao compose (criação do banco)
+├── api/             # back-end Nest.js
+├── web/             # front-end React
+└── e2e/             # testes de ponta a ponta (Playwright)
 ```
 
 ## Documentação
