@@ -6,6 +6,59 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Revisão do PR #7: pontos corrigidos
+
+**O que foi feito**
+
+- O horário padrão só é semeado na primeira inicialização, na mesma transação do admin: fechar todos os dias continua valendo depois de reiniciar (RF20, RF46).
+- Conexões do Prisma em UTC: com o servidor em `America/Sao_Paulo`, o instante era gravado com 3 h de erro, reproduzido em teste (RNF19).
+- `seed-dev` recusa `NODE_ENV=production`; o `.env.example` não traz mais senha pronta.
+- Nova migração com `CHECK`s de período, `occupies_slot` e `weekday` (RNF06, RF29, RF20).
+- A senha dos seeds é gravada como informada, sem `trim()`.
+- `make check` passa a rodar os testes de integração (`make test-integration`).
+- Cards BE-03 a BE-06 apontam para o PR #7.
+
+**Decisões e ADRs** — nenhuma ADR. O `make check` passa a precisar de um Postgres no ar.
+
+**Arquivos principais** — `api/prisma/`, `api/src/common/prisma/prisma.service.ts`, `api/test/integration/`, `Makefile`, `docs/modelagem.md`.
+
+**Pendente** — nova revisão e merge do #7; levar as correções para `feat/fase-3-login`.
+
+## 2026-12-08 — Revisão do PR #7: em ajuste
+
+**O que foi feito** — o PR #7 foi revisado e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/7#issuecomment-7530757680). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — tratar os pontos importantes e menores listados no comentário.
+
+## 2026-12-08 — Painel de PRs: PR #7 da fase 2 aberto
+
+**O que foi feito** — aberto o PR #7 (`feat/fase-2-banco` → `develop`) e registrado no painel.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #7.
+
+## 2026-12-08 — Fase 2 conferida e trazida para cima da develop
+
+**O que foi feito**
+
+- `develop` mesclada em `feat/fase-2-banco`. Conferido: `make check` (cobertura de 100%), 17 testes de integração em Postgres 16, as três migrações e o seed no banco local, e os 8 testes E2E de infraestrutura.
+- Recuperadas as entradas da fase 1 deste histórico, apagadas da `develop` no merge `ea02cb6`.
+- Tarefa 2.9 (seed do E2E) voltou para `a fazer`: estava marcada como feita sem código.
+- Cards da fase 1 passaram para `feito`; PRs #5 e #6 para `em develop`.
+
+**Decisões e ADRs** — nenhuma ADR. A 2.9 sai junto com o primeiro E2E de login, na fase 3.
+
+**Arquivos principais** — `markdown/`, `tasks/`.
+
+**Pendente** — revisão e merge do PR da fase 2; tarefa 2.9; validar o horário de funcionamento padrão.
+
 ## 2026-12-08 — Painel de PRs: PR #6 aberto
 
 **O que foi feito** — aberto o PR #6 (`docs/fase-0-board-de-tarefas` → `develop`) e registrado em `markdown/pull-requests.md`. O #4, já mergeado em `develop`, passou de `aberto` para `em develop`.
@@ -35,6 +88,246 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 **Arquivos principais** — `tasks/`, `CLAUDE.md`.
 
 **Pendente** — o prompt inicial pedido no teste prático não foi encontrado nesta cópia do repositório (card INF-07).
+
+## 2026-12-08 — Lint do front num clone novo
+
+**O que foi feito** — o script `lint` do `web/` passa a rodar `tsr generate` antes do ESLint. Sem o
+`routeTree.gen.ts` (não versionado), o `make check` falhava em `router.tsx` num clone novo.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/package.json`.
+
+**Pendente** — nada desta correção.
+
+## 2026-12-08 — Fase 2: banco de dados
+
+**O que foi feito** (tarefas 2.1 a 2.8)
+
+- `schema.prisma` completo, com enums do Postgres e índices de leitura (RNF12).
+- Três migrações: esquema inicial (com `citext`), restrição de exclusão com `btree_gist` (RNF06) e índices únicos parciais (RF64, RF68).
+- `seed.ts` (primeiro admin, funcionamento e regras por categoria; RF46, RF20) e `seed-dev.ts`.
+- `common/prisma`: `PrismaService` e helper `transaction`.
+- Testes de integração em Postgres 16 real, um banco descartável por suíte.
+- A imagem da API roda `migrate deploy` e o seed antes de subir (arquitetura 1.2 e modelagem 6), o que
+  resolve o ponto deixado em aberto na tarefa 1.3.
+
+**Decisões e ADRs** — sem ADR nova.
+
+- Prisma 7.10 com o gerador `prisma-client-js`: o cliente fica em `node_modules`, sem código gerado dentro de `src/` e sem nova exclusão de cobertura (ADR 0009).
+- `prisma` e `tsx` são dependências de produção, por causa da migração e do seed na subida.
+- Horário de funcionamento padrão: segunda a sexta, 08:00–18:00. **A validar.**
+- Fase 2 feita em paralelo com a fase 1, por pedido da pessoa responsável, na branch `feat/fase-2-banco`.
+
+**Arquivos principais** — `api/prisma/`, `api/prisma.config.ts`, `api/src/common/prisma/`, `api/test/`, `api/Dockerfile`, `docs/modelagem.md` (v1.1).
+
+**Pendente**
+
+- `SEED_DEV_PASSWORD` precisa existir no `.env` para o `make seed-dev`.
+- `make check` não roda `test:integration`: precisa de um Postgres no ar.
+- O seed não aplica a regra de força na senha provisória; quem aplica é a troca obrigatória (fase 3).
+- Abrir o PR depois do da fase 1.
+
+## 2026-12-08 — Revisão do PR #5: itens menores
+
+**O que foi feito** — imagens fixadas na versão completa (`postgres:16.16-alpine3.25`, `node:24.23.0-alpine3.25`, `nginx:1.30.8-alpine3.24`, `axllent/mailpit:v1.34.1`); comentário no `.env.example` explicando que a porta SMTP não é publicada na máquina; texto da tarefa 1.11 ajustado, já que o seed próprio é a 2.9; painel de PRs com o #5 de volta a `aberto`.
+
+**Decisões e ADRs** — SMTP continua sem porta publicada, como na arquitetura 1.1. Atualizar versão de imagem passa a ser uma alteração explícita.
+
+**Arquivos principais** — `api/Dockerfile`, `web/Dockerfile`, `docker-compose.yml`, `.env.example`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — nova revisão e merge do #5.
+
+## 2026-12-08 — Revisão do PR #5: portas do .env chegam ao Playwright
+
+**O que foi feito** — o `Makefile` exporta `WEB_PORT` e `MAILPIT_WEB_PORT`. Antes, quem mudava a porta no `.env` subia o ambiente na porta nova, mas o `make test-e2e` testava a 47080.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `Makefile`.
+
+**Pendente** — itens menores da revisão.
+
+## 2026-12-08 — Revisão do PR #5: make check em clone limpo
+
+**O que foi feito** — o `lint` do `web/` passou a rodar `tsr generate` antes do ESLint. O `routeTree.gen.ts` não é versionado, e em um clone limpo o `make check` falhava no lint (`router.tsx`, `no-unsafe-assignment`). Item bloqueante da revisão.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/package.json`.
+
+**Pendente** — demais itens da revisão.
+
+## 2026-12-08 — Revisão do PR #5: em ajuste
+
+**O que foi feito** — o PR #5 foi revisado no commit `e07845b` e a revisão foi postada como comentário no PR. Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — bloqueante: o `lint` do `web/` precisa rodar `tsr generate` antes do ESLint. Importante: exportar `WEB_PORT` e `MAILPIT_WEB_PORT` no `Makefile` para o Playwright. Três pontos menores estão no comentário do PR.
+
+## 2026-12-08 — Painel de PRs: PR #5 da fase 1 aberto
+
+**O que foi feito** — aberto o PR #5 (`feat/fase-1-infraestrutura` → `develop`), com as tarefas da fase 1, e registrado em `markdown/pull-requests.md`. No mesmo painel, o PR #4 passou de `aberto` para `em develop`, porque já estava mergeado.
+
+**Decisões e ADRs** — o PR #5 foi aberto pela sessão da fase 1, a pedido da pessoa responsável, e não pela sessão de controle de PRs.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #5.
+
+## 2026-12-08 — Portas do ambiente local restritas a 127.0.0.1
+
+**O que foi feito** — no `docker-compose.yml`, as portas publicadas de `web` (47080), `db` (47432) e Mailpit (47025) passaram a escutar só em `127.0.0.1`. Antes ficavam abertas para a rede local, com o banco usando a senha de exemplo. Conferido com `make up`, `make test-e2e` (8 de 8) e `make check`.
+
+**Decisões e ADRs** — decisão da pessoa responsável, em conversa. Consequência: outro aparelho (por exemplo um celular) não acessa o ambiente local; o teste de tela de celular segue pelo projeto `celular` do Playwright (RNF14). Sem ADR: os números das portas não mudam (ADR 0008).
+
+**Arquivos principais** — `docker-compose.yml`, `README.md`.
+
+**Pendente** — nada.
+
+## 2026-12-08 — Fase 1 validada com Docker de verdade
+
+**O que foi feito** — com o Docker 29 e o Compose instalados na máquina: `make up` subiu `web`, `api`, `db` e `mailpit` saudáveis; `btree_gist` criada; `make migrate`, `seed` e `seed-dev` rodaram dentro do container; recriar só a API manteve o `/api` respondendo pelo Nginx; `make test-e2e` passou os 8 testes (desktop e celular); `make check` passou com 100% de cobertura. Isso encerra as pendências de execução registradas nas entradas das tarefas 1.1, 1.3, 1.11 e 1.12.
+
+**Decisões e ADRs** — `E2E_BROWSER_CHANNEL` (opcional) faz o Playwright usar um navegador já instalado, por exemplo `chrome`, em vez de baixar o Chromium. Sem ADR.
+
+**Arquivos principais** — `e2e/playwright.config.ts`, `README.md`.
+
+**Pendente** — Scalar em `/api/docs` (ADR 0012), com a primeira rota documentada; decidir se migrações e seed rodam na subida da API (arquitetura 1.2).
+
+## 2026-12-08 — make check com cobertura, test-cov e test-e2e (tarefa 1.12) e fase 1 fechada
+
+**O que foi feito** — `Makefile`: `test-cov` (cobertura em `api/` e `web/`, falha abaixo de 95% em qualquer uma) e `test-e2e` (Playwright contra o `make up`); `make check` passou a ser lint + tipos + `test-cov`; lint e tipos agora cobrem também `e2e/`. Conferido: `make check` passa no projeto e sai com erro quando uma função sem teste derruba a cobertura do `web/` para menos de 95%. `README.md` e `CLAUDE.md` da raiz atualizados com os comandos e o jeito de subir. Roadmap: nova tarefa 2.9 para o seed próprio do E2E.
+
+**Decisões e ADRs** — o `make check` não depende do Docker nem do E2E: roda no host, e o E2E é um passo à parte (`make test-e2e`), como diz a ADR 0009. Sem ADR nova.
+
+**Arquivos principais** — `Makefile`, `README.md`, `CLAUDE.md`, `markdown/roadmap.md`.
+
+**Pendente**
+
+- `make up` não rodou nesta máquina: não há Docker nem provedor de compose (há só Podman, sem `podman-compose`). Os serviços foram provados um a um pelo Podman, com as mesmas imagens e variáveis.
+- Os testes E2E de página precisam do Chromium do Playwright (`npm --prefix e2e run browsers`); os de API e Mailpit passaram.
+- Scalar em `/api/docs` (ADR 0012) ainda não foi ligado: entra com a primeira rota documentada.
+- Decidir se migrações e seed rodam na subida da API (proposta da arquitetura 1.2).
+
+## 2026-12-08 — E2E com Playwright contra o ambiente do make up (tarefa 1.11)
+
+**O que foi feito** — pasta `e2e/` com Playwright 1.65, TypeScript estrito, ESLint e Prettier. `playwright.config.ts` aponta para `http://localhost:${WEB_PORT}` (47080) e para o Mailpit em `${MAILPIT_WEB_PORT}` (47025), com `locale` pt-BR e fuso `America/Sao_Paulo`, em dois projetos: `desktop` e `celular` (RNF14). Testes de fumaça em `tests/infra.spec.ts`: página inicial pelo Nginx, rota da SPA aberta direto, `/api/health` pelo Nginx com `X-Request-Id` (RNF29) e Mailpit no ar (RNF25). Os dois testes sem navegador (API e Mailpit) passaram contra a pilha montada pelo Podman, nos dois projetos.
+
+**Decisões e ADRs** — o E2E chega à API pelo Nginx, porque a API não tem porta na máquina (arquitetura 1.1). `forbidOnly` ligado. Sem ADR nova: segue a ADR 0009.
+
+**Arquivos principais** — `e2e/package.json`, `e2e/playwright.config.ts`, `e2e/tests/infra.spec.ts`, `.gitignore`.
+
+**Pendente** — os dois testes de página precisam do Chromium do Playwright (`npm --prefix e2e run browsers`), que não está instalado nesta máquina: ainda não rodaram. O seed próprio do E2E (ADR 0009) depende das tabelas e entra na fase 2.
+
+## 2026-12-08 — Correções achadas ao subir a pilha de verdade
+
+**O que foi feito** — a pilha (db, mailpit, api, web) foi montada à mão pelo Podman, com as imagens dos Dockerfiles e as mesmas variáveis do compose, e revelou três defeitos, corrigidos aqui:
+
+- `MAIL_FROM` entre aspas no `.env.example`: o `include` do make e o `--env-file` do Podman mantêm as aspas, e a API se recusava a subir. Agora sem aspas, que todos leem igual.
+- O erro de subida (variável de ambiente inválida) saía no formato padrão do Nest, não em JSON: a API agora é criada já com o `JsonLogger` e passa ao `LOG_LEVEL` configurado depois de validar o ambiente (RNF29).
+- O Nginx guarda o IP da API ao subir; se só a API fosse recriada, o `/api` respondia 502. O `web` agora tem `restart: true` na dependência da API.
+
+Conferido depois das correções: healthcheck da API, `db:migrate` dentro do container, `/api/health` pelo Nginx com o mesmo `X-Request-Id` no log da API, rota da SPA aberta direto devolvendo o `index.html`, e o Mailpit no ar.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `.env.example`, `api/src/main.ts`, `docker-compose.yml`.
+
+**Pendente** — o `docker compose` em si continua sem execução nesta máquina (sem Docker); o que foi provado é o conteúdo de cada serviço.
+
+## 2026-12-08 — Makefile com os comandos únicos (tarefa 1.3)
+
+**O que foi feito** — `Makefile` na raiz com `help` (padrão), `install`, `env`, `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `lint`, `typecheck`, `test` e `check` (lint + tipos + testes de `api/` e `web/`). `up` cria o `.env` a partir do `.env.example` se faltar e espera os quatro serviços ficarem prontos (`--wait`). `migrate`, `seed` e `seed-dev` rodam dentro do container da API. CLI do Prisma 7.10 na API, com `prisma.config.ts` e um `schema.prisma` só com a conexão (sem nenhum model), e os scripts `db:migrate`, `db:migrate:dev`, `db:seed` e `db:seed-dev`. Conferido num Postgres 16 real (via Podman): `db:migrate` responde "No pending migrations" e o `btree_gist` é criado pelo script de inicialização.
+
+**Decisões e ADRs** — lint, tipos e testes rodam no host (Node 24), não no container: mais rápidos e sem depender do Docker. O motor do compose é configurável (`make up COMPOSE="podman compose"`). Prisma fixado em 7.10.1, a última estável (o `latest` do npm aponta para um RC da 8). As migrações não rodam sozinhas na subida da API: a arquitetura 1.2 deixa isso como proposta, então por ora é `make migrate`. `db:seed` e `db:seed-dev` só avisam que chegam nas tarefas 2.6 e 2.7. Sem ADR.
+
+**Arquivos principais** — `Makefile`, `api/prisma/schema.prisma`, `api/prisma.config.ts`, `api/package.json`, `api/Dockerfile`.
+
+**Pendente** — `make up`, `migrate` e `seed` dentro do Docker não foram executados nesta máquina (sem Docker). Decidir se as migrações e o seed rodam na subida da API (proposta da arquitetura 1.2).
+
+## 2026-12-08 — docker-compose.yml do ambiente local (tarefa 1.1)
+
+**O que foi feito** — `docker-compose.yml` com os quatro serviços da arquitetura 1.1: `db` (PostgreSQL 16 alpine, porta 47432 na máquina, volume próprio e `btree_gist` criada na primeira subida por `docker/db/init/01-btree-gist.sql`), `mailpit` (v1.34, caixa de entrada em 47025 e SMTP em 47125 só dentro da rede; RNF25), `api` (build de `api/`, porta 47300 só dentro da rede) e `web` (build de `web/`, Nginx em 47080, repassa `/api`). Todos com healthcheck; a ordem de subida espera o banco e o Mailpit prontos antes da API, e a API pronta antes do web (RNF17, ADR 0008).
+
+**Decisões e ADRs** — a API não é exposta na máquina, como na tabela da arquitetura 1.1: o navegador e o E2E chegam a ela pelo Nginx, em `http://localhost:47080/api`. Dentro do Docker, o compose sobrescreve `DATABASE_URL` e o SMTP para os serviços `db` e `mailpit`. Pasta nova `docker/` na raiz para os arquivos de apoio do compose, registrada no mapa de pastas do `CLAUDE.md`. Sem ADR.
+
+**Arquivos principais** — `docker-compose.yml`, `docker/db/init/01-btree-gist.sql`, `CLAUDE.md`.
+
+**Pendente** — subir de fato (`make up`) não foi possível nesta máquina: não há Docker nem provedor de compose instalado (só Podman sem `podman-compose`). Compose escrito e conferido como YAML, ainda não executado.
+
+## 2026-12-08 — .env.example (tarefa 1.2)
+
+**O que foi feito** — `.env.example` na raiz com as portas (47080, 47300, 47432, 47025, 47125), as credenciais do banco, a `DATABASE_URL` vista do host, `NODE_ENV`, `LOG_LEVEL`, `APP_URL`, SMTP do Mailpit, as credenciais do primeiro admin do seed (RF46, RF47) e os doze limites de requisições da arquitetura 6.1 (RNF23). A imagem do Nginx do front ficou fixada em `1.30-alpine` (versão estável atual).
+
+**Decisões e ADRs** — os valores de banco e SMTP do `.env` valem para quem roda no host; dentro do Docker o `docker-compose.yml` sobrescreve a URL do banco e o SMTP para os serviços `db` e `mailpit`. Sem ADR.
+
+**Arquivos principais** — `.env.example`, `web/Dockerfile`.
+
+**Pendente** — o segredo da sessão (cookie) entra na fase 3, com a autenticação.
+
+## 2026-12-08 — Front: Vitest, Testing Library e MSW com cobertura mínima de 95% (tarefa 1.10)
+
+**O que foi feito** — Vitest 5 com `jsdom`, React Testing Library, `@testing-library/user-event`, `@testing-library/jest-dom` e MSW 3. `src/test/` com `setup.ts` (jest-dom, servidor do MSW, limpeza entre testes), `render.tsx` (`renderRoute`: aplicação inteira com QueryClient novo por teste, sem nova tentativa, e histórico em memória) e `msw/handlers.ts` + `msw/server.ts`. `test:cov` com `coverage.thresholds` em 95 nas quatro métricas, provider `v8`, e só as exclusões da ADR 0009. Testes mínimos: página inicial, página de não encontrado com clique de volta (user-event), `lib/http` com resposta e erro `{ code, message }` pelo MSW, `lib/query`, `cn` e a montagem do `main.tsx`. Conferido que uma função sem teste derruba o `test:cov` e que uma requisição sem handler derruba o teste.
+
+**Decisões e ADRs** — requisição sem handler do MSW é erro (`onUnhandledFrame: 'error'`, nome da opção no MSW 3): nenhum teste fala com a rede real. `window.scrollTo` vira função vazia no setup, porque o jsdom não implementa rolagem. `main.tsx` é testado em vez de excluído da cobertura. Sem ADR nova: segue a ADR 0009.
+
+**Arquivos principais** — `web/vitest.config.ts`, `web/src/test/`, `web/src/**/*.test.ts(x)`, `web/package.json`.
+
+**Pendente** — nada desta tarefa.
+
+## 2026-12-08 — Front: esqueleto Vite + React + Tailwind + Shadcn (tarefa 1.5)
+
+**O que foi feito** — `web/` passou a ser uma SPA Vite 8 + React 19 com TypeScript estrito, Tailwind 4, Shadcn (`components.json` e tema `neutral` em `src/index.css`, `lib/utils.ts` com `cn`), TanStack Router por arquivos (`__root.tsx` com página de não encontrado e `index.tsx` provisório) e TanStack Query (`lib/query.ts`), `lib/http.ts` com Axios em `/api` e `withCredentials`. ESLint com `strictTypeChecked` e regras de hooks, Prettier. Dockerfile em dois estágios (build do Vite e Nginx) e `nginx.conf` como template: serve o build, devolve `index.html` nas rotas da SPA e repassa `/api/*` para a API com `X-Forwarded-For` e `X-Request-Id` (arquitetura 6.1, RNF29).
+
+**Decisões e ADRs** — `routeTree.gen.ts` não é versionado: `typecheck`, `build` e os testes rodam `tsr generate` antes. Porta e endereço da API no Nginx vêm do ambiente (envsubst da imagem oficial), então mudar a porta no `.env` basta. Nenhum componente do Shadcn instalado ainda: entram pela CLI quando a primeira tela pedir. Sem ADR.
+
+**Arquivos principais** — `web/package.json`, `web/vite.config.ts`, `web/tsconfig.json`, `web/components.json`, `web/src/index.css`, `web/src/main.tsx`, `web/src/app.tsx`, `web/src/router.tsx`, `web/src/routes/`, `web/src/lib/`, `web/Dockerfile`, `web/nginx.conf`.
+
+**Pendente** — testes e cobertura do front (1.10). Tratamento de 401/403/409/422/429/500 em `lib/http.ts` fica para a fase 3, com a autenticação.
+
+## 2026-12-08 — API: logger em JSON com request_id (tarefa 1.7)
+
+**O que foi feito** — `api/src/common/logging/`: `JsonLogger` (implementa o `LoggerService` do Nest e escreve uma linha JSON por evento na saída padrão, com `timestamp`, `level`, `context`, `message` e `request_id`), `RequestIdMiddleware` (aceita o `X-Request-Id` que chega do Nginx se tiver formato seguro, senão gera um UUID; devolve o id no cabeçalho e registra cada requisição ao terminar, com método, caminho sem query string, status e duração) e o contexto da requisição em `AsyncLocalStorage`. `LOG_LEVEL` escolhe o nível. Testes citando o RNF29.
+
+**Decisões e ADRs** — sem biblioteca de log (pino e afins): o próprio `LoggerService` do Nest atende à arquitetura 5.6 ("logger do Nest em JSON, sem ferramenta extra"). Caminho registrado sem query string, porque ela pode levar token. Jest dos testes compila o programa inteiro (sem `isolatedModules`) para não contar, na cobertura, o ramo que o TypeScript gera no metadado de injeção; a config foi para `api/jest.config.mjs`, com o motivo comentado. Regra `no-unsafe-class-instance-assignment` do typescript-eslint desligada: as opções do Nest são classes, mas recebem objeto literal. Sem ADR.
+
+**Arquivos principais** — `api/src/common/logging/`, `api/src/main.ts`, `api/src/app.module.ts`, `api/jest.config.mjs`, `api/CLAUDE.md` (pasta `logging/` em `common/`).
+
+**Pendente** — a máscara de e-mail no log técnico (RNF30) entra com `common/privacy`, quando houver e-mail para registrar.
+
+## 2026-12-08 — API: validação das variáveis de ambiente (tarefa 1.6)
+
+**O que foi feito** — `@nestjs/config` global com validação por class-validator em `api/src/config/`. Obrigatórias: `DATABASE_URL` (só `postgres`/`postgresql`), `APP_URL`, `SMTP_HOST`, `SMTP_PORT` e `MAIL_FROM`. Com padrão: `NODE_ENV`, `API_PORT` (47300), `LOG_LEVEL` e os doze limites de requisições da arquitetura 6.1 (`THROTTLE_*_LIMIT` e `THROTTLE_*_TTL_SECONDS`). Variável faltando ou inválida impede a subida e lista o que corrigir (RNF23). `AppConfigService` tipado para ler com `infer: true`. Testes unitários citando o RNF23.
+
+**Decisões e ADRs** — class-validator também para o ambiente, como nos DTOs (arquitetura 2), em vez de acrescentar zod à API. No host, a API lê o `.env` da raiz; no Docker, as variáveis do `docker-compose.yml`. Sem ADR.
+
+**Arquivos principais** — `api/src/config/env.validation.ts`, `api/src/config/config.module.ts`, `api/src/config/types.ts`, `api/src/main.ts`.
+
+**Pendente** — as variáveis de sessão (segredo do cookie) e do seed entram nas fases 2 e 3, junto do código que as usa.
+
+## 2026-12-08 — API: Jest com cobertura mínima de 95% (tarefa 1.9)
+
+**O que foi feito** — Jest 30 + ts-jest na API, com `coverageThreshold.global` em 95 nas quatro métricas (linhas, ramos, funções e instruções). Scripts `test`, `test:cov` e `test:integration` (pasta `test/integration/`, banco real, a partir da fase 2). Exclusões de cobertura só as da ADR 0009: `main.ts`, `*.module.ts`, `*.dto.ts`, `types.ts` e `*.d.ts` (`prisma/` e `test/` ficam fora por não estarem em `src/`). Teste mínimo do `HealthController`. Conferido que uma função sem teste derruba o `test:cov` (saída 1).
+
+**Decisões e ADRs** — o Nest 12 é distribuído só como ESM; o Jest roda com `node --experimental-vm-modules` e `isolatedModules`, como no template oficial do Nest 12. Sem ADR nova: segue a ADR 0009.
+
+**Arquivos principais** — `api/package.json` (bloco `jest`), `api/test/jest-integration.json`, `api/tsconfig.json`, `api/src/health/health.controller.spec.ts`.
+
+**Pendente** — nada desta tarefa.
+
+## 2026-12-08 — API: esqueleto Nest.js (tarefa 1.4)
+
+**O que foi feito** — `api/` passou a ser um projeto Nest.js 12 com TypeScript estrito (`strict`, `noUncheckedIndexedAccess`, `noImplicitOverride`), ESLint com `strictTypeChecked`, Prettier e Dockerfile em dois estágios (build e execução só com dependências de produção, usuário `node`). Prefixo global `/api` e rota `GET /api/health`, usada pelo healthcheck do Docker e pelo E2E. `.editorconfig` na raiz (arquitetura 3.1).
+
+**Decisões e ADRs** — TypeScript fixado em `~6.0`: o 7.0 já saiu, mas ts-jest, typescript-eslint e o CLI do Nest ainda não o aceitam. Node 24 nas imagens. Sem ADR: é versão de ferramenta, não muda a arquitetura.
+
+**Arquivos principais** — `api/package.json`, `api/tsconfig.json`, `api/eslint.config.mjs`, `api/Dockerfile`, `api/src/main.ts`, `api/src/health/`, `.editorconfig`.
+
+**Pendente** — testes e cobertura (1.9), variáveis de ambiente (1.6) e logger (1.7). `npm audit` aponta avisos em dependências de desenvolvimento, a revisar.
 
 ## 2026-12-08 — Painel de PRs: PR #4 aberto
 

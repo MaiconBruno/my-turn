@@ -1,13 +1,13 @@
 # INF-04 · Playwright em `e2e/`
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Infraestrutura
 - **Fase:** 1
 - **Roadmap:** 1.11
 - **Origem:** ADR 0009
 - **Depende de:** [INF-01](../infraestrutura/INF-01-ambiente-docker.md), [INF-02](../infraestrutura/INF-02-makefile.md)
 
-> Feito na branch `feat/fase-1-infraestrutura` (PR #5), ainda fora de `develop`.
+> Entrou em `develop` pelo PR #5.
 
 ## Entregas
 

@@ -10,11 +10,11 @@ Os cards citam UC/RF/RNF e não copiam a regra: ela está em [docs/](../docs/).
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [INF-01](infraestrutura/INF-01-ambiente-docker.md) | Ambiente local com Docker Compose | 1 | em revisão | — |
-| [INF-02](infraestrutura/INF-02-makefile.md) | Makefile com os comandos únicos | 1 | em revisão | INF-01 |
+| [INF-01](infraestrutura/INF-01-ambiente-docker.md) | Ambiente local com Docker Compose | 1 | feito | — |
+| [INF-02](infraestrutura/INF-02-makefile.md) | Makefile com os comandos únicos | 1 | feito | INF-01 |
 | [INF-03](infraestrutura/INF-03-commitlint-husky.md) | Commitlint e histórico obrigatório | 1 | feito | — |
-| [INF-04](infraestrutura/INF-04-e2e-playwright.md) | Playwright em `e2e/` | 1 | em revisão | INF-01, INF-02 |
-| [INF-05](infraestrutura/INF-05-seed-e2e.md) | Seed próprio do E2E | 2 | em revisão | INF-04, BE-06 |
+| [INF-04](infraestrutura/INF-04-e2e-playwright.md) | Playwright em `e2e/` | 1 | feito | INF-01, INF-02 |
+| [INF-05](infraestrutura/INF-05-seed-e2e.md) | Seed próprio do E2E | 2 | a fazer | INF-04, BE-06 |
 | [INF-06](infraestrutura/INF-06-publicacao-cloudflare.md) | Publicação no Cloudflare Pages | 8 | a fazer | FE-17, BE-29 |
 | [INF-07](infraestrutura/INF-07-entregaveis-teste-pratico.md) | Entregáveis do teste prático | 8 | a fazer | — |
 
@@ -22,8 +22,8 @@ Os cards citam UC/RF/RNF e não copiam a regra: ela está em [docs/](../docs/).
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [BE-01](back-end/BE-01-esqueleto-api.md) | Esqueleto da API e Jest | 1 | em revisão | — |
-| [BE-02](back-end/BE-02-config-e-logger.md) | Configuração e log estruturado | 1 | em revisão | BE-01 |
+| [BE-01](back-end/BE-01-esqueleto-api.md) | Esqueleto da API e Jest | 1 | feito | — |
+| [BE-02](back-end/BE-02-config-e-logger.md) | Configuração e log estruturado | 1 | feito | BE-01 |
 | [BE-03](back-end/BE-03-schema-prisma.md) | Schema Prisma e enums | 2 | em revisão | BE-01 |
 | [BE-04](back-end/BE-04-travas-e-indices.md) | Migrações de travas e índices | 2 | em revisão | BE-03 |
 | [BE-05](back-end/BE-05-prisma-service.md) | PrismaService e helper de transação | 2 | em revisão | BE-03 |
@@ -56,7 +56,7 @@ Os cards citam UC/RF/RNF e não copiam a regra: ela está em [docs/](../docs/).
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [FE-01](front-end/FE-01-esqueleto-web.md) | Esqueleto do front e testes | 1 | em revisão | — |
+| [FE-01](front-end/FE-01-esqueleto-web.md) | Esqueleto do front e testes | 1 | feito | — |
 | [FE-02](front-end/FE-02-base-da-aplicacao.md) | Base da aplicação: HTTP, erros, layout | 3 | a fazer | FE-01 |
 | [FE-03](front-end/FE-03-telas-de-acesso.md) | Telas de login e senha | 3 | a fazer | FE-02, BE-10 |
 | [FE-04](front-end/FE-04-telas-convite-perfil.md) | Telas de convite e perfil | 3 | a fazer | FE-02, BE-11, BE-12 |

@@ -1,13 +1,13 @@
 # BE-02 · Configuração e log estruturado
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Back-end
 - **Fase:** 1
 - **Roadmap:** 1.6, 1.7
 - **Origem:** RNF29, arquitetura 3.2
 - **Depende de:** [BE-01](../back-end/BE-01-esqueleto-api.md)
 
-> Feito na branch `feat/fase-1-infraestrutura` (PR #5), ainda fora de `develop`.
+> Entrou em `develop` pelo PR #5.
 
 ## Entregas
 

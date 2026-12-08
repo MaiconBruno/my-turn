@@ -1,13 +1,13 @@
 # INF-01 · Ambiente local com Docker Compose
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Infraestrutura
 - **Fase:** 1
 - **Roadmap:** 1.1, 1.2
 - **Origem:** RNF17, RNF23, RNF25, ADR 0008
 - **Depende de:** nenhuma
 
-> Feito na branch `feat/fase-1-infraestrutura` (PR #5), ainda fora de `develop`.
+> Entrou em `develop` pelo PR #5.
 
 ## Entregas
 

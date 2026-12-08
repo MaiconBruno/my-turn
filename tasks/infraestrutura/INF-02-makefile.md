@@ -1,13 +1,13 @@
 # INF-02 · Makefile com os comandos únicos
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Infraestrutura
 - **Fase:** 1
 - **Roadmap:** 1.3, 1.12
 - **Origem:** arquitetura 3.1, ADR 0009
 - **Depende de:** [INF-01](../infraestrutura/INF-01-ambiente-docker.md)
 
-> Feito na branch `feat/fase-1-infraestrutura` (PR #5), ainda fora de `develop`.
+> Entrou em `develop` pelo PR #5.
 
 ## Entregas
 

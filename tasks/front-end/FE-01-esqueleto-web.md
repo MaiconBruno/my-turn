@@ -1,13 +1,13 @@
 # FE-01 · Esqueleto do front e testes
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Front-end
 - **Fase:** 1
 - **Roadmap:** 1.5, 1.10
 - **Origem:** arquitetura 2, ADR 0001, ADR 0009
 - **Depende de:** nenhuma
 
-> Feito na branch `feat/fase-1-infraestrutura` (PR #5), ainda fora de `develop`.
+> Entrou em `develop` pelo PR #5.
 
 ## Entregas
 

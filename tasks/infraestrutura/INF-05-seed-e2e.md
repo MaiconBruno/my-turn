@@ -1,17 +1,17 @@
 # INF-05 · Seed próprio do E2E
 
-- **Status:** em revisão
+- **Status:** a fazer
 - **Área:** Infraestrutura
 - **Fase:** 2
 - **Roadmap:** 2.9
 - **Origem:** ADR 0009
 - **Depende de:** [INF-04](../infraestrutura/INF-04-e2e-playwright.md), [BE-06](../back-end/BE-06-seeds.md)
 
-> Feito na branch `feat/fase-2-banco`, ainda sem PR.
+> Não entrou na fase 2: a branch não tem código deste seed. Sai junto com o primeiro E2E de login (fase 3).
 
 ## Entregas
 
-- [x] Seed do E2E separado do `seed-dev`
+- [ ] Seed do E2E separado do `seed-dev`
 
 ## Pronto quando
 

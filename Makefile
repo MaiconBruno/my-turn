@@ -1,5 +1,6 @@
 # Comandos únicos do Falqon, os mesmos para pessoas e para a IA (CLAUDE.md, "Comandos").
-# `make` sozinho lista todos. O ambiente sobe no Docker; lint, tipos e testes rodam no host.
+# `make` sozinho lista todos. O ambiente sobe no Docker; lint, tipos e testes rodam no host
+# (os de integração usam o Postgres do `DATABASE_URL`).
 
 SHELL := /bin/bash
 .DEFAULT_GOAL := help
@@ -18,7 +19,7 @@ MAILPIT_WEB_PORT ?= 47025
 # Exportadas para o Playwright (`make test-e2e`) testar as mesmas portas do `make up`.
 export WEB_PORT MAILPIT_WEB_PORT
 
-.PHONY: help install env up down logs migrate seed seed-dev lint typecheck test test-cov test-e2e check
+.PHONY: help install env up down logs migrate seed seed-dev lint typecheck test test-cov test-integration test-e2e check
 
 help: ## lista os comandos
 	@grep -hE '^[a-z0-9-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-10s %s\n", $$1, $$2}'
@@ -69,8 +70,11 @@ test: install ## testes unitários e de componente de api/ e web/
 test-cov: install ## testes com cobertura; falha abaixo de 95% em api/ ou em web/
 	@set -e; for p in $(PROJECTS); do echo "== test:cov: $$p"; npm --prefix $$p run test:cov; done
 
+test-integration: install ## testes de integração; precisam do Postgres (`docker compose up -d db`)
+	DATABASE_URL="$(DATABASE_URL)" npm --prefix api run test:integration
+
 test-e2e: install ## Playwright contra o ambiente do `make up` (suba antes)
 	npm --prefix e2e run test
 
-check: lint typecheck test-cov ## critério de "terminei": lint, tipos e testes com cobertura de 95%
+check: lint typecheck test-cov test-integration ## critério de "terminei": lint, tipos, cobertura de 95% e integração
 	@echo "make check: tudo certo."

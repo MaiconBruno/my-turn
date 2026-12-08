@@ -1,4 +1,4 @@
-# Falqon: modelagem do banco (v1.0)
+# Falqon: modelagem do banco (v1.1)
 
 Base: `docs/casos-de-uso.md` (seção 4) e `docs/arquitetura.md` (seções 5 e 10). Este documento é a **fonte única da modelagem** e espelha o `api/prisma/schema.prisma`. Toda migração Prisma atualiza este arquivo na mesma tarefa.
 
@@ -6,6 +6,7 @@ Os ajustes propostos na seção 10 da arquitetura **já estão aplicados aqui**:
 
 Histórico:
 - v1.0 primeira versão consolidada, antes do `schema.prisma`.
+- v1.1 `schema.prisma` e migrações criados (fase 2): nulidade, chaves estrangeiras e horário de funcionamento padrão (seção 2.14).
 
 ## 1. Diagrama de entidades
 
@@ -305,6 +306,15 @@ Configurações que o admin ajusta (RF20).
 
 O admin não tem limite de reservas ativas (RF25).
 
+### 2.14 Convenções do `schema.prisma`
+
+- Tabelas e colunas em `snake_case`; os campos no código em `camelCase` (`created_by` → `createdById`).
+- Ids `uuid` gerados pelo banco (`gen_random_uuid()`).
+- Toda chave estrangeira é `ON DELETE RESTRICT`: nada é apagado em cascata (RNF11).
+- `INVITATIONS.email` também é `citext`, para o índice de convite ativo não diferenciar maiúsculas.
+- Podem ser nulos: os campos de categoria em `RESOURCES` e a `description`; `quantity`, `approved_by`, `status_reason` das reservas; `team_id` de `USERS`, `INVITATIONS` e da agenda; `from_manager_id`, `to_manager_id`, `reason` e `decided_at` de `TEAM_TRANSFERS`; `reason` e `decided_at` de `TEAM_MANAGER_REQUESTS`; `actor_id`, `entity_id`, `details` e `request_id` da auditoria (há configuração sem id `uuid`).
+- `TEAM_TRANSFERS.from_team_id` é obrigatório: colaborador sem equipe é adicionado direto, sem transferência (RF52).
+
 ## 3. Enums
 
 Enums do Postgres, declarados no `schema.prisma`. Os valores são fixos e definidos pelo código: tabela de domínio só valeria se o admin pudesse criar valores, o que não está no escopo (ADR 0005).
@@ -369,6 +379,16 @@ ALTER TABLE reservation_status_control
 | `AUDIT_LOGS` | `(type, area, created_at DESC)` |
 | `USERS` | `(team_id)` |
 
+### 4.4 Restrições `CHECK` de reforço
+
+| Tabela | Regra | Origem |
+|---|---|---|
+| `RESERVATION_STATUS_CONTROL` | `period_end > period_start` | período vazio escaparia da exclusão (RNF06) |
+| `RESERVATION_STATUS_CONTROL` | `occupies_slot = (status IN ('pending', 'confirmed'))` | RF29 |
+| `BUSINESS_HOURS` | `weekday BETWEEN 0 AND 6` | RF20 |
+
+Também entram como SQL manual na migração.
+
 ## 5. Tempo e fuso
 
 - Toda coluna de data é `timestamptz`, gravada em **UTC** (RNF19).
@@ -383,7 +403,9 @@ ALTER TABLE reservation_status_control
 | `prisma/seed.ts` | a cada subida da API, sem efeito colateral | o primeiro admin, **só se não existir nenhum** (RF46), com `must_change_password = true`; `BUSINESS_HOURS` e `CATEGORY_RULES` padrão |
 | `prisma/seed-dev.ts` | só por `make seed-dev` | usuários, equipes e recursos de exemplo para testar as telas |
 
-As credenciais do admin inicial vêm de variáveis de ambiente e nunca do código (RNF23).
+As credenciais do admin inicial vêm de variáveis de ambiente e nunca do código (RNF23): `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` e, opcional, `SEED_ADMIN_NAME`. O `seed-dev.ts` usa `SEED_DEV_PASSWORD` para os usuários de exemplo e recusa rodar com `NODE_ENV=production`.
+
+Horário de funcionamento padrão: **segunda a sexta, 08:00–18:00** (a validar). O seed só o grava na primeira inicialização, na mesma transação que cria o admin: depois disso, dia sem linha (ou a tabela inteira vazia) é dia fechado pelo admin.
 
 ## 7. Pendências da modelagem
 

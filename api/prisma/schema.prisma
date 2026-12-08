@@ -1,6 +1,388 @@
-// Esquema do banco do Falqon. Espelha docs/modelagem.md; toda mudança passa pela skill
-// migracao-prisma. Os models chegam na fase 2 (tarefa 2.1): por ora só a conexão.
+// Esquema do Falqon. A fonte da modelagem é docs/modelagem.md.
+// O que o Prisma não expressa (restrição de exclusão, índices únicos parciais) está em SQL
+// manual nas migrações.
+
+generator client {
+  provider = "prisma-client-js"
+}
 
 datasource db {
   provider = "postgresql"
+}
+
+enum UserRole {
+  admin
+  manager
+  collaborator
+
+  @@map("user_role")
+}
+
+enum ResourceCategory {
+  room
+  workstation
+  vehicle
+  equipment
+
+  @@map("resource_category")
+}
+
+enum BookingMode {
+  hourly
+  daily
+
+  @@map("booking_mode")
+}
+
+enum ReservationStatus {
+  pending
+  confirmed
+  refused
+  canceled
+
+  @@map("reservation_status")
+}
+
+enum RequestStatus {
+  pending
+  accepted
+  refused
+  canceled
+
+  @@map("request_status")
+}
+
+enum TeamManagerRequestType {
+  handover
+  join
+
+  @@map("team_manager_request_type")
+}
+
+enum NotificationType {
+  team_changed
+  transfer_requested
+  transfer_decided
+  manager_request
+  manager_request_decided
+  approval_requested
+  approval_decided
+  reservation_changed
+  reservation_canceled
+  reservation_auto_canceled
+  participant_added
+  participant_removed
+  resource_deactivated
+  resource_reactivated
+  user_blocked
+
+  @@map("notification_type")
+}
+
+enum AuditType {
+  action
+  refusal
+  automatic
+  error
+
+  @@map("audit_type")
+}
+
+enum AuditArea {
+  users
+  teams
+  resources
+  reservations
+  settings
+
+  @@map("audit_area")
+}
+
+model User {
+  id                 String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name               String
+  email              String    @unique @db.Citext
+  passwordHash       String    @map("password_hash")
+  role               UserRole
+  isBlocked          Boolean   @default(false) @map("is_blocked")
+  mustChangePassword Boolean   @default(false) @map("must_change_password")
+  sessionVersion     Int       @default(1) @map("session_version")
+  anonymizedAt       DateTime? @map("anonymized_at") @db.Timestamptz(3)
+  teamId             String?   @map("team_id") @db.Uuid
+  createdAt          DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt          DateTime  @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  team                    Team?                    @relation("TeamMembers", fields: [teamId], references: [id], onDelete: Restrict)
+  createdTeams            Team[]                   @relation("TeamCreator")
+  managedTeams            TeamManager[]
+  sentInvitations         Invitation[]
+  passwordResets          PasswordReset[]
+  transfers               TeamTransfer[]           @relation("TransferredUser")
+  requestedTransfers      TeamTransfer[]           @relation("TransferRequester")
+  transfersAsFromManager  TeamTransfer[]           @relation("TransferFromManager")
+  transfersAsToManager    TeamTransfer[]           @relation("TransferToManager")
+  sentManagerRequests     TeamManagerRequest[]     @relation("ManagerRequestSender")
+  receivedManagerRequests TeamManagerRequest[]     @relation("ManagerRequestReceiver")
+  ownedReservations       Reservation[]            @relation("ReservationOwner")
+  createdReservations     Reservation[]            @relation("ReservationCreator")
+  approvedReservations    Reservation[]            @relation("ReservationApprover")
+  participations          ReservationParticipant[]
+  notifications           Notification[]
+  auditLogs               AuditLog[]
+
+  @@index([teamId])
+  @@map("users")
+}
+
+model Team {
+  id          String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String
+  createdById String   @map("created_by") @db.Uuid
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  createdBy       User                 @relation("TeamCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  members         User[]               @relation("TeamMembers")
+  managers        TeamManager[]
+  invitations     Invitation[]
+  transfersFrom   TeamTransfer[]       @relation("TransferFromTeam")
+  transfersTo     TeamTransfer[]       @relation("TransferToTeam")
+  managerRequests TeamManagerRequest[]
+
+  @@map("teams")
+}
+
+model TeamManager {
+  teamId    String   @map("team_id") @db.Uuid
+  userId    String   @map("user_id") @db.Uuid
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  team Team @relation(fields: [teamId], references: [id], onDelete: Restrict)
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@id([teamId, userId])
+  @@map("team_managers")
+}
+
+model TeamManagerRequest {
+  id            String                 @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  teamId        String                 @map("team_id") @db.Uuid
+  fromManagerId String                 @map("from_manager_id") @db.Uuid
+  toManagerId   String                 @map("to_manager_id") @db.Uuid
+  type          TeamManagerRequestType
+  status        RequestStatus          @default(pending)
+  reason        String?
+  createdAt     DateTime               @default(now()) @map("created_at") @db.Timestamptz(3)
+  decidedAt     DateTime?              @map("decided_at") @db.Timestamptz(3)
+
+  team        Team @relation(fields: [teamId], references: [id], onDelete: Restrict)
+  fromManager User @relation("ManagerRequestSender", fields: [fromManagerId], references: [id], onDelete: Restrict)
+  toManager   User @relation("ManagerRequestReceiver", fields: [toManagerId], references: [id], onDelete: Restrict)
+
+  @@map("team_manager_requests")
+}
+
+model Invitation {
+  id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  email       String    @db.Citext
+  role        UserRole
+  teamId      String?   @map("team_id") @db.Uuid
+  invitedById String    @map("invited_by") @db.Uuid
+  tokenHash   String    @map("token_hash")
+  expiresAt   DateTime  @map("expires_at") @db.Timestamptz(3)
+  acceptedAt  DateTime? @map("accepted_at") @db.Timestamptz(3)
+  canceledAt  DateTime? @map("canceled_at") @db.Timestamptz(3)
+  createdAt   DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  team      Team? @relation(fields: [teamId], references: [id], onDelete: Restrict)
+  invitedBy User  @relation(fields: [invitedById], references: [id], onDelete: Restrict)
+
+  @@map("invitations")
+}
+
+model PasswordReset {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @map("token_hash")
+  expiresAt DateTime  @map("expires_at") @db.Timestamptz(3)
+  usedAt    DateTime? @map("used_at") @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@map("password_resets")
+}
+
+model TeamTransfer {
+  id            String        @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId        String        @map("user_id") @db.Uuid
+  fromTeamId    String        @map("from_team_id") @db.Uuid
+  toTeamId      String        @map("to_team_id") @db.Uuid
+  requestedById String        @map("requested_by") @db.Uuid
+  status        RequestStatus @default(pending)
+  fromManagerId String?       @map("from_manager_id") @db.Uuid
+  toManagerId   String?       @map("to_manager_id") @db.Uuid
+  reason        String?
+  createdAt     DateTime      @default(now()) @map("created_at") @db.Timestamptz(3)
+  decidedAt     DateTime?     @map("decided_at") @db.Timestamptz(3)
+
+  user        User  @relation("TransferredUser", fields: [userId], references: [id], onDelete: Restrict)
+  fromTeam    Team  @relation("TransferFromTeam", fields: [fromTeamId], references: [id], onDelete: Restrict)
+  toTeam      Team  @relation("TransferToTeam", fields: [toTeamId], references: [id], onDelete: Restrict)
+  requestedBy User  @relation("TransferRequester", fields: [requestedById], references: [id], onDelete: Restrict)
+  fromManager User? @relation("TransferFromManager", fields: [fromManagerId], references: [id], onDelete: Restrict)
+  toManager   User? @relation("TransferToManager", fields: [toManagerId], references: [id], onDelete: Restrict)
+
+  @@map("team_transfers")
+}
+
+model Resource {
+  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name        String
+  description String?
+  category    ResourceCategory
+  isActive    Boolean          @default(true) @map("is_active")
+  location    String?
+  capacity    Int?
+  plate       String?
+  model       String?
+  quantity    Int?
+  bookingMode BookingMode?     @map("booking_mode")
+  maxHours    Int?             @map("max_hours")
+  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt   DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  reservations   Reservation[]
+  statusControls ReservationStatusControl[]
+
+  @@map("resources")
+}
+
+model Reservation {
+  id           String   @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  resourceId   String   @map("resource_id") @db.Uuid
+  ownerId      String   @map("owner_id") @db.Uuid
+  createdById  String   @map("created_by") @db.Uuid
+  approvedById String?  @map("approved_by") @db.Uuid
+  startAt      DateTime @map("start_at") @db.Timestamptz(3)
+  endAt        DateTime @map("end_at") @db.Timestamptz(3)
+  quantity     Int?
+  createdAt    DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt    DateTime @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  resource      Resource                  @relation(fields: [resourceId], references: [id], onDelete: Restrict)
+  owner         User                      @relation("ReservationOwner", fields: [ownerId], references: [id], onDelete: Restrict)
+  createdBy     User                      @relation("ReservationCreator", fields: [createdById], references: [id], onDelete: Restrict)
+  approvedBy    User?                     @relation("ReservationApprover", fields: [approvedById], references: [id], onDelete: Restrict)
+  participants  ReservationParticipant[]
+  statusControl ReservationStatusControl?
+  agendaView    ReservationAgendaView?
+
+  @@map("reservations")
+}
+
+model ReservationParticipant {
+  reservationId String    @map("reservation_id") @db.Uuid
+  userId        String    @map("user_id") @db.Uuid
+  addedAt       DateTime  @default(now()) @map("added_at") @db.Timestamptz(3)
+  leftAt        DateTime? @map("left_at") @db.Timestamptz(3)
+
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Restrict)
+  user        User        @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@id([reservationId, userId])
+  @@index([userId])
+  @@map("reservation_participants")
+}
+
+model ReservationStatusControl {
+  id            String            @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  reservationId String            @unique @map("reservation_id") @db.Uuid
+  resourceId    String            @map("resource_id") @db.Uuid
+  periodStart   DateTime          @map("period_start") @db.Timestamptz(3)
+  periodEnd     DateTime          @map("period_end") @db.Timestamptz(3)
+  status        ReservationStatus
+  statusReason  String?           @map("status_reason")
+  occupiesSlot  Boolean           @map("occupies_slot")
+  isExclusive   Boolean           @map("is_exclusive")
+  commandId     String            @unique @map("command_id")
+  version       Int               @default(1)
+  updatedAt     DateTime          @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Restrict)
+  resource    Resource    @relation(fields: [resourceId], references: [id], onDelete: Restrict)
+
+  @@index([status, periodStart])
+  @@map("reservation_status_control")
+}
+
+/// Lado de leitura (ADR 0004): só o lado do comando escreve aqui.
+model ReservationAgendaView {
+  reservationId  String            @id @map("reservation_id") @db.Uuid
+  resourceId     String            @map("resource_id") @db.Uuid
+  resourceName   String            @map("resource_name")
+  category       ResourceCategory
+  startAt        DateTime          @map("start_at") @db.Timestamptz(3)
+  endAt          DateTime          @map("end_at") @db.Timestamptz(3)
+  status         ReservationStatus
+  ownerId        String            @map("owner_id") @db.Uuid
+  ownerName      String            @map("owner_name")
+  teamId         String?           @map("team_id") @db.Uuid
+  participantIds Json              @default("[]") @map("participant_ids")
+
+  reservation Reservation @relation(fields: [reservationId], references: [id], onDelete: Restrict)
+
+  @@index([resourceId, startAt])
+  @@index([ownerId, startAt])
+  @@index([teamId, startAt])
+  @@map("reservation_agenda_view")
+}
+
+model Notification {
+  id        String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  userId    String           @map("user_id") @db.Uuid
+  type      NotificationType
+  message   String
+  payload   Json             @default("{}")
+  readAt    DateTime?        @map("read_at") @db.Timestamptz(3)
+  createdAt DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+model AuditLog {
+  id        String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type      AuditType
+  area      AuditArea
+  actorId   String?   @map("actor_id") @db.Uuid
+  action    String
+  entity    String
+  entityId  String?   @map("entity_id") @db.Uuid
+  details   Json?
+  requestId String?   @map("request_id")
+  createdAt DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@index([type, area, createdAt(sort: Desc)])
+  @@map("audit_logs")
+}
+
+model BusinessHours {
+  weekday  Int      @id
+  opensAt  DateTime @map("opens_at") @db.Time(0)
+  closesAt DateTime @map("closes_at") @db.Time(0)
+
+  @@map("business_hours")
+}
+
+model CategoryRules {
+  category              ResourceCategory @id
+  maxAdvanceDays        Int              @map("max_advance_days")
+  maxActiveReservations Int              @map("max_active_reservations")
+
+  @@map("category_rules")
 }
