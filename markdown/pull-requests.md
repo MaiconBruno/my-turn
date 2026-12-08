@@ -39,7 +39,9 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 ## Fase 1 — Infraestrutura local
 
-Nenhum PR ainda.
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#5](https://github.com/MaiconBruno/my-turn/pull/5) | `feat/fase-1-infraestrutura` | `develop` | 1.1 a 1.7, 1.9 a 1.12 | aberto | ambiente Docker, esqueletos de `api/`, `web/` e `e2e/`, cobertura de 95%; [revisão](https://github.com/MaiconBruno/my-turn/pull/5#issuecomment-7529104845): `make check` falhava no lint do `web/` em clone limpo; itens corrigidos, aguarda nova revisão |
 
 ## Fase 2 — Banco
 

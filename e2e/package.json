@@ -1,0 +1,26 @@
+{
+  "name": "falqon-e2e",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Testes de ponta a ponta do Falqon (Playwright), contra o ambiente do make up.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "browsers": "playwright install chromium",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^24.0.0",
+    "eslint": "^10.2.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.10.2",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.75.0"
+  }
+}

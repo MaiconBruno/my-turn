@@ -38,6 +38,7 @@ modules/reservations/
 | `errors/` | `BusinessRuleError`, catálogo de códigos, filtro global |
 | `time/` | conversão UTC ↔ `America/Sao_Paulo`, início e fim de dia |
 | `privacy/` | máscara de e-mail (RF82, RNF30) |
+| `logging/` | logger JSON na saída padrão e `request_id` por requisição (RNF29) |
 
 ## Regras não negociáveis
 

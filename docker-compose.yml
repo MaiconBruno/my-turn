@@ -1,0 +1,84 @@
+# Ambiente local do Falqon (arquitetura 1.1, ADR 0008). Suba com `make up`.
+# Portas e credenciais vêm do .env (copie de .env.example).
+# As portas publicadas escutam só em 127.0.0.1: nada fica acessível pela rede local.
+name: falqon
+
+services:
+  db:
+    image: postgres:16.16-alpine3.25
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?defina POSTGRES_DB no .env}
+      POSTGRES_USER: ${POSTGRES_USER:?defina POSTGRES_USER no .env}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?defina POSTGRES_PASSWORD no .env}
+    ports:
+      # Exposta só para desenvolvimento (Prisma e testes de integração no host).
+      - '127.0.0.1:${DB_PORT:-47432}:5432'
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ./docker/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U "$$POSTGRES_USER" -d "$$POSTGRES_DB"']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    environment:
+      MP_UI_BIND_ADDR: 0.0.0.0:${MAILPIT_WEB_PORT:-47025}
+      MP_SMTP_BIND_ADDR: 0.0.0.0:${MAILPIT_SMTP_PORT:-47125}
+      MP_SMTP_AUTH_ACCEPT_ANY: 1
+      MP_SMTP_AUTH_ALLOW_INSECURE: 1
+    ports:
+      # Só a caixa de entrada web fica exposta; o SMTP é usado pela API dentro da rede.
+      - '127.0.0.1:${MAILPIT_WEB_PORT:-47025}:${MAILPIT_WEB_PORT:-47025}'
+    healthcheck:
+      test: ['CMD', '/mailpit', 'readyz']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build: ./api
+    env_file: .env
+    environment:
+      # Dentro da rede do Docker, banco e e-mail são os serviços db e mailpit.
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      SMTP_HOST: mailpit
+      SMTP_PORT: ${MAILPIT_SMTP_PORT:-47125}
+      API_PORT: ${API_PORT:-47300}
+    # Sem porta na máquina: o navegador chega à API só pelo Nginx do web, em /api.
+    expose:
+      - '${API_PORT:-47300}'
+    depends_on:
+      db:
+        condition: service_healthy
+      mailpit:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '-', 'http://127.0.0.1:${API_PORT:-47300}/api/health']
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: ./web
+    environment:
+      WEB_PORT: ${WEB_PORT:-47080}
+      API_HOST: api
+      API_PORT: ${API_PORT:-47300}
+    ports:
+      - '127.0.0.1:${WEB_PORT:-47080}:${WEB_PORT:-47080}'
+    depends_on:
+      api:
+        condition: service_healthy
+        # O Nginx guarda o IP da API ao subir: se a API for recriada, o web reinicia junto.
+        restart: true
+    healthcheck:
+      test: ['CMD', 'wget', '-q', '-O', '/dev/null', 'http://127.0.0.1:${WEB_PORT:-47080}/']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  db-data:
