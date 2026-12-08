@@ -53,7 +53,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
-| [#8](https://github.com/MaiconBruno/my-turn/pull/8) | `feat/fase-3-login` | `develop` | 2.9, 3.1, 3.3, 3.4, 3.7, 3.11, partes da 3.6 e 3.12 | aberto | depende do #7; [revisão](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7530758254): pontos corrigidos, limite de login por IP adiado (BE-30) |
+| [#8](https://github.com/MaiconBruno/my-turn/pull/8) | `feat/fase-3-login` | `develop` | 2.9, 3.1, 3.3, 3.4, 3.7, 3.11, partes da 3.6 e 3.12 | aberto | depende do #7; [revisão](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7530758254): pontos corrigidos, limite de login por IP adiado (BE-30); ADR 0013 aceita |
 
 ## Fase 4 — Pessoas e equipes
 

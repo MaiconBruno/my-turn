@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — ADR 0013 aceita
+
+**O que foi feito** — a ADR 0013 passou de `proposta` para `aceita`: o token leva a `session_version` e `/auth/me` fica liberado com troca de senha pendente (RF47). Sem mudança de código.
+
+**Decisões e ADRs** — ADR 0013 aceita pela pessoa responsável; complementa a 0006.
+
+**Arquivos principais** — `docs/adr/`, `markdown/`.
+
+**Pendente** — BE-30; nova revisão e merge do #7 e depois do #8.
+
 ## 2026-12-08 — Revisão do PR #8: pontos corrigidos
 
 **O que foi feito**
