@@ -8,7 +8,7 @@ Este arquivo diz **como trabalhar aqui**. Ele aponta para `docs/`, e nunca copia
 
 ```
 docs/        o quê e por quê (regras, requisitos, modelagem, decisões)
-markdown/    acompanhamento (roadmap e histórico)
+markdown/    acompanhamento (roadmap, histórico e controle de PRs)
 .claude/     settings e skills do projeto
 .husky/      hooks de git: commitlint e histórico obrigatório (ADR 0010)
 api/         back-end Nest.js      → leia api/CLAUDE.md
@@ -34,6 +34,7 @@ Na raiz há um `package.json` **só com ferramentas de repositório** (husky, co
 | Como testar e quanto cobrir? | `docs/adr/0009-estrategia-de-testes-e-cobertura.md` |
 | O que falta? | `markdown/roadmap.md` |
 | Onde paramos? | `markdown/history.md` |
+| Que PR está aberto, em `develop` ou em `main`? | `markdown/pull-requests.md` |
 
 **Ordem de leitura no início de uma sessão:** `markdown/history.md` (topo) → `markdown/roadmap.md` → o documento da área que a tarefa toca.
 
@@ -110,7 +111,8 @@ Cite o UC/RF/RNF de origem em:
 - **Tipos:** `feat`, `fix`, `docs`, `refactor`, `test`, `chore`, `build`, `ci`, `perf`, `style`, `revert`.
 - **Escopos:** `reservas`, `recursos`, `equipes`, `usuarios`, `acesso`, `notificacoes`, `auditoria`, `configuracoes`, `infra`, `docs`, `testes`, `ui`. Escopo novo muda `commitlint.config.mjs` e esta lista juntos.
 - **Conferido pela máquina:** o hook `commit-msg` roda o commitlint; o `pre-commit` exige `markdown/history.md` no commit. **Nunca `--no-verify`.**
-- **Branches:** trabalho em `develop`; `main` recebe o que está pronto. Nada de commit direto na `main`.
+- **Branches:** cada entrega sai de `develop` numa branch própria e volta por PR para `develop`. O PR de `develop` para `main` só é aberto depois que as alterações forem validadas pela pessoa responsável. Nada de commit direto na `main`.
+- **Controle de PRs:** toda execução de fase, ou de tarefa dentro dela, atualiza `markdown/pull-requests.md` no mesmo commit — PR aberto, status, merge, fechamento ou promoção para `main`.
 
 ## Histórico
 
@@ -124,7 +126,7 @@ Uma tarefa só está pronta quando:
 
 1. `make check` passa, com cobertura ≥ 95% em `api/` e `web/`;
 2. existe teste de toda feature nova da tarefa, citando o UC/RF/RNF — unitário, componente, integração ou E2E, conforme a tabela de "Testes";
-3. `markdown/history.md` tem a entrada nova no topo e `markdown/roadmap.md` está atualizado;
+3. `markdown/history.md` tem a entrada nova no topo, `markdown/roadmap.md` está atualizado e `markdown/pull-requests.md` registra o PR da entrega;
 4. `docs/` está atualizado se a regra ou a modelagem mudou;
 5. existe ADR nova se houve decisão de arquitetura.
 
