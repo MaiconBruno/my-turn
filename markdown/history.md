@@ -20,7 +20,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 - `docs/arquitetura.md` 5.6: a recusa de origem entra na tabela como "só no log técnico". O RF77 fala em recusa por regra ou falta de permissão, e nenhum documento cita a de origem; a leitura aqui é que ela é proteção contra CSRF. A confirmar na revisão.
 - O limite do `/me` anônimo **não mudou** (30 por minuto por IP, arquitetura 6.1): é mudança de regra e depende de aprovação.
 
-**Arquivos principais** — `api/src/modules/auth/dto/`, `api/src/common/errors/`, `web/src/features/auth/`, `web/src/routes/`.
+**Arquivos principais** — `api/src/modules/auth/dto/`, `api/src/common/errors/`, `web/src/features/auth/`, `web/src/routes/`. Entregue no [PR #10](https://github.com/MaiconBruno/my-turn/pull/10), registrado em `markdown/pull-requests.md`.
 
 **Pendente**
 

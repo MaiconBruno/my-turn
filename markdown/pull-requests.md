@@ -54,6 +54,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
 | [#8](https://github.com/MaiconBruno/my-turn/pull/8) | `feat/fase-3-login` | `develop` | 2.9, 3.1, 3.3, 3.4, 3.7, 3.11, partes da 3.6 e 3.12 | em ajuste | dependia do #7, já em `develop`; [revisão](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7530758254): pontos corrigidos, limite de login por IP adiado (BE-30); ADR 0013 aceita; [nova revisão](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7531457303): três problemas novos |
+| [#10](https://github.com/MaiconBruno/my-turn/pull/10) | `fix/fase-3-login-revisao` | `develop` | correções da segunda revisão do #8 | aberto | surrogate no login, recusa de origem fora da auditoria e 429 em `/auth/me`; limite do `/me` anônimo a decidir |
 
 ## Fase 4 — Pessoas e equipes
 
