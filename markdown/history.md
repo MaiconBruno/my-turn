@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Revisão do PR #5: itens menores
+
+**O que foi feito** — imagens fixadas na versão completa (`postgres:16.16-alpine3.25`, `node:24.23.0-alpine3.25`, `nginx:1.30.8-alpine3.24`, `axllent/mailpit:v1.34.1`); comentário no `.env.example` explicando que a porta SMTP não é publicada na máquina; texto da tarefa 1.11 ajustado, já que o seed próprio é a 2.9; painel de PRs com o #5 de volta a `aberto`.
+
+**Decisões e ADRs** — SMTP continua sem porta publicada, como na arquitetura 1.1. Atualizar versão de imagem passa a ser uma alteração explícita.
+
+**Arquivos principais** — `api/Dockerfile`, `web/Dockerfile`, `docker-compose.yml`, `.env.example`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — nova revisão e merge do #5.
+
 ## 2026-12-08 — Revisão do PR #5: portas do .env chegam ao Playwright
 
 **O que foi feito** — o `Makefile` exporta `WEB_PORT` e `MAILPIT_WEB_PORT`. Antes, quem mudava a porta no `.env` subia o ambiente na porta nova, mas o `make test-e2e` testava a 47080.

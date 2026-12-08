@@ -1,12 +1,12 @@
 # API do Falqon: build em um estágio, execução em outro só com dependências de produção.
-FROM node:24-alpine AS build
+FROM node:24.23.0-alpine3.25 AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
 RUN npm run build && npm prune --omit=dev
 
-FROM node:24-alpine AS runtime
+FROM node:24.23.0-alpine3.25 AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 COPY --from=build /app/package.json ./
