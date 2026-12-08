@@ -69,6 +69,34 @@ Inativar recurso, editar recurso, mudar funcionamento, bloquear, anonimizar: **d
 - **Textos em português do Brasil** (RNF15).
 - **Estados de tela:** carregando, vazio e erro. Lista vazia precisa dizer o que fazer, não ficar em branco.
 
-## 8. Fechar
+## 8. Testes — obrigatórios, na mesma tarefa
+
+Tela sem teste não está pronta. Siga as regras de "Testes" do `web/CLAUDE.md` (React Testing Library + MSW).
+
+```
+features/<nome>/components/<Tela>.test.tsx
+  ✓ carregando → vazio → erro → com dados
+  ✓ envio válido do formulário e o que a tela mostra depois (invalidação)
+  ✓ cada erro do schema zod no campo certo
+  ✓ erro da API: 409/422, 403 USER_BLOCKED, 429
+  ✓ o que muda por perfil, quando a API devolve diferente (ex.: "ocupado")
+features/<nome>/schemas.test.ts   regras do schema
+e2e/<uc>-<nome>.spec.ts            fluxo principal do UC, quando ele fica completo
+```
+
+```tsx
+it('RF26: mostra o conflito de pessoa devolvido pela API', async () => {
+  server.use(http.post('/api/reservations', () =>
+    HttpResponse.json({ code: 'PERSON_CONFLICT', message: '…' }, { status: 409 })));
+  const user = userEvent.setup();
+  renderWithProviders(<NewReservationForm />);
+  await user.click(screen.getByRole('button', { name: 'Reservar' }));
+  expect(await screen.findByRole('alert')).toHaveTextContent(/já tem reserva/);
+});
+```
+
+`npm run test:cov` em `web/` precisa ficar em 95% ou mais.
+
+## 9. Fechar
 
 `make check`, depois a skill `fechar-tarefa`.

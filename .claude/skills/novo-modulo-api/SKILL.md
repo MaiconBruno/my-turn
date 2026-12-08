@@ -59,6 +59,8 @@ Nunca invente mensagem no service.
 - `*.spec.ts` ao lado, cobrindo cada regra e cada recusa de escopo.
 - Nome cita o requisito: `RF55: recusa vincular gerente que já tem 3 equipes`.
 - Precisa de banco real (concorrência, trava, idempotência)? Vai para `api/test/integration/`.
+- **Obrigatório na mesma tarefa**: módulo sem teste não está pronto. Cada `code` que o service lança tem um teste que o provoca.
+- `npm run test:cov` em `api/` precisa ficar em 95% ou mais (ADR 0009).
 
 ## 7. Fechar
 

@@ -1,8 +1,35 @@
 # Histórico
 
-Uma entrada por sessão de trabalho, **a mais recente no topo**. É a memória do projeto entre sessões: uma sessão nova lê o topo daqui e sabe onde paramos.
+Uma entrada **por alteração ou definição do projeto**, a mais recente no topo. Várias no mesmo dia são normais. É a memória do projeto entre sessões: uma sessão nova lê o topo daqui e sabe onde paramos.
 
 Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs · arquivos principais · o que ficou pendente.
+
+---
+
+## 2026-12-08 — Commits validados, estratégia de testes e histórico obrigatório
+
+**O que foi feito**
+
+- Conventional Commits passaram a ser conferidos pela máquina: `package.json` na raiz só com ferramentas de repositório, `commitlint.config.mjs` (cabeçalho, corpo e rodapé com até 100 caracteres, escopo obrigatório da lista fechada) e hooks do husky (`commit-msg` e `pre-commit`). Tarefa 1.8 do roadmap, feita antes da fase 1 porque vale já para os commits de documentação.
+- Regra nova: **toda feature nova nasce com teste**, na mesma tarefa, com a tabela do que cada tipo de entrega exige.
+- Estratégia de testes redefinida: Jest na API, **Vitest + React Testing Library + MSW** no front, **Playwright** para ponta a ponta em `e2e/`, cobertura mínima de **95%** em linhas, ramos, funções e instruções, separada por pasta.
+- Regra nova: **toda alteração ou definição gera entrada aqui**, não mais uma por sessão. O `pre-commit` recusa commit sem `markdown/history.md`.
+- Escopos novos de commit: `testes` e `ui`. Tipos novos: `build`, `ci`, `perf`, `style`, `revert`.
+
+**Decisões e ADRs**
+
+- **ADR 0009** — estratégia de testes e cobertura de 95%. **Substitui** a linha "sem testes de ponta a ponta no front no MVP" da seção 11 da arquitetura. E2E é medido por caso de uso, não por linha.
+- **ADR 0010** — Conventional Commits com commitlint e husky, e histórico obrigatório no commit.
+
+**Arquivos principais**
+
+`package.json`, `commitlint.config.mjs`, `.husky/`, `CLAUDE.md`, `web/CLAUDE.md`, `api/CLAUDE.md`, `docs/adr/0009-*`, `docs/adr/0010-*`, `docs/arquitetura.md` (seção 11), skills `fechar-tarefa`, `nova-tela-web` e `novo-modulo-api`, `.claude/settings.json`, `markdown/roadmap.md` (tarefas 1.8 a 1.12).
+
+**Pendente**
+
+- Instalar e configurar Vitest/RTL/MSW, Jest com cobertura e Playwright: dependem de `web/` e `api/` existirem (tarefas 1.9 a 1.12).
+- Próximo passo combinado: regras de componentes com Shadcn.
+- Continua pendente a tarefa 0.12 (9 pontos da seção 13 da arquitetura).
 
 ---
 

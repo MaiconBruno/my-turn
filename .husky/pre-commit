@@ -1,0 +1,11 @@
+# Toda alteração ou definição do projeto gera uma entrada em markdown/history.md.
+# Se há arquivo do projeto no commit, o histórico precisa ir junto.
+staged=$(git diff --cached --name-only)
+[ -z "$staged" ] && exit 0
+
+if ! echo "$staged" | grep -qx 'markdown/history.md'; then
+  echo "✖ markdown/history.md não está no commit."
+  echo "  Toda alteração ou definição do projeto gera uma entrada no topo do histórico."
+  echo "  Formato: skill fechar-tarefa, seção 5."
+  exit 1
+fi

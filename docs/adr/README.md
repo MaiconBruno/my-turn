@@ -12,6 +12,8 @@ Uma decisão por arquivo, com o que foi **descartado** e por quê. Serve para n�
 | [0006](0006-sessao-em-cookie-httponly.md) | Sessão em cookie `httpOnly` com JWT, usuário relido a cada requisição | aceita |
 | [0007](0007-inativacao-em-vez-de-exclusao.md) | Nada é apagado: inativação, bloqueio e anonimização | aceita |
 | [0008](0008-cloudflare-pages-e-mailpit.md) | Cloudflare Pages para o front publicado, Mailpit no local | aceita |
+| [0009](0009-estrategia-de-testes-e-cobertura.md) | Unitário, integração e E2E (Playwright), RTL no front, cobertura mínima de 95% | aceita |
+| [0010](0010-conventional-commits-com-commitlint.md) | Conventional Commits validados por commitlint, cabeçalho até 100 caracteres, histórico obrigatório | aceita |
 
 ## Como escrever uma ADR
 
