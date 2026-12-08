@@ -1,0 +1,31 @@
+# Decisões de arquitetura (ADR)
+
+Uma decisão por arquivo, com o que foi **descartado** e por quê. Serve para não reabrir discussão encerrada — nem por pessoas, nem pela IA.
+
+| ADR | Decisão | Status |
+|---|---|---|
+| [0001](0001-spa-tanstack-em-vez-de-nextjs.md) | SPA com React + Vite + TanStack, não Next.js | aceita |
+| [0002](0002-instancia-unica-sem-redis.md) | Uma instância da API, sem Redis, fila ou WebSocket | aceita |
+| [0003](0003-travas-no-postgres.md) | Concorrência resolvida com travas no Postgres | aceita |
+| [0004](0004-cqrs-sem-biblioteca.md) | CQRS por pastas, no mesmo banco, sem `@nestjs/cqrs` | aceita |
+| [0005](0005-enums-do-postgres.md) | Estados como enums do Postgres, não tabelas de domínio | aceita |
+| [0006](0006-sessao-em-cookie-httponly.md) | Sessão em cookie `httpOnly` com JWT, usuário relido a cada requisição | aceita |
+| [0007](0007-inativacao-em-vez-de-exclusao.md) | Nada é apagado: inativação, bloqueio e anonimização | aceita |
+| [0008](0008-cloudflare-pages-e-mailpit.md) | Cloudflare Pages para o front publicado, Mailpit no local | aceita |
+
+## Como escrever uma ADR
+
+Arquivo `NNNN-titulo-em-kebab-case.md`, numeração sequencial, e este formato:
+
+```markdown
+# NNNN — Título
+
+- **Status:** proposta | aceita | substituída por NNNN
+- **Data:** AAAA-MM-DD
+- **Contexto:** o problema, e o que o restringe (requisito, volume, prazo)
+- **Decisão:** o que fazemos, no presente do indicativo
+- **Alternativas descartadas:** cada uma com o motivo
+- **Consequências:** o que ganhamos, o que aceitamos como custo, o que revisita isso
+```
+
+Uma decisão não é alterada: ela é **substituída**. O arquivo antigo fica, com o status apontando para o novo.

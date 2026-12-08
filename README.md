@@ -1,1 +1,118 @@
-Hello World
+# Falqon
+
+Sistema web interno para **gerenciamento e reserva de recursos compartilhados** de uma empresa: salas de reunião, estações de trabalho, veículos e equipamentos.
+
+O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *quem pode reservar o quê* e *quem precisa aprovar*. Tudo com histórico, e sem apagar nada.
+
+> **Estado atual: fase de contexto e documentação.**
+> Este commit traz a estrutura de pastas e os documentos do projeto. Ainda **não há código, telas, nem banco**. O que vale como fonte de verdade está em [`docs/`](docs/), e o que falta fazer está em [`markdown/roadmap.md`](markdown/roadmap.md).
+
+## O que o sistema faz
+
+| Área | Resumo |
+|---|---|
+| **Acesso** | Sem autocadastro. Entra-se por convite por e-mail (link de 7 dias, uso único). O primeiro administrador é criado por seed. |
+| **Perfis** | Administrador, gerente (até 3 equipes) e colaborador, com promoção e rebaixamento. |
+| **Equipes** | Um colaborador em no máximo uma equipe. Transferência entre equipes com aceite das duas pontas, passagem e integração de gerentes. |
+| **Recursos** | Quatro categorias: sala, estação de trabalho e veículo (individuais) e equipamento (por quantidade de unidades). Inativação em vez de exclusão. |
+| **Reservas** | Sala por intervalo (até 3 h), estação por intervalo (até 8 h), veículo por dia, equipamento por horário ou por dia. Sem sobreposição e sem conflito de pessoa. |
+| **Aprovação** | Sala com capacidade maior que 1 e veículo precisam de aprovação do gerente da equipe (ou do admin). Reserva pendente já bloqueia o horário, e é cancelada se não for aprovada até 1 hora antes do início. |
+| **Notificações** | Internas: sininho, timeline e popup. E-mail só para convite e recuperação de senha. |
+| **Auditoria** | Log para o administrador, com ações de usuário, recusas por regra, ações automáticas e erros técnicos. |
+| **Privacidade** | Só nome e e-mail. E-mail mascarado, anonimização de quem sai da empresa (LGPD). |
+
+Detalhe completo das regras: [`docs/casos-de-uso.md`](docs/casos-de-uso.md) e [`docs/requisitos.md`](docs/requisitos.md).
+
+## Arquitetura em uma frase
+
+Monólito modular com **uma única instância da API**: front-end estático em React, API Nest.js e PostgreSQL. Sem filas, sem cache externo, sem microsserviços. A separação comando/consulta (CQRS) acontece dentro da API, no mesmo banco.
+
+```mermaid
+flowchart LR
+  U[Navegador] -->|:47080| W[web<br/>Nginx + build estático]
+  W -->|/api/*| A[api<br/>Nest.js :47300]
+  A -->|Prisma| D[(db<br/>PostgreSQL 16 :47432)]
+  A -->|SMTP :47125| M[mailpit]
+  U -.->|:47025 caixa de entrada| M
+```
+
+Decisões, alternativas descartadas e fluxos: [`docs/arquitetura.md`](docs/arquitetura.md) e [`docs/adr/`](docs/adr/).
+
+## Stack
+
+| Camada | Escolha |
+|---|---|
+| Front-end | React + TypeScript + Vite (SPA estática), TanStack Router, TanStack Query, Axios, Shadcn/ui, react-hook-form + zod |
+| Back-end | Nest.js + TypeScript, Prisma ORM, class-validator, `@nestjs/throttler`, `@nestjs/schedule`, Nodemailer |
+| Banco | PostgreSQL 16 com a extensão `btree_gist` |
+| Infra local | Docker Compose: `web`, `api`, `db`, `mailpit` |
+| Publicação | Cloudflare Pages (front) + API no mesmo domínio em `/api/*` |
+| Qualidade | ESLint, Prettier, TypeScript estrito, `make check` |
+
+## Portas
+
+Todas fora do padrão e configuráveis no `.env`:
+
+| Serviço | Porta | Exposta na máquina |
+|---|---|---|
+| `web` (front + proxy `/api`) | 47080 | sim |
+| `api` (Nest.js) | 47300 | não |
+| `db` (PostgreSQL 16) | 47432 | sim, só em desenvolvimento |
+| `mailpit` (caixa de entrada web) | 47025 | sim |
+| `mailpit` (SMTP) | 47125 | não |
+
+## Como rodar
+
+> Ainda não aplicável: `docker-compose.yml`, `Makefile` e o código das pastas `api/` e `web/` entram nas fases 1 e 2 do roadmap. Quando entrarem, o fluxo será este:
+
+```bash
+cp .env.example .env
+make up
+```
+
+- Aplicação: <http://localhost:47080>
+- Caixa de entrada de teste (Mailpit): <http://localhost:47025>
+- Credenciais do primeiro administrador: definidas no `.env` (`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`). A troca de senha é obrigatória no primeiro acesso.
+
+Comandos previstos do `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `test`, `lint`, `check`.
+
+## Estrutura do repositório
+
+```
+.
+├── README.md        # este arquivo: o que é e como rodar
+├── CLAUDE.md        # contexto raiz para a IA
+├── .claude/         # settings e skills do projeto
+├── docs/            # o quê e por quê: regras, requisitos, modelagem, decisões
+├── markdown/        # acompanhamento: roadmap e histórico de sessões
+├── api/             # back-end Nest.js (estrutura criada, código pendente)
+└── web/             # front-end React (estrutura criada, código pendente)
+```
+
+## Documentação
+
+| Arquivo | Responde |
+|---|---|
+| [`docs/casos-de-uso.md`](docs/casos-de-uso.md) | Atores, 34 casos de uso e todas as regras de negócio |
+| [`docs/requisitos.md`](docs/requisitos.md) | 84 requisitos funcionais e 30 não funcionais, com rastreio aos UC |
+| [`docs/arquitetura.md`](docs/arquitetura.md) | Estrutura do sistema, stack, pastas, travas, fluxos |
+| [`docs/modelagem.md`](docs/modelagem.md) | UML do banco: entidades, enums, índices e restrições |
+| [`docs/fluxos.md`](docs/fluxos.md) | Diagramas de casos de uso, sequência e estados da reserva |
+| [`docs/matriz-permissoes.md`](docs/matriz-permissoes.md) | Quem pode fazer o quê, por perfil e escopo de equipe |
+| [`docs/codigos-de-erro.md`](docs/codigos-de-erro.md) | Catálogo de `code`, HTTP e mensagem em português |
+| [`docs/glossario.md`](docs/glossario.md) | Termo de negócio em português ↔ nome no código em inglês |
+| [`docs/adr/`](docs/adr/) | Decisões de arquitetura, uma por arquivo, com o que foi descartado |
+| [`markdown/roadmap.md`](markdown/roadmap.md) | O que falta, por fase |
+| [`markdown/history.md`](markdown/history.md) | O que já foi feito, uma entrada por sessão |
+
+## Convenções
+
+- **Código em inglês** (arquivos, classes, tabelas, rotas da API); **interface, documentação e mensagens de commit em português**. A ponte entre os dois é o [glossário](docs/glossario.md).
+- **Rastreabilidade:** todo commit e nome de teste cita o UC/RF/RNF de origem.
+- **Commits:** Conventional Commits em português, por exemplo `feat(reservas): aprovar reserva pendente (UC16)`.
+- **Branches:** `develop` é a branch de trabalho; `main` recebe o que está pronto.
+- **Fuso:** regras e exibição em `America/Sao_Paulo`; o banco grava em UTC.
+
+## Fora do escopo do MVP
+
+Notificações por e-mail, integração com calendários externos, app nativo, check-in/retirada/devolução, relatórios e dashboards, cobrança, recriação automática de reservas na reativação de recurso, exportação de dados pelo próprio usuário e fuso configurável. Na infraestrutura: múltiplas instâncias, balanceador, Redis, filas e WebSocket.

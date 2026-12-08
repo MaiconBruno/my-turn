@@ -1,0 +1,166 @@
+# Roadmap
+
+O que falta, por fase. A IA pega a próxima tarefa daqui, de cima para baixo. Status: `a fazer`, `em andamento`, `feito`.
+
+Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, a ordem das tarefas é a ordem de dependência.
+
+---
+
+## Fase 0 — Contexto e documentação
+
+**Objetivo:** qualquer pessoa ou IA que abra o repositório sabe o que construir, com que regra e por quê.
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 0.1 | Estrutura de pastas da raiz, `api/` e `web/` | feito | arquitetura 3 |
+| 0.2 | `README.md` com proposta, stack, portas e como rodar | feito | — |
+| 0.3 | `CLAUDE.md` da raiz, de `api/` e de `web/` | feito | arquitetura 3.4.1 |
+| 0.4 | `docs/casos-de-uso.md`, `requisitos.md`, `arquitetura.md` | feito | — |
+| 0.5 | `docs/modelagem.md` com UML do banco, enums, índices e restrições | feito | arquitetura 10 |
+| 0.6 | `docs/fluxos.md` com casos de uso, estados e sequência | feito | arquitetura 9 |
+| 0.7 | `docs/matriz-permissoes.md` | feito | RNF02 |
+| 0.8 | `docs/codigos-de-erro.md` | feito | RNF16 |
+| 0.9 | `docs/glossario.md` | feito | arquitetura 3.4.4 |
+| 0.10 | `docs/adr/` 0001 a 0008 | feito | arquitetura 3.4.4 |
+| 0.11 | `.claude/settings.json` e as 6 skills do projeto | feito | arquitetura 3.4.2 |
+| 0.12 | Fechar os 9 pontos da seção 13 da arquitetura com o time | **a fazer** | arquitetura 13 |
+
+---
+
+## Fase 1 — Infraestrutura local
+
+**Objetivo:** `make up` sobe tudo, e `make check` roda sem erro num projeto vazio.
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 1.1 | `docker-compose.yml` com `web`, `api`, `db` e `mailpit`, nas portas 47080/47300/47432/47025/47125 | a fazer | RNF17, ADR 0008 |
+| 1.2 | `.env.example` com portas, credenciais do seed, SMTP e limites | a fazer | RNF23 |
+| 1.3 | `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `test`, `lint`, `check` | a fazer | arquitetura 3.1 |
+| 1.4 | `api/`: Nest.js, TypeScript estrito, ESLint, Prettier, Dockerfile | a fazer | arquitetura 2 |
+| 1.5 | `web/`: Vite, React, TypeScript estrito, Tailwind, Shadcn, Dockerfile, `nginx.conf` | a fazer | arquitetura 2 |
+| 1.6 | `common/config`: leitura e validação das variáveis de ambiente | a fazer | arquitetura 3.2 |
+| 1.7 | Logger em JSON na saída padrão, com `request_id` por requisição | a fazer | RNF29 |
+
+---
+
+## Fase 2 — Banco
+
+**Objetivo:** o esquema inteiro existe, com as travas e os índices, e o seed cria o primeiro admin.
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 2.1 | `schema.prisma` completo, a partir de `docs/modelagem.md` | a fazer | modelagem 1, 2 |
+| 2.2 | Enums do Postgres | a fazer | ADR 0005 |
+| 2.3 | Migração com `btree_gist` e a restrição de exclusão | a fazer | ADR 0003 |
+| 2.4 | Migração com os índices únicos parciais (convite, transferência, pedido de equipe) | a fazer | modelagem 4.1 |
+| 2.5 | Índices de leitura | a fazer | RNF12 |
+| 2.6 | `seed.ts`: primeiro admin, `BUSINESS_HOURS` e `CATEGORY_RULES` | a fazer | RF46, RF20 |
+| 2.7 | `seed-dev.ts`: usuários, equipes e recursos de exemplo | a fazer | arquitetura 3.2 |
+| 2.8 | `common/prisma`: `PrismaService` e helper de transação | a fazer | arquitetura 3.2 |
+
+---
+
+## Fase 3 — Acesso
+
+**Objetivo:** dá para entrar no sistema, e o primeiro admin troca a senha.
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 3.1 | `common/errors`: `BusinessRuleError`, catálogo, filtro global | a fazer | RNF16 |
+| 3.2 | `common/time`: UTC ↔ `America/Sao_Paulo` | a fazer | RNF19 |
+| 3.3 | `common/privacy`: máscara de e-mail | a fazer | RF82, RNF30 |
+| 3.4 | `common/auth`: guard de sessão, guard de perfil, `@CurrentUser` | a fazer | ADR 0006 |
+| 3.5 | `common/access`: `isManagerOf`, `canActOnUser`, `canAddParticipant` | a fazer | RNF02 |
+| 3.6 | `common/rate-limit`: throttler com as chaves e os limites por rota | a fazer | arquitetura 6.1 |
+| 3.7 | `modules/auth`: login, logout, sessão atual, troca obrigatória | a fazer | UC01, RF47 |
+| 3.8 | `modules/auth`: esqueci minha senha, redefinir senha | a fazer | UC24, RF48 |
+| 3.9 | `modules/mail` + `modules/invitations`: convidar, reenviar, cancelar, validar, aceitar | a fazer | UC02, UC03, UC31 |
+| 3.10 | `modules/profile`: nome e senha do próprio usuário | a fazer | UC33 |
+| 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | a fazer | RF77 |
+| 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | a fazer | UC01, UC03, UC24, UC33 |
+
+---
+
+## Fase 4 — Pessoas e equipes
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 4.1 | `modules/users`: consultar com filtro, promover, rebaixar | a fazer | UC27, UC04 |
+| 4.2 | `modules/teams`: criar, editar, gerentes, adicionar e remover membro, mover | a fazer | UC25, UC28, UC06, UC07 |
+| 4.3 | `team-transfers`: solicitar, aceitar, recusar, cancelar | a fazer | UC07, UC08, UC32 |
+| 4.4 | `team-manager-requests`: passar, integrar, aceitar, recusar | a fazer | UC26 |
+| 4.5 | Regra "equipe sempre com gerente" e limite de 3 equipes | a fazer | RF79, RF55, RNF24 |
+| 4.6 | Telas: usuários, equipes | a fazer | UC27, UC25 |
+
+Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelamento em massa.
+
+---
+
+## Fase 5 — Recursos, configurações e reservas
+
+**Objetivo:** o coração do sistema.
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 5.1 | `modules/resources`: cadastrar, editar, listar, detalhar | a fazer | UC10, UC13 |
+| 5.2 | `modules/settings`: funcionamento, antecedência, limites | a fazer | UC12 |
+| 5.3 | `reservations/rules`: funcionamento, antecedência, duração, capacidade | a fazer | RF23, RF25 |
+| 5.4 | `reservations/locking`: trava de recurso e de pessoa, na ordem fixa | a fazer | ADR 0003 |
+| 5.5 | `reservations/projection`: `RESERVATION_AGENDA_VIEW` | a fazer | ADR 0004 |
+| 5.6 | `reservations/visibility`: "ocupado" ou nome, por perfil | a fazer | RNF03, RF40 |
+| 5.7 | Comando criar reserva, com `command_id` | a fazer | UC14, RNF07 |
+| 5.8 | Comando alterar reserva, com `version` | a fazer | UC17, RNF08 |
+| 5.9 | Comandos aprovar e recusar, com o prazo de 1 hora | a fazer | UC16, RF73 |
+| 5.10 | Comando cancelar | a fazer | UC18 |
+| 5.11 | Participantes: adicionar, remover, sair | a fazer | UC15, UC19 |
+| 5.12 | Consultas: agenda do recurso, minhas reservas, reservas da equipe | a fazer | UC13, UC20, UC21 |
+| 5.13 | `modules/jobs`: cancelamento automático a cada minuto | a fazer | RF73, RNF27 |
+| 5.14 | Testes de integração de concorrência | a fazer | RNF06, RNF07, RNF08 |
+| 5.15 | Telas: recursos, agenda, criar/alterar reserva, minhas reservas, reservas da equipe | a fazer | UC13, UC14, UC20, UC21 |
+
+---
+
+## Fase 6 — Impacto em reservas
+
+**Objetivo:** uma implementação de "cancelar as afetadas e avisar" servindo às cinco situações.
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 6.1 | `reservation-impact`: prévia e execução, com reconferência na transação | a fazer | RNF28 |
+| 6.2 | Inativar e reativar recurso | a fazer | UC11, UC30 |
+| 6.3 | Edição de recurso que invalida reservas | a fazer | RF69 |
+| 6.4 | Mudança de horário de funcionamento | a fazer | RF71 |
+| 6.5 | Bloquear e desbloquear usuário | a fazer | UC05, RF08 |
+| 6.6 | Anonimizar usuário | a fazer | UC34, RF81 |
+| 6.7 | Reservas na mudança de equipe: pendentes trocam de fila | a fazer | RF83 |
+| 6.8 | Telas com confirmação e lista do impacto | a fazer | RF69, RF71 |
+
+---
+
+## Fase 7 — Pendências, notificações e auditoria
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 7.1 | `modules/notifications`: criar, listar, contador, marcar como lida | a fazer | UC22, RF76 |
+| 7.2 | `modules/pending`: leitura agregada das três pendências | a fazer | UC29, RF60 |
+| 7.3 | Consulta da auditoria, com filtro por tipo e área | a fazer | UC23, RF45 |
+| 7.4 | Telas: pendências, sininho, timeline, popup de mudança de equipe, auditoria | a fazer | UC29, UC22, UC09, UC23 |
+
+---
+
+## Fase 8 — Fechamento
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 8.1 | Revisão de responsividade em celular | a fazer | RNF14 |
+| 8.2 | Revisão das mensagens de erro contra o catálogo | a fazer | RNF16 |
+| 8.3 | Conferência de desempenho das consultas principais | a fazer | RNF12 |
+| 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | a fazer | RNF20, RNF30 |
+| 8.5 | Contrato da API em `/api/docs` (só em desenvolvimento) | a fazer | arquitetura 3.4.4 |
+| 8.6 | Publicação no Cloudflare Pages | a fazer | ADR 0008 |
+
+---
+
+## Fora do MVP
+
+Não entram no roadmap: notificação por e-mail, calendários externos, app nativo, check-in, relatórios, cobrança, recriação de reservas na reativação, exportação de dados pelo usuário, fuso configurável, múltiplas instâncias, balanceador, Redis, filas e WebSocket.

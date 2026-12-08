@@ -1,0 +1,36 @@
+# Ambiente — nunca versionar segredos (RNF23)
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Builds
+dist/
+build/
+*.tsbuildinfo
+
+# Testes e cobertura
+coverage/
+.nyc_output/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-error.log*
+
+# Prisma (artefatos gerados)
+api/prisma/generated/
+
+# Editores e sistema
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Claude Code — permissões locais de cada pessoa
+.claude/settings.local.json
