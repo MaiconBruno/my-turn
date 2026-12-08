@@ -26,6 +26,9 @@ function emailOf(name: string): string {
 }
 
 export async function seedDev(prisma: PrismaClient, env: NodeJS.ProcessEnv): Promise<void> {
+  if (env.NODE_ENV === 'production') {
+    throw new Error('O seed de desenvolvimento não roda em produção (NODE_ENV=production).');
+  }
   const admin = await prisma.user.findFirst({ where: { role: 'admin' } });
   if (!admin) {
     throw new Error('Rode o seed principal antes: não há administrador.');

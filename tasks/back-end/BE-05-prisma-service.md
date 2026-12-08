@@ -7,7 +7,7 @@
 - **Origem:** arquitetura 3.2
 - **Depende de:** [BE-03](../back-end/BE-03-schema-prisma.md)
 
-> Feito na branch `feat/fase-2-banco`, ainda sem PR.
+> Feito na branch `feat/fase-2-banco`, em revisão no [PR #7](https://github.com/MaiconBruno/my-turn/pull/7).
 
 ## Entregas
 

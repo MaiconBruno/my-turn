@@ -10,7 +10,8 @@ export type TransactionClient = Prisma.TransactionClient;
 export class PrismaService extends PrismaClient implements OnModuleInit, OnModuleDestroy {
   constructor(@Inject(ConfigService) config: AppConfigService) {
     const connectionString = config.get('DATABASE_URL', { infer: true });
-    super({ adapter: new PrismaPg({ connectionString }) });
+    // A sessão fica em UTC: o adaptador grava os instantes errados em outro fuso (RNF19).
+    super({ adapter: new PrismaPg({ connectionString, options: '-c timezone=UTC' }) });
   }
 
   async onModuleInit(): Promise<void> {

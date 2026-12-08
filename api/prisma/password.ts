@@ -15,5 +15,6 @@ export function requireEnv(env: NodeJS.ProcessEnv, name: string): string {
  * a senha do admin é provisória e a troca obrigatória (RF47) é quem a aplica.
  */
 export async function hashPasswordFromEnv(env: NodeJS.ProcessEnv, name: string): Promise<string> {
-  return hash(requireEnv(env, name), BCRYPT_ROUNDS);
+  requireEnv(env, name); // só recusa a ausente ou em branco: o hash é do valor como veio
+  return hash(env[name] as string, BCRYPT_ROUNDS);
 }
