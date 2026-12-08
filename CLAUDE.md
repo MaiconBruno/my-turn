@@ -13,7 +13,8 @@ markdown/    acompanhamento (roadmap, histórico e controle de PRs)
 .husky/      hooks de git: commitlint e histórico obrigatório (ADR 0010)
 api/         back-end Nest.js      → leia api/CLAUDE.md
 web/         front-end React       → leia web/CLAUDE.md
-e2e/         testes de ponta a ponta com Playwright (ADR 0009, a criar na fase 1)
+e2e/         testes de ponta a ponta com Playwright (ADR 0009)
+docker/      arquivos de apoio ao docker-compose.yml (script de criação do banco)
 ```
 
 Na raiz há um `package.json` **só com ferramentas de repositório** (husky, commitlint). Depois de clonar: `npm install` na raiz.
@@ -46,13 +47,14 @@ React + TypeScript + Vite (SPA), TanStack Router e Query, Shadcn/ui, react-hook-
 
 ## Comandos
 
-Um comando único para cada coisa, no `Makefile` da raiz (a criar na fase 1):
+Um comando único para cada coisa, no `Makefile` da raiz (`make` sozinho lista todos):
 
 ```
-make up | down | logs | migrate | seed | seed-dev | test | test-cov | test-e2e | lint | check
+make install | env | up | down | logs | migrate | seed | seed-dev
+make lint | typecheck | test | test-cov | test-e2e | check
 ```
 
-`make check` roda lint, verificação de tipos e testes **com cobertura** nas duas pastas, e falha abaixo de 95%. **É o critério objetivo de "terminei".** `make test-e2e` roda o Playwright contra o ambiente do `make up`.
+`make check` roda lint e verificação de tipos (`api/`, `web/`, `e2e/`) e testes **com cobertura** em `api/` e `web/`, e falha abaixo de 95%. Roda no host, sem Docker. **É o critério objetivo de "terminei".** `make test-e2e` roda o Playwright contra o ambiente do `make up` (o Chromium do Playwright se instala uma vez com `npm --prefix e2e run browsers`). O motor do compose é configurável: `make up COMPOSE="podman compose"`.
 
 ## Regras de trabalho
 

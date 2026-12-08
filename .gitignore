@@ -25,6 +25,9 @@ yarn-error.log*
 # Prisma (artefatos gerados)
 api/prisma/generated/
 
+# TanStack Router (gerado por `tsr generate` antes de typecheck, build e testes)
+web/src/routeTree.gen.ts
+
 # Editores e sistema
 .vscode/*
 !.vscode/extensions.json
@@ -34,3 +37,7 @@ Thumbs.db
 
 # Claude Code — permissões locais de cada pessoa
 .claude/settings.local.json
+
+# Playwright
+e2e/test-results/
+e2e/playwright-report/
