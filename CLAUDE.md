@@ -8,6 +8,7 @@ Este arquivo diz **como trabalhar aqui**. Ele aponta para `docs/`, e nunca copia
 
 ```
 docs/        o quê e por quê (regras, requisitos, modelagem, decisões)
+tasks/       board: um card por tarefa (front-end, back-end, infraestrutura)
 markdown/    acompanhamento (roadmap, histórico e controle de PRs)
 .claude/     settings e skills do projeto
 .husky/      hooks de git: commitlint e histórico obrigatório (ADR 0010)
