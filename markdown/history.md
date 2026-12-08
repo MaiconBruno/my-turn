@@ -6,6 +6,26 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Prompts do projeto registrados
+
+**O que foi feito** — criado `docs/prompt-inicial.md` com o prompt inicial e os pedidos das fases 1 e 2, copiados do histórico local do Claude Code (entregável do teste prático, card INF-07).
+
+**Decisões e ADRs** — o texto fica como foi enviado, com a nota de que foi recuperado depois do início da implementação.
+
+**Arquivos principais** — `docs/prompt-inicial.md`, `tasks/infraestrutura/INF-07-entregaveis-teste-pratico.md`.
+
+**Pendente** — o prompt do levantamento não está no histórico local.
+
+## 2026-12-08 — Board de tarefas em `tasks/`
+
+**O que foi feito** — criada a pasta `tasks/` com um card por tarefa, separados em front-end, back-end e infraestrutura, e o índice em `tasks/README.md`. Os cards cobrem as fases 1 a 8 do roadmap e os entregáveis do teste prático.
+
+**Decisões e ADRs** — sem ADR nova. O `roadmap.md` continua sendo a fonte da ordem e do status; o card é atualizado junto. Status `em revisão` marca o que está feito em branch e ainda fora de `develop` (fases 1 e 2).
+
+**Arquivos principais** — `tasks/`, `CLAUDE.md`.
+
+**Pendente** — o prompt inicial pedido no teste prático não foi encontrado nesta cópia do repositório (card INF-07).
+
 ## 2026-12-08 — Painel de PRs: PR #4 aberto
 
 **O que foi feito** — aberto o PR #4 (`docs/fase-0-pontos-de-validacao` → `develop`), da tarefa 0.12, e registrado em `markdown/pull-requests.md` com status `aberto`.

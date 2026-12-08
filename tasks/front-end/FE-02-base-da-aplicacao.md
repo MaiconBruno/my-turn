@@ -1,0 +1,22 @@
+# FE-02 · Base da aplicação: HTTP, erros, layout
+
+- **Status:** a fazer
+- **Área:** Front-end
+- **Fase:** 3
+- **Roadmap:** —
+- **Origem:** RNF14–RNF16, RNF19, arquitetura 3.3
+- **Depende de:** [FE-01](../front-end/FE-01-esqueleto-web.md)
+
+> Não é uma linha do roadmap: vem da arquitetura 3.3 e as demais telas dependem dela.
+
+## Entregas
+
+- [ ] `lib/http.ts`, `lib/query.ts`, `lib/errors.ts`, `lib/date.ts`
+- [ ] Área logada `_app/` com guarda de sessão e menu por perfil
+- [ ] `components/shared/`: tabela, filtro, confirmação e aviso de conta bloqueada
+
+## Pronto quando
+
+Testes de componente (carregando, vazio, erro, com dados) e E2E dos UCs do card.
+
+E a definição de pronto do [CLAUDE.md](../../CLAUDE.md).
