@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — E2E com Playwright contra o ambiente do make up (tarefa 1.11)
+
+**O que foi feito** — pasta `e2e/` com Playwright 1.65, TypeScript estrito, ESLint e Prettier. `playwright.config.ts` aponta para `http://localhost:${WEB_PORT}` (47080) e para o Mailpit em `${MAILPIT_WEB_PORT}` (47025), com `locale` pt-BR e fuso `America/Sao_Paulo`, em dois projetos: `desktop` e `celular` (RNF14). Testes de fumaça em `tests/infra.spec.ts`: página inicial pelo Nginx, rota da SPA aberta direto, `/api/health` pelo Nginx com `X-Request-Id` (RNF29) e Mailpit no ar (RNF25). Os dois testes sem navegador (API e Mailpit) passaram contra a pilha montada pelo Podman, nos dois projetos.
+
+**Decisões e ADRs** — o E2E chega à API pelo Nginx, porque a API não tem porta na máquina (arquitetura 1.1). `forbidOnly` ligado. Sem ADR nova: segue a ADR 0009.
+
+**Arquivos principais** — `e2e/package.json`, `e2e/playwright.config.ts`, `e2e/tests/infra.spec.ts`, `.gitignore`.
+
+**Pendente** — os dois testes de página precisam do Chromium do Playwright (`npm --prefix e2e run browsers`), que não está instalado nesta máquina: ainda não rodaram. O seed próprio do E2E (ADR 0009) depende das tabelas e entra na fase 2.
+
 ## 2026-12-08 — Correções achadas ao subir a pilha de verdade
 
 **O que foi feito** — a pilha (db, mailpit, api, web) foi montada à mão pelo Podman, com as imagens dos Dockerfiles e as mesmas variáveis do compose, e revelou três defeitos, corrigidos aqui:

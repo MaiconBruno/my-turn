@@ -37,3 +37,7 @@ Thumbs.db
 
 # Claude Code — permissões locais de cada pessoa
 .claude/settings.local.json
+
+# Playwright
+e2e/test-results/
+e2e/playwright-report/
