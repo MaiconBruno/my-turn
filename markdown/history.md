@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Controle de pull requests
+
+**O que foi feito** — criado `markdown/pull-requests.md`, com o fluxo de PR, os status possíveis, uma seção por fase e a tabela de promoções para `main`. Registrados os PRs #1 e #2 da fase 0.
+
+**Decisões e ADRs** — toda execução de fase, ou de tarefa dentro dela, atualiza `markdown/pull-requests.md` no mesmo commit. Uma sessão dedicada controla e abre os PRs. Sem ADR: é processo.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `CLAUDE.md`, skill `fechar-tarefa`.
+
+**Pendente** — decidir se o PR #2 é fechado, já que o #1 contém o mesmo commit.
+
 ## 2026-12-08 — Fluxo de branches e PRs
 
 **O que foi feito** — definido o fluxo de entrega e criada a branch `docs/fase-0-contexto-e-documentacao`.

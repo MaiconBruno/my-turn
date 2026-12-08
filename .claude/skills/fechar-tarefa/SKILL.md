@@ -47,6 +47,10 @@ Mexeu em comando de reserva ou em trava? Precisa de teste de integração — ve
 
 Em `markdown/roadmap.md`, marque a tarefa como `feito`. Surgiu trabalho novo? Acrescente na fase certa, com o UC/RF de origem — não deixe só no seu raciocínio.
 
+## 4.1 Controle de PRs
+
+Em `markdown/pull-requests.md`, na seção da fase: acrescente a linha do PR da entrega (branch, destino, tarefas, status) ou atualize o status de um PR existente. Promoção de `develop` para `main` vai na tabela "Promoções para `main`".
+
 ## 5. Histórico
 
 **Toda alteração ou definição gera entrada** — código, documento, ADR, configuração, dependência ou decisão de conversa. Em `markdown/history.md`, uma entrada nova **no topo**, no mesmo commit (o hook `pre-commit` recusa sem ela):
@@ -85,6 +89,7 @@ Na branch `develop`. Nunca direto na `main`.
 - [ ] `docs/` atualizado se a regra ou a modelagem mudou
 - [ ] ADR nova se houve decisão de arquitetura
 - [ ] `roadmap.md` com a tarefa marcada
+- [ ] `pull-requests.md` com o PR da entrega e o status atual
 - [ ] `history.md` com a entrada nova no topo, inclusive o que ficou pendente
 - [ ] mensagem de commit com cabeçalho de até 100 caracteres
 - [ ] nada de segredo, `.env` ou credencial no commit
