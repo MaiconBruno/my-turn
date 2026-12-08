@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Front: Vitest, Testing Library e MSW com cobertura mínima de 95% (tarefa 1.10)
+
+**O que foi feito** — Vitest 5 com `jsdom`, React Testing Library, `@testing-library/user-event`, `@testing-library/jest-dom` e MSW 3. `src/test/` com `setup.ts` (jest-dom, servidor do MSW, limpeza entre testes), `render.tsx` (`renderRoute`: aplicação inteira com QueryClient novo por teste, sem nova tentativa, e histórico em memória) e `msw/handlers.ts` + `msw/server.ts`. `test:cov` com `coverage.thresholds` em 95 nas quatro métricas, provider `v8`, e só as exclusões da ADR 0009. Testes mínimos: página inicial, página de não encontrado com clique de volta (user-event), `lib/http` com resposta e erro `{ code, message }` pelo MSW, `lib/query`, `cn` e a montagem do `main.tsx`. Conferido que uma função sem teste derruba o `test:cov` e que uma requisição sem handler derruba o teste.
+
+**Decisões e ADRs** — requisição sem handler do MSW é erro (`onUnhandledFrame: 'error'`, nome da opção no MSW 3): nenhum teste fala com a rede real. `window.scrollTo` vira função vazia no setup, porque o jsdom não implementa rolagem. `main.tsx` é testado em vez de excluído da cobertura. Sem ADR nova: segue a ADR 0009.
+
+**Arquivos principais** — `web/vitest.config.ts`, `web/src/test/`, `web/src/**/*.test.ts(x)`, `web/package.json`.
+
+**Pendente** — nada desta tarefa.
+
 ## 2026-12-08 — Front: esqueleto Vite + React + Tailwind + Shadcn (tarefa 1.5)
 
 **O que foi feito** — `web/` passou a ser uma SPA Vite 8 + React 19 com TypeScript estrito, Tailwind 4, Shadcn (`components.json` e tema `neutral` em `src/index.css`, `lib/utils.ts` com `cn`), TanStack Router por arquivos (`__root.tsx` com página de não encontrado e `index.tsx` provisório) e TanStack Query (`lib/query.ts`), `lib/http.ts` com Axios em `/api` e `withCredentials`. ESLint com `strictTypeChecked` e regras de hooks, Prettier. Dockerfile em dois estágios (build do Vite e Nginx) e `nginx.conf` como template: serve o build, devolve `index.html` nas rotas da SPA e repassa `/api/*` para a API com `X-Forwarded-For` e `X-Request-Id` (arquitetura 6.1, RNF29).
