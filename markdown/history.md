@@ -6,6 +6,17 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Lint do front num clone novo
+
+**O que foi feito** — o script `lint` do `web/` passa a rodar `tsr generate` antes do ESLint. Sem o
+`routeTree.gen.ts` (não versionado), o `make check` falhava em `router.tsx` num clone novo.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/package.json`.
+
+**Pendente** — nada desta correção.
+
 ## 2026-12-08 — Fase 2: banco de dados
 
 **O que foi feito** (tarefas 2.1 a 2.8)

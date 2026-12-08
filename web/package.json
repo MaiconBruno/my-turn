@@ -12,7 +12,7 @@
     "build": "tsr generate && tsc --noEmit -p tsconfig.json && vite build",
     "preview": "vite preview",
     "routes": "tsr generate",
-    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "lint": "tsr generate && eslint . --max-warnings 0 && prettier --check .",
     "format": "prettier --write .",
     "typecheck": "tsr generate && tsc --noEmit -p tsconfig.json",
     "test": "tsr generate && vitest run",
