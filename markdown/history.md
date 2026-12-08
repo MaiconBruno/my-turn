@@ -52,6 +52,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Pendente** — telas do painel. Reservas (criar, alterar, agenda) ficam fora: as ações de impacto e a aprovação são testadas com reservas gravadas direto no banco.
 
+## 2026-12-08 — Painel de PRs: #10 em develop e promoção #11 aberta
+
+**O que foi feito** — registrado o merge do PR #10 em `develop` e a abertura do PR #11 (`develop` → `main`), a pedido da pessoa responsável.
+
+**Decisões e ADRs** — por autorização da pessoa responsável, esta atualização do painel foi um commit direto em `develop`, sem PR separado. É uma exceção, não regra nova.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — merge do #11.
+
 ## 2026-12-08 — Painel de PRs: #8 em develop e #9 fechado
 
 **O que foi feito** — registrado o merge do PR #8 em `develop`. O PR #9, que só atualizava o painel, foi fechado a pedido da pessoa responsável, e o conteúdo veio para o #10.

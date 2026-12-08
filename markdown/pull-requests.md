@@ -83,4 +83,4 @@ Nenhum PR ainda.
 
 | PR | De → para | Inclui | Validado por | Data |
 |---|---|---|---|---|
-| — | — | — | — | — |
+| [#11](https://github.com/MaiconBruno/my-turn/pull/11) | `develop` → `main` | fases 0 a 2 e login (#1 a #8 e #10); **aberto, aguarda merge** | pessoa responsável (pediu a abertura) | 2026-12-08 |
