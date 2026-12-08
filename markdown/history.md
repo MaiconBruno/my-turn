@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Revisão do PR #5: portas do .env chegam ao Playwright
+
+**O que foi feito** — o `Makefile` exporta `WEB_PORT` e `MAILPIT_WEB_PORT`. Antes, quem mudava a porta no `.env` subia o ambiente na porta nova, mas o `make test-e2e` testava a 47080.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `Makefile`.
+
+**Pendente** — itens menores da revisão.
+
 ## 2026-12-08 — Revisão do PR #5: make check em clone limpo
 
 **O que foi feito** — o `lint` do `web/` passou a rodar `tsr generate` antes do ESLint. O `routeTree.gen.ts` não é versionado, e em um clone limpo o `make check` falhava no lint (`router.tsx`, `no-unsafe-assignment`). Item bloqueante da revisão.
