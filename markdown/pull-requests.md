@@ -45,7 +45,9 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 ## Fase 2 — Banco
 
-Nenhum PR ainda.
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#7](https://github.com/MaiconBruno/my-turn/pull/7) | `feat/fase-2-banco` | `develop` | 2.1 a 2.8 | aberto | também recupera o histórico da fase 1; a 2.9 fica para a fase 3 |
 
 ## Fase 3 — Acesso
 

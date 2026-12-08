@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: PR #7 da fase 2 aberto
+
+**O que foi feito** — aberto o PR #7 (`feat/fase-2-banco` → `develop`) e registrado no painel.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #7.
+
 ## 2026-12-08 — Fase 2 conferida e trazida para cima da develop
 
 **O que foi feito**
