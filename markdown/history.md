@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — .env.example (tarefa 1.2)
+
+**O que foi feito** — `.env.example` na raiz com as portas (47080, 47300, 47432, 47025, 47125), as credenciais do banco, a `DATABASE_URL` vista do host, `NODE_ENV`, `LOG_LEVEL`, `APP_URL`, SMTP do Mailpit, as credenciais do primeiro admin do seed (RF46, RF47) e os doze limites de requisições da arquitetura 6.1 (RNF23). A imagem do Nginx do front ficou fixada em `1.30-alpine` (versão estável atual).
+
+**Decisões e ADRs** — os valores de banco e SMTP do `.env` valem para quem roda no host; dentro do Docker o `docker-compose.yml` sobrescreve a URL do banco e o SMTP para os serviços `db` e `mailpit`. Sem ADR.
+
+**Arquivos principais** — `.env.example`, `web/Dockerfile`.
+
+**Pendente** — o segredo da sessão (cookie) entra na fase 3, com a autenticação.
+
 ## 2026-12-08 — Front: Vitest, Testing Library e MSW com cobertura mínima de 95% (tarefa 1.10)
 
 **O que foi feito** — Vitest 5 com `jsdom`, React Testing Library, `@testing-library/user-event`, `@testing-library/jest-dom` e MSW 3. `src/test/` com `setup.ts` (jest-dom, servidor do MSW, limpeza entre testes), `render.tsx` (`renderRoute`: aplicação inteira com QueryClient novo por teste, sem nova tentativa, e histórico em memória) e `msw/handlers.ts` + `msw/server.ts`. `test:cov` com `coverage.thresholds` em 95 nas quatro métricas, provider `v8`, e só as exclusões da ADR 0009. Testes mínimos: página inicial, página de não encontrado com clique de volta (user-event), `lib/http` com resposta e erro `{ code, message }` pelo MSW, `lib/query`, `cn` e a montagem do `main.tsx`. Conferido que uma função sem teste derruba o `test:cov` e que uma requisição sem handler derruba o teste.

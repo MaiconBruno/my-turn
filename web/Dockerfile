@@ -7,7 +7,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM nginx:stable-alpine AS runtime
+FROM nginx:1.30-alpine AS runtime
 # A imagem do Nginx aplica envsubst nos templates (WEB_PORT, API_HOST, API_PORT) ao subir.
 COPY nginx.conf /etc/nginx/templates/default.conf.template
 COPY --from=build /app/dist /usr/share/nginx/html
