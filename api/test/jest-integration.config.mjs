@@ -6,5 +6,7 @@ export default {
   ...base,
   rootDir: '..',
   roots: ['<rootDir>/test/integration'],
+  // Cada suíte cria um banco e aplica as migrações.
+  testTimeout: 30000,
   testRegex: '.*\\.spec\\.ts$',
 };

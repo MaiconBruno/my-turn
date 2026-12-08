@@ -6,6 +6,24 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — API do painel administrativo
+
+**O que foi feito** — a pessoa responsável pediu todas as telas do painel administrativo na v1. Primeira parte, a API, só para o perfil admin:
+
+- convites (UC02, UC03, UC31) com envio por SMTP, usuários (UC04, UC05, UC27, UC34), equipes (UC06, UC25, UC28), recursos (UC10, UC11, UC30), configurações (UC12), pendências (UC08, UC16, UC26, UC29) e consulta da auditoria (UC23);
+- `reservation-impact` com prévia e execução reconferida na transação (RNF28), travas na ordem fixa e `common/time`.
+
+**Decisões e ADRs**
+
+- A ordem de fases do roadmap foi adiantada a pedido da pessoa responsável.
+- O `test:cov` da API passa a rodar unitários **e** integração, como a ADR 0009 já define; por isso precisa do Postgres.
+- Escolhas não escritas nos documentos, a confirmar na revisão: na redução de unidades de um equipamento, fica quem reservou primeiro; a capacidade da sala conta os registros de participantes; gerente e admin deixam de ser membros de equipe ao mudar de nível; o convite pede o nome na hora do aceite.
+- Código novo no catálogo: `MANAGER_REQUEST_NOT_FOUND`. Dependência nova: `nodemailer`.
+
+**Arquivos principais** — `api/src/modules/`, `api/test/integration/admin-*.spec.ts`.
+
+**Pendente** — telas do painel. Reservas (criar, alterar, agenda) ficam fora: as ações de impacto e a aprovação são testadas com reservas gravadas direto no banco.
+
 ## 2026-12-08 — Painel de PRs: #8 em develop e #9 fechado
 
 **O que foi feito** — registrado o merge do PR #8 em `develop`. O PR #9, que só atualizava o painel, foi fechado a pedido da pessoa responsável, e o conteúdo veio para o #10.

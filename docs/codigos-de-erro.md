@@ -65,6 +65,7 @@ Formato da resposta, sempre:
 | `TRANSFER_NOT_FOUND` | 404 | Solicitação de transferência não encontrada. | — |
 | `TRANSFER_ALREADY_DECIDED` | 409 | Esta solicitação já foi decidida. | arquitetura 5.3 |
 | `MANAGER_REQUEST_ALREADY_PENDING` | 422 | Já existe um pedido pendente para este gerente nesta equipe. | arquitetura 5.3 |
+| `MANAGER_REQUEST_NOT_FOUND` | 404 | Pedido de equipe não encontrado. | UC26 |
 | `MANAGER_REQUEST_ALREADY_DECIDED` | 409 | Este pedido já foi decidido. | arquitetura 5.3 |
 | `NOT_A_MANAGER` | 422 | O destinatário precisa ser um gerente. | RF56 |
 

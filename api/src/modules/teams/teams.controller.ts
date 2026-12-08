@@ -1,0 +1,50 @@
+import { Body, Controller, Get, HttpCode, Patch, Post, Put } from '@nestjs/common';
+import { CurrentUser, Roles } from '../../common/auth/decorators';
+import type { SessionUser } from '../../common/auth/types';
+import { IdParam } from '../../common/errors/request-input';
+import { AddMemberDto, CreateTeamDto, ManagersDto, TeamNameDto } from './dto/teams.dto';
+import { TeamsService } from './teams.service';
+
+@Roles('admin')
+@Controller('teams')
+export class TeamsController {
+  constructor(private readonly teams: TeamsService) {}
+
+  @Get()
+  list() {
+    return this.teams.list();
+  }
+
+  @Post()
+  create(@CurrentUser() actor: SessionUser, @Body() body: CreateTeamDto) {
+    return this.teams.create(actor.id, body.name, body.managerIds);
+  }
+
+  @Patch(':id')
+  @HttpCode(204)
+  rename(@CurrentUser() actor: SessionUser, @IdParam() id: string, @Body() body: TeamNameDto) {
+    return this.teams.rename(actor.id, id, body.name);
+  }
+
+  @Put(':id/managers')
+  @HttpCode(204)
+  setManagers(@CurrentUser() actor: SessionUser, @IdParam() id: string, @Body() body: ManagersDto) {
+    return this.teams.setManagers(actor.id, id, body.managerIds);
+  }
+
+  @Post(':id/members')
+  @HttpCode(204)
+  addMember(@CurrentUser() actor: SessionUser, @IdParam() id: string, @Body() body: AddMemberDto) {
+    return this.teams.addMember(actor.id, id, body.userId);
+  }
+
+  @Post(':id/members/:userId/remove')
+  @HttpCode(204)
+  removeMember(
+    @CurrentUser() actor: SessionUser,
+    @IdParam() id: string,
+    @IdParam('userId') userId: string,
+  ) {
+    return this.teams.removeMember(actor.id, id, userId);
+  }
+}
