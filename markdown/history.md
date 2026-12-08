@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: PR #6 aberto
+
+**O que foi feito** — aberto o PR #6 (`docs/fase-0-board-de-tarefas` → `develop`) e registrado em `markdown/pull-requests.md`. O #4, já mergeado em `develop`, passou de `aberto` para `em develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #6.
+
 ## 2026-12-08 — Prompts do projeto registrados
 
 **O que foi feito** — criado `docs/prompt-inicial.md` com o prompt inicial e os pedidos das fases 1 e 2, copiados do histórico local do Claude Code (entregável do teste prático, card INF-07).
