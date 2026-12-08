@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: PR #7 em develop
+
+**O que foi feito** — o PR #7 (fase 2) foi mergeado em `develop` pela pessoa responsável. Em `markdown/pull-requests.md`, passou para `em develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — ajustes do PR #8. A promoção de `develop` para `main` depende de validação.
+
 ## 2026-12-08 — Nova revisão do PR #8: em ajuste
 
 **O que foi feito** — o PR #8 foi revisado de novo no commit `6f1f697` e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7531457303). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
