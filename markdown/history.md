@@ -6,6 +6,51 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Fase 2 conferida e trazida para cima da develop
+
+**O que foi feito**
+
+- `develop` mesclada em `feat/fase-2-banco`. Conferido: `make check` (cobertura de 100%), 17 testes de integração em Postgres 16, as três migrações e o seed no banco local, e os 8 testes E2E de infraestrutura.
+- Recuperadas as entradas da fase 1 deste histórico, apagadas da `develop` no merge `ea02cb6`.
+- Tarefa 2.9 (seed do E2E) voltou para `a fazer`: estava marcada como feita sem código.
+- Cards da fase 1 passaram para `feito`; PRs #5 e #6 para `em develop`.
+
+**Decisões e ADRs** — nenhuma ADR. A 2.9 sai junto com o primeiro E2E de login, na fase 3.
+
+**Arquivos principais** — `markdown/`, `tasks/`.
+
+**Pendente** — revisão e merge do PR da fase 2; tarefa 2.9; validar o horário de funcionamento padrão.
+
+## 2026-12-08 — Painel de PRs: PR #6 aberto
+
+**O que foi feito** — aberto o PR #6 (`docs/fase-0-board-de-tarefas` → `develop`) e registrado em `markdown/pull-requests.md`. O #4, já mergeado em `develop`, passou de `aberto` para `em develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #6.
+
+## 2026-12-08 — Prompts do projeto registrados
+
+**O que foi feito** — criado `docs/prompt-inicial.md` com o prompt inicial e os pedidos das fases 1 e 2, copiados do histórico local do Claude Code (entregável do teste prático, card INF-07).
+
+**Decisões e ADRs** — o texto fica como foi enviado, com a nota de que foi recuperado depois do início da implementação.
+
+**Arquivos principais** — `docs/prompt-inicial.md`, `tasks/infraestrutura/INF-07-entregaveis-teste-pratico.md`.
+
+**Pendente** — o prompt do levantamento não está no histórico local.
+
+## 2026-12-08 — Board de tarefas em `tasks/`
+
+**O que foi feito** — criada a pasta `tasks/` com um card por tarefa, separados em front-end, back-end e infraestrutura, e o índice em `tasks/README.md`. Os cards cobrem as fases 1 a 8 do roadmap e os entregáveis do teste prático.
+
+**Decisões e ADRs** — sem ADR nova. O `roadmap.md` continua sendo a fonte da ordem e do status; o card é atualizado junto. Status `em revisão` marca o que está feito em branch e ainda fora de `develop` (fases 1 e 2).
+
+**Arquivos principais** — `tasks/`, `CLAUDE.md`.
+
+**Pendente** — o prompt inicial pedido no teste prático não foi encontrado nesta cópia do repositório (card INF-07).
+
 ## 2026-12-08 — Lint do front num clone novo
 
 **O que foi feito** — o script `lint` do `web/` passa a rodar `tsr generate` antes do ESLint. Sem o
@@ -44,6 +89,76 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 - `make check` não roda `test:integration`: precisa de um Postgres no ar.
 - O seed não aplica a regra de força na senha provisória; quem aplica é a troca obrigatória (fase 3).
 - Abrir o PR depois do da fase 1.
+
+## 2026-12-08 — Revisão do PR #5: itens menores
+
+**O que foi feito** — imagens fixadas na versão completa (`postgres:16.16-alpine3.25`, `node:24.23.0-alpine3.25`, `nginx:1.30.8-alpine3.24`, `axllent/mailpit:v1.34.1`); comentário no `.env.example` explicando que a porta SMTP não é publicada na máquina; texto da tarefa 1.11 ajustado, já que o seed próprio é a 2.9; painel de PRs com o #5 de volta a `aberto`.
+
+**Decisões e ADRs** — SMTP continua sem porta publicada, como na arquitetura 1.1. Atualizar versão de imagem passa a ser uma alteração explícita.
+
+**Arquivos principais** — `api/Dockerfile`, `web/Dockerfile`, `docker-compose.yml`, `.env.example`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — nova revisão e merge do #5.
+
+## 2026-12-08 — Revisão do PR #5: portas do .env chegam ao Playwright
+
+**O que foi feito** — o `Makefile` exporta `WEB_PORT` e `MAILPIT_WEB_PORT`. Antes, quem mudava a porta no `.env` subia o ambiente na porta nova, mas o `make test-e2e` testava a 47080.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `Makefile`.
+
+**Pendente** — itens menores da revisão.
+
+## 2026-12-08 — Revisão do PR #5: make check em clone limpo
+
+**O que foi feito** — o `lint` do `web/` passou a rodar `tsr generate` antes do ESLint. O `routeTree.gen.ts` não é versionado, e em um clone limpo o `make check` falhava no lint (`router.tsx`, `no-unsafe-assignment`). Item bloqueante da revisão.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/package.json`.
+
+**Pendente** — demais itens da revisão.
+
+## 2026-12-08 — Revisão do PR #5: em ajuste
+
+**O que foi feito** — o PR #5 foi revisado no commit `e07845b` e a revisão foi postada como comentário no PR. Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — bloqueante: o `lint` do `web/` precisa rodar `tsr generate` antes do ESLint. Importante: exportar `WEB_PORT` e `MAILPIT_WEB_PORT` no `Makefile` para o Playwright. Três pontos menores estão no comentário do PR.
+
+## 2026-12-08 — Painel de PRs: PR #5 da fase 1 aberto
+
+**O que foi feito** — aberto o PR #5 (`feat/fase-1-infraestrutura` → `develop`), com as tarefas da fase 1, e registrado em `markdown/pull-requests.md`. No mesmo painel, o PR #4 passou de `aberto` para `em develop`, porque já estava mergeado.
+
+**Decisões e ADRs** — o PR #5 foi aberto pela sessão da fase 1, a pedido da pessoa responsável, e não pela sessão de controle de PRs.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #5.
+
+## 2026-12-08 — Portas do ambiente local restritas a 127.0.0.1
+
+**O que foi feito** — no `docker-compose.yml`, as portas publicadas de `web` (47080), `db` (47432) e Mailpit (47025) passaram a escutar só em `127.0.0.1`. Antes ficavam abertas para a rede local, com o banco usando a senha de exemplo. Conferido com `make up`, `make test-e2e` (8 de 8) e `make check`.
+
+**Decisões e ADRs** — decisão da pessoa responsável, em conversa. Consequência: outro aparelho (por exemplo um celular) não acessa o ambiente local; o teste de tela de celular segue pelo projeto `celular` do Playwright (RNF14). Sem ADR: os números das portas não mudam (ADR 0008).
+
+**Arquivos principais** — `docker-compose.yml`, `README.md`.
+
+**Pendente** — nada.
+
+## 2026-12-08 — Fase 1 validada com Docker de verdade
+
+**O que foi feito** — com o Docker 29 e o Compose instalados na máquina: `make up` subiu `web`, `api`, `db` e `mailpit` saudáveis; `btree_gist` criada; `make migrate`, `seed` e `seed-dev` rodaram dentro do container; recriar só a API manteve o `/api` respondendo pelo Nginx; `make test-e2e` passou os 8 testes (desktop e celular); `make check` passou com 100% de cobertura. Isso encerra as pendências de execução registradas nas entradas das tarefas 1.1, 1.3, 1.11 e 1.12.
+
+**Decisões e ADRs** — `E2E_BROWSER_CHANNEL` (opcional) faz o Playwright usar um navegador já instalado, por exemplo `chrome`, em vez de baixar o Chromium. Sem ADR.
+
+**Arquivos principais** — `e2e/playwright.config.ts`, `README.md`.
+
+**Pendente** — Scalar em `/api/docs` (ADR 0012), com a primeira rota documentada; decidir se migrações e seed rodam na subida da API (arquitetura 1.2).
 
 ## 2026-12-08 — make check com cobertura, test-cov e test-e2e (tarefa 1.12) e fase 1 fechada
 

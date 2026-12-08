@@ -43,7 +43,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 | 1.8 | Commitlint + husky na raiz: cabeçalho até 100, escopo obrigatório, histórico no commit | feito | ADR 0010 |
 | 1.9 | `api/`: Jest com `test:cov` e limite de 95% nas quatro métricas | feito | ADR 0009 |
 | 1.10 | `web/`: Vitest + React Testing Library + user-event + jest-dom + MSW, `src/test/` com setup, render e handlers, `test:cov` com limite de 95% | feito | ADR 0009 |
-| 1.11 | `e2e/`: Playwright apontando para o ambiente do `make up`, com seed próprio | feito | ADR 0009 |
+| 1.11 | `e2e/`: Playwright apontando para o ambiente do `make up` (o seed próprio passou para a 2.9) | feito | ADR 0009 |
 | 1.12 | `Makefile`: `test-cov` e `test-e2e`; `make check` roda com cobertura | feito | ADR 0009 |
 
 ---
@@ -62,7 +62,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 | 2.6 | `seed.ts`: primeiro admin, `BUSINESS_HOURS` e `CATEGORY_RULES` | feito | RF46, RF20 |
 | 2.7 | `seed-dev.ts`: usuários, equipes e recursos de exemplo | feito | arquitetura 3.2 |
 | 2.8 | `common/prisma`: `PrismaService` e helper de transação | feito | arquitetura 3.2 |
-| 2.9 | Seed próprio do E2E, separado do `seed-dev` (pendente da 1.11) | feito | ADR 0009 |
+| 2.9 | Seed próprio do E2E, separado do `seed-dev` (pendente da 1.11) | a fazer | ADR 0009 |
 
 ---
 

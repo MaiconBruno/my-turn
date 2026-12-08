@@ -7,6 +7,10 @@ const mailpitPort = process.env.MAILPIT_WEB_PORT ?? '47025';
 
 export const mailpitURL = process.env.E2E_MAILPIT_URL ?? `http://localhost:${mailpitPort}`;
 
+// Opcional: usa um navegador já instalado (ex.: E2E_BROWSER_CHANNEL=chrome) em vez do Chromium
+// baixado pelo Playwright.
+const channel = process.env.E2E_BROWSER_CHANNEL;
+
 export default defineConfig({
   testDir: './tests',
   fullyParallel: true,
@@ -18,6 +22,7 @@ export default defineConfig({
     locale: 'pt-BR',
     timezoneId: 'America/Sao_Paulo',
     trace: 'retain-on-failure',
+    ...(channel ? { channel } : {}),
   },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },

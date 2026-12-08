@@ -34,11 +34,14 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 | [#1](https://github.com/MaiconBruno/my-turn/pull/1) | `docs/fase-0-contexto-e-documentacao` | `develop` | 1.8, regras de teste, commits, histórico e fluxo de PR | em develop | mergeado em 2026-12-08; inclui o commit do #2, o fluxo de PRs e este painel |
 | [#2](https://github.com/MaiconBruno/my-turn/pull/2) | `chore/commits-testes-historico` | `develop` | 1.8 | em develop | mergeado em 2026-12-08, antes do #1; o commit é o mesmo que está no #1 |
 | [#3](https://github.com/MaiconBruno/my-turn/pull/3) | `docs/fase-0-painel-de-prs` | `develop` | controle de PRs | em develop | mergeado em 2026-12-08; atualizou este painel: #1 e #2 em `develop` |
-| [#4](https://github.com/MaiconBruno/my-turn/pull/4) | `docs/fase-0-pontos-de-validacao` | `develop` | 0.12 | aberto | fecha os 9 pontos da seção 13; ADRs 0011 e 0012 |
+| [#4](https://github.com/MaiconBruno/my-turn/pull/4) | `docs/fase-0-pontos-de-validacao` | `develop` | 0.12 | em develop | mergeado; fecha os 9 pontos da seção 13; ADRs 0011 e 0012 |
+| [#6](https://github.com/MaiconBruno/my-turn/pull/6) | `docs/fase-0-board-de-tarefas` | `develop` | board em `tasks/` e prompts do projeto | em develop | só documentação |
 
 ## Fase 1 — Infraestrutura local
 
-Nenhum PR ainda.
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#5](https://github.com/MaiconBruno/my-turn/pull/5) | `feat/fase-1-infraestrutura` | `develop` | 1.1 a 1.7, 1.9 a 1.12 | em develop | ambiente Docker, esqueletos de `api/`, `web/` e `e2e/`, cobertura de 95%; [revisão](https://github.com/MaiconBruno/my-turn/pull/5#issuecomment-7529104845): `make check` falhava no lint do `web/` em clone limpo; itens corrigidos e mergeado |
 
 ## Fase 2 — Banco
 

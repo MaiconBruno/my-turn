@@ -53,7 +53,7 @@ Decisões, alternativas descartadas e fluxos: [`docs/arquitetura.md`](docs/arqui
 
 ## Portas
 
-Todas fora do padrão e configuráveis no `.env`:
+Todas fora do padrão e configuráveis no `.env`. As expostas escutam só em `127.0.0.1`, então não são acessíveis pela rede local:
 
 | Serviço | Porta | Exposta na máquina |
 |---|---|---|
@@ -86,7 +86,7 @@ Comandos do `Makefile` (`make` sozinho lista todos):
 | `make lint` / `typecheck` / `test` | qualidade e testes, no host |
 | `make test-cov` | testes com cobertura; falha abaixo de 95% em `api/` ou `web/` |
 | `make check` | lint, tipos e testes com cobertura: o critério de "terminei" |
-| `make test-e2e` | Playwright contra o ambiente do `make up` (antes, uma vez: `npm --prefix e2e run browsers`) |
+| `make test-e2e` | Playwright contra o ambiente do `make up` (antes, uma vez: `npm --prefix e2e run browsers`; ou use o Chrome instalado com `E2E_BROWSER_CHANNEL=chrome`) |
 
 Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 
