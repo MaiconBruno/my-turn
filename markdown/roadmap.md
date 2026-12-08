@@ -38,7 +38,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 | 1.3 | `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `test`, `lint`, `check` | a fazer | arquitetura 3.1 |
 | 1.4 | `api/`: Nest.js, TypeScript estrito, ESLint, Prettier, Dockerfile | feito | arquitetura 2 |
 | 1.5 | `web/`: Vite, React, TypeScript estrito, Tailwind, Shadcn, Dockerfile, `nginx.conf` | a fazer | arquitetura 2 |
-| 1.6 | `common/config`: leitura e validação das variáveis de ambiente | a fazer | arquitetura 3.2 |
+| 1.6 | `common/config`: leitura e validação das variáveis de ambiente | feito | arquitetura 3.2 |
 | 1.7 | Logger em JSON na saída padrão, com `request_id` por requisição | a fazer | RNF29 |
 | 1.8 | Commitlint + husky na raiz: cabeçalho até 100, escopo obrigatório, histórico no commit | feito | ADR 0010 |
 | 1.9 | `api/`: Jest com `test:cov` e limite de 95% nas quatro métricas | feito | ADR 0009 |

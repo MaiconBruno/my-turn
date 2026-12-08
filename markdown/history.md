@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — API: validação das variáveis de ambiente (tarefa 1.6)
+
+**O que foi feito** — `@nestjs/config` global com validação por class-validator em `api/src/config/`. Obrigatórias: `DATABASE_URL` (só `postgres`/`postgresql`), `APP_URL`, `SMTP_HOST`, `SMTP_PORT` e `MAIL_FROM`. Com padrão: `NODE_ENV`, `API_PORT` (47300), `LOG_LEVEL` e os doze limites de requisições da arquitetura 6.1 (`THROTTLE_*_LIMIT` e `THROTTLE_*_TTL_SECONDS`). Variável faltando ou inválida impede a subida e lista o que corrigir (RNF23). `AppConfigService` tipado para ler com `infer: true`. Testes unitários citando o RNF23.
+
+**Decisões e ADRs** — class-validator também para o ambiente, como nos DTOs (arquitetura 2), em vez de acrescentar zod à API. No host, a API lê o `.env` da raiz; no Docker, as variáveis do `docker-compose.yml`. Sem ADR.
+
+**Arquivos principais** — `api/src/config/env.validation.ts`, `api/src/config/config.module.ts`, `api/src/config/types.ts`, `api/src/main.ts`.
+
+**Pendente** — as variáveis de sessão (segredo do cookie) e do seed entram nas fases 2 e 3, junto do código que as usa.
+
 ## 2026-12-08 — API: Jest com cobertura mínima de 95% (tarefa 1.9)
 
 **O que foi feito** — Jest 30 + ts-jest na API, com `coverageThreshold.global` em 95 nas quatro métricas (linhas, ramos, funções e instruções). Scripts `test`, `test:cov` e `test:integration` (pasta `test/integration/`, banco real, a partir da fase 2). Exclusões de cobertura só as da ADR 0009: `main.ts`, `*.module.ts`, `*.dto.ts`, `types.ts` e `*.d.ts` (`prisma/` e `test/` ficam fora por não estarem em `src/`). Teste mínimo do `HealthController`. Conferido que uma função sem teste derruba o `test:cov` (saída 1).
