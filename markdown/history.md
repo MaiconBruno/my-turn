@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Front: esqueleto Vite + React + Tailwind + Shadcn (tarefa 1.5)
+
+**O que foi feito** — `web/` passou a ser uma SPA Vite 8 + React 19 com TypeScript estrito, Tailwind 4, Shadcn (`components.json` e tema `neutral` em `src/index.css`, `lib/utils.ts` com `cn`), TanStack Router por arquivos (`__root.tsx` com página de não encontrado e `index.tsx` provisório) e TanStack Query (`lib/query.ts`), `lib/http.ts` com Axios em `/api` e `withCredentials`. ESLint com `strictTypeChecked` e regras de hooks, Prettier. Dockerfile em dois estágios (build do Vite e Nginx) e `nginx.conf` como template: serve o build, devolve `index.html` nas rotas da SPA e repassa `/api/*` para a API com `X-Forwarded-For` e `X-Request-Id` (arquitetura 6.1, RNF29).
+
+**Decisões e ADRs** — `routeTree.gen.ts` não é versionado: `typecheck`, `build` e os testes rodam `tsr generate` antes. Porta e endereço da API no Nginx vêm do ambiente (envsubst da imagem oficial), então mudar a porta no `.env` basta. Nenhum componente do Shadcn instalado ainda: entram pela CLI quando a primeira tela pedir. Sem ADR.
+
+**Arquivos principais** — `web/package.json`, `web/vite.config.ts`, `web/tsconfig.json`, `web/components.json`, `web/src/index.css`, `web/src/main.tsx`, `web/src/app.tsx`, `web/src/router.tsx`, `web/src/routes/`, `web/src/lib/`, `web/Dockerfile`, `web/nginx.conf`.
+
+**Pendente** — testes e cobertura do front (1.10). Tratamento de 401/403/409/422/429/500 em `lib/http.ts` fica para a fase 3, com a autenticação.
+
 ## 2026-12-08 — API: logger em JSON com request_id (tarefa 1.7)
 
 **O que foi feito** — `api/src/common/logging/`: `JsonLogger` (implementa o `LoggerService` do Nest e escreve uma linha JSON por evento na saída padrão, com `timestamp`, `level`, `context`, `message` e `request_id`), `RequestIdMiddleware` (aceita o `X-Request-Id` que chega do Nginx se tiver formato seguro, senão gera um UUID; devolve o id no cabeçalho e registra cada requisição ao terminar, com método, caminho sem query string, status e duração) e o contexto da requisição em `AsyncLocalStorage`. `LOG_LEVEL` escolhe o nível. Testes citando o RNF29.
