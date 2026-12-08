@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Nova revisão do PR #8: em ajuste
+
+**O que foi feito** — o PR #8 foi revisado de novo no commit `6f1f697` e a revisão foi postada como [comentário no PR](https://github.com/MaiconBruno/my-turn/pull/8#issuecomment-7531457303). Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — senha com surrogate isolado devolve 500; recusa de origem grava na auditoria sem limite; 429 em `/auth/me` esconde a tela de login; ADR 0006 sem apontar para a 0013; limite de login por IP (BE-30).
+
 ## 2026-12-08 — ADR 0013 aceita
 
 **O que foi feito** — a ADR 0013 passou de `proposta` para `aceita`: o token leva a `session_version` e `/auth/me` fica liberado com troca de senha pendente (RF47). Sem mudança de código.
