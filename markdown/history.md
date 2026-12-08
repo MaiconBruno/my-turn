@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: #8 em develop e #9 fechado
+
+**O que foi feito** — registrado o merge do PR #8 em `develop`. O PR #9, que só atualizava o painel, foi fechado a pedido da pessoa responsável, e o conteúdo veio para o #10.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #10.
+
 ## 2026-12-08 — Limite do `/me` sem sessão mantido em 30 por minuto
 
 **O que foi feito** — a pessoa responsável decidiu manter o limite da arquitetura 6.1 (30 por minuto por IP) para o `/auth/me` sem sessão válida. Sem mudança de código. Com o limite excedido, a tela de login continua disponível, com a mensagem de `RATE_LIMITED`.
