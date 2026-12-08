@@ -7,6 +7,8 @@
 - **Origem:** RNF16, RNF19, RF82, RNF30
 - **Depende de:** [BE-02](../back-end/BE-02-config-e-logger.md)
 
+> Erros e máscara de e-mail em revisão no PR #8. Falta `common/time` (3.2).
+
 ## Entregas
 
 - [x] `common/errors`: `BusinessRuleError`, catálogo e filtro global

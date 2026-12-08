@@ -12,7 +12,7 @@
 ## Entregas
 
 - [x] Prompt inicial da implementação versionado no repositório: salvo em [docs/prompt-inicial.md](../../docs/prompt-inicial.md)
-- [ ] `SKILL.md` e demais instruções do agente no repositório
+- [x] `SKILL.md` e demais instruções do agente no repositório: `CLAUDE.md` e `.claude/skills/`
 - [ ] Gravação integral da tela, da preparação ao commit final, sem expor credenciais
 - [ ] Link do repositório GitHub com código, boilerplate e histórico de commits
 

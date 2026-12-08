@@ -7,7 +7,7 @@
 - **Origem:** RNF14–RNF16, RNF19, arquitetura 3.3
 - **Depende de:** [FE-01](../front-end/FE-01-esqueleto-web.md)
 
-> Não é uma linha do roadmap: vem da arquitetura 3.3 e as demais telas dependem dela.
+> Não é uma linha do roadmap: vem da arquitetura 3.3. No PR #8 entraram `lib/errors.ts` (só os códigos de acesso) e os componentes Shadcn de formulário. Faltam `lib/date.ts`, o tratamento de 401 em `lib/http.ts` e `components/shared/`.
 
 ## Entregas
 

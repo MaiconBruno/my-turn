@@ -7,6 +7,8 @@
 - **Origem:** UC01, UC24, RF01, RF47–RF49, RF78, RNF01, RNF04
 - **Depende de:** [BE-08](../back-end/BE-08-auditoria-gravacao.md), [BE-09](../back-end/BE-09-autorizacao.md), [BE-11](../back-end/BE-11-email-e-convites.md)
 
+> Login, sessão e troca obrigatória em revisão no PR #8. Falta "esqueci minha senha" (3.8).
+
 ## Entregas
 
 - [x] Login, logout e sessão atual

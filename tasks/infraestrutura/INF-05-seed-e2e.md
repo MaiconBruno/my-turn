@@ -7,7 +7,7 @@
 - **Origem:** ADR 0009
 - **Depende de:** [INF-04](../infraestrutura/INF-04-e2e-playwright.md), [BE-06](../back-end/BE-06-seeds.md)
 
-> Feito na branch `feat/fase-3-login`: `api/prisma/seed-e2e.ts`, chamado pelo global-setup do Playwright.
+> Em revisão no PR #8: `api/prisma/seed-e2e.ts`, chamado pelo global-setup do Playwright.
 
 ## Entregas
 

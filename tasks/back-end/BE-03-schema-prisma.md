@@ -7,7 +7,7 @@
 - **Origem:** modelagem 1 e 2, ADR 0005
 - **Depende de:** [BE-01](../back-end/BE-01-esqueleto-api.md)
 
-> Feito na branch `feat/fase-2-banco`, ainda sem PR.
+> Em revisão no PR #7.
 
 ## Entregas
 

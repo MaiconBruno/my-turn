@@ -6,6 +6,19 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Correção do limite de login pendente e cards atualizados
+
+**O que foi feito**
+
+- Registrada como pendente a correção do limite de login (roadmap 3.13, card BE-30): a chave "IP + e-mail" não barra tentativas de IPs diferentes na mesma conta.
+- Cards atualizados com a situação real: PR #7 (BE-03 a BE-06), PR #8 (BE-07 a BE-10, FE-02, FE-03, INF-05) e o que falta em cada um. INF-07: instruções do agente marcadas como no repositório.
+
+**Decisões e ADRs** — por pedido da pessoa responsável, o limite de login fica para corrigir depois; o PR #8 segue como está.
+
+**Arquivos principais** — `tasks/`, `markdown/roadmap.md`.
+
+**Pendente** — BE-30; merge do #7 e do #8; decidir se o próximo passo completa a fase 3 ou vai direto até a primeira reserva.
+
 ## 2026-12-08 — Painel de PRs: PR #8 do login aberto
 
 **O que foi feito** — aberto o PR #8 (`feat/fase-3-login` → `develop`) e registrado no painel.

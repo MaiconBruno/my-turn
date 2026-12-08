@@ -84,6 +84,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 | 3.10 | `modules/profile`: nome e senha do próprio usuário | a fazer | UC33 |
 | 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | feito | RF77 |
 | 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | em andamento | UC01, UC03, UC24, UC33 |
+| 3.13 | Correção: o limite de login precisa valer para o mesmo e-mail vindo de IPs diferentes | a fazer | arquitetura 6.1 |
 
 ---
 

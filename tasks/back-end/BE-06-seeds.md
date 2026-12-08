@@ -7,7 +7,7 @@
 - **Origem:** RF46, RF20
 - **Depende de:** [BE-04](../back-end/BE-04-travas-e-indices.md)
 
-> Feito na branch `feat/fase-2-banco`, ainda sem PR. Horário de funcionamento padrão (seg–sex, 08:00–18:00) **a validar**. `make seed-dev` exige `SEED_DEV_PASSWORD` no `.env`.
+> Em revisão no PR #7. Horário de funcionamento padrão (seg–sex, 08:00–18:00) **a validar**. `make seed-dev` exige `SEED_DEV_PASSWORD` no `.env`.
 
 ## Entregas
 

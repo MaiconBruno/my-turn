@@ -51,6 +51,7 @@ Os cards citam UC/RF/RNF e não copiam a regra: ela está em [docs/](../docs/).
 | [BE-27](back-end/BE-27-notificacoes.md) | Notificações | 7 | a fazer | BE-05, BE-09 |
 | [BE-28](back-end/BE-28-pendencias-auditoria-docs.md) | Pendências, consulta de auditoria e contrato da API | 7 | a fazer | BE-15, BE-21, BE-08 |
 | [BE-29](back-end/BE-29-revisao-final-api.md) | Revisão final da API | 8 | a fazer | BE-26, BE-28 |
+| [BE-30](back-end/BE-30-limite-de-login-por-email.md) | Corrigir o limite de tentativas de login | 3 | a fazer | BE-09 |
 
 ## Front-end
 
