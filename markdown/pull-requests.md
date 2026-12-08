@@ -33,7 +33,8 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 |---|---|---|---|---|---|
 | [#1](https://github.com/MaiconBruno/my-turn/pull/1) | `docs/fase-0-contexto-e-documentacao` | `develop` | 1.8, regras de teste, commits, histórico e fluxo de PR | em develop | mergeado em 2026-12-08; inclui o commit do #2, o fluxo de PRs e este painel |
 | [#2](https://github.com/MaiconBruno/my-turn/pull/2) | `chore/commits-testes-historico` | `develop` | 1.8 | em develop | mergeado em 2026-12-08, antes do #1; o commit é o mesmo que está no #1 |
-| [#3](https://github.com/MaiconBruno/my-turn/pull/3) | `docs/fase-0-painel-de-prs` | `develop` | controle de PRs | aberto | atualiza este painel: #1 e #2 em `develop` |
+| [#3](https://github.com/MaiconBruno/my-turn/pull/3) | `docs/fase-0-painel-de-prs` | `develop` | controle de PRs | em develop | mergeado em 2026-12-08; atualizou este painel: #1 e #2 em `develop` |
+| — | `docs/fase-0-pontos-de-validacao` | `develop` | 0.12 | a abrir | fecha os 9 pontos da seção 13; ADRs 0011 e 0012 |
 
 ## Fase 1 — Infraestrutura local
 

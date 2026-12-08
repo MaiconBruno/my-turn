@@ -23,7 +23,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 | 0.9 | `docs/glossario.md` | feito | arquitetura 3.4.4 |
 | 0.10 | `docs/adr/` 0001 a 0008 | feito | arquitetura 3.4.4 |
 | 0.11 | `.claude/settings.json` e as 6 skills do projeto | feito | arquitetura 3.4.2 |
-| 0.12 | Fechar os 9 pontos da seção 13 da arquitetura com o time | **a fazer** | arquitetura 13 |
+| 0.12 | Fechar os 9 pontos da seção 13 da arquitetura com o time | feito | arquitetura 13, ADR 0011, ADR 0012 |
 
 ---
 
@@ -121,7 +121,8 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 5.12 | Consultas: agenda do recurso, minhas reservas, reservas da equipe | a fazer | UC13, UC20, UC21 |
 | 5.13 | `modules/jobs`: cancelamento automático a cada minuto | a fazer | RF73, RNF27 |
 | 5.14 | Testes de integração de concorrência | a fazer | RNF06, RNF07, RNF08 |
-| 5.15 | Telas: recursos, agenda, criar/alterar reserva, minhas reservas, reservas da equipe | a fazer | UC13, UC14, UC20, UC21 |
+| 5.15 | Calendário próprio em `components/shared/agenda/`: dia, semana, mês, lista no celular, unidades de equipamento | a fazer | RF22, ADR 0011 |
+| 5.16 | Telas: recursos, agenda, criar/alterar reserva, minhas reservas, reservas da equipe | a fazer | UC13, UC14, UC20, UC21 |
 
 ---
 
@@ -161,7 +162,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 8.2 | Revisão das mensagens de erro contra o catálogo | a fazer | RNF16 |
 | 8.3 | Conferência de desempenho das consultas principais | a fazer | RNF12 |
 | 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | a fazer | RNF20, RNF30 |
-| 8.5 | Contrato da API em `/api/docs` (só em desenvolvimento) | a fazer | arquitetura 3.4.4 |
+| 8.5 | Contrato da API em `/api/docs` com Scalar (só em desenvolvimento) | a fazer | arquitetura 3.4.4, ADR 0012 |
 | 8.6 | Publicação no Cloudflare Pages | a fazer | ADR 0008 |
 
 ---

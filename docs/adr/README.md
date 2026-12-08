@@ -14,6 +14,8 @@ Uma decisão por arquivo, com o que foi **descartado** e por quê. Serve para n�
 | [0008](0008-cloudflare-pages-e-mailpit.md) | Cloudflare Pages para o front publicado, Mailpit no local | aceita |
 | [0009](0009-estrategia-de-testes-e-cobertura.md) | Unitário, integração e E2E (Playwright), RTL no front, cobertura mínima de 95% | aceita |
 | [0010](0010-conventional-commits-com-commitlint.md) | Conventional Commits validados por commitlint, cabeçalho até 100 caracteres, histórico obrigatório | aceita |
+| [0011](0011-calendario-proprio-com-shadcn.md) | Agenda com calendário próprio feito com componentes Shadcn | aceita |
+| [0012](0012-scalar-para-documentacao-da-api.md) | Scalar, não Swagger UI, para a documentação da API | aceita |
 
 ## Como escrever uma ADR
 

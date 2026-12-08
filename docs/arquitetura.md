@@ -1,4 +1,4 @@
-# Falqon: arquitetura (v0.3)
+# Falqon: arquitetura (v0.4)
 
 Base: `docs/casos-de-uso.md` (v0.6) e `docs/requisitos.md` (v0.4). Este documento fecha as pendências de arquitetura (seção 6 dos casos de uso) e define a estrutura do sistema, das pastas e dos fluxos principais. Não há código de implementação aqui: o objetivo é validar as decisões antes de começar.
 
@@ -6,6 +6,7 @@ Histórico:
 - v0.1 primeira versão.
 - v0.2 front em TanStack Router (SPA com Vite) e TanStack Query; Cloudflare como destino do front publicado; portas fora do padrão; limite de requisições; instância única da API; Redis e balanceador registrados como fora do MVP.
 - v0.3 estrutura de contexto para desenvolvimento orientado a IA: `CLAUDE.md` por nível, skills do projeto, `docs/`, `markdown/` (roadmap e histórico), README raiz, glossário, catálogo de erros, ADRs, comando único de verificação (seções 3 e 3.4).
+- v0.4 pontos da seção 13 validados com o time: calendário próprio (ADR 0011), Scalar no lugar do Swagger UI (ADR 0012), demais itens aceitos.
 
 Status das decisões:
 - **Validada**: aprovada na conversa.
@@ -66,11 +67,11 @@ Decisões:
 | Rotas | TanStack Router (rotas e parâmetros de URL tipados) | Validada |
 | Estado de servidor | TanStack Query sobre o Axios (cache, recarga após mutação, polling do sininho) | Validada |
 | Componentes | Shadcn/ui | Herdada |
-| Formulários | react-hook-form + zod | Proposta (padrão dos formulários do Shadcn) |
-| Calendário | Grade semanal/diária própria com componentes Shadcn, ou biblioteca pronta (ex.: FullCalendar) | **A validar** |
+| Formulários | react-hook-form + zod | Validada |
+| Calendário | Grade de dia, semana e mês própria, com componentes Shadcn e date-fns | Validada (ADR 0011) |
 | Back-end | Nest.js + TypeScript, Prisma ORM | Herdada |
-| Validação na API | class-validator nos DTOs | Proposta |
-| Contrato da API | `@nestjs/swagger`, documentação em `/api/docs` só em desenvolvimento | Proposta (seção 3.4) |
+| Validação na API | class-validator nos DTOs | Validada |
+| Contrato da API | OpenAPI gerado pelo `@nestjs/swagger`, exibido pelo **Scalar** em `/api/docs`, só em desenvolvimento | Validada (ADR 0012) |
 | Limite de requisições | `@nestjs/throttler` com contadores em memória | Validada |
 | Senha | bcrypt | Proposta (RNF01) |
 | Datas e fuso | date-fns com suporte a fuso (`America/Sao_Paulo`) | Proposta (RNF19) |
@@ -314,7 +315,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 - **`docs/codigos-de-erro.md`:** fonte única de `code`, status HTTP e mensagem. API e front espelham esse arquivo.
 - **`docs/modelagem.md`:** o diagrama e as decisões de modelagem saem do documento de casos de uso e passam a viver aqui, atualizados a cada migração.
 - **`docs/adr/`:** registra decisões já tomadas (SPA, instância única, travas no Postgres, enums, CQRS sem biblioteca, Cloudflare) e as alternativas descartadas, para a IA não reabrir discussões encerradas.
-- **Contrato da API (`@nestjs/swagger`):** a documentação gerada em `/api/docs` (só em desenvolvimento) mostra à IA as rotas, DTOs e respostas reais na hora de construir o front.
+- **Contrato da API (OpenAPI + Scalar, ADR 0012):** a documentação gerada em `/api/docs` (só em desenvolvimento) mostra à IA as rotas, DTOs e respostas reais na hora de construir o front.
 - **`make check` + ESLint, Prettier e TypeScript estrito:** a IA verifica o próprio trabalho com um comando só, e as convenções ficam garantidas por ferramenta, não só por texto.
 - **`.claude/settings.json`:** permissões do projeto (ex.: liberar `make`, `docker compose`, `npx prisma`; negar leitura de `.env`) e um hook que formata o arquivo depois de cada edição.
 - **`seed-dev.ts`:** dados de exemplo para a IA e as pessoas testarem as telas e os fluxos.
@@ -462,7 +463,7 @@ Mailpit no Docker (seção 1.1). A API envia por SMTP; em produção bastaria tr
 ## 8. Notificações
 
 - Gravadas na mesma transação do evento que as gera, uma cópia por destinatário (herdada).
-- **Proposta:** o front consulta o contador de não lidas a cada 30 segundos (polling do TanStack Query) e ao voltar para a aba. Sem WebSocket no MVP.
+- **Validada:** o front consulta o contador de não lidas a cada 30 segundos (polling do TanStack Query) e ao voltar para a aba. Sem WebSocket no MVP.
 - O popup de mudança de equipe é uma notificação de tipo próprio que só sai da tela com a confirmação explícita (RF76).
 - Aviso com até 5 itens e o restante na timeline (RF43): o `payload` traz a lista completa, e o front mostra os 5 primeiros.
 
@@ -550,6 +551,22 @@ Pragmáticos e concentrados no que mais pode quebrar:
 | WebSocket | O sininho usa polling. |
 
 ## 13. Pontos para validar
+
+**Fechados em 2026-12-08** (tarefa 0.12 do roadmap):
+
+| Ponto | Decisão |
+|---|---|
+| 1. Calendário | Próprio, com componentes Shadcn (ADR 0011) |
+| 2. Sessão | Validada: cookie `httpOnly`, JWT de 8 horas, usuário relido a cada requisição (ADR 0006) |
+| 3. Troca de senha encerra as outras sessões | Validada: sim, com `USERS.session_version` |
+| 4. Rotina de cancelamento | Validada: a cada minuto, com a aprovação barrada a 1 hora do início |
+| 5. Ajustes de modelagem da seção 10 | Validados, já aplicados em `docs/modelagem.md` |
+| 6. Polling do sininho | Validado: 30 segundos e ao voltar para a aba |
+| 7. Skills em `.claude/skills/` | Validado |
+| 8. Itens de apoio à IA | Validados, com **Scalar no lugar do Swagger UI** (ADR 0012) |
+| 9. Idioma e commit | Validados; commit conferido por commitlint (ADR 0010) |
+
+Lista original, mantida para referência:
 
 1. Calendário próprio com Shadcn ou biblioteca pronta (seção 2).
 2. Sessão em cookie `httpOnly` com JWT de 8 horas e usuário relido a cada requisição (seção 6.2).

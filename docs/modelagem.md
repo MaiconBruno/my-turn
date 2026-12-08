@@ -183,7 +183,7 @@ Pessoa com acesso ao sistema. Nunca excluída: bloqueada (`is_blocked`) ou anoni
 | `anonymized_at` | timestamptz, nulo | marcado define bloqueio definitivo e impede autenticar (RF81) |
 | `team_id` | uuid FK → `TEAMS`, nulo | nulo = colaborador sem equipe (RF14) |
 
-- `session_version` só existe se o ponto 3 do "pontos para validar" da arquitetura for aprovado. **Mantido aqui como decidido**: trocar a senha encerra as outras sessões.
+- `session_version`: trocar ou redefinir a senha encerra as outras sessões. Validado em 2026-12-08 (ponto 3 da seção 13 da arquitetura).
 - Um colaborador pertence a **no máximo uma** equipe, daí `team_id` na própria tabela. O vínculo de **gerente** é muitos-para-muitos, em `TEAM_MANAGERS`.
 
 ### 2.2 `TEAMS` e `TEAM_MANAGERS`
