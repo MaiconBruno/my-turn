@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Telas do painel administrativo
+
+**O que foi feito** — telas do admin: usuários e convites (UC02, UC04, UC05, UC27, UC31, UC34), equipes (UC06, UC25, UC28), recursos (UC10, UC11, UC30), pendências (UC08, UC16, UC26, UC29), configurações (UC12) e auditoria (UC23); criação de conta pelo link do convite (UC03); menu por perfil e um componente único de confirmação com a lista afetada (RNF28).
+
+**Decisões e ADRs** — listas suspensas nativas do navegador, sem dependência nova no front. Filtros ficam na URL; valor inválido é ignorado.
+
+**Arquivos principais** — `web/src/features/`, `web/src/components/shared/`, `web/src/routes/_app/_admin/`.
+
+**Pendente** — testes de ponta a ponta, cards e PR.
+
 ## 2026-12-08 — API do painel administrativo
 
 **O que foi feito** — a pessoa responsável pediu todas as telas do painel administrativo na v1. Primeira parte, a API, só para o perfil admin:

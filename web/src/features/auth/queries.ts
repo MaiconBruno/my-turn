@@ -1,6 +1,13 @@
 import { queryOptions, useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
-import { changeRequiredPassword, fetchSession, isRateLimited, login, logout } from './api';
+import {
+  acceptInvitation,
+  changeRequiredPassword,
+  fetchSession,
+  isRateLimited,
+  login,
+  logout,
+} from './api';
 
 export const authKeys = { session: ['auth', 'session'] as const };
 
@@ -37,6 +44,20 @@ export function useChangeRequiredPassword() {
   return useMutation({
     mutationFn: changeRequiredPassword,
     onSuccess: async (user) => {
+      queryClient.setQueryData(authKeys.session, user);
+      await navigate({ to: '/' });
+    },
+  });
+}
+
+export function useAcceptInvitation(token: string) {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  return useMutation({
+    mutationFn: (input: { name: string; password: string }) => acceptInvitation(token, input),
+    onSuccess: async (user) => {
+      // Pode haver outra conta aberta neste navegador: nada dela pode sobrar.
+      queryClient.clear();
       queryClient.setQueryData(authKeys.session, user);
       await navigate({ to: '/' });
     },

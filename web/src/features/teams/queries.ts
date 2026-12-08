@@ -1,0 +1,6 @@
+import { useQuery } from '@tanstack/react-query';
+import { fetchTeams } from './api';
+
+export const teamKeys = { all: ['teams'] as const };
+
+export const useTeams = () => useQuery({ queryKey: teamKeys.all, queryFn: fetchTeams });
