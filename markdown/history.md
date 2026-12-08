@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Makefile com os comandos únicos (tarefa 1.3)
+
+**O que foi feito** — `Makefile` na raiz com `help` (padrão), `install`, `env`, `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `lint`, `typecheck`, `test` e `check` (lint + tipos + testes de `api/` e `web/`). `up` cria o `.env` a partir do `.env.example` se faltar e espera os quatro serviços ficarem prontos (`--wait`). `migrate`, `seed` e `seed-dev` rodam dentro do container da API. CLI do Prisma 7.10 na API, com `prisma.config.ts` e um `schema.prisma` só com a conexão (sem nenhum model), e os scripts `db:migrate`, `db:migrate:dev`, `db:seed` e `db:seed-dev`. Conferido num Postgres 16 real (via Podman): `db:migrate` responde "No pending migrations" e o `btree_gist` é criado pelo script de inicialização.
+
+**Decisões e ADRs** — lint, tipos e testes rodam no host (Node 24), não no container: mais rápidos e sem depender do Docker. O motor do compose é configurável (`make up COMPOSE="podman compose"`). Prisma fixado em 7.10.1, a última estável (o `latest` do npm aponta para um RC da 8). As migrações não rodam sozinhas na subida da API: a arquitetura 1.2 deixa isso como proposta, então por ora é `make migrate`. `db:seed` e `db:seed-dev` só avisam que chegam nas tarefas 2.6 e 2.7. Sem ADR.
+
+**Arquivos principais** — `Makefile`, `api/prisma/schema.prisma`, `api/prisma.config.ts`, `api/package.json`, `api/Dockerfile`.
+
+**Pendente** — `make up`, `migrate` e `seed` dentro do Docker não foram executados nesta máquina (sem Docker). Decidir se as migrações e o seed rodam na subida da API (proposta da arquitetura 1.2).
+
 ## 2026-12-08 — docker-compose.yml do ambiente local (tarefa 1.1)
 
 **O que foi feito** — `docker-compose.yml` com os quatro serviços da arquitetura 1.1: `db` (PostgreSQL 16 alpine, porta 47432 na máquina, volume próprio e `btree_gist` criada na primeira subida por `docker/db/init/01-btree-gist.sql`), `mailpit` (v1.34, caixa de entrada em 47025 e SMTP em 47125 só dentro da rede; RNF25), `api` (build de `api/`, porta 47300 só dentro da rede) e `web` (build de `web/`, Nginx em 47080, repassa `/api`). Todos com healthcheck; a ordem de subida espera o banco e o Mailpit prontos antes da API, e a API pronta antes do web (RNF17, ADR 0008).

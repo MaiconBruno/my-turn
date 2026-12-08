@@ -35,7 +35,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Dentro da fase, 
 |---|---|---|---|
 | 1.1 | `docker-compose.yml` com `web`, `api`, `db` e `mailpit`, nas portas 47080/47300/47432/47025/47125 | feito | RNF17, ADR 0008 |
 | 1.2 | `.env.example` com portas, credenciais do seed, SMTP e limites | feito | RNF23 |
-| 1.3 | `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `test`, `lint`, `check` | a fazer | arquitetura 3.1 |
+| 1.3 | `Makefile`: `up`, `down`, `logs`, `migrate`, `seed`, `seed-dev`, `test`, `lint`, `check` | feito | arquitetura 3.1 |
 | 1.4 | `api/`: Nest.js, TypeScript estrito, ESLint, Prettier, Dockerfile | feito | arquitetura 2 |
 | 1.5 | `web/`: Vite, React, TypeScript estrito, Tailwind, Shadcn, Dockerfile, `nginx.conf` | feito | arquitetura 2 |
 | 1.6 | `common/config`: leitura e validação das variáveis de ambiente | feito | arquitetura 3.2 |

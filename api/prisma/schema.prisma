@@ -1,0 +1,6 @@
+// Esquema do banco do Falqon. Espelha docs/modelagem.md; toda mudança passa pela skill
+// migracao-prisma. Os models chegam na fase 2 (tarefa 2.1): por ora só a conexão.
+
+datasource db {
+  provider = "postgresql"
+}
