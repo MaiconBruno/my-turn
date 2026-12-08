@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: fase 0 em develop
+
+**O que foi feito** — `markdown/pull-requests.md` atualizado: PRs #1 e #2 da fase 0 passaram para `em develop` (os dois foram mergeados em `develop`; o #2 não foi fechado). Registrado o PR #3, desta atualização.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — validar `develop` antes de abrir o PR de `develop` para `main`.
+
 ## 2026-12-08 — Controle de pull requests
 
 **O que foi feito** — criado `markdown/pull-requests.md`, com o fluxo de PR, os status possíveis, uma seção por fase e a tabela de promoções para `main`. Registrados os PRs #1 e #2 da fase 0.
