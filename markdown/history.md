@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Revisão do PR #5: make check em clone limpo
+
+**O que foi feito** — o `lint` do `web/` passou a rodar `tsr generate` antes do ESLint. O `routeTree.gen.ts` não é versionado, e em um clone limpo o `make check` falhava no lint (`router.tsx`, `no-unsafe-assignment`). Item bloqueante da revisão.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/package.json`.
+
+**Pendente** — demais itens da revisão.
+
 ## 2026-12-08 — Revisão do PR #5: em ajuste
 
 **O que foi feito** — o PR #5 foi revisado no commit `e07845b` e a revisão foi postada como comentário no PR. Em `markdown/pull-requests.md`, o status passou de `aberto` para `em ajuste`.
