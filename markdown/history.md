@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: PR #5 da fase 1 aberto
+
+**O que foi feito** — aberto o PR #5 (`feat/fase-1-infraestrutura` → `develop`), com as tarefas da fase 1, e registrado em `markdown/pull-requests.md`. No mesmo painel, o PR #4 passou de `aberto` para `em develop`, porque já estava mergeado.
+
+**Decisões e ADRs** — o PR #5 foi aberto pela sessão da fase 1, a pedido da pessoa responsável, e não pela sessão de controle de PRs.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #5.
+
 ## 2026-12-08 — Portas do ambiente local restritas a 127.0.0.1
 
 **O que foi feito** — no `docker-compose.yml`, as portas publicadas de `web` (47080), `db` (47432) e Mailpit (47025) passaram a escutar só em `127.0.0.1`. Antes ficavam abertas para a rede local, com o banco usando a senha de exemplo. Conferido com `make up`, `make test-e2e` (8 de 8) e `make check`.
