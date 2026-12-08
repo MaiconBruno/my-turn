@@ -34,6 +34,7 @@ features/<nome>/
 - **Formulários:** react-hook-form + zod. A mensagem de erro vem de `lib/errors.ts`, que espelha `docs/codigos-de-erro.md`.
 - **Datas sempre por `lib/date.ts`** (horário de Brasília). Nunca formatar data à mão no componente.
 - **Componentes do Shadcn entram pela CLI.** `components/ui/` não é editado à mão.
+- **Agenda é nossa** (ADR 0011): calendário próprio em `components/shared/agenda/`, feito com Shadcn e `lib/date.ts`. Nada de FullCalendar ou similar.
 - **Visibilidade e permissão vêm da API.** O front não decide quem vê o nome de quem reservou nem quem pode aprovar: ele exibe o que a API devolveu. Esconder menu e rota por perfil é só conforto de navegação (RNF02, RNF03).
 - **Filtros ficam na URL**, em parâmetros tipados do TanStack Router (categoria, equipe, período, tipo de pendência, tipo e área da auditoria), para a tela filtrada poder ser recarregada e compartilhada.
 - **Textos em português do Brasil**, telas responsivas e usáveis em celular (RNF14, RNF15).

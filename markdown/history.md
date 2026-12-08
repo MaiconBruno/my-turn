@@ -6,6 +6,40 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: PR #4 aberto
+
+**O que foi feito** — aberto o PR #4 (`docs/fase-0-pontos-de-validacao` → `develop`), da tarefa 0.12, e registrado em `markdown/pull-requests.md` com status `aberto`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #4; depois, validar `develop` para promover a `main`.
+
+## 2026-12-08 — Fase 0 fechada: pontos da seção 13 validados
+
+**O que foi feito** (tarefa 0.12 do roadmap)
+
+- Os 9 pontos da seção 13 da arquitetura foram validados com o time; a arquitetura passou para a v0.4.
+- Agenda de reservas com **calendário próprio**, feito com componentes Shadcn: dia, semana, mês para veículo, lista no celular e unidades livres de equipamento (RF22, RF27, RNF14). Nova tarefa 5.15 no roadmap; as telas passam a ser a 5.16.
+- Documentação da API com **Scalar** em `/api/docs`, no lugar do Swagger UI. O `@nestjs/swagger` continua só como gerador do OpenAPI.
+- Validados sem mudança: sessão em cookie `httpOnly` de 8 horas; troca de senha encerra as outras sessões (`USERS.session_version`); rotina de cancelamento a cada minuto; sininho a cada 30 segundos; ajustes de modelagem; skills em `.claude/skills/`; itens de apoio à IA; idioma e commit.
+
+**Decisões e ADRs**
+
+- **ADR 0011** — calendário próprio com Shadcn (FullCalendar e react-big-calendar descartados).
+- **ADR 0012** — Scalar para a documentação da API.
+
+**Arquivos principais**
+
+`docs/arquitetura.md` (v0.4, seções 2, 3.4.4, 8 e 13), `docs/adr/0011-*`, `docs/adr/0012-*`, `docs/modelagem.md`, `web/CLAUDE.md`, skill `novo-modulo-api`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente**
+
+- Fase 0 completa. Falta a validação de `develop` para promover a `main`.
+- Próximo passo combinado: regras de componentes Shadcn.
+- Fase 1 liberada para começar.
+
 ## 2026-12-08 — Painel de PRs: fase 0 em develop
 
 **O que foi feito** — `markdown/pull-requests.md` atualizado: PRs #1 e #2 da fase 0 passaram para `em develop` (os dois foram mergeados em `develop`; o #2 não foi fechado). Registrado o PR #3, desta atualização.
