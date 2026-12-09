@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Documentado o que falta da R.8 (card e roadmap da tarefa)
+
+**O que foi feito** — criada a pasta `tasks/ui/R8-calendario-agenda-timeline/` com `card.md` (o quê, por quê, fora do escopo e critério de pronto) e `roadmap.md` (etapas 1 a 3 feitas; etapa 4, verificações que ainda não rodaram, pendências conhecidas e fluxo do PR). A R.8 entrou no índice de `tasks/README.md` e a linha dela em `markdown/roadmap.md` aponta para o roadmap da tarefa. Sem mudança de código.
+
+**Decisões e ADRs** — o que falta foi separado em quatro grupos: etapa 4 (vitrine `/componentes` e registro em FE-09, FE-10 e FE-13), verificações não executadas (`make check`, `make test-e2e`, contraste dos pares novos, conferência em celular), pendências já conhecidas (timeout do `main.test.tsx`, achados menores do #24) e fluxo do PR (push, painel, rebase após o #24). Nenhum item novo de funcionalidade. Sem ADR.
+
+**Arquivos principais** — `tasks/ui/R8-calendario-agenda-timeline/card.md`, `tasks/ui/R8-calendario-agenda-timeline/roadmap.md`, `tasks/README.md`, `markdown/roadmap.md`, `markdown/history.md`.
+
+**Pendente** — tudo o que está listado no roadmap da tarefa.
+
+---
+
 ## 2026-12-09 — Calendário, etapa 3: timeline de notificações no bento (R.8)
 
 **O que foi feito** — `NotificationsPage` (UC22, RF43, RNF33) passa a mostrar um cartão bento por dia (`BentoCard`, no lugar de `Section`) e cada aviso como um ponto numa linha do tempo vertical: ponto cheio na cor de marca quando não lido, apagado quando lido. O estado não depende só da cor, porque o item mantém o texto "Não lida:" para leitor de tela. `NotificationItem` não mudou, pois o sininho também o usa. Commitada pelo `ae9d81d`, de outra sessão na mesma pasta; esta entrada substitui a dela, que dizia que os testes não rodaram. Typecheck, lint e 198 testes passam (cobertura 99,41% linhas, 96,85% ramos). Novo teste em `Notifications.test.tsx` para o estado do ponto; os de agrupamento por dia, link da reserva e marcar como lida seguem passando.
