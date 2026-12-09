@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-16: revisão de responsividade (RNF14)
+
+**O que foi feito** — varredura de código em todas as telas atrás de largura fixa, grade sem quebra e overflow. Só um problema real: a linha de horários de funcionamento (`BusinessHoursForm`) somava ~408 px e estourava um celular de 320 px; agora quebra linha (`flex-wrap`, rótulo `w-full sm:w-28`). O resto já era responsivo (formulários `sm:grid-cols-*`, agenda com rolagem horizontal, sino e diálogos com largura máxima).
+
+**Decisões e ADRs** — nenhuma. **Limite honesto:** conferência por leitura de código, não por tela aberta; o E2E em viewport de celular e a conferência visual ficam com a pessoa responsável.
+
+**Arquivos principais** — `web/src/features/settings/components/BusinessHoursForm.tsx`, roadmap da tarefa, `markdown/roadmap.md`, `tasks/README.md`, painel de PRs (#50 mergeado, #51 aberto).
+
+**Documentação** — `docs/` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — conferência visual em celular; depois FE-17.
+
+---
+
 ## 2026-12-09 — R.10: ajustes da revisão do seletor de data (RNF14, RNF32)
 
 **O que foi feito** — `DateField`: o dia escolhido entra na descrição acessível do botão (o nome continua o rótulo, para `getByLabel` achar o campo), o erro ganhou `role="alert"`, `ref` do react-hook-form chega ao botão (foco no campo com erro) e clicar de novo no dia já escolhido fecha o calendário (`required` no `AgendaCalendar`). Teste novo para o mesmo dia.

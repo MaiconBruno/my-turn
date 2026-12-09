@@ -164,7 +164,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 8.1 | Revisão de responsividade em celular | a fazer | RNF14 |
+| 8.1 | Revisão de responsividade em celular | em revisão | RNF14 |
 | 8.2 | Revisão das mensagens de erro contra o catálogo | em andamento (API feita, telas na FE-17) | RNF16 |
 | 8.3 | Conferência de desempenho das consultas principais | feito | RNF12 |
 | 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | em andamento (API feita, telas na FE-17) | RNF20, RNF30 |
