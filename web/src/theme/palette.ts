@@ -91,7 +91,7 @@ export const PALETTE: Palette = {
     'status-cancelled': '#525252',
     'status-cancelled-foreground': '#ffffff',
     border: '#e5e5e5',
-    input: '#e5e5e5',
+    input: '#8f8f8f',
     ring: '#a1a1a1',
   },
 };

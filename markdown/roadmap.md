@@ -183,7 +183,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | R.1 | Tema em TypeScript, Inter self-hosted, tokens de estado e status de reserva, teste de contraste WCAG AA | feito (PR #21) | ADR 0015, RNF32 |
 | R.2 | Componentes Shadcn, `BentoGrid` e `BentoCard`, favicon e vitrine `/componentes` | feito (PR #21) | ADR 0015, RNF14 |
 | R.3 | Cartão sem borda, sombra de camada, título como heading, respiro padrão | feito (PR #21) | ADR 0015, RNF33 |
-| R.4 | Sidebar fixa e folha no celular; `Page`/`Section` em cartão; `QueryList` e campos sem borda | em revisão (PR #22) | ADR 0015, RNF14, RNF33 |
+| R.4 | Sidebar fixa e folha no celular; `Page`/`Section` em cartão; `QueryList` e campos sem borda | em revisão (PR #24) | ADR 0015, RNF14, RNF33 |
 | R.5 | Wrappers Shadcn nos painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) e troca de `<button>`/`<input>` crus | pendente | ADR 0015 |
 | R.6 | Telas em bento: Home, recursos e agenda, reservas, pendências, equipes, usuários, notificações, perfil, auditoria, configurações e autenticação | pendente | ADR 0015, RNF33 |
 | R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | pendente | ADR 0015 |

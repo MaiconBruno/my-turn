@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { adminAccount } from './accounts';
-import { emailLink, invitationLink, open, signIn } from './steps';
+import { emailLink, invitationLink, open, signIn, signOut } from './steps';
 
 /** Próximo dia útil a partir de depois de amanhã, no formato `AAAA-MM-DD`. */
 function workday(): string {
@@ -161,7 +161,7 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
   });
 
   await test.step('UC24: recupera a senha pelo e-mail', async () => {
-    await caio.getByRole('button', { name: 'Sair' }).click();
+    await signOut(caio);
     // Espera a saída terminar: senão ela leva a tela de volta ao login no meio do pedido.
     await expect(caio.getByRole('button', { name: 'Entrar' })).toBeVisible();
     await caio.getByRole('link', { name: 'Esqueci minha senha' }).click();

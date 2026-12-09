@@ -21,6 +21,14 @@ const PAIRS: Array<[bg: keyof typeof PALETTE.colors, fg: keyof typeof PALETTE.co
   ['status-confirmed', 'status-confirmed-foreground'],
   ['status-refused', 'status-refused-foreground'],
   ['status-cancelled', 'status-cancelled-foreground'],
+  // Texto de superfície: o link do Button `link` usa `text-primary` sobre o cartão branco.
+  ['card', 'primary'],
+];
+
+/** Contornos de controles (campos e botões de contorno): WCAG 1.4.11 pede 3:1 sobre a superfície. */
+const NON_TEXT: Array<[bg: keyof typeof PALETTE.colors, edge: keyof typeof PALETTE.colors]> = [
+  ['card', 'input'],
+  ['background', 'input'],
 ];
 
 describe('contraste WCAG (src/theme/contrast.ts)', () => {
@@ -45,6 +53,7 @@ describe('contraste WCAG (src/theme/contrast.ts)', () => {
     'primary|primary-foreground': 'laranja #FB7B52 com branco (decisão do responsável, 2026-12-09)',
     'secondary|secondary-foreground':
       'laranja #FC9E42 com branco (decisão do responsável, 2026-12-09)',
+    'card|primary': 'texto laranja em link sobre branco (consequência da exceção acima)',
   };
 
   it('RNF14 (acessibilidade): todo par fundo/texto da paleta passa de 4.5:1, salvo exceções listadas', () => {
@@ -55,8 +64,16 @@ describe('contraste WCAG (src/theme/contrast.ts)', () => {
     }
   });
 
+  it('RNF32: contorno de controle (campo) passa de 3:1 sobre a superfície', () => {
+    for (const [bg, edge] of NON_TEXT) {
+      const ratio = contrastRatio(PALETTE.colors[bg], PALETTE.colors[edge]);
+      expect(ratio, `contorno ${edge} sobre ${bg}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
   it('as exceções de contraste continuam com o mesmo texto e cor, para ninguém piorar sem notar', () => {
     expect(Object.keys(KNOWN_BELOW_AA).sort()).toEqual([
+      'card|primary',
       'primary|primary-foreground',
       'secondary|secondary-foreground',
     ]);
