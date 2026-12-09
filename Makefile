@@ -22,7 +22,7 @@ E2E_DB_PORT ?= 47433
 E2E_MAILPIT_WEB_PORT ?= 47026
 E2E_COMPOSE = $(COMPOSE) -p falqon-e2e -f docker-compose.yml -f docker/compose.e2e.yml
 
-.PHONY: help install env up down logs migrate seed seed-dev lint typecheck test test-cov test-integration test-e2e check
+.PHONY: help install env up down logs migrate seed seed-dev get-account lint typecheck test test-cov test-integration test-e2e check
 
 help: ## lista os comandos
 	@grep -hE '^[a-z0-9-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-10s %s\n", $$1, $$2}'
@@ -60,6 +60,9 @@ seed: ## cria o primeiro admin e as configurações padrão (RF46)
 
 seed-dev: ## carrega dados de exemplo para desenvolvimento (nunca usado pelo E2E)
 	$(COMPOSE) exec api npm run db:seed-dev
+
+get-account: ## mostra login e senha de uma conta de teste: make get-account TESTING=manager (admin, manager ou collaborator)
+	$(COMPOSE) exec api npm run db:get-account -- --testing "$(TESTING)"
 
 lint: install ## ESLint e Prettier em api/, web/ e e2e/
 	@set -e; for p in $(CODE_PROJECTS); do echo "== lint: $$p"; npm --prefix $$p run lint; done

@@ -2,24 +2,113 @@
 import type { Prisma, PrismaClient, UserRole } from '@prisma/client';
 import { createClient } from './client';
 import { hashPasswordFromEnv } from './password';
+import { TEST_ACCOUNTS } from './test-accounts';
 
-const TEAMS = [
-  { name: 'Produto', manager: 'Marina Gerente', members: ['Caio Colaborador', 'Lia Colaboradora'] },
-  { name: 'Operações', manager: 'Otávio Gerente', members: ['Rui Colaborador'] },
+interface Person {
+  name: string;
+  email?: string;
+}
+
+const TEAMS: { name: string; manager: Person; members: Person[] }[] = [
+  {
+    name: 'Produto',
+    manager: TEST_ACCOUNTS.manager,
+    members: [{ name: 'Caio Henrique Souza' }, TEST_ACCOUNTS.collaborator],
+  },
+  {
+    name: 'Operações',
+    manager: { name: 'Mariana Albuquerque' },
+    members: [{ name: 'Rui Carvalho' }, { name: 'Beatriz Nogueira' }],
+  },
 ];
 
-const WITHOUT_TEAM = ['Sol Sem Equipe'];
+const WITHOUT_TEAM: Person[] = [{ name: 'Sofia Nascimento' }];
 
 const RESOURCES: Prisma.ResourceCreateInput[] = [
-  { name: 'Sala Aurora', category: 'room', location: '2º andar', capacity: 8 },
-  { name: 'Cabine Foco', category: 'room', location: '1º andar', capacity: 1 },
-  { name: 'Estação 01', category: 'workstation', location: '1º andar' },
-  { name: 'Carro da equipe', category: 'vehicle', plate: 'ABC1D23', model: 'Hatch', capacity: 5 },
-  { name: 'Projetor', category: 'equipment', quantity: 3, bookingMode: 'hourly', maxHours: 8 },
-  { name: 'Notebook reserva', category: 'equipment', quantity: 5, bookingMode: 'daily' },
+  {
+    name: 'Mesa do Salão Principal',
+    category: 'room',
+    location: 'Térreo',
+    capacity: 12,
+    description: 'Espaço de trabalho compartilhado',
+  },
+  {
+    name: 'Sala de Reunião Ipê',
+    category: 'room',
+    location: '2º andar',
+    capacity: 8,
+    description: 'Reuniões com TV e videoconferência',
+  },
+  {
+    name: 'Cabine de Foco Jacarandá',
+    category: 'room',
+    location: '1º andar',
+    capacity: 1,
+    description: 'Cabine para chamadas e concentração',
+  },
+  {
+    name: 'Estação 01 Ala Norte',
+    category: 'workstation',
+    location: '1º andar',
+    description: 'Estação com monitor duplo e cadeira ergonômica',
+  },
+  {
+    name: 'Estação 02 Ala Sul',
+    category: 'workstation',
+    location: '3º andar',
+    description: 'Estação com monitor duplo e cadeira ergonômica',
+  },
+  // Placas simuladas (formato Mercosul, sem correspondência com veículos reais).
+  {
+    name: 'Fiat Argo',
+    category: 'vehicle',
+    plate: 'FLQ1A01',
+    model: 'Argo 1.0 Drive',
+    capacity: 5,
+    description: 'Carro compacto para visitas e entregas urbanas',
+  },
+  {
+    name: 'Chevrolet Onix',
+    category: 'vehicle',
+    plate: 'FLQ2B02',
+    model: 'Onix 1.0 LT',
+    capacity: 5,
+    description: 'Carro para deslocamentos entre unidades',
+  },
+  {
+    name: 'Toyota Corolla',
+    category: 'vehicle',
+    plate: 'FLQ3C03',
+    model: 'Corolla XEi 2.0',
+    capacity: 5,
+    description: 'Carro para viagens longas e reuniões externas',
+  },
+  {
+    name: 'Projetor multimídia',
+    category: 'equipment',
+    quantity: 3,
+    bookingMode: 'hourly',
+    maxHours: 8,
+    description: 'Projetor HDMI com cabo e controle remoto',
+  },
+  {
+    name: 'Câmera de videoconferência',
+    category: 'equipment',
+    quantity: 2,
+    bookingMode: 'hourly',
+    maxHours: 4,
+    description: 'Câmera USB com microfone para reuniões remotas',
+  },
+  {
+    name: 'Notebook de empréstimo',
+    category: 'equipment',
+    quantity: 5,
+    bookingMode: 'daily',
+    description: 'Notebook para uso no dia, com carregador',
+  },
 ];
 
-/** `Marina Gerente` → `marina.gerente@falqon.test`. */
+/** `Mariana Albuquerque` → `mariana.albuquerque@falqon.test`. */
 function emailOf(name: string): string {
   const slug = name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/\s+/g, '.');
   return `${slug}@falqon.test`;
@@ -35,12 +124,14 @@ export async function seedDev(prisma: PrismaClient, env: NodeJS.ProcessEnv): Pro
   }
   const passwordHash = await hashPasswordFromEnv(env, 'SEED_DEV_PASSWORD');
 
-  const upsertUser = (name: string, role: UserRole, teamId: string | null = null) =>
-    prisma.user.upsert({
-      where: { email: emailOf(name) },
+  const upsertUser = (person: Person, role: UserRole, teamId: string | null = null) => {
+    const email = person.email ?? emailOf(person.name);
+    return prisma.user.upsert({
+      where: { email },
       update: {},
-      create: { name, email: emailOf(name), role, teamId, passwordHash },
+      create: { name: person.name, email, role, teamId, passwordHash },
     });
+  };
 
   for (const { name, manager, members } of TEAMS) {
     const team =
@@ -57,8 +148,8 @@ export async function seedDev(prisma: PrismaClient, env: NodeJS.ProcessEnv): Pro
     }
   }
 
-  for (const name of WITHOUT_TEAM) {
-    await upsertUser(name, 'collaborator');
+  for (const person of WITHOUT_TEAM) {
+    await upsertUser(person, 'collaborator');
   }
 
   for (const resource of RESOURCES) {

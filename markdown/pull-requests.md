@@ -86,6 +86,15 @@ Nenhum PR ainda.
 
 ---
 
+## Entregas avulsas (fora das fases)
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#18](https://github.com/MaiconBruno/my-turn/pull/18) | `app-v1` | `develop` | 8.7 | fechado | sem merge: a branch foi renomeada e o PR reaberto como #19 |
+| [#19](https://github.com/MaiconBruno/my-turn/pull/19) | `feat/versao-piloto` | `develop` | 8.7 | aberto | versão piloto: `make get-account`, log do limite de requisições e `.env.example`; revisão por subagente corrigida no mesmo PR |
+
+---
+
 ## Promoções para `main`
 
 | PR | De → para | Inclui | Validado por | Data |

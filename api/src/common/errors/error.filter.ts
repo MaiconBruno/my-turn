@@ -49,8 +49,8 @@ export class ErrorFilter implements ExceptionFilter {
     const response = http.getResponse<Response>();
 
     // Excesso de requisições fica só no log técnico, para um ataque não encher a auditoria.
+    // O registro é do RateLimitGuard, que sabe qual contador estourou; aqui só se responde 429.
     if (exception instanceof ThrottlerException) {
-      this.logger.warn({ message: 'rate limited', path: redactPath(request.path) }, 'ErrorFilter');
       this.send(response, new BusinessRuleError('RATE_LIMITED'));
       return;
     }

@@ -28,6 +28,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:seed-dev": "tsx prisma/seed-dev.ts",
     "db:seed-e2e": "tsx prisma/seed-e2e.ts",
+    "db:get-account": "tsx prisma/get-account.ts",
     "db:generate": "prisma generate"
   },
   "dependencies": {

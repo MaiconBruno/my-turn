@@ -78,12 +78,28 @@ make migrate       # aplica as migrações do banco
 - Credenciais do primeiro administrador: definidas no `.env` (`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`). A troca de senha é obrigatória no primeiro acesso.
 - `JWT_SECRET` (mínimo de 32 caracteres) assina o cookie de sessão. Um `.env` criado antes do login precisa receber essa linha.
 
+### Contas de teste (`make get-account`)
+
+Depois de `make seed-dev`, o comando mostra o login e a senha de uma conta de teste:
+
+```bash
+make get-account TESTING=admin          # administrador
+make get-account TESTING=manager        # gerente
+make get-account TESTING=collaborator   # colaborador
+```
+
+- Não cria nem altera nada. Só lê a conta já cadastrada e imprime o login e a senha.
+- A senha vem do `.env`: `SEED_DEV_PASSWORD` para gerente e colaborador, `SEED_ADMIN_PASSWORD` para o admin. Por isso o `.env` precisa dessas variáveis preenchidas antes do `make seed-dev`.
+- Se a conta já trocou a senha, o comando avisa que a senha exibida pode não valer mais.
+- Recusa rodar com `NODE_ENV=production`.
+
 Comandos do `Makefile` (`make` sozinho lista todos):
 
 | Comando | O que faz |
 |---|---|
 | `make up` / `down` / `logs` | sobe, derruba e acompanha os containers |
 | `make migrate` / `seed` / `seed-dev` | migrações, dados iniciais e dados de exemplo, dentro do container da API |
+| `make get-account TESTING=<admin\|manager\|collaborator>` | mostra login e senha de uma conta de teste (ver acima) |
 | `make lint` / `typecheck` / `test` | qualidade e testes, no host |
 | `make test-cov` | testes com cobertura; falha abaixo de 95% em `api/` ou `web/` |
 | `make test-integration` | testes de integração da API, com o Postgres no ar |
