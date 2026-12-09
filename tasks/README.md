@@ -49,27 +49,27 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 |---|---|---|---|---|
 | [BE-09](acesso/BE-09-autorizacao/roadmap.md) | Sessão, perfil, escopo e limite de requisições | 3 | em revisão | BE-05, BE-07 |
 | [BE-10](acesso/BE-10-auth/roadmap.md) | Autenticação e senhas | 3 | em revisão | BE-08, BE-09, BE-11 |
-| [BE-11](acesso/BE-11-email-e-convites/roadmap.md) | E-mail e convites | 3 | em andamento | BE-08, BE-09 |
+| [BE-11](acesso/BE-11-email-e-convites/roadmap.md) | E-mail e convites | 3 | feito | BE-08, BE-09 |
 | [BE-30](acesso/BE-30-limite-de-login-por-email/roadmap.md) | Corrigir o limite de tentativas de login | 3 | em revisão | BE-09 |
 | [FE-03](acesso/FE-03-telas-de-acesso/roadmap.md) | Telas de login e senha | 3 | em revisão | FE-02, BE-10 |
-| [FE-04](acesso/FE-04-telas-convite-perfil/roadmap.md) | Telas de convite e perfil | 3 | em andamento | FE-02, BE-11, BE-12 |
+| [FE-04](acesso/FE-04-telas-convite-perfil/roadmap.md) | Telas de convite e perfil | 3 | feito | FE-02, BE-11, BE-12 |
 
 ## Usuários e perfil (`usuarios`)
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
 | [BE-12](usuarios/BE-12-perfil/roadmap.md) | Perfil do próprio usuário | 3 | em revisão | BE-10 |
-| [BE-13](usuarios/BE-13-usuarios/roadmap.md) | Usuários: consulta e níveis | 4 | em andamento | BE-10 |
+| [BE-13](usuarios/BE-13-usuarios/roadmap.md) | Usuários: consulta e níveis | 4 | feito | BE-10 |
 | [BE-26](usuarios/BE-26-bloqueio-anonimizacao/roadmap.md) | Bloqueio, anonimização e mudança de equipe | 6 | feito | BE-15, BE-25 |
-| [FE-05](usuarios/FE-05-tela-usuarios/roadmap.md) | Tela de usuários | 4 | em andamento | FE-02, BE-13 |
+| [FE-05](usuarios/FE-05-tela-usuarios/roadmap.md) | Tela de usuários | 4 | feito | FE-02, BE-13 |
 
 ## Equipes (`equipes`)
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [BE-14](equipes/BE-14-equipes/roadmap.md) | Equipes e membros | 4 | em andamento | BE-13, BE-27 |
+| [BE-14](equipes/BE-14-equipes/roadmap.md) | Equipes e membros | 4 | feito | BE-13, BE-27 |
 | [BE-15](equipes/BE-15-transferencias-e-pedidos/roadmap.md) | Transferências e passagem de equipe | 4 | em revisão | BE-14 |
-| [FE-06](equipes/FE-06-telas-equipes/roadmap.md) | Telas de equipes | 4 | em andamento | FE-05, BE-15 |
+| [FE-06](equipes/FE-06-telas-equipes/roadmap.md) | Telas de equipes | 4 | feito | FE-05, BE-15 |
 
 ## Recursos (`recursos`)
 

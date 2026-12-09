@@ -1,6 +1,6 @@
 # FE-06 · Telas de equipes — roadmap
 
-- **Status:** em andamento
+- **Status:** feito
 - **Fase:** 4
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 4.6
 - **Card:** [card.md](card.md)

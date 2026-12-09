@@ -1,4 +1,4 @@
-import { expect, type APIRequestContext, type Page } from '@playwright/test';
+import { expect, type APIRequestContext, type Browser, type Page } from '@playwright/test';
 import { mailpitURL } from '../playwright.config';
 import type { Account } from './accounts';
 
@@ -53,4 +53,22 @@ export async function emailLink(
     })
     .toBeTruthy();
   return String(link);
+}
+
+/** Aceita o convite num navegador próprio e devolve a página logada da pessoa. */
+export async function acceptInvitation(
+  browser: Browser,
+  link: string,
+  name: string,
+  password: string,
+): Promise<Page> {
+  const context = await browser.newContext();
+  const visitor = await context.newPage();
+  await visitor.goto(link);
+  await visitor.getByLabel('Seu nome').fill(name);
+  await visitor.getByLabel('Senha', { exact: true }).fill(password);
+  await visitor.getByLabel('Repita a senha').fill(password);
+  await visitor.getByRole('button', { name: 'Criar conta' }).click();
+  await expect(visitor.getByRole('heading', { name: `Olá, ${name}` })).toBeVisible();
+  return visitor;
 }

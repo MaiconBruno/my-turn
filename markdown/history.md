@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — E2E dos UC31, UC04 e UC06 (UC31, UC04, UC06, UC28)
+
+**O que foi feito** — `e2e/tests/users-teams.spec.ts`: o admin reenvia e cancela convite (UC31), convida um gerente e cria a equipe, promove e rebaixa um colaborador (UC04) e o coloca e remove da equipe (UC28, UC06). `acceptInvitation` foi para `steps.ts`. O teste do gerente ganhou 60 s de limite, pois estourava 30 s no celular com a carga paralela. `make test-e2e`: 18 de 18.
+
+**Decisões e ADRs** — sem ADR. **Fecha** os E2E que faltavam em 3.9, 4.1 e 4.2 (BE-11, BE-13, BE-14, FE-04, FE-05, FE-06).
+
+**Arquivos principais** — `e2e/tests/users-teams.spec.ts`, `steps.ts`, `manager.spec.ts`.
+
+**Pendente** — nada.
+
+---
+
 ## 2026-12-09 — Painel de PRs: promoção #28 de develop para main (RNF33)
 
 **O que foi feito** — registrada em `markdown/pull-requests.md` a promoção `develop` → `main` (#28), que leva o redesenho visual e a R.8 (#21 a #27). O PR foi aberto a pedido da pessoa responsável, depois de ela validar a agenda no celular; o merge é dela.

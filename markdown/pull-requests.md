@@ -114,3 +114,4 @@ Nenhum PR ainda.
 | [#11](https://github.com/MaiconBruno/my-turn/pull/11) | `develop` → `main` | fases 0 a 2 e login (#1 a #8 e #10); mergeado | pessoa responsável (pediu a abertura) | 2026-12-08 |
 | [#14](https://github.com/MaiconBruno/my-turn/pull/14) | `develop` → `main` | painel do administrador (#12, #13); mergeado | pessoa responsável | 2026-12-08 |
 | [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-09 |
+| a abrir | `test/e2e-uc04-uc06-uc31` | `develop` | E2E de UC31, UC04 e UC06; fecha BE-11, BE-13, BE-14, FE-04, FE-05, FE-06 | aberto | `make test-e2e` 18 de 18 |
