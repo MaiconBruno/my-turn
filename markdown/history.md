@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — PR #24 junta o redesenho em `develop` (etapas 1 e 2)
+
+**O que foi feito** — o #21 foi mesclado em `develop` antes de a etapa 2 e a documentação entrarem; o #22 foi mesclado na branch `refactor/componentes-globais`, não em `develop`. Para corrigir isso, `refactor/componentes-globais` incorporou `develop` (merge `799f523`, sem conflitos) e foi publicada sem force-push. Aberto o PR #24 para `develop`, com as etapas 1 e 2 e a documentação. Verificação antes da publicação: lint, typecheck e 179 testes passando, com cobertura de 99,49% em linhas e 96,93% em ramos.
+
+**Decisões e ADRs** — nenhuma decisão nova; o PR junta o que já foi decidido (ADR 0015, RNF32, RNF33).
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão e merge do #24; a etapa 3 (telas) e os itens R.5 a R.7 do roadmap continuam pendentes.
+
+---
+
 ## 2026-12-09 — Documentação do redesenho: ADR 0015, RNF32 e RNF33, arquitetura e roadmap
 
 **O que foi feito** — registrada a decisão de identidade visual (ADR 0015, aceita): tema em TypeScript, Inter self-hosted, só modo claro, laranja como cor de marca com as duas exceções de contraste, layout bento com cartão sem borda e sidebar. Novos requisitos: RNF32 (contraste WCAG AA com exceções registradas no teste) e RNF33 (layout consistente entre telas). `docs/arquitetura.md` ganhou a linha de ícones (lucide-react) e a regra de tema e layout do front. `markdown/roadmap.md` ganhou a seção "Redesenho visual (ADR 0015)" com as tarefas R.1 a R.7 e seus status.
