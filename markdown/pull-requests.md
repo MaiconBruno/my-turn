@@ -72,6 +72,12 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 |---|---|---|---|---|---|
 | [#17](https://github.com/MaiconBruno/my-turn/pull/17) | `feat/colaborador` | `develop` | painel do colaborador: 3.6, 3.8, 3.10, 3.12, 3.13, 5.1, 5.3, 5.5 a 5.16, 7.1, 7.4 | aberto | atravessa as fases 3, 5 e 7; revisado por subagente, pontos corrigidos; aguarda a pessoa responsável |
 
+## Trabalho fora de fase
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| (a abrir) | `refactor/componentes-globais` | `develop` | alteração dos componentes globais React (`components/shared/`, `components/ui/`) | aberto | PR de partida; o escopo da mudança ainda será definido |
+
 ## Fase 6 — Impacto em reservas
 
 Nenhum PR ainda.

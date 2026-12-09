@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Início da alteração dos componentes globais React
+
+**O que foi feito** — branch `refactor/componentes-globais` aberta a partir de `develop` para alterar os componentes globais do front (`web/src/components/shared/` e, pela CLI do Shadcn, `web/src/components/ui/`). Esta entrada abre o PR como ponto de partida; a mudança concreta ainda não foi definida. Sem UC/RF: é refatoração de componentes já existentes.
+
+**Decisões e ADRs** — `components/ui/` continua sendo gerado pela CLI do Shadcn (`web/CLAUDE.md`), então qualquer ajuste ali entra pela CLI ou por componente em `shared/` que o envolva. Sem ADR.
+
+**Arquivos principais** — `markdown/history.md`, `markdown/pull-requests.md`.
+
+**Pendente** — definir quais componentes globais mudam e o que muda em cada um; cada mudança precisa de teste com React Testing Library (ADR 0009) e de atualização de `web/CLAUDE.md` se a convenção mudar.
+
+---
+
 ## 2026-12-09 — Correções da revisão do PR #19 (versão piloto)
 
 **O que foi feito** (RF46, RNF29, RNF30, RNF31) — corrigidos os pontos da revisão por subagente. `get-account` do admin passa a usar o admin do seed (`SEED_ADMIN_EMAIL`), e não o primeiro admin que aparecer. O log do limite excedido só mascara valor com formato de e-mail; outro texto no campo vira `***`, para uma senha digitada no lugar errado não aparecer. O `ErrorFilter` deixa de registrar o 429, que passa a ter uma linha só, a do `RateLimitGuard`. Testes novos: cada escopo do limite de login, perfil sem escopo, e-mail inválido, erro que não é de limite, e `get-account` (papéis, produção, conta ausente, papel mudado, variável ausente, sem escrita). O teste do `seed-dev` esperava `[7, 2, 2, 6]` e já falhava com os dados novos do PR; agora espera `[8, 2, 2, 11]`.
