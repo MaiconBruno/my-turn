@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Revisão do PR #13: corrida entre convidar e anonimizar
+
+**O que foi feito** — revisão do #13 e do ajuste das configurações, feita na própria sessão (o subagente foi interrompido).
+
+- UC34, RF81: um convite pedido enquanto quem convida era anonimizado ficava aberto. Criar e reenviar passam pela `lockMembership` e conferem de novo quem pede.
+- RF32: a mensagem de `CAPACITY_EXCEEDED` passa a contar o dono.
+- Tooltip conferido no navegador com toque e teclado: sem defeito.
+
+**Decisões e ADRs** — nenhuma; `docs/arquitetura.md` e `docs/codigos-de-erro.md` atualizados.
+
+**Arquivos principais** — `api/src/modules/invitations/invitations.service.ts`.
+
+**Pendente** — a definir: um admin bloqueado pode convidar? Hoje pode convidar gerente e colaborador, embora não possa mudar papel nem bloquear.
+
 ## 2026-12-08 — Painel de PRs: #12 em develop e #13 aberto
 
 **O que foi feito** — o #12 foi mergeado em `develop`; aberto o #13 com as duas regras.

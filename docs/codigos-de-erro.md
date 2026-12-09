@@ -94,7 +94,7 @@ Formato da resposta, sempre:
 | `ADVANCE_LIMIT_EXCEEDED` | 422 | Esta categoria só aceita reservas com até {dias} dias de antecedência. | RF25 |
 | `ACTIVE_LIMIT_REACHED` | 422 | Você atingiu o limite de reservas ativas desta categoria. | RF25 |
 | `MAX_DURATION_EXCEEDED` | 422 | A duração máxima para esta categoria é de {horas} horas. | RF23 |
-| `CAPACITY_EXCEEDED` | 422 | O número de participantes passa da capacidade da sala. | RF32 |
+| `CAPACITY_EXCEEDED` | 422 | A sala não comporta o dono e os participantes escolhidos. | RF32 |
 | `CHANGE_DEADLINE_PASSED` | 422 | Alterações só são aceitas até 1 hora antes do início. | RF35 |
 | `CANCEL_DEADLINE_PASSED` | 422 | O prazo para cancelar esta reserva já passou. | RF75 |
 | `LEAVE_DEADLINE_PASSED` | 422 | Você só pode sair da reserva até 1 hora antes do início. | RF34 |

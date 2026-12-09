@@ -105,7 +105,7 @@ export const ERROR_CATALOG = {
   },
   CAPACITY_EXCEEDED: {
     status: 422,
-    message: 'O número de participantes passa da capacidade da sala.',
+    message: 'A sala não comporta o dono e os participantes escolhidos.',
   },
   CHANGE_DEADLINE_PASSED: {
     status: 422,

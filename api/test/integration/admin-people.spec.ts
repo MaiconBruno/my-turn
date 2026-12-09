@@ -1,3 +1,4 @@
+import { lockMembership } from '../../src/modules/reservations/locking/locks';
 import '../helpers/env-limits';
 import { PASSWORD, reserve, startApp, statusOf, workday, type TestApp } from '../helpers/app';
 
@@ -299,8 +300,16 @@ describe('painel: convites, usuários e equipes', () => {
       .post('/invitations', { email: 'orfao@falqon.test', role: 'collaborator' })
       .expect(201);
     const token = lastToken();
+    await other
+      .post('/invitations', { email: 'aceitou@falqon.test', role: 'collaborator' })
+      .expect(201);
+    await accept(lastToken(), 'Já Aceitou').expect(200);
 
     await admin.post(`/users/${inviter.id}/anonymize`).expect(200);
+
+    await expect(
+      app.db.prisma.invitation.findFirstOrThrow({ where: { email: 'aceitou@falqon.test' } }),
+    ).resolves.toMatchObject({ canceledAt: null });
 
     expect(code(await accept(token, 'Órfão'))).toBe('INVITATION_INVALID');
     const invitation = await app.db.prisma.invitation.findFirstOrThrow({
@@ -312,5 +321,29 @@ describe('painel: convites, usuários e equipes', () => {
         where: { action: 'invitation_canceled', entityId: invitation.id },
       }),
     ).resolves.toBe(1);
+  });
+
+  it('UC34, RF81: convite pedido durante a anonimização de quem convida não fica aberto', async () => {
+    const inviter = await app.user('Admin De Partida', 'admin');
+    const other = await app.signIn('admin.de.partida@falqon.test');
+    let request: Promise<{ status: number }> | undefined;
+
+    // Segura a trava como a anonimização faz, dispara o convite e só então conclui a saída.
+    await app.db.prisma.$transaction(async (tx) => {
+      await lockMembership(tx);
+      request = other
+        .post('/invitations', { email: 'corrida@falqon.test', role: 'collaborator' })
+        .then((response) => response);
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      await tx.user.update({
+        where: { id: inviter.id },
+        data: { isBlocked: true, anonymizedAt: new Date() },
+      });
+    });
+
+    expect((await request)?.status).toBe(403);
+    await expect(
+      app.db.prisma.invitation.count({ where: { email: 'corrida@falqon.test' } }),
+    ).resolves.toBe(0);
   });
 });

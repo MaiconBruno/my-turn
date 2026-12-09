@@ -15,6 +15,7 @@
 - [x] Convidar, listar pendentes, reenviar e cancelar
 - [x] Validar token e aceitar convite
 - [x] Anonimizar quem convidou cancela os convites pendentes (RF81, roadmap 3.14)
+- [ ] **A definir:** um admin bloqueado pode convidar? Hoje pode (roadmap 3.15)
 
 ## Pronto quando
 

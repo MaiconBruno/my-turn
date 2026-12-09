@@ -60,6 +60,7 @@ export class InvitationsService {
     const { email, role, teamId } = input;
     const token = randomBytes(32).toString('base64url');
     const create = this.prisma.transaction(async (tx) => {
+      await this.lockInviter(tx, actorId);
       if (teamId && !(await tx.team.findUnique({ where: { id: teamId } }))) {
         throw new BusinessRuleError('TEAM_NOT_FOUND');
       }
@@ -82,6 +83,7 @@ export class InvitationsService {
   async resend(actorId: string, id: string): Promise<SentInvitation> {
     const token = randomBytes(32).toString('base64url');
     const invitation = await this.prisma.transaction(async (tx) => {
+      await this.lockInviter(tx, actorId);
       const old = await this.close(tx, id);
       return this.insert(
         tx,
@@ -146,6 +148,18 @@ export class InvitationsService {
     if (!invitation) throw new BusinessRuleError('INVITATION_INVALID');
     if (invitation.expiresAt <= new Date()) throw new BusinessRuleError('INVITATION_EXPIRED');
     return invitation;
+  }
+
+  /**
+   * Espera quem está mudando pessoas e confere de novo quem convida: sem isso, um convite pedido
+   * durante a anonimização do admin ficaria aberto (RF81).
+   */
+  private async lockInviter(tx: TransactionClient, actorId: string): Promise<void> {
+    await lockMembership(tx);
+    const actor = await tx.user.findUnique({ where: { id: actorId } });
+    if (actor?.role !== 'admin' || actor.anonymizedAt) {
+      throw new BusinessRuleError('FORBIDDEN_ROLE');
+    }
   }
 
   /** Cancela o pendente; a segunda decisão sobre o mesmo convite recebe 409. */
