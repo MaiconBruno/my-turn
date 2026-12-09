@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: revisão do #13 publicada
+
+**O que foi feito** — link da revisão no painel e a pergunta do admin bloqueado no roadmap (3.15).
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão do #13 pela pessoa responsável.
+
 ## 2026-12-08 — Revisão do PR #13: corrida entre convidar e anonimizar
 
 **O que foi feito** — revisão do #13 e do ajuste das configurações, feita na própria sessão (o subagente foi interrompido).
