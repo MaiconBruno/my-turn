@@ -27,6 +27,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 **Arquivos principais** — `markdown/roadmap.md`, `markdown/pull-requests.md`, `markdown/history.md`.
 
 **Pendente** — implementar R.8 (calendário em `components/shared/agenda/`, `ResourceAgendaPage`, timeline em `NotificationsPage`); aguardar a revisão e o merge do #24.
+## 2026-12-09 — Calendário, etapa 1: selo de estado e conversão de datas do calendário (R.8)
+
+**O que foi feito** — base da frente R.8 (RF22, RNF14). Componente `StatusBadge` (`components/shared/StatusBadge.tsx`) mostra o estado da reserva em português com os tokens `status-*`: Pendente, Confirmada, Recusada e Cancelada; estado desconhecido aparece neutro. Em `lib/date.ts`, `dayToDate` e `dateToDay` convertem o dia `AAAA-MM-DD` de/para o `Date` do calendário, usando componentes locais e não UTC, para o dia não mudar. Novo `lib/date.test.ts` cobre a virada de mês, o dia 31, o fuso de Brasília e a validação de datas. Calendário do Shadcn (`components/ui/calendar.tsx`) com `react-day-picker` 10.0.2.
+
+**Decisões e ADRs** — o `calendar` foi gerado a partir do próprio registro do Shadcn (`shadcn view calendar`), porque a CLI falhou ao reinstalar dependências (`EALLOWSCRIPTS`). O único ajuste é o import de `button`, que aponta para `@/components/ui/button`, o alias do projeto. Sem ADR nova: a ADR 0011 já prevê o `Calendar`.
+
+**Arquivos principais** — `web/src/components/shared/StatusBadge.tsx`, `web/src/components/shared/StatusBadge.test.tsx`, `web/src/lib/date.ts`, `web/src/lib/date.test.ts`, `web/src/components/ui/calendar.tsx`, `web/package.json`, `web/package-lock.json`.
+
+**Pendente** — etapas 2 (agenda no bento com seletor de data), 3 (timeline de notificações) e 4 (vitrine e registro nas tarefas FE-09, FE-10 e FE-13) da R.8.
+
+---
+
 ## 2026-12-09 — Correções da revisão do #24 (menu no celular, contorno de campo, contraste)
 
 **O que foi feito** — correções da revisão automática do #24. E2E: `open()` e um novo `signOut()` em `e2e/tests/steps.ts` abrem o menu em folha quando a tela é menor que `lg`, e os testes de saída (`uc01-login`, `collaborator`) usam o helper, para o celular (RNF14). Menu: tocar no nome "Falqon" dentro da folha agora fecha o menu; a folha ganhou botão "Fechar menu" próprio (o do Shadcn trazia "Close" em inglês), e Escape fecha. Campos: voltam a ter contorno visível (`border-input`, `#8f8f8f`, 3:1 sobre branco), no lugar do fundo cinza sem borda, que não identificava o controle (WCAG 1.4.11). Contraste: o teste passa a conferir o texto laranja de link sobre o cartão (`card|primary`, exceção registrada) e os contornos de campo (3:1). Docs: RNF32 reescrito para o que o teste cobre; R.4 aponta para o #24; linha do #21 com a tabela corrigida.

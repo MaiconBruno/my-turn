@@ -64,3 +64,18 @@ const label = (options: Intl.DateTimeFormatOptions) => {
 export const formatDay = label({ weekday: 'short', day: '2-digit', month: '2-digit' });
 export const formatLongDay = label({ day: '2-digit', month: 'long', year: 'numeric' });
 export const formatMonth = label({ month: 'long', year: 'numeric' });
+
+/**
+ * Converte o dia `AAAA-MM-DD` no `Date` que o calendário visual usa (meio-dia local). O calendário
+ * trabalha com o fuso do navegador, então a conversão é local, sem UTC, para o dia não mudar.
+ */
+export function dayToDate(day: string): Date {
+  const [year, month, date] = day.split('-').map(Number) as [number, number, number];
+  return new Date(year, month - 1, date, 12);
+}
+
+/** Inverso de `dayToDate`: `AAAA-MM-DD` a partir dos componentes locais do `Date`. */
+export function dateToDay(date: Date): string {
+  const pad = (value: number) => String(value).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
