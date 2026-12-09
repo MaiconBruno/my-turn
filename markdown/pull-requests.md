@@ -68,7 +68,9 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 ## Fase 5 — Recursos, configurações e reservas
 
-Nenhum PR ainda. O painel do colaborador está na branch `feat/colaborador`, ainda sem commit.
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#17](https://github.com/MaiconBruno/my-turn/pull/17) | `feat/colaborador` | `develop` | painel do colaborador: 3.6, 3.8, 3.10, 3.12, 3.13, 5.1, 5.3, 5.5 a 5.16, 7.1, 7.4 | aberto | atravessa as fases 3, 5 e 7; aguarda a pessoa responsável |
 
 ## Fase 6 — Impacto em reservas
 

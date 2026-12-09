@@ -6,6 +6,14 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Painel de PRs: #17 aberto
+
+**O que foi feito** — commit, push e abertura do PR do painel do colaborador para `develop`.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #17 pela pessoa responsável.
+
 ## 2026-12-09 — Documentação e board alinhados ao estado do projeto
 
 **O que foi feito** — o `README.md` deixa de dizer que o projeto está na fase 1. Arquitetura, modelagem e glossário passam a descrever as rotas e telas de reserva e o popup só de quem mudou de equipe (RF13). No board, cards já mergeados e completos viram `feito`; os que têm pendência voltam para `em andamento`, com o que falta; os desta entrega ficam `em revisão`, e as notas antigas foram reescritas.
