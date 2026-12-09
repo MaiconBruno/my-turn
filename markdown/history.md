@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-02: aviso de conta bloqueada vira componente compartilhado (RF80)
+
+**O que foi feito** — `components/shared/BlockedNotice.tsx` (com teste) substitui o parágrafo repetido em `Home`, `NewReservationPage` e `ReservationPage`. Os três continuam cobertos pelos testes das telas. Também formatado o `AuditPage.tsx`, que escapou do Prettier no #31. Web: 218 testes, 99,3% de linhas.
+
+**Decisões e ADRs** — sem ADR. Do card: filtro e confirmação já existem (`SelectField`, `ImpactConfirm`); **tabela não foi criada**, porque nenhuma tela nem requisito a usa (regra de não criar feature fora dos requisitos). **Fecha** a FE-02.
+
+**Arquivos principais** — `web/src/components/shared/BlockedNotice.tsx` e o teste, as três telas acima.
+
+**Pendente** — nada.
+
+---
+
 ## 2026-12-09 — Contrato da API em /api/docs com Scalar, só em desenvolvimento (ADR 0012)
 
 **O que foi feito** — `api/src/app.docs.ts` (`setupApiDocs`) serve o Scalar em `/api/docs` e o OpenAPI em `/api/docs/openapi.json` só quando `NODE_ENV=development`; em produção e em teste nenhuma rota existe. Dependências `@nestjs/swagger` e `@scalar/nestjs-api-reference`; o plugin do Swagger no `nest-cli.json` deriva os schemas dos DTOs. Conferido com a API compilada: `/api/docs` 200 e JSON com as rotas. `make test-integration` 134 de 134; cobertura da `api/` 99,7% de linhas.

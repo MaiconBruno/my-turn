@@ -5,9 +5,9 @@ import { QueryList } from '@/components/shared/QueryList';
 import { Button } from '@/components/ui/button';
 import { ReservationSummary } from '@/features/reservations/components/ReservationSummary';
 import { useMine } from '@/features/reservations/queries';
-import { messageFor } from '@/lib/errors';
 import { ROLE_LABELS } from '../labels';
 import { sessionQuery } from '../queries';
+import { BlockedNotice } from '@/components/shared/BlockedNotice';
 
 /** Página inicial: as próximas reservas da pessoa (UC20) e o atalho para reservar. */
 export function Home() {
@@ -21,9 +21,7 @@ export function Home() {
     <Page title={`Olá, ${user?.name ?? ''}`}>
       <p className="text-muted-foreground">{user && ROLE_LABELS[user.role]}</p>
       {user?.isBlocked ? (
-        <p role="status" className="text-destructive">
-          {messageFor('USER_BLOCKED')}
-        </p>
+        <BlockedNotice />
       ) : (
         <Button asChild className="self-start">
           <Link to="/reservas/nova">Nova reserva</Link>

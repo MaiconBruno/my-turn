@@ -120,3 +120,4 @@ Nenhum PR ainda.
 | [#31](https://github.com/MaiconBruno/my-turn/pull/31) | `feat/ui-auditoria-acao-em-portugues` | `develop` | 7.5, FE-15 | em develop | ação da auditoria em português |
 | [#32](https://github.com/MaiconBruno/my-turn/pull/32) | `test/e2e-uc04-uc06-uc31` | `develop` | E2E de UC31, UC04, UC06 | em develop | fecha BE-11, BE-13, BE-14, FE-04, FE-05, FE-06 |
 | [#33](https://github.com/MaiconBruno/my-turn/pull/33) | `feat/infra-scalar-api-docs` | `develop` | 8.5, BE-28 | aberto | Scalar em `/api/docs`, só em desenvolvimento |
+| a abrir | `feat/ui-fe-02-componentes-compartilhados` | `develop` | FE-02 | aberto | `BlockedNotice` compartilhado (RF80) |
