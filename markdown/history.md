@@ -6,6 +6,99 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Testes da `Agenda` e do `StatusBadge` após a revisão do #25 (RF22, RNF14)
+
+**O que foi feito** — dos achados da revisão automática do #25, dois foram tratados. (1) `Agenda.test.tsx` ganhou testes do que a etapa 2 acrescentou sem cobertura própria: o mês lista todo dia aberto sem reserva como "Livre" (cinco segundas-feiras na grade de jan/2027, nenhuma em dia fechado nem em dia com reserva) e só o dia de hoje recebe `aria-current="date"` (relógio fixado com `vi.useFakeTimers` só para `Date`). (2) `StatusBadge.test.tsx` ganhou o caso de textos que existem em `Object.prototype` (`constructor`, `toString`, `__proto__`).
+
+**Decisões e ADRs** — o achado do `StatusBadge` era um falso positivo: o selo já cai em "Status desconhecido" nesses casos, porque `entry?.label` e `entry?.className` ficam `undefined` e o `??` usa o texto e a cor neutros. Confirmado com o teste novo passando sem mudança no código; por isso o componente não foi alterado, e o teste fica como proteção contra regressão. Os dois achados de `components/ui/calendar.tsx` (`formatMonthDropdown` e `data-day` dependem do idioma do navegador) não foram mexidos, por ser arquivo gerado pelo Shadcn que o `web/CLAUDE.md` proíbe editar à mão; ficam para o pt2 junto do foco do teclado no `AgendaCalendar`.
+
+**Arquivos principais** — `web/src/components/shared/agenda/Agenda.test.tsx`, `web/src/components/shared/StatusBadge.test.tsx`, `markdown/history.md`, `tasks/ui/R8-calendario-agenda-timeline/roadmap.md`.
+
+**Pendente** — no pt2: foco do teclado no `AgendaCalendar` (mês controlado) e decidir o tratamento de `calendar.tsx`.
+
+---
+
+## 2026-12-09 — PR #25 retargetado para `develop`; o restante da R.8 vai no pt2
+
+**O que foi feito** — o #24 foi mergeado em `develop` (`aa5aec0`), então o #25 passou de `refactor/componentes-globais` para `develop`; o diff contra `develop` traz só o trabalho da R.8, sem conflito. A branch foi publicada com as etapas 2 e 3. Decidido: o #25 fecha as etapas 1 a 3, e a etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13) e as verificações de E2E, contraste e celular seguem num segundo PR (pt2) da mesma feature. Painel de PRs atualizado.
+
+**Decisões e ADRs** — dividir a R.8 em dois PRs para o #25 ser revisado e mergeado sem esperar a vitrine. Sem ADR.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão do #25 e merge pela pessoa responsável; abrir a branch do pt2 a partir de `develop` depois do merge.
+
+---
+
+## 2026-12-09 — Documentado o que falta da R.8 (card e roadmap da tarefa)
+
+**O que foi feito** — criada a pasta `tasks/ui/R8-calendario-agenda-timeline/` com `card.md` (o quê, por quê, fora do escopo e critério de pronto) e `roadmap.md` (etapas 1 a 3 feitas; etapa 4, verificações que ainda não rodaram, pendências conhecidas e fluxo do PR). A R.8 entrou no índice de `tasks/README.md` e a linha dela em `markdown/roadmap.md` aponta para o roadmap da tarefa. Sem mudança de código.
+
+**Decisões e ADRs** — o que falta foi separado em quatro grupos: etapa 4 (vitrine `/componentes` e registro em FE-09, FE-10 e FE-13), verificações não executadas (`make check`, `make test-e2e`, contraste dos pares novos, conferência em celular), pendências já conhecidas (timeout do `main.test.tsx`, achados menores do #24) e fluxo do PR (push, painel, rebase após o #24). Nenhum item novo de funcionalidade. Sem ADR.
+
+**Arquivos principais** — `tasks/ui/R8-calendario-agenda-timeline/card.md`, `tasks/ui/R8-calendario-agenda-timeline/roadmap.md`, `tasks/README.md`, `markdown/roadmap.md`, `markdown/history.md`.
+
+**Pendente** — tudo o que está listado no roadmap da tarefa.
+
+---
+
+## 2026-12-09 — Calendário, etapa 3: timeline de notificações no bento (R.8)
+
+**O que foi feito** — `NotificationsPage` (UC22, RF43, RNF33) passa a mostrar um cartão bento por dia (`BentoCard`, no lugar de `Section`) e cada aviso como um ponto numa linha do tempo vertical: ponto cheio na cor de marca quando não lido, apagado quando lido. O estado não depende só da cor, porque o item mantém o texto "Não lida:" para leitor de tela. `NotificationItem` não mudou, pois o sininho também o usa. Commitada pelo `ae9d81d`, de outra sessão na mesma pasta; esta entrada substitui a dela, que dizia que os testes não rodaram. Typecheck, lint e 198 testes passam (cobertura 99,41% linhas, 96,85% ramos). Novo teste em `Notifications.test.tsx` para o estado do ponto; os de agrupamento por dia, link da reserva e marcar como lida seguem passando.
+
+**Decisões e ADRs** — sem ADR nova; segue a ADR 0015.
+
+**Arquivos principais** — `web/src/features/notifications/components/NotificationsPage.tsx`, `Notifications.test.tsx`, `markdown/roadmap.md`.
+
+**Pendente** — etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13).
+
+---
+
+## 2026-12-09 — Calendário, etapa 2: agenda do recurso no bento com seletor de data (R.8)
+
+**O que foi feito** — `ResourceAgendaPage` passou a usar cartões bento: "Recurso" (dados e botão Reservar), "Escolher data" e "Agenda" (UC13, RF22, RNF14, RNF33). Novo `AgendaCalendar` (`components/shared/agenda/`) envolve o `Calendar` do Shadcn em português e troca o dia como `AAAA-MM-DD` por `lib/date.ts`, sem mudar de dia por fuso; remonta ao mudar o mês por fora (botão "Hoje"). `Agenda`: dias sem borda, com superfície (hoje em destaque, fechado apagado), reservas em cartão, e no mês do celular todos os dias aparecem, os livres em linha compacta com "Livre". O estado da reserva sai do nome do link e vai num `StatusBadge` ao lado (era "(aguardando aprovação)"). Testes: novo `AgendaCalendar.test.tsx` (mês em português, dia selecionado, retorno `AAAA-MM-DD` no dia 31, acompanhar mês) e `ReservationsPage.test.tsx` ajustado ao selo. typecheck e lint do `web` ok (`make check` completo não rodou aqui); 197 testes, cobertura 99,41% linhas e 96,84% ramos.
+
+**Decisões e ADRs** — sem ADR nova (ADR 0011 prevê o `Calendar`). Permissões do projeto: `.claude/settings.json` ganhou `npm --prefix web|api|e2e run:*`, para rodar os scripts sem `npx`, que dispara o aviso de caminho calculado da trava `blockReadsOutsideWorkingDirectories`; a trava do usuário não foi alterada.
+
+**Arquivos principais** — `web/src/components/shared/agenda/AgendaCalendar.tsx`, `AgendaCalendar.test.tsx`, `Agenda.tsx`, `web/src/features/reservations/components/ResourceAgendaPage.tsx`, `ReservationsPage.test.tsx`, `.claude/settings.json`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — etapa 3 (timeline de notificações) e 4 (vitrine e registro em FE-09, FE-10 e FE-13). `src/main.test.tsx` estoura o timeout de 5 s quando a suíte inteira roda com cobertura (passa isolado e com `--testTimeout=30000`); não foi alterado aqui.
+
+---
+
+## 2026-12-09 — PR #25 aberto para o calendário, agenda e timeline
+
+**O que foi feito** — aberto o PR #25 (`refactor/ui-calendario-timeline`), empilhado sobre `refactor/componentes-globais` (#24). O painel de PRs passa a apontar para o número. Sem mudança de código.
+
+**Decisões e ADRs** — sem ADR; o PR é de escopo e registro.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão do #25; implementar R.8; rebasear em `develop` quando o #24 for mergeado.
+
+---
+
+## 2026-12-09 — Branch do calendário, agenda e timeline (R.8), empilhada no #24
+
+**O que foi feito** — criada a branch `refactor/ui-calendario-timeline` a partir de `refactor/componentes-globais`, para ajustar calendário, agenda do recurso e timeline de notificações no bento sem esperar a revisão do #24. A tarefa R.8 entrou no roadmap do redesenho. Nenhum código foi alterado ainda.
+
+**Decisões e ADRs** — empilhada no #24 e não em `develop`, para não ficar atrasada em relação ao redesenho; ao mergear o #24, a branch é rebaseada em `develop`. Sem ADR nova: o escopo segue a ADR 0015.
+
+**Arquivos principais** — `markdown/roadmap.md`, `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — implementar R.8 (calendário em `components/shared/agenda/`, `ResourceAgendaPage`, timeline em `NotificationsPage`); aguardar a revisão e o merge do #24.
+## 2026-12-09 — Calendário, etapa 1: selo de estado e conversão de datas do calendário (R.8)
+
+**O que foi feito** — base da frente R.8 (RF22, RNF14). Componente `StatusBadge` (`components/shared/StatusBadge.tsx`) mostra o estado da reserva em português com os tokens `status-*`: Pendente, Confirmada, Recusada e Cancelada; estado desconhecido aparece neutro. Em `lib/date.ts`, `dayToDate` e `dateToDay` convertem o dia `AAAA-MM-DD` de/para o `Date` do calendário, usando componentes locais e não UTC, para o dia não mudar. Novo `lib/date.test.ts` cobre a virada de mês, o dia 31, o fuso de Brasília e a validação de datas. Calendário do Shadcn (`components/ui/calendar.tsx`) com `react-day-picker` 10.0.2.
+
+**Decisões e ADRs** — o `calendar` foi gerado a partir do próprio registro do Shadcn (`shadcn view calendar`), porque a CLI falhou ao reinstalar dependências (`EALLOWSCRIPTS`). O único ajuste é o import de `button`, que aponta para `@/components/ui/button`, o alias do projeto. Sem ADR nova: a ADR 0011 já prevê o `Calendar`.
+
+**Arquivos principais** — `web/src/components/shared/StatusBadge.tsx`, `web/src/components/shared/StatusBadge.test.tsx`, `web/src/lib/date.ts`, `web/src/lib/date.test.ts`, `web/src/components/ui/calendar.tsx`, `web/package.json`, `web/package-lock.json`.
+
+**Pendente** — etapas 2 (agenda no bento com seletor de data), 3 (timeline de notificações) e 4 (vitrine e registro nas tarefas FE-09, FE-10 e FE-13) da R.8.
+
+---
+
 ## 2026-12-09 — Correções da revisão do #24 (menu no celular, contorno de campo, contraste)
 
 **O que foi feito** — correções da revisão automática do #24. E2E: `open()` e um novo `signOut()` em `e2e/tests/steps.ts` abrem o menu em folha quando a tela é menor que `lg`, e os testes de saída (`uc01-login`, `collaborator`) usam o helper, para o celular (RNF14). Menu: tocar no nome "Falqon" dentro da folha agora fecha o menu; a folha ganhou botão "Fechar menu" próprio (o do Shadcn trazia "Close" em inglês), e Escape fecha. Campos: voltam a ter contorno visível (`border-input`, `#8f8f8f`, 3:1 sobre branco), no lugar do fundo cinza sem borda, que não identificava o controle (WCAG 1.4.11). Contraste: o teste passa a conferir o texto laranja de link sobre o cartão (`card|primary`, exceção registrada) e os contornos de campo (3:1). Docs: RNF32 reescrito para o que o teste cobre; R.4 aponta para o #24; linha do #21 com a tabela corrigida.

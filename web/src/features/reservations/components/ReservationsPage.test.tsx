@@ -116,9 +116,9 @@ describe('agenda do recurso', () => {
     const { user, router } = await renderRoute('/recursos/s1?data=2030-01-07');
 
     expect(await screen.findByText('Ocupado')).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'Caio (aguardando aprovação) (você participa) · 2 un.' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Caio (você participa) · 2 un.' })).toBeInTheDocument();
+    // O estado da reserva aparece num selo ao lado do nome (StatusBadge), não no nome do link.
+    expect(screen.getByText('Pendente')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Reservar' })).toHaveAttribute(
       'href',
       '/reservas/nova?recurso=s1&data=2030-01-07',
