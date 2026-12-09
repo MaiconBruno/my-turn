@@ -73,6 +73,8 @@ export class EnvironmentVariables {
 
   // Limites de requisições (arquitetura 6.1): quantidade de pedidos por janela, em segundos.
   @IsInt() @Min(1) THROTTLE_LOGIN_LIMIT: number = 5;
+  @IsInt() @Min(1) THROTTLE_LOGIN_IP_LIMIT: number = 100;
+  @IsInt() @Min(1) THROTTLE_LOGIN_EMAIL_LIMIT: number = 20;
   @IsInt() @Min(1) THROTTLE_LOGIN_TTL_SECONDS: number = 900;
   @IsInt() @Min(1) THROTTLE_FORGOT_PASSWORD_LIMIT: number = 3;
   @IsInt() @Min(1) THROTTLE_FORGOT_PASSWORD_TTL_SECONDS: number = 3600;

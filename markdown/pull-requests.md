@@ -42,7 +42,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
 | [#5](https://github.com/MaiconBruno/my-turn/pull/5) | `feat/fase-1-infraestrutura` | `develop` | 1.1 a 1.7, 1.9 a 1.12 | em develop | ambiente Docker, esqueletos de `api/`, `web/` e `e2e/`, cobertura de 95%; [revisão](https://github.com/MaiconBruno/my-turn/pull/5#issuecomment-7529104845): `make check` falhava no lint do `web/` em clone limpo; itens corrigidos e mergeado |
-| [#16](https://github.com/MaiconBruno/my-turn/pull/16) | `chore/optimize-context` | `develop` | optimize context: arquivos irrelevantes fora da leitura do Claude Code | aberto | só configuração; aguarda a pessoa responsável |
+| [#16](https://github.com/MaiconBruno/my-turn/pull/16) | `chore/optimize-context` | `develop` | optimize context: arquivos irrelevantes fora da leitura do Claude Code | em develop | só configuração; mergeado |
 
 ## Fase 2 — Banco
 
@@ -68,7 +68,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 ## Fase 5 — Recursos, configurações e reservas
 
-Nenhum PR ainda.
+Nenhum PR ainda. O painel do colaborador está na branch `feat/colaborador`, ainda sem commit.
 
 ## Fase 6 — Impacto em reservas
 

@@ -3,8 +3,8 @@ import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
 import { Page, Section } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
-import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
+import { Link } from '@tanstack/react-router';
 import { useAction } from '@/lib/use-action';
 import {
   createResource,
@@ -15,29 +15,14 @@ import {
   updateResource,
 } from '../api';
 import { resourceKeys, useResources } from '../queries';
-import { CATEGORY_LABELS, type ResourceValues } from '../schemas';
-import type { Category, Resource } from '../types';
+import { resourceDetails } from '../details';
+import type { ResourceValues } from '../schemas';
+import type { Resource } from '../types';
+import { CategoryFilter, type CategoryFilterProps } from './CategoryFilter';
 import { ResourceForm } from './ResourceForm';
 
-interface Props {
-  category?: Category;
-  onCategoryChange: (category?: Category) => void;
-}
-
-const details = (resource: Resource) =>
-  [
-    CATEGORY_LABELS[resource.category],
-    resource.location,
-    resource.capacity && `${String(resource.capacity)} lugar(es)`,
-    resource.plate,
-    resource.quantity && `${String(resource.quantity)} unidade(s)`,
-    !resource.isActive && 'inativo',
-  ]
-    .filter(Boolean)
-    .join(' · ');
-
 /** UC10, UC11, UC30. */
-export function ResourcesPage({ category, onCategoryChange }: Props) {
+export function ResourcesPage({ category, onCategoryChange }: CategoryFilterProps) {
   const resources = useResources(category);
   const [editing, setEditing] = useState<Resource>();
   const [saving, setSaving] = useState<{ resource: Resource; values: ResourceValues }>();
@@ -98,18 +83,7 @@ export function ResourcesPage({ category, onCategoryChange }: Props) {
           }}
         />
       )}
-      <SelectField
-        id="filtro-categoria"
-        label="Filtrar por categoria"
-        value={category ?? ''}
-        onChange={(event) => {
-          onCategoryChange((event.target.value || undefined) as Category | undefined);
-        }}
-        options={[
-          { value: '', label: 'Todas' },
-          ...Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label })),
-        ]}
-      />
+      <CategoryFilter category={category} onCategoryChange={onCategoryChange} />
       <ErrorAlert errors={[create.error, activate.error]} />
       <QueryList
         label="Recursos"
@@ -121,9 +95,18 @@ export function ResourcesPage({ category, onCategoryChange }: Props) {
           <>
             <span className="flex flex-col text-sm">
               <strong>{resource.name}</strong>
-              <span className="text-muted-foreground">{details(resource)}</span>
+              <span className="text-muted-foreground">{resourceDetails(resource)}</span>
             </span>
-            <span className="flex gap-2">
+            <span className="flex flex-wrap gap-2">
+              <Button asChild variant="outline" size="sm">
+                <Link
+                  to="/recursos/$id"
+                  params={{ id: resource.id }}
+                  aria-label={`Ver agenda de ${resource.name}`}
+                >
+                  Agenda
+                </Link>
+              </Button>
               <Button
                 variant="outline"
                 size="sm"

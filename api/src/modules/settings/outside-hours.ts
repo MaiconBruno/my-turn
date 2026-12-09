@@ -1,12 +1,18 @@
 import { toLocal } from '../../common/time/time';
-import type { AffectedReservation } from '../reservation-impact/reservation-impact';
+import type { BookingMode } from '@prisma/client';
 import type { OpeningDto } from './dto/settings.dto';
+
+export interface Occupation {
+  startAt: Date;
+  endAt: Date;
+  resource: { bookingMode: BookingMode | null };
+}
 
 /**
  * RF71 e RF72: reserva por horário precisa caber no expediente de um dia; reserva por dia
  * (veículo e equipamento diário) só precisa começar e terminar em dia de funcionamento.
  */
-export function isOutsideHours(reservation: AffectedReservation, days: OpeningDto[]): boolean {
+export function isOutsideHours(reservation: Occupation, days: OpeningDto[]): boolean {
   const byWeekday = new Map(days.map((day) => [day.weekday, day]));
   const start = toLocal(reservation.startAt);
   const daily = reservation.resource.bookingMode === 'daily';

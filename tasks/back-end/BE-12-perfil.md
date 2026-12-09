@@ -1,16 +1,18 @@
 # BE-12 · Perfil do próprio usuário
 
-- **Status:** a fazer
+- **Status:** em revisão
 - **Área:** Back-end
 - **Fase:** 3
 - **Roadmap:** 3.10
 - **Origem:** UC33, RF66, RNF26
 - **Depende de:** [BE-10](../back-end/BE-10-auth.md)
 
+> Na `feat/colaborador`.
+
 ## Entregas
 
-- [ ] Ver perfil e editar nome
-- [ ] Trocar senha informando a atual
+- [x] Ver perfil e editar nome
+- [x] Trocar senha informando a atual
 
 ## Pronto quando
 

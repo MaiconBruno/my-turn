@@ -331,7 +331,7 @@ Enums do Postgres, declarados no `schema.prisma`. Os valores são fixos e defini
 | `audit_type` | `action`, `refusal`, `automatic`, `error` |
 | `audit_area` | `users`, `teams`, `resources`, `reservations`, `settings` |
 
-`team_changed` é o tipo que exige confirmação explícita no popup (RF76).
+`team_changed` é o tipo que exige confirmação explícita no popup (RF76), e só de quem mudou de equipe (`payload.userId` igual ao destinatário); para gerentes e colegas é um aviso comum (RF13).
 
 ## 4. Índices e restrições
 

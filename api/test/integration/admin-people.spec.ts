@@ -37,10 +37,10 @@ describe('painel: convites, usuários e equipes', () => {
   const accept = (token: string, name = 'Nova Pessoa', password = PASSWORD) =>
     app.anonymous().post(`/api/invitation-links/${token}/accept`).send({ name, password });
 
-  it('RNF02: recursos, configurações e auditoria seguem só do administrador', async () => {
+  it('RNF02: configurações e auditoria seguem só do administrador', async () => {
     const manager = await app.signIn('marina@falqon.test');
 
-    for (const path of ['/resources', '/settings', '/audit']) {
+    for (const path of ['/settings', '/audit']) {
       expect(code(await manager.get(path).expect(403))).toBe('FORBIDDEN_ROLE');
     }
     await app.anonymous().get('/api/users').expect(401);

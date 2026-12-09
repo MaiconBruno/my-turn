@@ -81,6 +81,10 @@ export function messageFor(code: string): string {
 /** Mensagem para mostrar na tela, a partir do `code` que a API devolveu. */
 export function errorMessage(error: unknown): string {
   const data: unknown = isAxiosError(error) ? error.response?.data : undefined;
-  const code = (data as { code?: unknown } | null | undefined)?.code;
-  return messageFor(typeof code === 'string' ? code : 'INTERNAL_ERROR');
+  const { code, details } = (data ?? {}) as { code?: unknown; details?: Record<string, unknown> };
+  // Marcadores como `{dias}` vêm preenchidos pelos detalhes da recusa.
+  return messageFor(typeof code === 'string' ? code : 'INTERNAL_ERROR').replace(
+    /\{(\w+)\}/g,
+    (marker, key: string) => String((details?.[key] as number | undefined) ?? marker),
+  );
 }

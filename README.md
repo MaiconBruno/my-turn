@@ -4,8 +4,8 @@ Sistema web interno para **gerenciamento e reserva de recursos compartilhados** 
 
 O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *quem pode reservar o quê* e *quem precisa aprovar*. Tudo com histórico, e sem apagar nada.
 
-> **Estado atual: infraestrutura local (fase 1).**
-> O ambiente sobe com `make up` e o `make check` roda com cobertura mínima de 95%, mas ainda **não há telas nem tabelas**: elas chegam a partir da fase 2. O que vale como fonte de verdade está em [`docs/`](docs/), e o que falta fazer está em [`markdown/roadmap.md`](markdown/roadmap.md).
+> **Estado atual: painéis do administrador, do gerente e do colaborador prontos (fases 1 a 7).**
+> O do colaborador, com as reservas, está na branch `feat/colaborador`, ainda fora da `develop`. Falta a fase 8 (responsividade, revisão de mensagens e privacidade, desempenho, contrato da API e publicação) e as pendências listadas no [roadmap](markdown/roadmap.md). As regras que valem estão em [`docs/`](docs/).
 
 ## O que o sistema faz
 
@@ -100,7 +100,8 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 ├── CLAUDE.md        # contexto raiz para a IA
 ├── .claude/         # settings e skills do projeto
 ├── docs/            # o quê e por quê: regras, requisitos, modelagem, decisões
-├── markdown/        # acompanhamento: roadmap e histórico de sessões
+├── tasks/           # board: um card por tarefa
+├── markdown/        # acompanhamento: roadmap, histórico e controle de PRs
 ├── docker-compose.yml
 ├── Makefile         # comandos únicos
 ├── .env.example     # variáveis do ambiente local (copie para .env)
@@ -124,7 +125,9 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 | [`docs/glossario.md`](docs/glossario.md) | Termo de negócio em português ↔ nome no código em inglês |
 | [`docs/adr/`](docs/adr/) | Decisões de arquitetura, uma por arquivo, com o que foi descartado |
 | [`markdown/roadmap.md`](markdown/roadmap.md) | O que falta, por fase |
-| [`markdown/history.md`](markdown/history.md) | O que já foi feito, uma entrada por sessão |
+| [`markdown/history.md`](markdown/history.md) | O que já foi feito, uma entrada por alteração ou definição |
+| [`markdown/pull-requests.md`](markdown/pull-requests.md) | O que está em revisão, em `develop` e em `main` |
+| [`tasks/`](tasks/README.md) | Board com o status de cada tarefa |
 
 ## Convenções
 

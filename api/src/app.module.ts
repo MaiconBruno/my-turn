@@ -10,10 +10,14 @@ import { AuditModule } from './modules/audit/audit.module';
 import { AuthModule } from './modules/auth/auth.module';
 import { InvitationsModule } from './modules/invitations/invitations.module';
 import { PendingModule } from './modules/pending/pending.module';
+import { ProfileModule } from './modules/profile/profile.module';
 import { ResourcesModule } from './modules/resources/resources.module';
 import { SettingsModule } from './modules/settings/settings.module';
 import { TeamsModule } from './modules/teams/teams.module';
 import { UsersModule } from './modules/users/users.module';
+import { JobsModule } from './modules/jobs/jobs.module';
+import { NotificationsModule } from './modules/notifications/notifications.module';
+import { ReservationsModule } from './modules/reservations/reservations.module';
 
 @Module({
   imports: [
@@ -30,6 +34,10 @@ import { UsersModule } from './modules/users/users.module';
     ResourcesModule,
     SettingsModule,
     PendingModule,
+    ProfileModule,
+    ReservationsModule,
+    NotificationsModule,
+    JobsModule,
     HealthModule,
   ],
 })

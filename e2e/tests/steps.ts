@@ -13,7 +13,15 @@ export async function signIn(page: Page, { email, password }: Account): Promise<
 export const open = (page: Page, name: string) =>
   page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name }).click();
 
-export async function invitationLink(request: APIRequestContext, email: string): Promise<string> {
+export const invitationLink = (request: APIRequestContext, email: string) =>
+  emailLink(request, email, /\/convite\/[\w-]+/);
+
+/** Link do e-mail mais recente enviado ao endereço, lido no Mailpit. */
+export async function emailLink(
+  request: APIRequestContext,
+  email: string,
+  pattern: RegExp,
+): Promise<string> {
   let link: string | undefined;
   await expect
     .poll(async () => {
@@ -22,7 +30,7 @@ export async function invitationLink(request: APIRequestContext, email: string):
       if (!messages[0]) return undefined;
       const message = await request.get(`${mailpitURL}/api/v1/message/${messages[0].ID}`);
       const { Text } = (await message.json()) as { Text: string };
-      link = /\/convite\/[\w-]+/.exec(Text)?.[0];
+      link = pattern.exec(Text)?.[0];
       return link;
     })
     .toBeTruthy();

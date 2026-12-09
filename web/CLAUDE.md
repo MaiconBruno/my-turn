@@ -61,7 +61,8 @@ URL em português, arquivo em inglês quando for código de apoio:
 /login  /esqueci-senha  /redefinir-senha/$token  /convite/$token
 _app/
   /recursos  /recursos/$id            lista com filtro e agenda do recurso
-  /reservas  /reservas/nova           criar, alterar, minhas, da equipe
+  /reservas  /reservas/nova           criar, minhas, da equipe
+  /reservas/$id                       detalhe: alterar, participantes, cancelar, sair
   /pendencias                         tela única de aprovações
   /equipes   /usuarios
   /notificacoes  /perfil  /auditoria  /configuracoes

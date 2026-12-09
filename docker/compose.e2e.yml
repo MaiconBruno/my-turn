@@ -5,3 +5,12 @@ services:
       # Libera o seed do E2E, que reescreve a conta do administrador.
       E2E_STACK: '1'
       APP_URL: http://localhost:${WEB_PORT:-47081}
+      # A suíte inteira sai do mesmo IP e entra várias vezes com o único administrador. Os limites
+      # de requisições são provados nos testes unitários e de integração.
+      THROTTLE_LOGIN_LIMIT: '1000'
+      THROTTLE_LOGIN_IP_LIMIT: '1000'
+      THROTTLE_LOGIN_EMAIL_LIMIT: '1000'
+      THROTTLE_TOKEN_LIMIT: '1000'
+      THROTTLE_INVITATION_LIMIT: '1000'
+      THROTTLE_PUBLIC_LIMIT: '1000'
+      THROTTLE_AUTHENTICATED_LIMIT: '1000'

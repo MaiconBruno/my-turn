@@ -89,6 +89,9 @@ Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipam
 | conflito de pessoa | `personConflict` | mesma pessoa em dois lugares |
 | escopo de equipe | `teamScope` | o que o gerente alcança |
 | máscara de e-mail | `maskEmail` | `jo***@empresa.com` |
+| calendário da agenda | `Agenda` | `components/shared/agenda/` |
+| reservar em nome de | `onBehalf` | gerente e admin (RF24) |
+| próximas / anteriores | `upcoming` / `past` | filtro das listas de reservas |
 
 ## 6. Telas e rotas
 
@@ -102,8 +105,10 @@ A URL fica em português (é o que o usuário vê); a pasta da feature, em ingl�
 | redefinir senha | `/redefinir-senha/$token` | `auth` |
 | aceitar convite | `/convite/$token` | `auth` |
 | recursos | `/recursos` | `resources` |
-| agenda do recurso | `/recursos/$id` | `resources` |
-| reservas | `/reservas` | `reservations` |
+| agenda do recurso | `/recursos/$id` | `reservations` |
+| reservas (minhas e da equipe) | `/reservas` | `reservations` |
+| nova reserva | `/reservas/nova` | `reservations` |
+| detalhe da reserva | `/reservas/$id` | `reservations` |
 | pendências | `/pendencias` | `pending` |
 | equipes | `/equipes` | `teams` |
 | usuários | `/usuarios` | `users` |

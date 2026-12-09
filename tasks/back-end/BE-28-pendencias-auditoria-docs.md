@@ -7,7 +7,7 @@
 - **Origem:** UC23, UC29, RF45, RF60, RF61, RF84, ADR 0012
 - **Depende de:** [BE-15](../back-end/BE-15-transferencias-e-pedidos.md), [BE-21](../back-end/BE-21-aprovacao-e-job.md), [BE-08](../back-end/BE-08-auditoria-gravacao.md)
 
-> Pendências do admin e do gerente e consulta da auditoria entregues. Falta o Scalar.
+> Pendências e consulta da auditoria em `develop` (PRs #12 e #15). Falta o Scalar.
 
 ## Entregas
 

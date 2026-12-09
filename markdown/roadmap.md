@@ -2,7 +2,7 @@
 
 O que falta, por fase. A IA pega a próxima tarefa daqui, de cima para baixo. Status: `a fazer`, `em andamento`, `feito`.
 
-Regra: uma fase não começa antes de a anterior estar fechada. Exceção registrada em 2026-12-08: o painel administrativo foi adiantado para a v1, a pedido da pessoa responsável; em seguida, também a pedido dela, o painel do gerente. Dentro da fase, a ordem das tarefas é a ordem de dependência.
+Regra: uma fase não começa antes de a anterior estar fechada. Exceção registrada em 2026-12-08: o painel administrativo foi adiantado para a v1, a pedido da pessoa responsável; em seguida, também a pedido dela, o painel do gerente e o painel do colaborador. Dentro da fase, a ordem das tarefas é a ordem de dependência.
 
 ---
 
@@ -77,14 +77,14 @@ Regra: uma fase não começa antes de a anterior estar fechada. Exceção regist
 | 3.3 | `common/privacy`: máscara de e-mail | feito | RF82, RNF30 |
 | 3.4 | `common/auth`: guard de sessão, guard de perfil, `@CurrentUser` | feito | ADR 0006 |
 | 3.5 | `common/access`: `isManagerOf`, `canActOnUser`, `canAddParticipant` | feito | RNF02 |
-| 3.6 | `common/rate-limit`: throttler com as chaves e os limites por rota | em andamento | arquitetura 6.1 |
+| 3.6 | `common/rate-limit`: throttler com as chaves e os limites por rota | feito | arquitetura 6.1 |
 | 3.7 | `modules/auth`: login, logout, sessão atual, troca obrigatória | feito | UC01, RF47 |
-| 3.8 | `modules/auth`: esqueci minha senha, redefinir senha | a fazer | UC24, RF48 |
+| 3.8 | `modules/auth`: esqueci minha senha, redefinir senha | feito | UC24, RF48 |
 | 3.9 | `modules/mail` + `modules/invitations`: convidar, reenviar, cancelar, validar, aceitar (falta o E2E do UC31) | em andamento | UC02, UC03, UC31 |
-| 3.10 | `modules/profile`: nome e senha do próprio usuário | a fazer | UC33 |
+| 3.10 | `modules/profile`: nome e senha do próprio usuário | feito | UC33 |
 | 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | feito | RF77 |
-| 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | em andamento | UC01, UC03, UC24, UC33 |
-| 3.13 | Correção: o limite de login precisa valer para o mesmo e-mail vindo de IPs diferentes e para vários e-mails do mesmo IP | a fazer | arquitetura 6.1 |
+| 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | feito | UC01, UC03, UC24, UC33 |
+| 3.13 | Correção: o limite de login precisa valer para o mesmo e-mail vindo de IPs diferentes e para vários e-mails do mesmo IP | feito | arquitetura 6.1 |
 | 3.14 | Anonimizar cancela os convites que a pessoa enviou e ninguém aceitou | feito | UC34, RF81, BE-11 |
 | 3.15 | Definido: há um único administrador, que não pode ser bloqueado, rebaixado nem anonimizado | feito | RF07, BE-11 |
 
@@ -111,22 +111,22 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 5.1 | `modules/resources`: cadastrar, editar, listar, detalhar | em andamento | UC10, UC13 |
+| 5.1 | `modules/resources`: cadastrar, editar, listar, detalhar | feito | UC10, UC13 |
 | 5.2 | `modules/settings`: funcionamento, antecedência, limites | feito | UC12 |
-| 5.3 | `reservations/rules`: funcionamento, antecedência, duração, capacidade | a fazer | RF23, RF25 |
+| 5.3 | `reservations/rules`: funcionamento, antecedência, duração, capacidade | feito | RF23, RF25 |
 | 5.4 | `reservations/locking`: trava de recurso e de pessoa, na ordem fixa | feito | ADR 0003 |
-| 5.5 | `reservations/projection`: `RESERVATION_AGENDA_VIEW` | a fazer | ADR 0004 |
-| 5.6 | `reservations/visibility`: "ocupado" ou nome, por perfil | a fazer | RNF03, RF40 |
-| 5.7 | Comando criar reserva, com `command_id` | a fazer | UC14, RNF07 |
-| 5.8 | Comando alterar reserva, com `version` | a fazer | UC17, RNF08 |
-| 5.9 | Comandos aprovar e recusar, com o prazo de 1 hora | em andamento | UC16, RF73 |
-| 5.10 | Comando cancelar | a fazer | UC18 |
-| 5.11 | Participantes: adicionar, remover, sair | a fazer | UC15, UC19 |
-| 5.12 | Consultas: agenda do recurso, minhas reservas, reservas da equipe | a fazer | UC13, UC20, UC21 |
-| 5.13 | `modules/jobs`: cancelamento automático a cada minuto | a fazer | RF73, RNF27 |
-| 5.14 | Testes de integração de concorrência | a fazer | RNF06, RNF07, RNF08 |
-| 5.15 | Calendário próprio em `components/shared/agenda/`: dia, semana, mês, lista no celular, unidades de equipamento | a fazer | RF22, ADR 0011 |
-| 5.16 | Telas: recursos, agenda, criar/alterar reserva, minhas reservas, reservas da equipe | em andamento | UC13, UC14, UC20, UC21 |
+| 5.5 | `reservations/projection`: `RESERVATION_AGENDA_VIEW` | feito | ADR 0004 |
+| 5.6 | `reservations/visibility`: "ocupado" ou nome, por perfil | feito | RNF03, RF40 |
+| 5.7 | Comando criar reserva, com `command_id` | feito | UC14, RNF07 |
+| 5.8 | Comando alterar reserva, com `version` | feito | UC17, RNF08 |
+| 5.9 | Comandos aprovar e recusar, com o prazo de 1 hora | feito | UC16, RF73 |
+| 5.10 | Comando cancelar | feito | UC18 |
+| 5.11 | Participantes: adicionar, remover, sair | feito | UC15, UC19 |
+| 5.12 | Consultas: agenda do recurso, minhas reservas, reservas da equipe | feito | UC13, UC20, UC21 |
+| 5.13 | `modules/jobs`: cancelamento automático a cada minuto | feito | RF73, RNF27 |
+| 5.14 | Testes de integração de concorrência | feito | RNF06, RNF07, RNF08 |
+| 5.15 | Calendário próprio em `components/shared/agenda/`: dia, semana, mês, lista no celular, unidades de equipamento | feito | RF22, ADR 0011 |
+| 5.16 | Telas: recursos, agenda, criar/alterar reserva, minhas reservas, reservas da equipe | feito | UC13, UC14, UC20, UC21 |
 | 5.17 | Definido: o dono ocupa um lugar na capacidade da sala. A edição de recurso já conta assim; falta a 5.3 na criação da reserva | feito | RF32, BE-18 |
 
 ---
@@ -152,10 +152,10 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 7.1 | `modules/notifications`: criar, listar, contador, marcar como lida | em andamento | UC22, RF76 |
+| 7.1 | `modules/notifications`: criar, listar, contador, marcar como lida | feito | UC22, RF76 |
 | 7.2 | `modules/pending`: leitura agregada das três pendências | feito | UC29, RF60 |
 | 7.3 | Consulta da auditoria, com filtro por tipo e área | feito | UC23, RF45 |
-| 7.4 | Telas: pendências, sininho, timeline, popup de mudança de equipe, auditoria | em andamento | UC29, UC22, UC09, UC23 |
+| 7.4 | Telas: pendências, sininho, timeline, popup de mudança de equipe, auditoria | feito | UC29, UC22, UC09, UC23 |
 | 7.5 | Tela de auditoria: mostrar a ação em português, e não o código (`resource_deactivated`) | a fazer | UC23, RF45, FE-15 |
 
 ---

@@ -1,0 +1,133 @@
+import type { Prisma } from '@prisma/client';
+import type { Actor } from '../../../common/access/access';
+import { BusinessRuleError } from '../../../common/errors/business-rule.error';
+import type { PrismaService } from '../../../common/prisma/prisma.service';
+import { requiresApproval } from '../rules/reservation-rules';
+
+const PAGE = 100;
+
+const INCLUDE = {
+  resource: true,
+  owner: { select: { id: true, name: true } },
+  statusControl: true,
+  participants: {
+    where: { leftAt: null },
+    select: { user: { select: { id: true, name: true } } },
+    orderBy: { user: { name: 'asc' } },
+  },
+} satisfies Prisma.ReservationInclude;
+
+type Listed = Prisma.ReservationGetPayload<{ include: typeof INCLUDE }>;
+
+const toItem = (reservation: Listed, actorId: string) => ({
+  id: reservation.id,
+  resource: {
+    id: reservation.resource.id,
+    name: reservation.resource.name,
+    category: reservation.resource.category,
+    bookingMode: reservation.resource.bookingMode,
+  },
+  startAt: reservation.startAt,
+  endAt: reservation.endAt,
+  quantity: reservation.quantity,
+  status: reservation.statusControl?.status,
+  statusReason: reservation.statusControl?.statusReason,
+  version: reservation.statusControl?.version,
+  requiresApproval: requiresApproval(reservation.resource),
+  owner: reservation.owner,
+  participants: reservation.participants.map((participant) => participant.user),
+  // RF38: participação aparece identificada.
+  participating: reservation.participants.some((item) => item.user.id === actorId),
+});
+
+export type ReservationScope = 'upcoming' | 'past';
+
+async function list(
+  prisma: PrismaService,
+  actorId: string,
+  where: Prisma.ReservationWhereInput,
+  scope: ReservationScope,
+) {
+  const upcoming = scope === 'upcoming';
+  const now = new Date();
+  const found = await prisma.reservation.findMany({
+    where: { ...where, endAt: upcoming ? { gt: now } : { lte: now } },
+    include: INCLUDE,
+    orderBy: [{ startAt: upcoming ? 'asc' : 'desc' }, { id: 'asc' }],
+    take: PAGE,
+  });
+  return found.map((reservation) => toItem(reservation, actorId));
+}
+
+/** UC20 e RF38: as reservas de que sou dono e as de que participo. */
+export const myReservations = (prisma: PrismaService, actorId: string, scope: ReservationScope) =>
+  list(
+    prisma,
+    actorId,
+    { OR: [{ ownerId: actorId }, { participants: { some: { userId: actorId, leftAt: null } } }] },
+    scope,
+  );
+
+/** UC21, RF39 e RF58: o gerente vê as equipes dele; o admin, tudo. */
+export const teamReservations = (
+  prisma: PrismaService,
+  actor: Actor,
+  scope: ReservationScope,
+  teamId?: string,
+) =>
+  list(
+    prisma,
+    actor.id,
+    {
+      owner: {
+        teamId,
+        ...(actor.role === 'admin' ? {} : { team: { managers: { some: { userId: actor.id } } } }),
+      },
+    },
+    scope,
+  );
+
+/** Uma reserva, para quem está nela ou responde por ela; para os demais, não existe. */
+export async function reservationDetail(prisma: PrismaService, actor: Actor, id: string) {
+  const involved: Prisma.ReservationWhereInput[] = [
+    { ownerId: actor.id },
+    { participants: { some: { userId: actor.id, leftAt: null } } },
+    { owner: { team: { managers: { some: { userId: actor.id } } } } },
+  ];
+  const found = await prisma.reservation.findFirst({
+    where: { id, ...(actor.role === 'admin' ? {} : { OR: involved }) },
+    include: INCLUDE,
+  });
+  if (!found) throw new BusinessRuleError('RESERVATION_NOT_FOUND');
+  return toItem(found, actor.id);
+}
+
+/**
+ * RF59 e RNF21: pessoas que quem pergunta pode incluir numa reserva, só com nome e equipe.
+ */
+export async function searchPeople(prisma: PrismaService, actor: Actor, q = '') {
+  let scope: Prisma.UserWhereInput = {};
+  if (actor.role === 'manager') {
+    scope = { team: { managers: { some: { userId: actor.id } } } };
+  } else if (actor.role === 'collaborator') {
+    const self = await prisma.user.findUniqueOrThrow({ where: { id: actor.id } });
+    if (!self.teamId) return [];
+    scope = { teamId: self.teamId };
+  }
+  const people = await prisma.user.findMany({
+    where: {
+      ...scope,
+      id: { not: actor.id },
+      anonymizedAt: null,
+      name: { contains: q, mode: 'insensitive' },
+    },
+    select: { id: true, name: true, team: { select: { name: true } } },
+    orderBy: [{ name: 'asc' }, { id: 'asc' }],
+    take: 20,
+  });
+  return people.map((person) => ({
+    id: person.id,
+    name: person.name,
+    teamName: person.team?.name ?? null,
+  }));
+}

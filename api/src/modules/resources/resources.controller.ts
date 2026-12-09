@@ -10,27 +10,34 @@ import {
 } from './dto/resources.dto';
 import { ResourcesService } from './resources.service';
 
-@Roles('admin')
 @Controller('resources')
 export class ResourcesController {
   constructor(private readonly resources: ResourcesService) {}
 
   @Get()
-  list(@Query() query: ListResourcesDto) {
-    return this.resources.list(query.category);
+  list(@CurrentUser() actor: SessionUser, @Query() query: ListResourcesDto) {
+    return this.resources.list(actor, query.category);
   }
 
+  @Get(':id')
+  detail(@CurrentUser() actor: SessionUser, @IdParam() id: string) {
+    return this.resources.detail(actor, id);
+  }
+
+  @Roles('admin')
   @Post()
   create(@CurrentUser() actor: SessionUser, @Body() body: CreateResourceDto) {
     return this.resources.create(actor.id, body);
   }
 
+  @Roles('admin')
   @Post(':id/update-preview')
   @HttpCode(200)
   updatePreview(@IdParam() id: string, @Body() body: ResourceFieldsDto) {
     return this.resources.updatePreview(id, body);
   }
 
+  @Roles('admin')
   @Patch(':id')
   update(
     @CurrentUser() actor: SessionUser,
@@ -40,17 +47,20 @@ export class ResourcesController {
     return this.resources.update(actor.id, id, body);
   }
 
+  @Roles('admin')
   @Get(':id/deactivate-preview')
   deactivatePreview(@IdParam() id: string) {
     return this.resources.deactivatePreview(id);
   }
 
+  @Roles('admin')
   @Post(':id/deactivate')
   @HttpCode(200)
   deactivate(@CurrentUser() actor: SessionUser, @IdParam() id: string) {
     return this.resources.deactivate(actor.id, id);
   }
 
+  @Roles('admin')
   @Post(':id/reactivate')
   @HttpCode(204)
   reactivate(@CurrentUser() actor: SessionUser, @IdParam() id: string) {

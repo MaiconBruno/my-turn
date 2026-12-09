@@ -1,0 +1,53 @@
+import { useQuery } from '@tanstack/react-query';
+import { notificationKeys } from '@/features/notifications/queries';
+import { LIVE } from '@/lib/query';
+import {
+  fetchAgenda,
+  fetchMine,
+  fetchReservation,
+  fetchTeamReservations,
+  searchPeople,
+} from './api';
+import type { Scope } from './types';
+
+// Todas começam por `reservations`: invalidar `all` atualiza agenda, listas e detalhe.
+export const reservationKeys = {
+  all: ['reservations'] as const,
+  agenda: (resourceId: string, from: string, to: string) =>
+    ['reservations', 'agenda', resourceId, from, to] as const,
+  mine: (scope: Scope) => ['reservations', 'mine', scope] as const,
+  team: (scope: Scope, teamId?: string) =>
+    ['reservations', 'team', scope, teamId ?? 'all'] as const,
+  detail: (id: string) => ['reservations', 'detail', id] as const,
+  people: (q: string) => ['reservations', 'people', q] as const,
+};
+
+/** O que uma escrita de reserva muda. */
+export const RESERVATION_WRITES = [reservationKeys.all, notificationKeys.all];
+
+export const useAgenda = (resourceId: string, from: string, to: string) =>
+  useQuery({
+    queryKey: reservationKeys.agenda(resourceId, from, to),
+    queryFn: () => fetchAgenda(resourceId, from, to),
+    ...LIVE,
+  });
+
+export const useMine = (scope: Scope) =>
+  useQuery({ queryKey: reservationKeys.mine(scope), queryFn: () => fetchMine(scope), ...LIVE });
+
+export const useTeamReservations = (scope: Scope, teamId?: string) =>
+  useQuery({
+    queryKey: reservationKeys.team(scope, teamId),
+    queryFn: () => fetchTeamReservations(scope, teamId),
+    ...LIVE,
+  });
+
+export const useReservation = (id: string) =>
+  useQuery({
+    queryKey: reservationKeys.detail(id),
+    queryFn: () => fetchReservation(id),
+    ...LIVE,
+  });
+
+export const usePeople = (q: string, enabled: boolean) =>
+  useQuery({ queryKey: reservationKeys.people(q), queryFn: () => searchPeople(q), enabled });

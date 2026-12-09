@@ -1,13 +1,13 @@
 # BE-11 · E-mail e convites
 
-- **Status:** em revisão
+- **Status:** em andamento
 - **Área:** Back-end
 - **Fase:** 3
 - **Roadmap:** 3.9
 - **Origem:** UC02, UC03, UC31, RF02–RF06, RF63–RF65
 - **Depende de:** [BE-08](../back-end/BE-08-auditoria-gravacao.md), [BE-09](../back-end/BE-09-autorizacao.md)
 
-> Convite pelo admin no PR do painel administrativo; convite pelo gerente (RF04) no PR do painel do gerente.
+> Em `develop` pelos PRs #12 e #15. Falta o E2E do UC31.
 
 ## Entregas
 

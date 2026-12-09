@@ -1,0 +1,134 @@
+import { screen, waitFor } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { fakeApi, manager, refuse } from '@/test/admin';
+import { renderRoute } from '@/test/render';
+import { booking, camera, me, meeting, room } from '@/test/reservations';
+
+const teams = [
+  { id: 't1', name: 'Dados', managers: [], members: [] },
+  { id: 't2', name: 'Produto', managers: [], members: [] },
+];
+const mine = [
+  booking(),
+  meeting({ id: 'r2', owner: { id: 'p1', name: 'Lia' }, participating: true }),
+];
+
+describe('minhas reservas e reservas da equipe', () => {
+  it('UC20, RF38: lista as próprias e identifica a participação', async () => {
+    const calls = fakeApi({ '/reservations/mine': mine }, {}, me);
+    const { user } = await renderRoute('/reservas');
+
+    expect(await screen.findByText(/participação \(reserva de Lia\)/)).toBeInTheDocument();
+    expect(screen.queryByLabelText('Mostrar')).not.toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText('Período'), 'past');
+    await waitFor(() => {
+      expect(calls.map((call) => call.path)).toContain('/reservations/mine?scope=past');
+    });
+  });
+
+  it('UC21, RF39, RF58: o gerente vê as da equipe e filtra', async () => {
+    const calls = fakeApi(
+      { '/reservations/mine': [], '/reservations/team': mine, '/teams': teams },
+      {},
+      manager,
+    );
+    const { user, router } = await renderRoute('/reservas');
+    expect(await screen.findByText('Nenhuma reserva neste período.')).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText('Mostrar'), 'team');
+    expect(await screen.findByText(/Confirmada · Caio/)).toBeInTheDocument();
+    await user.selectOptions(await screen.findByLabelText('Filtrar por equipe'), 't2');
+
+    await waitFor(() => {
+      expect(calls.map((call) => call.path)).toContain(
+        '/reservations/team?scope=upcoming&teamId=t2',
+      );
+    });
+    await user.selectOptions(screen.getByLabelText('Período'), 'past');
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({
+        lista: 'equipe',
+        periodo: 'anteriores',
+        equipe: 't2',
+      });
+    });
+  });
+
+  it('UC20: a página inicial mostra as próximas reservas que continuam de pé', async () => {
+    fakeApi({ '/reservations/mine': [...mine, booking({ id: 'r3', status: 'canceled' })] }, {}, me);
+    await renderRoute('/');
+
+    expect(await screen.findAllByRole('link', { name: /^Abrir/ })).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Nova reserva' })).toBeInTheDocument();
+  });
+
+  it('UC13: o colaborador consulta os recursos por categoria', async () => {
+    const calls = fakeApi(
+      { '/resources': [{ ...room, description: 'Com projetor' }, camera] },
+      {},
+      me,
+    );
+    const { user } = await renderRoute('/recursos');
+
+    expect(await screen.findByText('Com projetor')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver agenda de Câmera' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Cadastrar recurso' })).not.toBeInTheDocument();
+    await user.selectOptions(screen.getByLabelText('Filtrar por categoria'), 'room');
+    await waitFor(() => {
+      expect(calls.map((call) => call.path)).toContain('/resources?category=room');
+    });
+  });
+});
+
+describe('agenda do recurso', () => {
+  const entry = (extra: object) => ({
+    startAt: '2030-01-07T12:00:00Z',
+    endAt: '2030-01-07T13:00:00Z',
+    quantity: null,
+    reservation: null,
+    ...extra,
+  });
+  const agenda = {
+    resource: room,
+    businessHours: [{ weekday: 1, opensAt: '08:00', closesAt: '18:00' }],
+    entries: [
+      entry({}),
+      entry({
+        startAt: '2030-01-07T14:00:00Z',
+        endAt: '2030-01-07T15:00:00Z',
+        quantity: 2,
+        reservation: { id: 'r1', status: 'pending', ownerName: 'Caio', participating: true },
+      }),
+    ],
+  };
+
+  it('UC13, RF22, RF40: mostra "Ocupado" ou o nome, conforme a API devolveu', async () => {
+    const calls = fakeApi({ '/resources/s1/agenda': agenda }, {}, me);
+    const { user, router } = await renderRoute('/recursos/s1?data=2030-01-07');
+
+    expect(await screen.findByText('Ocupado')).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Caio (aguardando aprovação) (você participa) · 2 un.' }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Reservar' })).toHaveAttribute(
+      'href',
+      '/reservas/nova?recurso=s1&data=2030-01-07',
+    );
+    expect(calls.map((call) => call.path)).toContain(
+      '/resources/s1/agenda?from=2030-01-06&to=2030-01-12',
+    );
+
+    await user.click(screen.getByRole('button', { name: 'Dia' }));
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ visao: 'dia', data: '2030-01-07' });
+    });
+  });
+
+  it('UC13: mostra o recurso que não existe', async () => {
+    fakeApi({ '/resources/zz/agenda': refuse('RESOURCE_NOT_FOUND', 404) }, {}, me);
+    await renderRoute('/recursos/zz?visao=nada&data=ontem');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Recurso não encontrado.');
+  });
+});

@@ -7,6 +7,10 @@ import { RateLimit, RATE_LIMIT, RateLimitGuard } from './rate-limit';
 const values: Record<string, number> = {
   THROTTLE_LOGIN_LIMIT: 5,
   THROTTLE_LOGIN_TTL_SECONDS: 900,
+  THROTTLE_LOGIN_IP_LIMIT: 100,
+  THROTTLE_LOGIN_EMAIL_LIMIT: 20,
+  THROTTLE_FORGOT_PASSWORD_LIMIT: 3,
+  THROTTLE_FORGOT_PASSWORD_TTL_SECONDS: 3600,
   THROTTLE_AUTHENTICATED_LIMIT: 120,
   THROTTLE_AUTHENTICATED_TTL_SECONDS: 60,
   THROTTLE_PUBLIC_LIMIT: 30,
@@ -17,7 +21,7 @@ const values: Record<string, number> = {
   THROTTLE_INVITATION_TTL_SECONDS: 3600,
 };
 
-async function ruleFor(profile: string | undefined, request: object) {
+async function rulesFor(profile: string | undefined, request: object) {
   const parent = jest
     .spyOn(
       ThrottlerGuard.prototype as unknown as {
@@ -41,10 +45,19 @@ async function ruleFor(profile: string | undefined, request: object) {
     context,
   });
 
-  const [sent] = parent.mock.calls.at(-1) as [ThrottlerRequest];
-  const tracker = await sent.getTracker({}, context);
-  return [sent.limit, sent.ttl, tracker];
+  const calls = parent.mock.calls as unknown as [ThrottlerRequest][];
+  const rules = await Promise.all(
+    calls.map(async ([sent]) => [sent.limit, sent.ttl, await sent.getTracker({}, context)]),
+  );
+  parent.mockRestore();
+  return rules;
 }
+
+const ruleFor = async (profile: string | undefined, request: object) => {
+  const [first, ...rest] = await rulesFor(profile, request);
+  expect(rest).toEqual([]);
+  return first;
+};
 
 describe('limite de requisições (arquitetura 6.1)', () => {
   it.each([
@@ -55,18 +68,24 @@ describe('limite de requisições (arquitetura 6.1)', () => {
     await expect(ruleFor(profile, request)).resolves.toEqual(rule);
   });
 
-  it('UC01: login: 5 a cada 15 min por IP + e-mail', async () => {
+  it('UC01: login: conta por IP + e-mail, por IP e por e-mail', async () => {
     await expect(
-      ruleFor('login', { ip: '10.0.0.1', body: { email: ' Ana@Falqon.test ' } }),
-    ).resolves.toEqual([5, 900_000, '10.0.0.1:ana@falqon.test']);
+      rulesFor('login', { ip: '10.0.0.1', body: { email: ' Ana@Falqon.test ' } }),
+    ).resolves.toEqual([
+      [5, 900_000, '10.0.0.1:ana@falqon.test'],
+      [100, 900_000, 'ip:10.0.0.1'],
+      [20, 900_000, 'email:ana@falqon.test'],
+    ]);
   });
 
   it('UC01: login sem corpo ainda é limitado', async () => {
-    await expect(ruleFor('login', { ip: '10.0.0.1' })).resolves.toEqual([
-      5,
-      900_000,
-      '10.0.0.1:undefined',
-    ]);
+    await expect(rulesFor('login', { ip: '10.0.0.1' })).resolves.toHaveLength(3);
+  });
+
+  it('UC24: esqueci a senha: 3 por hora por IP + e-mail', async () => {
+    await expect(
+      ruleFor('forgot-password', { ip: '10.0.0.1', body: { email: 'Ana@Falqon.test' } }),
+    ).resolves.toEqual([3, 3_600_000, '10.0.0.1:ana@falqon.test']);
   });
 
   it('arquitetura 6.1: com sessão: 120 por minuto por usuário', async () => {

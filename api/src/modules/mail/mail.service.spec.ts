@@ -21,4 +21,18 @@ describe('MailService', () => {
       }),
     );
   });
+
+  it('UC24, RF48: envia o link de redefinição', async () => {
+    const config = {
+      get: (key: string) => (key === 'APP_URL' ? 'http://localhost:47080' : 'x@falqon.test'),
+    } as unknown as AppConfigService;
+
+    await new MailService(config).sendPasswordReset('ana@falqon.test', 'xyz');
+
+    expect(sendMail).toHaveBeenLastCalledWith(
+      expect.objectContaining({
+        text: expect.stringContaining('http://localhost:47080/redefinir-senha/xyz') as string,
+      }),
+    );
+  });
 });
