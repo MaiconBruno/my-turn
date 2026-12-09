@@ -91,7 +91,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [BE-23](reservas/BE-23-consultas-de-reservas/roadmap.md) | Consultas de reservas | 5 | em revisão | BE-18, BE-19 |
 | [BE-24](reservas/BE-24-testes-de-concorrencia/roadmap.md) | Testes de integração de concorrência | 5 | em revisão | BE-20, BE-21, BE-22 |
 | [BE-25](reservas/BE-25-impacto-em-reservas/roadmap.md) | Impacto em reservas | 6 | feito | BE-20, BE-21, BE-22 |
-| [BE-28](reservas/BE-28-pendencias-auditoria-docs/roadmap.md) | Pendências, consulta de auditoria e contrato da API | 7 | em andamento | BE-15, BE-21, BE-08 |
+| [BE-28](reservas/BE-28-pendencias-auditoria-docs/roadmap.md) | Pendências, consulta de auditoria e contrato da API | 7 | feito | BE-15, BE-21, BE-08 |
 | [FE-09](reservas/FE-09-calendario/roadmap.md) | Calendário próprio | 5 | em revisão | FE-02 |
 | [FE-10](reservas/FE-10-agenda-e-reserva/roadmap.md) | Agenda do recurso e criar/alterar reserva | 5 | em revisão | FE-07, FE-09, BE-20, BE-22, BE-23 |
 | [FE-11](reservas/FE-11-minhas-reservas/roadmap.md) | Minhas reservas e reservas da equipe | 5 | em revisão | FE-02, BE-20, BE-22, BE-23 |
