@@ -1,7 +1,8 @@
 import type { ExecutionContext } from '@nestjs/common';
 import type { Reflector } from '@nestjs/core';
-import { ThrottlerGuard, type ThrottlerRequest } from '@nestjs/throttler';
+import { ThrottlerException, ThrottlerGuard, type ThrottlerRequest } from '@nestjs/throttler';
 import type { AppConfigService } from '../../config/types';
+import type { JsonLogger } from '../logging/json-logger';
 import { RateLimit, RATE_LIMIT, RateLimitGuard } from './rate-limit';
 
 const values: Record<string, number> = {
@@ -35,6 +36,7 @@ async function rulesFor(profile: string | undefined, request: object) {
     {} as never,
     { get: () => profile } as unknown as Reflector,
     { get: (key: string) => values[key] } as unknown as AppConfigService,
+    { warn: jest.fn() } as unknown as JsonLogger,
   );
   const context = {
     getHandler: () => null,
@@ -105,5 +107,53 @@ describe('limite de requisições (arquitetura 6.1)', () => {
     RateLimit('login')(Alvo);
 
     expect(Reflect.getMetadata(RATE_LIMIT, Alvo)).toBe('login');
+  });
+});
+
+describe('registro do limite excedido (UC01, RNF29, RNF30)', () => {
+  it('registra escopo, limite e e-mail mascarado quando o login estoura, e repassa a recusa', async () => {
+    const parent = jest
+      .spyOn(
+        ThrottlerGuard.prototype as unknown as {
+          handleRequest: (r: ThrottlerRequest) => Promise<boolean>;
+        },
+        'handleRequest',
+      )
+      .mockRejectedValue(new ThrottlerException());
+    const warn = jest.fn();
+    const guard = new RateLimitGuard(
+      [],
+      {} as never,
+      { get: () => 'login' } as unknown as Reflector,
+      { get: (key: string) => values[key] } as unknown as AppConfigService,
+      { warn } as unknown as JsonLogger,
+    );
+    const request = { ip: '10.0.0.9', body: { email: 'Joana@Empresa.com', password: 'segredo' } };
+    const context = {
+      getHandler: () => null,
+      switchToHttp: () => ({ getRequest: () => request }),
+    } as unknown as ExecutionContext;
+
+    await expect(
+      (guard as unknown as { handleRequest: (r: object) => Promise<boolean> }).handleRequest({
+        context,
+      }),
+    ).rejects.toThrow(ThrottlerException);
+
+    expect(warn).toHaveBeenCalledTimes(1);
+    expect(warn).toHaveBeenCalledWith(
+      {
+        message: 'rate limit exceeded',
+        profile: 'login',
+        scope: 'ip+email',
+        limit: 5,
+        seconds: 900,
+        ip: '10.0.0.9',
+        email: 'jo***@empresa.com',
+      },
+      'RateLimit',
+    );
+    expect(JSON.stringify(warn.mock.calls)).not.toContain('segredo');
+    parent.mockRestore();
   });
 });

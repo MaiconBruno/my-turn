@@ -6,6 +6,42 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Log técnico do limite de requisições excedido
+
+**O que foi feito** (RNF29, RNF30, arquitetura 6.1) — quando um limite de requisições estoura, o `RateLimitGuard` grava uma linha `rate limit exceeded` no log técnico, com o perfil da rota, o escopo do contador que estourou (`ip+email`, `ip`, `email` ou `default`), o limite, a janela, o IP e o e-mail mascarado. Senha, token e corpo do pedido não entram. A recusa continua igual para o cliente (429, `RATE_LIMITED`). Diagnóstico feito no caso do colaborador: o contador de login é por IP + e-mail e conta também logins bem-sucedidos.
+
+**Decisões e ADRs** — sem ADR. Pedido explícito do dono do projeto para registrar esses casos. O IP entra no log porque é a chave do contador; o e-mail só aparece mascarado.
+
+**Arquivos principais** — `api/src/common/rate-limit/rate-limit.ts`, `api/src/common/rate-limit/rate-limit.spec.ts`.
+
+**Pendente** — o contador de login ainda conta tentativas bem-sucedidas. A correção (contar só `INVALID_CREDENTIALS`) não foi feita e precisa de decisão.
+
+---
+
+## 2026-12-09 — Sincroniza o `.env.example` com as variáveis lidas pela API
+
+**O que foi feito** — conferidas as variáveis lidas pela API (`api/src/config/env.validation.ts` e `config.get`) contra o `.env.example`. Faltavam `THROTTLE_LOGIN_IP_LIMIT` e `THROTTLE_LOGIN_EMAIL_LIMIT`, que entraram no exemplo. No `.env` local, acrescentadas as chaves que faltavam: `JWT_SECRET` (valor aleatório de 64 caracteres), `SEED_DEV_PASSWORD` (vazia, precisa ser preenchida), e os dois limites. Os valores que já existiam não mudaram. Cópia anterior em `.env.bak`. Sem RF/UC: configuração de ambiente (RNF23).
+
+**Decisões e ADRs** — as variáveis `E2E_*` e `CI` ficam fora do `.env`: são definidas pelo runner do E2E e pelo `docker/compose.e2e.yml`. Sem ADR.
+
+**Arquivos principais** — `.env.example`, `.env` (local, não versionado), `markdown/history.md`.
+
+**Pendente** — preencher `SEED_DEV_PASSWORD` no `.env` antes de rodar `make seed-dev`.
+
+---
+
+## 2026-12-09 — Seeds de desenvolvimento: dados realistas e contas de teste
+
+**O que foi feito** — o seed de desenvolvimento passa a usar nomes de pessoas brasileiros, recursos com nome e descrição do dia a dia (Mesa do Salão Principal, capacidade 12, "Espaço de trabalho compartilhado") e veículos populares (Fiat Argo, Chevrolet Onix, Toyota Corolla) com placas simuladas. Há um gerente e um colaborador de teste fixos. O comando `make get-account TESTING=<admin|manager|collaborator>` mostra login e senha de uma conta de teste já cadastrada; não cria nem altera nada e recusa rodar em produção. O admin de teste é o único admin do seed principal (RF07).
+
+**Decisões e ADRs** — sem ADR. As senhas de teste vêm das variáveis `SEED_DEV_PASSWORD` e `SEED_ADMIN_PASSWORD`, porque o banco guarda só o hash. A senha do admin é provisória: depois da troca obrigatória, o comando avisa que a senha exibida pode não valer mais.
+
+**Arquivos principais** — `api/prisma/seed-dev.ts`, `api/prisma/test-accounts.ts`, `api/prisma/get-account.ts`, `api/package.json`, `Makefile`.
+
+**Pendente** — o `.env` precisa de `JWT_SECRET` com pelo menos 32 caracteres e de `SEED_DEV_PASSWORD`; sem isso a API não sobe e o `make seed-dev` não roda. Depois, `make up`, `make seed-dev` e conferir `make get-account TESTING=admin|manager|collaborator`.
+
+---
+
 ## 2026-12-09 — Correções da revisão do #17 e regra sobre segredos em registro
 
 **O que foi feito** (UC14, UC15, UC17, UC19, UC22, UC24, UC33, RF40, RF80, RF81, RF85, RNF02, RNF07, RNF08, RNF26, RNF31) — corrigidos os 18 achados da revisão feita por subagente. Os principais: o token de redefinição de senha ia para o log e a auditoria; a tela da reserva duplicava o bloco de participantes; bloqueado ou anonimizado entrava como participante; a agenda mantinha a equipe antiga nas reservas confirmadas; "Reservar" falhava em HTTP fora de `localhost`; a anonimização deixava o nome nos avisos; participantes sem controle de versão.
