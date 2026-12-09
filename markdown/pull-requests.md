@@ -37,6 +37,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 | [#4](https://github.com/MaiconBruno/my-turn/pull/4) | `docs/fase-0-pontos-de-validacao` | `develop` | 0.12 | em develop | mergeado; fecha os 9 pontos da seção 13; ADRs 0011 e 0012 |
 | [#6](https://github.com/MaiconBruno/my-turn/pull/6) | `docs/fase-0-board-de-tarefas` | `develop` | board em `tasks/` e prompts do projeto | em develop | só documentação |
 
+| [#23](https://github.com/MaiconBruno/my-turn/pull/23) | `docs/tasks-por-feature` | `develop` | regra de registro no `CLAUDE.md` e board de `tasks/` por feature, com `card.md` e `roadmap.md` por tarefa | aberto | sai de `develop`, independente dos PRs #21 e #22 |
 ## Fase 1 — Infraestrutura local
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
