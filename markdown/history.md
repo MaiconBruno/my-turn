@@ -6,6 +6,14 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-17: ajustes da revisão do PR #52
+
+**O que foi feito** — o teste de `schemas.ts` só ignora a falta do arquivo (`ENOENT`) e relança qualquer outra falha de leitura; a linha dos 72 caracteres na seção 9 do catálogo diz que o limite é do algoritmo de hash e que a regra de força é o RF78.
+
+**Documentação** — `docs/codigos-de-erro.md`; nada mais mudou. **Pendente** — merge do #52.
+
+---
+
 ## 2026-12-09 — FE-17: status nos itens 8.2 e 8.4 do roadmap geral
 
 **O que foi feito** — os itens 8.2 e 8.4 de `markdown/roadmap.md` diziam "em andamento" e passam a "em revisão (PR #52)", como o resto do registro do FE-17.

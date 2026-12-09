@@ -41,8 +41,10 @@ describe('validação dos formulários', () => {
         try {
           const source = readFileSync(resolve(features, entry.name, 'schemas.ts'), 'utf8');
           return [...source.matchAll(/'([A-ZÀ-Ú][^'\n]*\.)'/g)].map((match) => match[1] ?? '');
-        } catch {
-          return [];
+        } catch (error) {
+          // Feature sem schemas.ts é normal; qualquer outra falha de leitura precisa aparecer.
+          if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+          throw error;
         }
       });
     expect(messages.length).toBeGreaterThan(15);
