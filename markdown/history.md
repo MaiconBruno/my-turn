@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Documentação do redesenho: ADR 0015, RNF32 e RNF33, arquitetura e roadmap
+
+**O que foi feito** — registrada a decisão de identidade visual (ADR 0015, aceita): tema em TypeScript, Inter self-hosted, só modo claro, laranja como cor de marca com as duas exceções de contraste, layout bento com cartão sem borda e sidebar. Novos requisitos: RNF32 (contraste WCAG AA com exceções registradas no teste) e RNF33 (layout consistente entre telas). `docs/arquitetura.md` ganhou a linha de ícones (lucide-react) e a regra de tema e layout do front. `markdown/roadmap.md` ganhou a seção "Redesenho visual (ADR 0015)" com as tarefas R.1 a R.7 e seus status.
+
+**Decisões e ADRs** — ADR 0015 criada e indexada em `docs/adr/README.md`. Os RNF32 e RNF33 são novos e foram decididos pelo responsável ao aprovar o plano; eles entram em `docs/requisitos.md` na seção de interface. Não há mudança de regra de negócio nem de modelagem.
+
+**Arquivos principais** — `docs/adr/0015-identidade-visual-bento-e-sidebar.md`, `docs/adr/README.md`, `docs/requisitos.md`, `docs/arquitetura.md`, `markdown/roadmap.md`.
+
+**Pendente** — tarefas R.5 a R.7 do roadmap (wrappers Shadcn nos painéis, telas em bento, toast); revisão do PR #21 e do PR #22; decisão do responsável sobre a cor de marca, para revisitar a ADR 0015 se mudar.
+
+---
+
 ## 2026-12-09 — PR #22 aberto para a etapa 2 do redesenho
 
 **O que foi feito** — aberto o PR #22 (`refactor/ui-fase-2-estrutura-compartilhada`), empilhado sobre `refactor/componentes-globais` (#21). O painel de PRs passa a apontar para o número. Sem mudança de código nesta entrada.

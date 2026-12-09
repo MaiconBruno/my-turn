@@ -1,0 +1,24 @@
+# 0015 — Identidade visual: bento grid, sidebar, só modo claro e tema em TypeScript
+
+- **Status:** aceita
+- **Data:** 2026-12-09
+- **Contexto:** o projeto não tem designer. O visual inicial era genérico (header horizontal, cartões com borda, cores em CSS solto). O redesenho precisa de um sistema único, com contraste acessível (RNF14) e telas consistentes, sem criar funcionalidade nova. Não há requisito de tema nem de identidade visual; este registro cobre essa lacuna junto com os RNF32 e RNF33.
+- **Decisão:**
+  - **Tema em TypeScript.** Cores (`src/theme/palette.ts`) e fonte (`src/theme/typography.ts`) ficam em arquivos tipados, aplicados no boot. O compilador acusa token faltando, e o teste de contraste (`contrast.test.ts`) reprova par fundo/texto abaixo de 4.5:1.
+  - **Fonte Inter self-hosted** (`@fontsource-variable/inter`), sem CDN de terceiros.
+  - **Só modo claro.** Os `dark:` dos componentes Shadcn ficam sem efeito e não são mantidos por enquanto.
+  - **Laranja `#FB7B52` como cor de marca,** com texto branco nos botões primários e secundários por decisão do responsável. Esses dois pares ficam abaixo de AA e são exceções explícitas (`KNOWN_BELOW_AA`) no teste; qualquer par novo abaixo de 4.5:1 reprova.
+  - **Layout bento grid.** Conteúdo em cartões (`BentoCard`) de tamanhos variados (`sm`, `wide`, `tall`, `lg`) numa grade responsiva. O cartão não tem borda: o contraste vem do fundo `canvas` e de uma sombra de duas camadas. Superfícies: `default`, `muted`, `highlight` e `transparent`. Cantos quase retos (raio base de 0.375rem). Respiro interno padrão único (`BENTO_PADDING`).
+  - **Sidebar fixa** no desktop e folha (`Sheet`) no celular, no `AppShell`. A navegação mantém `nav aria-label="Principal"`.
+  - **Componentes Shadcn** via CLI; `components/ui/` não é editado à mão, e os ajustes de tema entram por `className` nos componentes de `shared/`.
+- **Alternativas descartadas:**
+  - *Modo escuro:* dobra o trabalho de paleta e contraste sem pedido do responsável.
+  - *Header horizontal mantido:* com 8 destinos o header vira uma linha longa no celular e não deixa a grade ocupar a largura.
+  - *Cartões com borda e cores só em CSS:* sem tipagem, sem teste de contraste e sem ponto único para trocar a paleta.
+  - *Radix Select no lugar do `<select>`:* quebraria a interação com `selectOptions` em muitos testes sem ganho funcional.
+  - *Toast `sonner` agora:* a instalação foi bloqueada pelo npm do ambiente (`EALLOWSCRIPTS`); fica para quando isso for resolvido.
+- **Consequências:**
+  - Ganhamos um ponto único de tema, contraste verificado por teste e layout consistente entre telas.
+  - Aceitamos dois pares abaixo de AA (laranja com texto branco), registrados como exceção. Revisitar quando a cor de marca for decidida.
+  - O código gerado pelo Shadcn traz `dark:` sem efeito; limpar exige editar `ui/` ou regenerar com configuração própria.
+  - Esta ADR é revisitada se o responsável decidir modo escuro, outra cor de marca ou outro modelo de navegação.
