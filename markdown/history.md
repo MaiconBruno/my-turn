@@ -15,6 +15,24 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 **Arquivos principais** — `api/src/app.docs.ts` e o spec, `api/src/main.ts`, `api/nest-cli.json`, `api/package.json`.
 
 **Pendente** — `@ApiTags`/`@ApiResponse` nos controllers (a ADR pede) ainda não existem; sem eles as rotas aparecem sem agrupamento.
+## 2026-12-09 — E2E dos UC31, UC04 e UC06 (UC31, UC04, UC06, UC28)
+
+**O que foi feito** — `e2e/tests/users-teams.spec.ts`: o admin reenvia e cancela convite (UC31), convida um gerente e cria a equipe, promove e rebaixa um colaborador (UC04) e o coloca e remove da equipe (UC28, UC06). `acceptInvitation` foi para `steps.ts`. O teste do gerente ganhou 60 s de limite, pois estourava 30 s no celular com a carga paralela. `make test-e2e`: 18 de 18.
+
+**Decisões e ADRs** — sem ADR. **Fecha** os E2E que faltavam em 3.9, 4.1 e 4.2 (BE-11, BE-13, BE-14, FE-04, FE-05, FE-06).
+
+**Arquivos principais** — `e2e/tests/users-teams.spec.ts`, `steps.ts`, `manager.spec.ts`.
+## 2026-12-09 — Auditoria: ação em português e timeout do main.test (UC23, RF45)
+
+**O que foi feito** — a tela de auditoria mostra a ação em português (`ACTION_LABELS` e `actionLabel` em `labels.ts`; código desconhecido aparece como veio). Teste novo. O `main.test.tsx` ganhou timeout maior, pois estourava 5 s de forma intermitente.
+
+**Decisões e ADRs** — sem ADR. **Fecha** roadmap 7.5 e FE-15.
+
+**Arquivos principais** — `web/src/features/audit/labels.ts`, `AuditPage.tsx` e o teste, `web/src/main.test.tsx`.
+
+**Também** — o E2E de auditoria (`admin.spec.ts`) passou a esperar "Recurso inativado".
+
+**Pendente** — nada.
 ## 2026-12-09 — Definições: INF-06 e INF-07 manuais, BE-29 depois dos merges, FE-02 em PR à parte
 
 **O que foi feito** — registradas em `markdown/plano-pendencias.md` as definições da pessoa responsável: INF-06 e INF-07 ela executa, e a IA só as lista como pendência; BE-29 abre PR novo depois do merge dos PRs #30 a #33; FE-02 é a próxima tarefa, em PR próprio, depois da confirmação do merge.

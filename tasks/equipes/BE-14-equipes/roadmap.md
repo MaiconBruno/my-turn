@@ -1,6 +1,6 @@
 # BE-14 · Equipes e membros — roadmap
 
-- **Status:** em andamento
+- **Status:** feito
 - **Fase:** 4
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 4.2, 4.5
 - **Card:** [card.md](card.md)
