@@ -15,8 +15,10 @@ describe('main', () => {
 
     await import('./main');
 
-    expect(await screen.findByRole('heading', { name: 'Falqon' })).toBeInTheDocument();
-  });
+    expect(
+      await screen.findByRole('heading', { name: 'Falqon' }, { timeout: 15000 }),
+    ).toBeInTheDocument();
+  }, 20000);
 
   it('infra: falha com mensagem clara quando o #root não existe', async () => {
     await expect(import('./main')).rejects.toThrow('Elemento #root não encontrado');

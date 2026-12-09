@@ -6,6 +6,17 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Auditoria: ação em português e timeout do main.test (UC23, RF45)
+
+**O que foi feito** — a tela de auditoria mostra a ação em português (`ACTION_LABELS` e `actionLabel` em `labels.ts`; código desconhecido aparece como veio). Teste novo. O `main.test.tsx` ganhou timeout maior, pois estourava 5 s de forma intermitente.
+
+**Decisões e ADRs** — sem ADR. **Fecha** roadmap 7.5 e FE-15.
+
+**Arquivos principais** — `web/src/features/audit/labels.ts`, `AuditPage.tsx` e o teste, `web/src/main.test.tsx`.
+
+**Também** — o E2E de auditoria (`admin.spec.ts`) passou a esperar "Recurso inativado".
+
+**Pendente** — nada.
 ## 2026-12-09 — Definições: INF-06 e INF-07 manuais, BE-29 depois dos merges, FE-02 em PR à parte
 
 **O que foi feito** — registradas em `markdown/plano-pendencias.md` as definições da pessoa responsável: INF-06 e INF-07 ela executa, e a IA só as lista como pendência; BE-29 abre PR novo depois do merge dos PRs #30 a #33; FE-02 é a próxima tarefa, em PR próprio, depois da confirmação do merge.
