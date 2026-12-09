@@ -1,16 +1,12 @@
 import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { mailpitURL } from '../playwright.config';
-import { accountFor, type Account } from './accounts';
+import { accountFor, adminAccount, type Account } from './accounts';
 
-/** Primeiro acesso: entra e troca a senha obrigatória. */
-async function signInForTheFirstTime(page: Page, { email, password }: Account): Promise<void> {
+async function signIn(page: Page, { email, password }: Account): Promise<void> {
   await page.goto('/login');
   await page.getByLabel('E-mail').fill(email);
   await page.getByLabel('Senha').fill(password);
   await page.getByRole('button', { name: 'Entrar' }).click();
-  await page.getByLabel('Nova senha', { exact: true }).fill(`${password}-nova`);
-  await page.getByLabel('Repita a nova senha').fill(`${password}-nova`);
-  await page.getByRole('button', { name: 'Salvar senha' }).click();
   await expect(page.getByRole('heading', { name: /Olá/ })).toBeVisible();
 }
 
@@ -38,10 +34,10 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
   browser,
   request,
 }, testInfo) => {
-  const admin = accountFor(testInfo.project.name, 'e2e-admin');
+  const admin = adminAccount();
   const suffix = `${testInfo.project.name} ${String(process.env.E2E_RUN_ID)}`;
   const guest = `convidado.${testInfo.project.name}.${String(process.env.E2E_RUN_ID)}@falqon.test`;
-  await signInForTheFirstTime(page, admin);
+  await signIn(page, admin);
 
   await test.step('UC02: convida um gerente', async () => {
     await open(page, 'Usuários');

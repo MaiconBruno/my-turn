@@ -291,4 +291,36 @@ describe('painel: convites, usuários e equipes', () => {
       'USER_ALREADY_ANONYMIZED',
     );
   });
+
+  it('UC34, RF81: anonimizar cancela os convites que a pessoa enviou e ninguém aceitou', async () => {
+    const inviter = await app.user('Gerente Que Sai', 'manager');
+    const invite = async (email: string) => {
+      await admin.post('/invitations', { email, role: 'collaborator' }).expect(201);
+      // O convite pelo gerente (RF04) ainda não existe: a autoria é trocada direto no banco.
+      await app.db.prisma.invitation.updateMany({
+        where: { email },
+        data: { invitedById: inviter.id },
+      });
+      return lastToken();
+    };
+    const token = await invite('orfao@falqon.test');
+    await accept(await invite('aceitou@falqon.test'), 'Já Aceitou').expect(200);
+
+    await admin.post(`/users/${inviter.id}/anonymize`).expect(200);
+
+    await expect(
+      app.db.prisma.invitation.findFirstOrThrow({ where: { email: 'aceitou@falqon.test' } }),
+    ).resolves.toMatchObject({ canceledAt: null });
+
+    expect(code(await accept(token, 'Órfão'))).toBe('INVITATION_INVALID');
+    const invitation = await app.db.prisma.invitation.findFirstOrThrow({
+      where: { email: 'orfao@falqon.test' },
+    });
+    expect(invitation.canceledAt).not.toBeNull();
+    await expect(
+      app.db.prisma.auditLog.count({
+        where: { action: 'invitation_canceled', entityId: invitation.id },
+      }),
+    ).resolves.toBe(1);
+  });
 });

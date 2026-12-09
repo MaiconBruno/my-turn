@@ -1,4 +1,3 @@
-import { useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
@@ -6,7 +5,6 @@ import { Page } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
-import { sessionQuery } from '@/features/auth/queries';
 import { teamKeys, useTeams } from '@/features/teams/queries';
 import { useAction } from '@/lib/use-action';
 import { applyImpact, changeRole, previewImpact, unblockUser } from '../api';
@@ -15,11 +13,15 @@ import { ROLE_LABELS } from '../schemas';
 import type { Role, User } from '../types';
 import { Invitations } from './Invitations';
 
-const ROLE_OPTIONS = Object.entries(ROLE_LABELS).map(([value, label]) => ({ value, label }));
+/** Sem "Administrador": ele é um só (RF07). */
+const ROLE_OPTIONS = (['manager', 'collaborator'] as const).map((value) => ({
+  value,
+  label: ROLE_LABELS[value],
+}));
 const WARNINGS = {
   block: 'As reservas futuras são canceladas e as participações, removidas.',
   anonymize:
-    'Nome e e-mail são apagados e a conta fica bloqueada para sempre. Não dá para desfazer.',
+    'Nome e e-mail são apagados, a conta fica bloqueada para sempre e os convites que a pessoa enviou e ninguém aceitou são cancelados. Não dá para desfazer.',
 };
 const TITLES = { block: 'Bloquear', anonymize: 'Anonimizar' };
 
@@ -30,7 +32,6 @@ interface Props {
 
 /** UC27, UC04, UC05, UC34 e convites (UC02, UC31). */
 export function UsersPage({ teamId, onTeamChange }: Props) {
-  const { data: me } = useSuspenseQuery(sessionQuery);
   const users = useUsers(teamId);
   const teams = useTeams();
   const [pending, setPending] = useState<{ user: User; action: 'block' | 'anonymize' }>();
@@ -65,7 +66,7 @@ export function UsersPage({ teamId, onTeamChange }: Props) {
           description={WARNINGS[pending.action]}
           preview={previewImpact(pending.user.id, pending.action)}
           execute={applyImpact(pending.user.id, pending.action)}
-          invalidates={[userKeys.all, teamKeys.all]}
+          invalidates={[userKeys.all, userKeys.invitations, teamKeys.all]}
           onClose={() => {
             setPending(undefined);
           }}
@@ -89,7 +90,7 @@ export function UsersPage({ teamId, onTeamChange }: Props) {
                 {user.isBlocked && ' · bloqueado'}
               </span>
             </span>
-            {user.id !== me?.id && !user.isAnonymized && (
+            {user.role !== 'admin' && !user.isAnonymized && (
               <span className="flex flex-wrap items-end gap-2">
                 <SelectField
                   id={`nivel-${user.id}`}

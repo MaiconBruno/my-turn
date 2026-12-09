@@ -245,7 +245,7 @@ Os dados da reserva, **sem status**: o estado vive só em `RESERVATION_STATUS_CO
 
 ### 2.8 `RESERVATION_PARTICIPANTS`
 
-PK composta (`reservation_id`, `user_id`). `added_at` e `left_at` registram entrada e saída; `left_at IS NULL` é participação ativa. Participação conta para o conflito de pessoa (RF33) e para a capacidade da sala (RF32).
+PK composta (`reservation_id`, `user_id`). `added_at` e `left_at` registram entrada e saída; `left_at IS NULL` é participação ativa. Participação conta para o conflito de pessoa (RF33) e para a capacidade da sala, em que o dono também ocupa um lugar (RF32).
 
 ### 2.9 `RESERVATION_STATUS_CONTROL` — o coração da integridade
 

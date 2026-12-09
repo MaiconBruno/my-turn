@@ -39,6 +39,10 @@ export const ERROR_CATALOG = {
       'Esta equipe ficaria sem gerente. Indique outro gerente ou transfira os colaboradores antes.',
   },
   CANNOT_ACT_ON_SELF: { status: 422, message: 'Você não pode fazer isso na sua própria conta.' },
+  ADMIN_PROTECTED: {
+    status: 422,
+    message: 'A conta do administrador não pode ser rebaixada, bloqueada nem anonimizada.',
+  },
   USER_ALREADY_ANONYMIZED: { status: 409, message: 'Este usuário já foi anonimizado.' },
   USER_ALREADY_BLOCKED: { status: 409, message: 'Este usuário já está bloqueado.' },
   TEAM_NOT_FOUND: { status: 404, message: 'Equipe não encontrada.' },
@@ -105,7 +109,7 @@ export const ERROR_CATALOG = {
   },
   CAPACITY_EXCEEDED: {
     status: 422,
-    message: 'O número de participantes passa da capacidade da sala.',
+    message: 'A sala não comporta o dono e os participantes escolhidos.',
   },
   CHANGE_DEADLINE_PASSED: {
     status: 422,

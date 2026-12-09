@@ -9,6 +9,7 @@ export class ListUsersDto {
 }
 
 export class ChangeRoleDto {
-  @IsIn(['admin', 'manager', 'collaborator'])
-  role!: 'admin' | 'manager' | 'collaborator';
+  /** O administrador é um só, criado pelo seed: ninguém é promovido a ele (RF07). */
+  @IsIn(['manager', 'collaborator'])
+  role!: 'manager' | 'collaborator';
 }

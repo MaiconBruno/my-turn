@@ -16,7 +16,11 @@ export function invalidatedBy(
 ): AffectedReservation[] {
   if (before.bookingMode !== after.bookingMode && before.bookingMode !== null) return reservations;
   if (after.category === 'room') {
-    return reservations.filter((one) => one.participants.length > Number(after.capacity));
+    // RF32: o dono ocupa um lugar, mesmo que não esteja na lista de participantes.
+    return reservations.filter((one) => {
+      const guests = one.participants.filter((p) => p.userId !== one.ownerId).length;
+      return 1 + guests > Number(after.capacity);
+    });
   }
   if (after.category !== 'equipment') return [];
 

@@ -6,6 +6,91 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Seeds com um único administrador e E2E em ambiente próprio
+
+**O que foi feito** (RF07) — o seed do E2E não cria mais administradores: reaproveita o do seed principal e recusa rodar fora do `make test-e2e`. O `make test-e2e` passa a subir um ambiente próprio (`falqon-e2e`), apagado ao final. Os seeds principal e de desenvolvimento já criavam no máximo um.
+
+**Decisões e ADRs** — ADR 0014 (proposta), que complementa a 0009.
+
+**Arquivos principais** — `api/prisma/seed-e2e.ts`, `Makefile`, `docker/compose.e2e.yml`, `e2e/tests/`.
+
+**Pendente** — o banco local ainda guarda os administradores criados por execuções antigas do E2E.
+
+## 2026-12-08 — Painel de PRs: o #13 passa a incluir o administrador único
+
+**O que foi feito** — atualizada a linha do PR #13 com a definição do administrador único (3.15).
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão do PR #13 pela pessoa responsável.
+
+## 2026-12-08 — Definição: um único administrador, que não pode ser bloqueado
+
+**O que foi feito** (RF07, UC04, UC05, UC34) — a pessoa responsável definiu que há um só administrador e que ele não pode ser bloqueado. A API não promove mais ninguém a administrador e recusa rebaixar, bloquear ou anonimizar a conta (`ADMIN_PROTECTED`); a tela não oferece essas ações.
+
+**Decisões e ADRs** — rebaixar e anonimizar entram na proteção porque deixariam o sistema sem administrador. Removida a trava de convite da entrada anterior: sem anonimizar o admin, a corrida não acontece; volta com o convite pelo gerente (BE-11). A pergunta 3.15 fica respondida.
+
+**Arquivos principais** — `users.service.ts`, `users.dto.ts`, `UsersPage.tsx`, `docs/requisitos.md`.
+
+**Pendente** — a unicidade é garantida pela aplicação, não pelo banco: o seed do E2E cria contas extras de administrador para os testes.
+
+## 2026-12-08 — Painel de PRs: revisão do #13 publicada
+
+**O que foi feito** — link da revisão no painel e a pergunta do admin bloqueado no roadmap (3.15).
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão do #13 pela pessoa responsável.
+
+## 2026-12-08 — Revisão do PR #13: corrida entre convidar e anonimizar
+
+**O que foi feito** — revisão do #13 e do ajuste das configurações, feita na própria sessão (o subagente foi interrompido).
+
+- UC34, RF81: um convite pedido enquanto quem convida era anonimizado ficava aberto. Criar e reenviar passam pela `lockMembership` e conferem de novo quem pede.
+- RF32: a mensagem de `CAPACITY_EXCEEDED` passa a contar o dono.
+- Tooltip conferido no navegador com toque e teclado: sem defeito.
+
+**Decisões e ADRs** — nenhuma; `docs/arquitetura.md` e `docs/codigos-de-erro.md` atualizados.
+
+**Arquivos principais** — `api/src/modules/invitations/invitations.service.ts`.
+
+**Pendente** — a definir: um admin bloqueado pode convidar? Hoje pode convidar gerente e colaborador, embora não possa mudar papel nem bloquear.
+
+## 2026-12-08 — Painel de PRs: #12 em develop e #13 aberto
+
+**O que foi feito** — o #12 foi mergeado em `develop`; aberto o #13 com as duas regras.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão do #13 pela pessoa responsável.
+
+## 2026-12-08 — Capacidade da sala conta o dono; anonimizar cancela convites
+
+**O que foi feito** — duas regras que estavam em aberto desde a revisão do #12, definidas a partir da sugestão feita à pessoa responsável. O #12 foi mergeado antes do registro das pendências, que segue neste PR.
+
+- RF32, RF69: a edição de sala conta o dono mais os participantes.
+- UC34, RF81: anonimizar cancela os convites pendentes que a pessoa enviou, com auditoria; a confirmação na tela avisa.
+
+**Decisões e ADRs** — as duas regras acima, em `docs/casos-de-uso.md` e `docs/requisitos.md`. Sem ADR.
+
+**Arquivos principais** — `api/src/modules/resources/invalidated.ts`, `api/src/modules/users/users.service.ts`, `UsersPage.tsx`.
+
+**Pendente** — a recusa por capacidade na criação da reserva vem com a 5.3.
+
+## 2026-12-08 — Três pendências do painel registradas no roadmap e nos cards
+
+**O que foi feito** — para voltar depois, a pedido da pessoa responsável: convites de admin anonimizado (3.14, BE-11), dono da reserva na capacidade da sala (5.17, BE-18) e ação da auditoria em português (7.5, FE-15).
+
+**Decisões e ADRs** — nenhuma; as duas regras continuam em aberto.
+
+**Arquivos principais** — `markdown/roadmap.md`, `tasks/`.
+
+**Pendente** — os três itens acima.
+
 ## 2026-12-08 — Configurações: títulos claros e ajuda nos limites de reserva
 
 **O que foi feito** (UC12, RF20, RF71) — "Antecedência e limites" virou "Regras de reserva por tipo de recurso", com os campos agrupados por categoria, rótulos mais claros e um botão "?" que explica cada um (mouse, teclado e toque, RNF14).

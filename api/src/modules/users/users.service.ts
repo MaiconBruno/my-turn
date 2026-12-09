@@ -127,6 +127,7 @@ export class UsersService {
         where: { userId, usedAt: null },
         data: { usedAt: new Date() },
       });
+      await this.cancelInvitationsSentBy(tx, actorId, userId);
       for (const invitation of await tx.invitation.findMany({ where: { email: user.email } })) {
         await tx.invitation.update({
           where: { id: invitation.id },
@@ -157,10 +158,32 @@ export class UsersService {
     });
   }
 
-  /**
-   * Trava antes de ler e confere de novo quem pede: dois admins que se rebaixam ao mesmo tempo não
-   * deixam o sistema sem nenhum.
-   */
+  /** RF81: quem saiu da empresa não deixa convite aberto. */
+  private async cancelInvitationsSentBy(
+    tx: TransactionClient,
+    actorId: string,
+    inviterId: string,
+  ): Promise<void> {
+    const open = await tx.invitation.findMany({
+      where: { invitedById: inviterId, acceptedAt: null, canceledAt: null },
+    });
+    for (const { id } of open) {
+      await tx.invitation.update({ where: { id }, data: { canceledAt: new Date() } });
+      await this.audit.record(
+        {
+          type: 'automatic',
+          area: 'users',
+          actorId,
+          action: 'invitation_canceled',
+          entity: 'invitation',
+          entityId: id,
+        },
+        tx,
+      );
+    }
+  }
+
+  /** Trava antes de ler e confere de novo quem pede. */
   private async lockTarget(tx: TransactionClient, actorId: string, userId: string): Promise<User> {
     await lockMembership(tx);
     const actor = await tx.user.findUnique({ where: { id: actorId } });
@@ -173,6 +196,8 @@ export class UsersService {
     const user = await db.user.findUnique({ where: { id: userId } });
     if (!user) throw new BusinessRuleError('USER_NOT_FOUND');
     if (user.anonymizedAt) throw new BusinessRuleError('USER_ALREADY_ANONYMIZED');
+    // RF07: nenhuma ação sobre contas vale para o administrador.
+    if (user.role === 'admin') throw new BusinessRuleError('ADMIN_PROTECTED');
     return user;
   }
 

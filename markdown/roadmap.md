@@ -85,6 +85,8 @@ Regra: uma fase não começa antes de a anterior estar fechada. Exceção regist
 | 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | feito | RF77 |
 | 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | em andamento | UC01, UC03, UC24, UC33 |
 | 3.13 | Correção: o limite de login precisa valer para o mesmo e-mail vindo de IPs diferentes e para vários e-mails do mesmo IP | a fazer | arquitetura 6.1 |
+| 3.14 | Anonimizar cancela os convites que a pessoa enviou e ninguém aceitou | feito | UC34, RF81, BE-11 |
+| 3.15 | Definido: há um único administrador, que não pode ser bloqueado, rebaixado nem anonimizado | feito | RF07, BE-11 |
 
 ---
 
@@ -125,6 +127,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 5.14 | Testes de integração de concorrência | a fazer | RNF06, RNF07, RNF08 |
 | 5.15 | Calendário próprio em `components/shared/agenda/`: dia, semana, mês, lista no celular, unidades de equipamento | a fazer | RF22, ADR 0011 |
 | 5.16 | Telas: recursos, agenda, criar/alterar reserva, minhas reservas, reservas da equipe | em andamento | UC13, UC14, UC20, UC21 |
+| 5.17 | Definido: o dono ocupa um lugar na capacidade da sala. A edição de recurso já conta assim; falta a 5.3 na criação da reserva | feito | RF32, BE-18 |
 
 ---
 
@@ -153,6 +156,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 7.2 | `modules/pending`: leitura agregada das três pendências | em andamento | UC29, RF60 |
 | 7.3 | Consulta da auditoria, com filtro por tipo e área | feito | UC23, RF45 |
 | 7.4 | Telas: pendências, sininho, timeline, popup de mudança de equipe, auditoria | em andamento | UC29, UC22, UC09, UC23 |
+| 7.5 | Tela de auditoria: mostrar a ação em português, e não o código (`resource_deactivated`) | a fazer | UC23, RF45, FE-15 |
 
 ---
 

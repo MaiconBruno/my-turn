@@ -15,7 +15,7 @@ Histórico:
 | Gerente | Gerencia as próprias equipes (até 3): cria equipes, adiciona colaboradores sem equipe, reserva em nome dos colaboradores, altera reservas, aprova reservas e vê quem reservou o quê nas equipes dele. |
 | Colaborador | Gerencia as próprias reservas e consulta a disponibilidade dos recursos (só "ocupado", sem o nome de quem reservou). |
 
-Hierarquia com promoção e rebaixamento de usuários (administrador, gerente, colaborador). Não há autocadastro: o acesso é por convite. O primeiro administrador é criado por seed na instalação.
+Hierarquia com promoção e rebaixamento de usuários (administrador, gerente, colaborador). Não há autocadastro: o acesso é por convite. Há um único administrador, criado por seed na instalação: ninguém é promovido a esse nível, e a conta dele não pode ser rebaixada, bloqueada nem anonimizada.
 
 ## 2. Casos de uso
 
@@ -70,7 +70,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 ### 3.1 Acesso
 - Não existe autocadastro. O usuário recebe um e-mail com link para criar a senha.
 - Só o admin convida gerentes. Admin e gerente convidam colaboradores.
-- **Primeiro administrador:** criado por seed na primeira subida do sistema, com e-mail e senha vindos de variáveis de ambiente (`.env`). A troca de senha é obrigatória no primeiro acesso.
+- **Administrador (um só):** criado por seed na primeira subida do sistema, com e-mail e senha vindos de variáveis de ambiente (`.env`). A troca de senha é obrigatória no primeiro acesso.
 - **Convite:** o link vale **7 dias** e é de uso único. O admin e quem convidou podem reenviar (o link anterior deixa de valer) ou cancelar o convite antes do aceite. O link vencido mostra uma mensagem pedindo um novo convite. Um e-mail já cadastrado não pode ser convidado: o sistema avisa "este e-mail já está cadastrado".
 - **Recuperação de senha:** o usuário informa o e-mail em "Esqueci minha senha" e recebe um link de uso único, válido por 1 hora. A tela mostra sempre a mesma mensagem ("se o e-mail existir, você receberá um link"), para não revelar quais e-mails estão cadastrados.
 - **Regras de senha:** no mínimo 8 caracteres, com pelo menos uma letra e um número. A senha nova não pode ser igual à atual.
@@ -105,7 +105,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - Antes de inativar um recurso com reservas, o admin é avisado e confirma, e o sistema sempre reconfere a lista de reservas afetadas na hora de executar.
 - Ao inativar: as reservas futuras são canceladas, e a que está em andamento segue até o horário de término. Todos os envolvidos são avisados.
 - **Reativação:** o admin reativa o recurso, que volta a aceitar reservas a partir daquele momento. O sistema não recria reservas: avisa os donos das reservas canceladas na inativação (as que ainda seriam futuras) de que o recurso voltou, e cada um decide se reserva de novo.
-- **Edição com reservas futuras:** se a edição deixa reservas futuras inválidas (capacidade abaixo do número de participantes, quantidade de equipamento abaixo do reservado, troca do modo de reserva), o sistema mostra a lista afetada e o admin confirma (as reservas são canceladas e os envolvidos avisados) ou desiste. Edições que não afetam reservas, como nome, descrição ou localização, seguem sem aviso.
+- **Edição com reservas futuras:** se a edição deixa reservas futuras inválidas (capacidade abaixo do número de pessoas, contando o dono, quantidade de equipamento abaixo do reservado, troca do modo de reserva), o sistema mostra a lista afetada e o admin confirma (as reservas são canceladas e os envolvidos avisados) ou desiste. Edições que não afetam reservas, como nome, descrição ou localização, seguem sem aviso.
 - O histórico guarda o nome do recurso e os detalhes importantes, sem afetar reservas passadas.
 - O equipamento é reservado por horário ou por dia, conforme definido no cadastro. Padrão: por horário, com limite de 8 horas.
 
@@ -142,7 +142,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - Quem reserva escolhe os participantes. Eles ficam vinculados à reserva e recebem as notificações.
 - O colaborador escolhe participantes só da própria equipe. O gerente pode incluir pessoas de qualquer uma das equipes dele. O admin pode incluir qualquer usuário.
 - A busca mostra apenas nome e equipe.
-- O número de participantes não pode passar da capacidade da sala.
+- A capacidade da sala conta o dono: numa sala para 4 entram o dono e mais 3 participantes. Sala de capacidade 1 não tem participantes.
 - O dono adiciona e remove participantes até 1 hora antes do início, respeitando a capacidade, o conflito de pessoa e a regra de equipe. Quem é incluído ou removido é avisado. Mudança de participantes não exige nova aprovação.
 - O participante vê a reunião em "minhas reservas", identificada como participação.
 
@@ -161,7 +161,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - As reservas futuras do usuário são canceladas, e as participações dele em reservas de outras pessoas são removidas.
 - A reserva em andamento segue até o horário de término. Uma sala coletiva organizada por ele é cancelada para todos.
 - Os envolvidos são avisados.
-- **Anonimização:** o admin anonimiza um usuário que saiu da empresa. Nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, e o histórico de reservas e a auditoria continuam íntegros. As reservas futuras seguem a regra do bloqueio. A anonimização não pode ser desfeita.
+- **Anonimização:** o admin anonimiza um usuário que saiu da empresa. Nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, e o histórico de reservas e a auditoria continuam íntegros. As reservas futuras seguem a regra do bloqueio, e os convites que a pessoa enviou e ninguém aceitou são cancelados. A anonimização não pode ser desfeita.
 
 ### 3.10 Visibilidade
 - Colaborador: vê a disponibilidade, "minhas reservas" (com as participações) e o filtro por tipo. Nas reservas dos outros, só aparece "ocupado".

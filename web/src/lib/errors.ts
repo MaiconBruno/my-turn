@@ -27,6 +27,7 @@ const MESSAGES: Record<string, string> = {
   LAST_TEAM_MANAGER:
     'Esta equipe ficaria sem gerente. Indique outro gerente ou transfira os colaboradores antes.',
   CANNOT_ACT_ON_SELF: 'Você não pode fazer isso na sua própria conta.',
+  ADMIN_PROTECTED: 'A conta do administrador não pode ser rebaixada, bloqueada nem anonimizada.',
   USER_ALREADY_ANONYMIZED: 'Este usuário já foi anonimizado.',
   USER_ALREADY_BLOCKED: 'Este usuário já está bloqueado.',
   TEAM_NOT_FOUND: 'Equipe não encontrada.',
@@ -56,7 +57,7 @@ const MESSAGES: Record<string, string> = {
   ADVANCE_LIMIT_EXCEEDED: 'Esta categoria só aceita reservas com até {dias} dias de antecedência.',
   ACTIVE_LIMIT_REACHED: 'Você atingiu o limite de reservas ativas desta categoria.',
   MAX_DURATION_EXCEEDED: 'A duração máxima para esta categoria é de {horas} horas.',
-  CAPACITY_EXCEEDED: 'O número de participantes passa da capacidade da sala.',
+  CAPACITY_EXCEEDED: 'A sala não comporta o dono e os participantes escolhidos.',
   CHANGE_DEADLINE_PASSED: 'Alterações só são aceitas até 1 hora antes do início.',
   CANCEL_DEADLINE_PASSED: 'O prazo para cancelar esta reserva já passou.',
   LEAVE_DEADLINE_PASSED: 'Você só pode sair da reserva até 1 hora antes do início.',

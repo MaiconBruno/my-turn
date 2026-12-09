@@ -1,9 +1,9 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Ponta a ponta (ADR 0009): roda contra o ambiente do `make up`, pela mesma porta do navegador.
+// Ponta a ponta (ADR 0009): roda pelo `make test-e2e`, num ambiente próprio (ADR 0014).
 // A API não tem porta na máquina; o teste chega a ela pelo Nginx, em /api (arquitetura 1.1).
-const webPort = process.env.WEB_PORT ?? '47080';
-const mailpitPort = process.env.MAILPIT_WEB_PORT ?? '47025';
+const webPort = process.env.WEB_PORT ?? '47081';
+const mailpitPort = process.env.MAILPIT_WEB_PORT ?? '47026';
 
 export const mailpitURL = process.env.E2E_MAILPIT_URL ?? `http://localhost:${mailpitPort}`;
 

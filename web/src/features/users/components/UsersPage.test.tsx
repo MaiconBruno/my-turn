@@ -54,7 +54,7 @@ const rowOf = async (name: string) => {
 };
 
 describe('tela de usuários', () => {
-  it('UC27: lista com equipe e situação, sem ações na própria conta', async () => {
+  it('UC27, RF07: lista com equipe e situação, sem ações na conta do administrador', async () => {
     fakeApi(reads);
     await renderRoute('/usuarios');
 
@@ -63,6 +63,8 @@ describe('tela de usuários', () => {
     expect((await rowOf('Lia')).getByText(/bloqueado/)).toBeInTheDocument();
     expect((await rowOf('Ada')).queryByRole('button')).not.toBeInTheDocument();
     expect((await rowOf('Usuário removido')).queryByRole('button')).not.toBeInTheDocument();
+    const level = within(screen.getByLabelText('Nível de Caio'));
+    expect(level.queryByRole('option', { name: 'Administrador' })).not.toBeInTheDocument();
     expect(screen.getByText(/velha@falqon.test.*vencido/)).toBeInTheDocument();
   });
 
@@ -133,7 +135,9 @@ describe('tela de usuários', () => {
     await person.click((await rowOf('Caio')).getByRole('button', { name: 'Anonimizar' }));
 
     expect(await screen.findByText('Nenhuma reserva futura é afetada.')).toBeInTheDocument();
-    expect(screen.getByText(/Não dá para desfazer/)).toBeInTheDocument();
+    expect(screen.getByText(/Não dá para desfazer/)).toHaveTextContent(
+      'convites que a pessoa enviou',
+    );
     await person.click(screen.getByRole('button', { name: 'Voltar' }));
 
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
