@@ -5,8 +5,8 @@ import { SelectField } from '@/components/shared/SelectField';
 import { sessionQuery } from '@/features/auth/queries';
 import { useResources } from '@/features/resources/queries';
 import { CATEGORY_LABELS } from '@/features/resources/schemas';
-import { messageFor } from '@/lib/errors';
 import { NewReservationForm } from './NewReservationForm';
+import { BlockedNotice } from '@/components/shared/BlockedNotice';
 
 interface Props {
   resourceId?: string;
@@ -24,9 +24,7 @@ export function NewReservationPage({ resourceId, date, onResourceChange }: Props
   if (user?.isBlocked) {
     return (
       <Page title="Nova reserva">
-        <p role="status" className="text-destructive">
-          {messageFor('USER_BLOCKED')}
-        </p>
+        <BlockedNotice />
       </Page>
     );
   }

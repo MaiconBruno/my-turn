@@ -16,6 +16,7 @@ import type { Named, Reservation } from '../types';
 import { ChangeReservationForm } from './ChangeReservationForm';
 import { PeoplePicker } from './PeoplePicker';
 import { ReservationSummary } from './ReservationSummary';
+import { BlockedNotice } from '@/components/shared/BlockedNotice';
 
 /** UC15, UC17, UC18, UC19. */
 export function ReservationPage({ id }: { id: string }) {
@@ -58,11 +59,7 @@ function Details({ reservation, user }: { reservation: Reservation; user: Sessio
           Participantes: {reservation.participants.map((person) => person.name).join(', ')}
         </p>
       )}
-      {open && user.isBlocked && (
-        <p role="status" className="text-destructive">
-          {messageFor('USER_BLOCKED')}
-        </p>
-      )}
+      {open && user.isBlocked && <BlockedNotice />}
       {open && !user.isBlocked && (
         <>
           {reservation.participating && <Leave id={reservation.id} />}

@@ -55,8 +55,10 @@ export function AuditPage({ filters, onChange }: Props) {
         {(log) => (
           <span className="flex w-full flex-col gap-1 text-sm">
             <span>
-              <strong>{log.type === 'refusal' ? messageFor(log.action) : actionLabel(log.action)}</strong> ·{' '}
-              {AREA_LABELS[log.area]} · {TYPE_LABELS[log.type]}
+              <strong>
+                {log.type === 'refusal' ? messageFor(log.action) : actionLabel(log.action)}
+              </strong>{' '}
+              · {AREA_LABELS[log.area]} · {TYPE_LABELS[log.type]}
             </span>
             <span className="text-muted-foreground">
               {formatDateTime(log.createdAt)} · {log.actorName ?? 'Sistema'}
