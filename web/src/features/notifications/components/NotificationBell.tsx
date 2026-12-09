@@ -26,17 +26,17 @@ export function NotificationBell() {
         </Button>
       </PopoverTrigger>
       <PopoverContent
-          align="end"
-          sideOffset={4}
-          collisionPadding={8}
-          aria-label="Últimos avisos"
-          className="flex w-80 max-w-[calc(100vw-1rem)] flex-col gap-3 rounded-lg border-0 bg-background p-3 shadow-card"
-        >
-          <Latest
-            onNavigate={() => {
-              setOpen(false);
-            }}
-          />
+        align="end"
+        sideOffset={4}
+        collisionPadding={8}
+        aria-label="Últimos avisos"
+        className="flex w-80 max-w-[calc(100vw-1rem)] flex-col gap-3 rounded-lg border-0 bg-background p-3 shadow-card"
+      >
+        <Latest
+          onNavigate={() => {
+            setOpen(false);
+          }}
+        />
       </PopoverContent>
     </Popover>
   );

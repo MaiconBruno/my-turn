@@ -15,10 +15,10 @@ export function InfoTip({ label, children }: { label: string; children: ReactNod
         <TooltipTrigger asChild>
           <Button
             type="button"
-            variant="ghost"
+            variant="outline"
             size="icon-xs"
             aria-label={label}
-            className="size-5 rounded-full text-xs text-muted-foreground shadow-card hover:text-foreground"
+            className="size-5 rounded-full border-muted-foreground text-xs text-muted-foreground shadow-none hover:text-foreground"
             // Sem isto, o Radix fecha o texto no mesmo toque que deveria abri-lo.
             onPointerDown={(event) => {
               event.preventDefault();

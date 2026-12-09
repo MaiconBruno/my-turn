@@ -1,8 +1,8 @@
-import { Checkbox } from '@/components/ui/checkbox';
 import { useState } from 'react';
 import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
 import { Section } from '@/components/shared/Page';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { messageFor } from '@/lib/errors';
 import { previewHours, saveHours } from '../api';

@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.5: ajustes da revisão do #42 (RNF32, RNF14)
+
+**O que foi feito** — revisão por subagente, sem achado grave. Corrigido: `InfoTip` mantém contorno (`outline`, `border-muted-foreground`) para o 3:1 do RNF32; `ImpactConfirm` perdeu o anel de 1px (a ADR 0015 pede cartão sem borda; ficam fundo e sombra); formatação do `NotificationBell` e ordem de import do `BusinessHoursForm`; nota no roadmap da tarefa sobre testes e vitrine.
+
+**Decisões e ADRs** — o contraste da borda do `ui/checkbox` gerado fica para o R.9 (ADR 0017).
+
+**Documentação** — roadmap da R.5 atualizado; o resto não precisou mudar.
+
+**Pendente** — merge do #42; R.9.
+
+---
+
 ## 2026-12-09 — Painel de PRs: #41 em develop e #42 aberto (RNF33)
 
 **O que foi feito** — `markdown/pull-requests.md`: #41 passou a `em develop` (estava "a abrir"); #42 (R.5) registrado como `aberto`.
