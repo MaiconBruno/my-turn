@@ -120,7 +120,7 @@ export async function updateReservation(
         resourceId: resource.id,
         periodStart: period.startAt,
         periodEnd: period.endAt,
-        isExclusive: isExclusive(resource.category),
+        isExclusive: isExclusive(resource),
         status,
         version: { increment: 1 },
       },

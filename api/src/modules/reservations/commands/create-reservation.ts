@@ -93,7 +93,7 @@ export async function createReservation(
             periodEnd: period.endAt,
             status,
             occupiesSlot: true,
-            isExclusive: isExclusive(resource.category),
+            isExclusive: isExclusive(resource),
             commandId: input.commandId,
           },
         },

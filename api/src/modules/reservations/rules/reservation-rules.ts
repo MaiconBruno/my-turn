@@ -1,4 +1,4 @@
-import type { BookingMode, ResourceCategory } from '@prisma/client';
+import type { BookingMode, OccupancyMode, ResourceCategory } from '@prisma/client';
 import { BusinessRuleError } from '../../../common/errors/business-rule.error';
 import { addDays, daysBetween, startOfDay, toLocal } from '../../../common/time/time';
 import type { OpeningDto } from '../../settings/dto/settings.dto';
@@ -34,8 +34,21 @@ export const requiresApproval = (resource: BookableResource): boolean =>
 export const isCollectiveRoom = (resource: BookableResource): boolean =>
   resource.category === 'room' && (resource.capacity ?? 1) > 1;
 
-/** Sala, estação e veículo são de uso exclusivo; equipamento se conta por unidade. */
-export const isExclusive = (category: ResourceCategory): boolean => category !== 'equipment';
+/**
+ * Sala, estação e veículo são de uso exclusivo; equipamento se conta por unidade, e a mesa
+ * compartilhada se conta por lugar (ADR 0016, RF87). Só o exclusivo entra na restrição de exclusão.
+ */
+export const isExclusive = (resource: {
+  category: ResourceCategory;
+  occupancyMode: OccupancyMode;
+}): boolean => resource.category !== 'equipment' && resource.occupancyMode === 'exclusive';
+
+/** Total que a soma de ocupações não pode passar: unidades do equipamento ou lugares da mesa. */
+export const capacityOf = (resource: {
+  category: ResourceCategory;
+  capacity: number | null;
+  quantity: number | null;
+}): number => (resource.category === 'equipment' ? resource.quantity : resource.capacity) ?? 0;
 
 /** "Até 1 hora antes do início" (RF34, RF35, RF73, RF74). */
 export const isLastHour = (startAt: Date, now: Date): boolean =>

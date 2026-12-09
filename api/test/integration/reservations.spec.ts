@@ -20,7 +20,10 @@ describe('reservas', () => {
     'ada' | 'marina' | 'caio' | 'lia' | 'bia' | 'rui' | 'produto' | 'operacoes',
     string
   >;
-  const rooms = {} as Record<'big' | 'small' | 'desk' | 'desk2' | 'car' | 'kit' | 'off', string>;
+  const rooms = {} as Record<
+    'big' | 'small' | 'desk' | 'desk2' | 'car' | 'kit' | 'off' | 'table',
+    string
+  >;
 
   const slot = (day: number, from: string, to: string) => ({
     startAt: workday(day, from).toISOString(),
@@ -62,6 +65,18 @@ describe('reservas', () => {
     const desk = { category: 'workstation', bookingMode: 'hourly', maxHours: 8, location: '2º' };
     rooms.desk = await resource({ ...desk, name: 'Mesa 1' });
     rooms.desk2 = await resource({ ...desk, name: 'Mesa 2' });
+    // RF87: mesa compartilhada cadastrada pela API, com 3 lugares.
+    rooms.table = idOf(
+      await who.ada
+        .post('/resources', {
+          name: 'Mesa coletiva',
+          category: 'workstation',
+          location: '2º',
+          layout: 'shared_table',
+          capacity: 3,
+        })
+        .expect(201),
+    );
     rooms.car = await resource({
       category: 'vehicle',
       name: 'Carro',
@@ -216,6 +231,57 @@ describe('reservas', () => {
       book(who.caio, rooms.kit, period),
       book(who.lia, rooms.kit, period),
     ]);
+    expect(results.map((result) => result.status).sort()).toEqual([201, 409]);
+  });
+
+  it('RF87: pedidos simultâneos não passam dos lugares da mesa compartilhada', async () => {
+    const period = slot(5, '09:00', '10:00');
+    const results = await Promise.all(
+      [who.caio, who.lia, who.bia, who.rui].map((client) => book(client, rooms.table, period)),
+    );
+
+    expect(results.map((result) => result.status).sort()).toEqual([201, 201, 201, 409]);
+    expect(code(results.find((result) => result.status === 409) as Response)).toBe(
+      'NO_SEATS_AVAILABLE',
+    );
+    // Não exige aprovação: cada reserva ocupa um lugar só (RF28).
+    expect(
+      results
+        .filter((result) => result.status === 201)
+        .map((result) => (result.body as { status: string }).status),
+    ).toEqual(['confirmed', 'confirmed', 'confirmed']);
+  });
+
+  it('RF87: a mesa lotada aceita outro horário, e o lugar cancelado volta a ficar livre', async () => {
+    const period = slot(5, '09:00', '10:00');
+    const held = await Promise.all(
+      [who.caio, who.lia, who.bia].map((client) => book(client, rooms.table, period)),
+    );
+    expect(code(await book(who.rui, rooms.table, period))).toBe('NO_SEATS_AVAILABLE');
+    await book(who.rui, rooms.table, slot(5, '10:00', '11:00')).expect(201);
+
+    await who.caio.post(`/reservations/${idOf(held[0] as Response)}/cancel`).expect(204);
+    await book(who.rui, rooms.table, period).expect(201);
+  });
+
+  it('RF26, RF87: a mesma pessoa não ocupa dois lugares, nem a mesa e outra estação, juntas', async () => {
+    const period = slot(5, '09:00', '10:00');
+    await book(who.caio, rooms.table, period).expect(201);
+
+    expect(code(await book(who.caio, rooms.table, period))).toBe('PERSON_CONFLICT');
+    expect(code(await book(who.caio, rooms.desk, period))).toBe('PERSON_CONFLICT');
+    // Também no sentido contrário: quem já tem a estação não pega lugar na mesa.
+    await book(who.lia, rooms.desk, period).expect(201);
+    expect(code(await book(who.lia, rooms.table, period))).toBe('PERSON_CONFLICT');
+  });
+
+  it('RNF06, RF87: a mesma pessoa pedindo a mesa duas vezes ao mesmo tempo, só uma passa', async () => {
+    const period = slot(5, '09:00', '10:00');
+    const results = await Promise.all([
+      book(who.caio, rooms.table, period),
+      book(who.caio, rooms.table, period),
+    ]);
+
     expect(results.map((result) => result.status).sort()).toEqual([201, 409]);
   });
 

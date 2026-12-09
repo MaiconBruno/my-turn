@@ -1,11 +1,11 @@
-import type { ResourceCategory, UserRole } from '@prisma/client';
+import type { OccupancyMode, ResourceCategory, UserRole } from '@prisma/client';
 import { canActOnUser, canAddParticipant } from '../../../common/access/access';
 import type { SessionUser } from '../../../common/auth/types';
 import { BusinessRuleError } from '../../../common/errors/business-rule.error';
 import type { TransactionClient } from '../../../common/prisma/prisma.service';
 import { fromTimeColumn } from '../../../common/time/time';
 import type { OpeningDto } from '../../settings/dto/settings.dto';
-import { isExclusive, peakUnits, type Period } from '../rules/reservation-rules';
+import { capacityOf, isExclusive, peakUnits, type Period } from '../rules/reservation-rules';
 
 /** RF80: usuário bloqueado consulta, mas não faz nenhuma ação sobre reserva. */
 export function assertNotBlocked(person: { isBlocked: boolean }): void {
@@ -91,10 +91,16 @@ const overlapping = (period: Period, ignoreId?: string) => ({
   reservationId: ignoreId ? { not: ignoreId } : undefined,
 });
 
-/** RF26 e RF27: recurso exclusivo não se sobrepõe; equipamento soma unidades. */
+/** RF26, RF27 e RF87: recurso exclusivo não se sobrepõe; equipamento soma unidades e mesa soma lugares. */
 export async function assertAvailability(
   tx: TransactionClient,
-  resource: { id: string; category: ResourceCategory; quantity: number | null },
+  resource: {
+    id: string;
+    category: ResourceCategory;
+    occupancyMode: OccupancyMode;
+    capacity: number | null;
+    quantity: number | null;
+  },
   period: Period,
   quantity: number | null,
   ignoreId?: string,
@@ -103,7 +109,7 @@ export async function assertAvailability(
     where: { resourceId: resource.id, ...overlapping(period, ignoreId) },
     include: { reservation: { select: { quantity: true } } },
   });
-  if (isExclusive(resource.category)) {
+  if (isExclusive(resource)) {
     if (taken.length > 0) throw new BusinessRuleError('SLOT_UNAVAILABLE');
     return;
   }
@@ -112,12 +118,17 @@ export async function assertAvailability(
     endAt: item.periodEnd,
     quantity: item.reservation.quantity ?? 1,
   }));
-  if (peakUnits(units, period) + (quantity ?? 1) > (resource.quantity ?? 0)) {
-    throw new BusinessRuleError('NO_UNITS_AVAILABLE');
+  if (peakUnits(units, period) + (quantity ?? 1) > capacityOf(resource)) {
+    throw new BusinessRuleError(
+      resource.category === 'equipment' ? 'NO_UNITS_AVAILABLE' : 'NO_SEATS_AVAILABLE',
+    );
   }
 }
 
-/** RF26 e RF33: a mesma pessoa não está em duas salas, estações ou veículos ao mesmo tempo. */
+/**
+ * RF26 e RF33: a mesma pessoa não está em duas salas, estações ou veículos ao mesmo tempo. Lugar de
+ * mesa compartilhada conta como estação: o que decide é a categoria, não o modo de ocupação.
+ */
 export async function assertNoPersonConflict(
   tx: TransactionClient,
   personIds: string[],
@@ -125,12 +136,12 @@ export async function assertNoPersonConflict(
   period: Period,
   ignoreId?: string,
 ): Promise<void> {
-  if (!isExclusive(category) || personIds.length === 0) return;
+  if (category === 'equipment' || personIds.length === 0) return;
   const conflict = await tx.reservationStatusControl.findFirst({
     where: {
-      isExclusive: true,
       ...overlapping(period, ignoreId),
       reservation: {
+        resource: { category: { not: 'equipment' } },
         OR: [
           { ownerId: { in: personIds } },
           { participants: { some: { userId: { in: personIds }, leftAt: null } } },

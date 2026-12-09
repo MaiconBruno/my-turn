@@ -104,6 +104,12 @@ Nenhum PR ainda.
 
 ---
 
+## Fase 9 — Mapas de reserva
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| a abrir | `feat/be31-modo-ocupacao-espaco` | `develop` | BE-31 (ADR 0016, RF87) | aberto | leva também o limite de processos dos testes |
+
 ## Promoções para `main`
 
 | PR | De → para | Inclui | Validado por | Data |

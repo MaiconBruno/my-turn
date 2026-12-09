@@ -381,7 +381,7 @@ Comandos que mudam papel, bloqueio, gerentes ou membros pegam, antes de tudo, um
 
 As travas ficam no banco, e não na memória da API, porque são elas que garantem a regra mesmo com várias requisições simultâneas na mesma instância.
 
-**Ajuste de modelagem proposto:** a restrição de exclusão precisa saber se o recurso é individual. Proposta: incluir em `RESERVATION_STATUS_CONTROL` o campo `is_exclusive` (verdadeiro para sala, estação e veículo; falso para equipamento), preenchido pelo comando.
+**Ajuste de modelagem proposto:** a restrição de exclusão precisa saber se o recurso é individual. Proposta: incluir em `RESERVATION_STATUS_CONTROL` o campo `is_exclusive` (verdadeiro para sala, estação e veículo; falso para equipamento e, pela ADR 0016, para mesa compartilhada), preenchido pelo comando.
 
 ### 5.2 Rotina de cancelamento automático (RNF27)
 

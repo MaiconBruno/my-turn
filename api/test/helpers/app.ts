@@ -141,7 +141,7 @@ export async function reserve(
           periodEnd: endAt,
           status,
           occupiesSlot: true,
-          isExclusive: resource.category !== 'equipment',
+          isExclusive: resource.category !== 'equipment' && resource.occupancyMode === 'exclusive',
           commandId: `teste-${commands}`,
         },
       },

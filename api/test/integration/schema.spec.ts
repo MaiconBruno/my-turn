@@ -117,6 +117,48 @@ describe('esquema do banco', () => {
     ).rejects.toThrow('business_hours_weekday_check');
   });
 
+  it('RF87: o banco só aceita mesa compartilhada como estação com 2 lugares ou mais', async () => {
+    const table = { name: 'M', category: 'workstation', layout: 'shared_table' } as const;
+    const shared = { occupancyMode: 'shared_seats', capacity: 2 } as const;
+
+    await expect(
+      db.prisma.resource.create({ data: { ...table, ...shared } }),
+    ).resolves.toBeDefined();
+    // Tipo e modo de ocupação andam juntos, nos dois sentidos.
+    await expect(db.prisma.resource.create({ data: { ...table, capacity: 2 } })).rejects.toThrow(
+      'resources_shared_table_check',
+    );
+    await expect(
+      db.prisma.resource.create({
+        data: { name: 'M', category: 'workstation', occupancyMode: 'shared_seats', capacity: 2 },
+      }),
+    ).rejects.toThrow('resources_shared_table_check');
+    await expect(
+      db.prisma.resource.create({ data: { ...table, ...shared, capacity: 1 } }),
+    ).rejects.toThrow('resources_shared_table_check');
+    await expect(
+      db.prisma.resource.create({ data: { ...table, ...shared, category: 'room' } }),
+    ).rejects.toThrow('resources_shared_table_check');
+  });
+
+  it('RF31, ADR 0016: o banco só aceita sala de reunião como sala com mais de um lugar', async () => {
+    await expect(
+      db.prisma.resource.create({
+        data: { name: 'S', category: 'room', layout: 'meeting', capacity: 4 },
+      }),
+    ).resolves.toBeDefined();
+    await expect(
+      db.prisma.resource.create({
+        data: { name: 'S', category: 'room', layout: 'meeting', capacity: 1 },
+      }),
+    ).rejects.toThrow('resources_meeting_check');
+    await expect(
+      db.prisma.resource.create({
+        data: { name: 'S', category: 'workstation', layout: 'meeting', capacity: 4 },
+      }),
+    ).rejects.toThrow('resources_meeting_check');
+  });
+
   it('RNF19: grava o instante em UTC mesmo com o servidor em outro fuso', async () => {
     const name = new URL(db.url).pathname.slice(1);
     await db.prisma.$executeRawUnsafe(`ALTER DATABASE ${name} SET timezone = 'America/Sao_Paulo'`);
