@@ -1,6 +1,6 @@
 # FE-04 · Telas de convite e perfil — roadmap
 
-- **Status:** em andamento
+- **Status:** feito
 - **Fase:** 3
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 3.12
 - **Card:** [card.md](card.md)

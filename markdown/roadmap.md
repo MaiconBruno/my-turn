@@ -80,7 +80,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Exceção regist
 | 3.6 | `common/rate-limit`: throttler com as chaves e os limites por rota | feito | arquitetura 6.1 |
 | 3.7 | `modules/auth`: login, logout, sessão atual, troca obrigatória | feito | UC01, RF47 |
 | 3.8 | `modules/auth`: esqueci minha senha, redefinir senha | feito | UC24, RF48 |
-| 3.9 | `modules/mail` + `modules/invitations`: convidar, reenviar, cancelar, validar, aceitar (falta o E2E do UC31) | em andamento | UC02, UC03, UC31 |
+| 3.9 | `modules/mail` + `modules/invitations`: convidar, reenviar, cancelar, validar, aceitar | feito | UC02, UC03, UC31 |
 | 3.10 | `modules/profile`: nome e senha do próprio usuário | feito | UC33 |
 | 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | feito | RF77 |
 | 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | feito | UC01, UC03, UC24, UC33 |
@@ -94,8 +94,8 @@ Regra: uma fase não começa antes de a anterior estar fechada. Exceção regist
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 4.1 | `modules/users`: consultar com filtro, promover, rebaixar (falta o E2E do UC04) | em andamento | UC27, UC04 |
-| 4.2 | `modules/teams`: criar, editar, gerentes, adicionar e remover membro, mover (falta o E2E do UC06) | em andamento | UC25, UC28, UC06, UC07 |
+| 4.1 | `modules/users`: consultar com filtro, promover, rebaixar | feito | UC27, UC04 |
+| 4.2 | `modules/teams`: criar, editar, gerentes, adicionar e remover membro, mover | feito | UC25, UC28, UC06, UC07 |
 | 4.3 | `team-transfers`: solicitar, aceitar, recusar, cancelar | feito | UC07, UC08, UC32 |
 | 4.4 | `team-manager-requests`: passar, integrar, aceitar, recusar | feito | UC26 |
 | 4.5 | Regra "equipe sempre com gerente" e limite de 3 equipes | feito | RF79, RF55, RNF24 |

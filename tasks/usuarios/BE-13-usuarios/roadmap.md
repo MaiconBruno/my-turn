@@ -1,6 +1,6 @@
 # BE-13 · Usuários: consulta e níveis — roadmap
 
-- **Status:** em andamento
+- **Status:** feito
 - **Fase:** 4
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 4.1
 - **Card:** [card.md](card.md)
