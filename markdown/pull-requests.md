@@ -76,7 +76,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
-| (a abrir) | `refactor/componentes-globais` | `develop` | alteração dos componentes globais React (`components/shared/`, `components/ui/`) | aberto | PR de partida; o escopo da mudança ainda será definido |
+| [#21](https://github.com/MaiconBruno/my-turn/pull/21) | `refactor/componentes-globais` | `develop` | sistema de design (RNF14): tokens com contraste AA, componentes Shadcn, grade bento, favicon e vitrine `/componentes` | aberto | fase 1 do redesenho; fases 2 (layout e autenticação) e 3 (telas) virão em PRs próprios |
 
 ## Fase 6 — Impacto em reservas
 
