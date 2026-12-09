@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Três pendências do painel registradas no roadmap e nos cards
+
+**O que foi feito** — para voltar depois, a pedido da pessoa responsável: convites de admin anonimizado (3.14, BE-11), dono da reserva na capacidade da sala (5.17, BE-18) e ação da auditoria em português (7.5, FE-15).
+
+**Decisões e ADRs** — nenhuma; as duas regras continuam em aberto.
+
+**Arquivos principais** — `markdown/roadmap.md`, `tasks/`.
+
+**Pendente** — os três itens acima.
+
 ## 2026-12-08 — Configurações: títulos claros e ajuda nos limites de reserva
 
 **O que foi feito** (UC12, RF20, RF71) — "Antecedência e limites" virou "Regras de reserva por tipo de recurso", com os campos agrupados por categoria, rótulos mais claros e um botão "?" que explica cada um (mouse, teclado e toque, RNF14).

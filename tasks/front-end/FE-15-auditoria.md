@@ -12,6 +12,7 @@
 ## Entregas
 
 - [x] Lista com filtro por tipo e área na URL
+- [ ] Ação em português, e não o código em inglês (roadmap 7.5)
 
 ## Pronto quando
 

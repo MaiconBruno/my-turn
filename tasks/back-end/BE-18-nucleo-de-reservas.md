@@ -9,6 +9,7 @@
 
 ## Entregas
 
+- [ ] **A definir antes de `rules/`:** o dono da reserva ocupa um lugar na capacidade da sala? Hoje contam só os participantes (roadmap 5.17)
 - [ ] `rules/`: funcionamento, antecedência, duração e capacidade
 - [ ] `locking/`: recursos antes de pessoas, ordenados por id
 - [ ] `projection/`: `RESERVATION_AGENDA_VIEW`

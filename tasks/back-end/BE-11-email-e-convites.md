@@ -14,6 +14,7 @@
 - [x] `modules/mail` via SMTP
 - [x] Convidar, listar pendentes, reenviar e cancelar
 - [x] Validar token e aceitar convite
+- [ ] **A definir:** cancelar os convites enviados por um admin que foi anonimizado? Hoje continuam válidos (roadmap 3.14)
 
 ## Pronto quando
 
