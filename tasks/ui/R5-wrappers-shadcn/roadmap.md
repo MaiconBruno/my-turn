@@ -16,5 +16,5 @@
 
 - Revisão do #42 (subagente): `ui/checkbox` mantém a borda gerada; o contraste dos campos fica para o R.9. O `TooltipContent` do wrapper traz uma seta que o `InfoTip` antigo não tinha (aceito).
 
-- `src/lib/errors.test.ts(29,42)` tem erro de tipo que já existia antes desta tarefa; fica para tarefa própria.
+- O erro de tipo antigo em `errors.test.ts` foi corrigido depois, quando travou o build da imagem (ver `markdown/history.md`).
 - `make check` completo (api e integração) não rodou: esta tarefa só toca `web/`.

@@ -6,6 +6,44 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.6, parte 2: ajustes de texto após a revisão do #47 (RNF33)
+
+**O que foi feito** — revisão por subagente sem achado importante. Corrigida só a redação do status do R.6 no roadmap da tarefa e em `markdown/roadmap.md` ("parte 1 de 4 feita; parte 2 em revisão").
+
+**Documentação** — os dois arquivos acima; o resto não precisou mudar.
+
+**Pendente** — partes 3 e 4 do R.6.
+
+---
+
+## 2026-12-09 — R.6, parte 2: pendências, equipes e usuários em bento (RNF33, RNF14)
+
+**O que foi feito** — pendências com cartão "Filtros"; usuários com cartão "Lista de usuários" (filtro por equipe, erro e lista; a confirmação de impacto fica acima dele); as duas telas de equipes com cartão "Equipes" para os estados carregando e vazio. Os cartões de equipe, convites, transferências e pedidos já eram `Section`. Sem funcionalidade nova. Quatro testes novos em `bento.test.tsx`.
+
+**Decisões e ADRs** — sem ADR. O #46 foi mergeado antes de a correção do build do `web` (`errors.test.ts`, commit `9002bc9`) subir; este PR a leva por `cherry-pick`, porque a `develop` ficou sem conseguir gerar a imagem do `web`. Título "Lista de usuários" (e não "Usuários") para não repetir o `h1`.
+
+**Arquivos principais** — `web/src/features/pending/components/PendingPage.tsx`, `features/users/components/UsersPage.tsx`, `features/teams/components/{TeamsPage,ManagerTeamsPage}.tsx`, `routes/_app/bento.test.tsx`, `lib/errors.test.ts`.
+
+**Documentação** — roadmap do R.6, `markdown/roadmap.md`, painel de PRs; `README.md` e `docs/` não precisaram mudar.
+
+**Pendente** — partes 3 e 4 do R.6; conferência em celular; E2E não rodou aqui.
+
+---
+
+## 2026-12-09 — Correção: build do `web` falhava por erro de tipo em `errors.test.ts` (RNF16)
+
+**O que foi feito** — `make up` não gerava a imagem do `web`: o `npm run build` roda `tsc`, que acusava `errors.test.ts(29,42)` (`code` do `matchAll` é `string | undefined`). A imagem antiga seguia no ar, e as telas novas não apareciam. O desestruturador passou a ter valor padrão (`code = ''`). Era o erro de tipo antigo que as entradas do R.5 e do R.9 registravam como pendência. Depois da correção, `make up` reconstruiu e subiu `web`, `api`, `db` e `mailpit`, todos saudáveis.
+
+**Decisões e ADRs** — sem ADR. O teste continua sem baixar nada de cobertura.
+
+**Arquivos principais** — `web/src/lib/errors.test.ts`.
+
+**Documentação** — roadmaps do R.5 e do R.9 deixam de citar a pendência; o resto não precisou mudar.
+
+**Pendente** — conferir as telas na porta 47080; parte 2 do R.6.
+
+---
+
 ## 2026-12-09 — R.6, parte 1: Home, recursos e reservas em bento (RNF33, RNF14)
 
 **O que foi feito** — a Home virou grade bento (cartões Reservar, em destaque, e Próximas reservas); o catálogo e a gestão de recursos ganharam cartões "Catálogo" e "Recursos cadastrados"; as reservas, cartões "Filtros" e de lista; a nova reserva, "Escolher recurso" e "Dados da reserva". Só organização e aparência, sem funcionalidade nova. `bento.test.tsx` confere os cartões. O R.6 foi dividido em quatro PRs (esta é a parte 1); as partes 2 a 4 ficam pendentes no roadmap da tarefa.

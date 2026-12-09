@@ -25,7 +25,7 @@ describe('catálogo do front', () => {
     const text = readFileSync(resolve(process.cwd(), '../docs/codigos-de-erro.md'), 'utf8');
     const rows = [...text.matchAll(/^\| `([A-Z_]+)` \| \d{3} \| (.+?) \|[^|]*\|$/gm)];
     expect(rows.length).toBeGreaterThan(60);
-    for (const [, code, message] of rows) {
+    for (const [, code = '', message] of rows) {
       expect({ code, message: messageFor(code) }).toEqual({ code, message });
     }
   });
