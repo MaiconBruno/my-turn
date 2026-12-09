@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Painel de PRs: #41 em develop e #42 aberto (RNF33)
+
+**O que foi feito** — `markdown/pull-requests.md`: #41 passou a `em develop` (estava "a abrir"); #42 (R.5) registrado como `aberto`.
+
+**Documentação** — nada além do painel precisou mudar.
+
+**Pendente** — merge do #42 pela pessoa responsável; depois R.9.
+
+---
+
 ## 2026-12-09 — R.5: wrappers Shadcn nos painéis feitos à mão (RNF14, RNF33)
 
 **O que foi feito** — `InfoTip` passa a usar `Tooltip` e `Button` do Shadcn; `NotificationBell`, `Popover`; `TeamChangeDialog`, `AlertDialog`; `ImpactConfirm` ganhou superfície sem borda com sombra de cartão. Os `<button>` do `PeoplePicker`, do `NotificationItem` e do sininho viraram `Button`, e o checkbox do horário de funcionamento virou `ui/checkbox` (adicionado pela CLI do Shadcn). Sem funcionalidade nova.
