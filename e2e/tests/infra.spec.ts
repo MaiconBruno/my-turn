@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { mailpitURL } from '../playwright.config';
 
-// Testes de fumaça do ambiente do `make up`: provam que web, Nginx, API e Mailpit conversam.
+// Testes de fumaça do ambiente do compose: provam que web, Nginx, API e Mailpit conversam.
 // Os testes de caso de uso (um por UC feito, com o UC no nome) chegam a partir da fase 3.
 
 test('infra: a página inicial abre pelo Nginx', async ({ page }) => {

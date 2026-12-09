@@ -16,10 +16,11 @@ CODE_PROJECTS := $(PROJECTS) e2e
 -include .env
 WEB_PORT ?= 47080
 MAILPIT_WEB_PORT ?= 47025
-# Exportadas para o Playwright (`make test-e2e`) testar as mesmas portas do `make up`.
-export WEB_PORT MAILPIT_WEB_PORT
-# O E2E cria os próprios usuários pelo mesmo motor do compose.
-export COMPOSE
+# O E2E sobe um ambiente próprio e descartável, em outras portas (ADR 0014).
+E2E_WEB_PORT ?= 47081
+E2E_DB_PORT ?= 47433
+E2E_MAILPIT_WEB_PORT ?= 47026
+E2E_COMPOSE = $(COMPOSE) -p falqon-e2e -f docker-compose.yml -f docker/compose.e2e.yml
 
 .PHONY: help install env up down logs migrate seed seed-dev lint typecheck test test-cov test-integration test-e2e check
 
@@ -69,14 +70,17 @@ typecheck: install ## verificação de tipos em api/, web/ e e2e/
 test: install ## testes unitários e de componente de api/ e web/
 	@set -e; for p in $(PROJECTS); do echo "== test: $$p"; npm --prefix $$p run test; done
 
-test-cov: install ## testes com cobertura; falha abaixo de 95% em api/ ou em web/
-	@set -e; for p in $(PROJECTS); do echo "== test:cov: $$p"; npm --prefix $$p run test:cov; done
+test-cov: install ## testes com cobertura (a API precisa do Postgres); falha abaixo de 95%
+	@set -e; for p in $(PROJECTS); do echo "== test:cov: $$p"; DATABASE_URL="$(DATABASE_URL)" npm --prefix $$p run test:cov; done
 
 test-integration: install ## testes de integração; precisam do Postgres (`docker compose up -d db`)
 	DATABASE_URL="$(DATABASE_URL)" npm --prefix api run test:integration
 
-test-e2e: install ## Playwright contra o ambiente do `make up` (suba antes)
-	npm --prefix e2e run test
+test-e2e: install env ## Playwright num ambiente próprio, apagado ao final
+	@export WEB_PORT=$(E2E_WEB_PORT) DB_PORT=$(E2E_DB_PORT) MAILPIT_WEB_PORT=$(E2E_MAILPIT_WEB_PORT) \
+	  COMPOSE="$(E2E_COMPOSE)"; \
+	$$COMPOSE down -v && trap "$$COMPOSE down -v" EXIT && \
+	$$COMPOSE up -d --build --wait && npm --prefix e2e run test
 
 check: lint typecheck test-cov test-integration ## critério de "terminei": lint, tipos, cobertura de 95% e integração
 	@echo "make check: tudo certo."

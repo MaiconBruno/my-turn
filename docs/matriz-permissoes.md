@@ -30,6 +30,8 @@ Legenda:
 | Consultar usuários | UC27 | ❌ | 🟡 membros das equipes dele + sem equipe | ✅ com filtro por equipe |
 | Ver e-mail sem máscara | RF82 | 🔸 o próprio | 🔸 o próprio | ✅ |
 
+Há um único administrador: ninguém é promovido a esse nível, e a conta dele não pode ser rebaixada, bloqueada nem anonimizada (RF07).
+
 ## 2. Equipes
 
 | Ação | UC/RF | Colaborador | Gerente | Admin |

@@ -1,0 +1,102 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { useForm, useWatch } from 'react-hook-form';
+import { Field } from '@/components/shared/Field';
+import { SelectField } from '@/components/shared/SelectField';
+import { Button } from '@/components/ui/button';
+import {
+  CATEGORY_FIELDS,
+  CATEGORY_LABELS,
+  resourceSchema,
+  toValues,
+  type ResourceValues,
+} from '../schemas';
+import type { Resource } from '../types';
+
+const LABELS = {
+  location: 'Localização',
+  capacity: 'Capacidade',
+  plate: 'Placa',
+  model: 'Modelo',
+  quantity: 'Quantidade de unidades',
+};
+
+interface Props {
+  resource?: Resource;
+  pending: boolean;
+  onSubmit: (values: ResourceValues, reset: () => void) => void;
+  onCancel?: () => void;
+  onChange?: () => void;
+}
+
+/** Cadastro e edição: os campos mudam com a categoria (RF16, RF17). */
+export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }: Props) {
+  const { register, handleSubmit, reset, control, formState } = useForm<ResourceValues>({
+    resolver: zodResolver(resourceSchema),
+    defaultValues: toValues(resource),
+  });
+  const category = useWatch({ control, name: 'category' });
+
+  return (
+    <form
+      noValidate
+      onChange={onChange}
+      className="grid items-end gap-3 sm:grid-cols-2"
+      onSubmit={(event) =>
+        void handleSubmit((values) => {
+          onSubmit(values, () => {
+            reset();
+          });
+        })(event)
+      }
+    >
+      <SelectField
+        id="category"
+        label="Categoria"
+        // A categoria não muda depois do cadastro.
+        disabled={resource !== undefined}
+        options={Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label }))}
+        {...register('category')}
+      />
+      <Field id="name" label="Nome" error={formState.errors.name?.message} {...register('name')} />
+      <Field
+        id="description"
+        label="Descrição (opcional)"
+        error={formState.errors.description?.message}
+        {...register('description')}
+      />
+      {CATEGORY_FIELDS[category].map((field) =>
+        field === 'bookingMode' ? (
+          <SelectField
+            key={field}
+            id={field}
+            label="Modo de reserva"
+            options={[
+              { value: 'hourly', label: 'Por horário (até 8 horas)' },
+              { value: 'daily', label: 'Por dia' },
+            ]}
+            {...register(field)}
+          />
+        ) : (
+          <Field
+            key={field}
+            id={field}
+            label={LABELS[field]}
+            inputMode={field === 'capacity' || field === 'quantity' ? 'numeric' : undefined}
+            error={formState.errors[field]?.message}
+            {...register(field)}
+          />
+        ),
+      )}
+      <div className="flex gap-2">
+        <Button type="submit" disabled={pending}>
+          {resource ? 'Salvar alterações' : 'Cadastrar recurso'}
+        </Button>
+        {onCancel && (
+          <Button type="button" variant="outline" onClick={onCancel}>
+            Cancelar edição
+          </Button>
+        )}
+      </div>
+    </form>
+  );
+}

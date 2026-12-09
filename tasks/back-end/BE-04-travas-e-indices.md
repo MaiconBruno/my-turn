@@ -1,13 +1,13 @@
 # BE-04 · Migrações de travas e índices
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Back-end
 - **Fase:** 2
 - **Roadmap:** 2.3, 2.4, 2.5
 - **Origem:** RNF06, RNF12, ADR 0003
 - **Depende de:** [BE-03](../back-end/BE-03-schema-prisma.md)
 
-> Feito na branch `feat/fase-2-banco`, em revisão no [PR #7](https://github.com/MaiconBruno/my-turn/pull/7).
+> Em `develop` pelo PR #7.
 
 ## Entregas
 

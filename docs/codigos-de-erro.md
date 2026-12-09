@@ -51,6 +51,7 @@ Formato da resposta, sempre:
 | `USER_NOT_FOUND` | 404 | Usuário não encontrado. | — |
 | `LAST_TEAM_MANAGER` | 422 | Esta equipe ficaria sem gerente. Indique outro gerente ou transfira os colaboradores antes. | RF79 |
 | `CANNOT_ACT_ON_SELF` | 422 | Você não pode fazer isso na sua própria conta. | RF07, RF08 |
+| `ADMIN_PROTECTED` | 422 | A conta do administrador não pode ser rebaixada, bloqueada nem anonimizada. | RF07 |
 | `USER_ALREADY_ANONYMIZED` | 409 | Este usuário já foi anonimizado. | RF81 |
 | `USER_ALREADY_BLOCKED` | 409 | Este usuário já está bloqueado. | RF08 |
 
@@ -65,6 +66,7 @@ Formato da resposta, sempre:
 | `TRANSFER_NOT_FOUND` | 404 | Solicitação de transferência não encontrada. | — |
 | `TRANSFER_ALREADY_DECIDED` | 409 | Esta solicitação já foi decidida. | arquitetura 5.3 |
 | `MANAGER_REQUEST_ALREADY_PENDING` | 422 | Já existe um pedido pendente para este gerente nesta equipe. | arquitetura 5.3 |
+| `MANAGER_REQUEST_NOT_FOUND` | 404 | Pedido de equipe não encontrado. | UC26 |
 | `MANAGER_REQUEST_ALREADY_DECIDED` | 409 | Este pedido já foi decidido. | arquitetura 5.3 |
 | `NOT_A_MANAGER` | 422 | O destinatário precisa ser um gerente. | RF56 |
 
@@ -93,7 +95,7 @@ Formato da resposta, sempre:
 | `ADVANCE_LIMIT_EXCEEDED` | 422 | Esta categoria só aceita reservas com até {dias} dias de antecedência. | RF25 |
 | `ACTIVE_LIMIT_REACHED` | 422 | Você atingiu o limite de reservas ativas desta categoria. | RF25 |
 | `MAX_DURATION_EXCEEDED` | 422 | A duração máxima para esta categoria é de {horas} horas. | RF23 |
-| `CAPACITY_EXCEEDED` | 422 | O número de participantes passa da capacidade da sala. | RF32 |
+| `CAPACITY_EXCEEDED` | 422 | A sala não comporta o dono e os participantes escolhidos. | RF32 |
 | `CHANGE_DEADLINE_PASSED` | 422 | Alterações só são aceitas até 1 hora antes do início. | RF35 |
 | `CANCEL_DEADLINE_PASSED` | 422 | O prazo para cancelar esta reserva já passou. | RF75 |
 | `LEAVE_DEADLINE_PASSED` | 422 | Você só pode sair da reserva até 1 hora antes do início. | RF34 |

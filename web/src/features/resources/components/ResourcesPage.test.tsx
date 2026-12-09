@@ -1,0 +1,156 @@
+import { screen, waitFor, within } from '@testing-library/react';
+import { describe, expect, it } from 'vitest';
+import { fakeApi, impact, refuse, writesOf } from '@/test/admin';
+import { renderRoute } from '@/test/render';
+
+const resource = (id: string, name: string, extra: object) => ({
+  id,
+  name,
+  description: null,
+  category: 'room',
+  isActive: true,
+  location: null,
+  capacity: null,
+  plate: null,
+  model: null,
+  quantity: null,
+  bookingMode: 'hourly',
+  ...extra,
+});
+const resources = [
+  resource('r1', 'Sala Aurora', { location: '2º andar', capacity: 8 }),
+  resource('r2', 'Projetor', { category: 'equipment', quantity: 3, isActive: false }),
+];
+const reads = { '/resources': resources, '/resources/r1/deactivate-preview': impact };
+
+describe('tela de recursos', () => {
+  it('RF16: pede os campos da categoria e envia só eles', async () => {
+    const calls = fakeApi(reads);
+    const { user } = await renderRoute('/recursos');
+    const submit = await screen.findByRole('button', { name: 'Cadastrar recurso' });
+
+    await user.click(submit);
+    expect(await screen.findByText('Informe o nome.')).toBeInTheDocument();
+    expect(screen.getByText('Campo obrigatório.')).toBeInTheDocument();
+    expect(screen.getByText('Informe um número a partir de 1.')).toBeInTheDocument();
+
+    await user.selectOptions(screen.getByLabelText('Categoria'), 'equipment');
+    await user.type(screen.getByLabelText('Nome'), 'Câmera');
+    await user.type(screen.getByLabelText('Quantidade de unidades'), '2');
+    await user.selectOptions(screen.getByLabelText('Modo de reserva'), 'daily');
+    await user.click(submit);
+
+    await waitFor(() => {
+      expect(writesOf(calls)).toEqual([
+        {
+          method: 'POST',
+          path: '/resources',
+          body: {
+            category: 'equipment',
+            name: 'Câmera',
+            description: '',
+            quantity: 2,
+            bookingMode: 'daily',
+          },
+        },
+      ]);
+    });
+  });
+
+  it('RF69: editar mostra o impacto antes de salvar', async () => {
+    const calls = fakeApi(reads, {
+      'POST /resources/r1/update-preview': () => Response.json(impact),
+    });
+    const { user } = await renderRoute('/recursos');
+    await user.click(await screen.findByRole('button', { name: 'Editar Sala Aurora' }));
+    expect(screen.getByLabelText('Categoria')).toBeDisabled();
+    const capacity = screen.getByLabelText('Capacidade');
+    await user.clear(capacity);
+    await user.type(capacity, '2');
+    await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+
+    const dialog = within(await screen.findByRole('alertdialog', { name: 'Salvar Sala Aurora?' }));
+    await dialog.findByRole('list', { name: 'Reservas afetadas' });
+    await user.click(dialog.getByRole('button', { name: 'Confirmar' }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    });
+    expect(writesOf(calls)[1]).toMatchObject({
+      method: 'PATCH',
+      path: '/resources/r1',
+      body: { capacity: 2, location: '2º andar', confirmImpact: true },
+    });
+    expect(screen.getByRole('button', { name: 'Cadastrar recurso' })).toBeInTheDocument();
+  });
+
+  it('permite desistir da edição', async () => {
+    fakeApi(reads);
+    const { user } = await renderRoute('/recursos');
+    await user.click(await screen.findByRole('button', { name: 'Editar Projetor' }));
+
+    await user.click(screen.getByRole('button', { name: 'Cancelar edição' }));
+
+    expect(screen.getByRole('button', { name: 'Cadastrar recurso' })).toBeInTheDocument();
+  });
+
+  it('UC11, UC30: inativa com prévia e reativa direto', async () => {
+    const calls = fakeApi(reads);
+    const { user } = await renderRoute('/recursos');
+    await user.click(await screen.findByRole('button', { name: 'Inativar Sala Aurora' }));
+    const dialog = within(await screen.findByRole('alertdialog'));
+    await dialog.findByRole('list', { name: 'Reservas afetadas' });
+    await user.click(dialog.getByRole('button', { name: 'Confirmar' }));
+    await user.click(screen.getByRole('button', { name: 'Reativar Projetor' }));
+
+    await waitFor(() => {
+      expect(writesOf(calls).map((c) => c.path)).toEqual([
+        '/resources/r1/deactivate',
+        '/resources/r2/reactivate',
+      ]);
+    });
+  });
+
+  it('RF18: a recusa aparece na confirmação', async () => {
+    fakeApi(reads, {
+      'POST /resources/r1/deactivate': () => refuse('RESOURCE_ALREADY_INACTIVE', 409),
+    });
+    const { user } = await renderRoute('/recursos');
+    await user.click(await screen.findByRole('button', { name: 'Inativar Sala Aurora' }));
+    const dialog = within(await screen.findByRole('alertdialog'));
+    await dialog.findByRole('list', { name: 'Reservas afetadas' });
+    await user.click(dialog.getByRole('button', { name: 'Confirmar' }));
+
+    expect(await dialog.findByRole('alert')).toHaveTextContent('já está inativo');
+    await user.click(dialog.getByRole('button', { name: 'Voltar' }));
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+
+  it('RF21: o filtro por categoria fica na URL; categoria inválida é ignorada', async () => {
+    const calls = fakeApi(reads);
+    const { user, router } = await renderRoute('/recursos?categoria=qualquer');
+    await screen.findByText('Sala Aurora');
+
+    await user.selectOptions(screen.getByLabelText('Filtrar por categoria'), 'room');
+    await waitFor(() => {
+      expect(calls.map((c) => c.path)).toContain('/resources?category=room');
+    });
+    expect(router.state.location.search).toEqual({ categoria: 'room' });
+    await user.selectOptions(screen.getByLabelText('Filtrar por categoria'), '');
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({});
+    });
+  });
+
+  it('RF69: mexer no formulário fecha a confirmação, para não salvar o valor antigo', async () => {
+    fakeApi(reads, { 'POST /resources/r1/update-preview': () => Response.json(impact) });
+    const { user } = await renderRoute('/recursos');
+    await user.click(await screen.findByRole('button', { name: 'Editar Sala Aurora' }));
+    await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+    await screen.findByRole('alertdialog');
+
+    await user.type(screen.getByLabelText('Capacidade'), '0');
+
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
+});

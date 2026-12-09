@@ -343,7 +343,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | Grupo | Rotas principais | UC |
 |---|---|---|
 | `auth` | login, logout, sessão atual, troca obrigatória, esqueci a senha, redefinir senha | UC01, UC24 |
-| `invitations` | criar, listar pendentes, reenviar, cancelar, validar token, aceitar | UC02, UC03, UC31 |
+| `invitations` e `invitation-links` | criar, listar pendentes, reenviar, cancelar; validar token e aceitar (sem sessão, em `invitation-links`) | UC02, UC03, UC31 |
 | `profile` | ver, editar nome, trocar senha | UC33 |
 | `users` | listar (filtro por equipe), mudar nível, bloquear, desbloquear, anonimizar | UC04, UC05, UC27, UC34 |
 | `teams` | criar, editar, gerentes, adicionar/remover membro, mover (admin) | UC06, UC25, UC28 |
@@ -370,6 +370,8 @@ Três camadas, todas dentro da transação do comando de reserva:
 3. **Rede de segurança no banco.** Uma restrição de exclusão em `RESERVATION_STATUS_CONTROL` impede dois períodos sobrepostos para o mesmo recurso quando `occupies_slot` é verdadeiro e o recurso é individual. Se uma falha de código deixar passar, o banco recusa e a API devolve "horário não está mais disponível".
 
 Ordem fixa das travas em qualquer comando: recursos (por id) → pessoas (por id). Os comandos em massa seguem a mesma ordem.
+
+Comandos que mudam papel, bloqueio, gerentes ou membros pegam, antes de tudo, uma trava consultiva única (`lockMembership`). Assim as regras que contam pessoas (limite de 3 equipes, equipe sempre com gerente) valem com pedidos simultâneos. Comando de reserva não usa essa trava.
 
 As travas ficam no banco, e não na memória da API, porque são elas que garantem a regra mesmo com várias requisições simultâneas na mesma instância.
 

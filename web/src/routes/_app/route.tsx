@@ -1,5 +1,7 @@
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute, Outlet, redirect } from '@tanstack/react-router';
-import { loadSession } from '@/features/auth/queries';
+import { AppShell } from '@/components/shared/AppShell';
+import { loadSession, sessionQuery, useLogout } from '@/features/auth/queries';
 
 /** Área logada: exige sessão e prende na troca de senha quando ela é obrigatória (RF47). */
 export const Route = createFileRoute('/_app')({
@@ -11,5 +13,22 @@ export const Route = createFileRoute('/_app')({
     if (user?.mustChangePassword && !changing) redirect({ to: '/trocar-senha', throw: true });
     if (!user?.mustChangePassword && changing) redirect({ to: '/', throw: true });
   },
-  component: Outlet,
+  component: AppLayout,
 });
+
+function AppLayout() {
+  const { data: user } = useSuspenseQuery(sessionQuery);
+  const logout = useLogout();
+  // A troca obrigatória não tem menu: nada mais está liberado.
+  if (user?.mustChangePassword) return <Outlet />;
+  return (
+    <AppShell
+      isAdmin={user?.role === 'admin'}
+      onLogout={() => {
+        logout.mutate();
+      }}
+    >
+      <Outlet />
+    </AppShell>
+  );
+}

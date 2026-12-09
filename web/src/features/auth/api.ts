@@ -27,6 +27,19 @@ export async function logout(): Promise<void> {
   await http.post('/auth/logout');
 }
 
+export async function fetchInvitation(token: string): Promise<{ email: string }> {
+  const { data } = await http.get<{ email: string }>(`/invitation-links/${token}`);
+  return data;
+}
+
+export async function acceptInvitation(
+  token: string,
+  input: { name: string; password: string },
+): Promise<SessionUser> {
+  const { data } = await http.post<SessionUser>(`/invitation-links/${token}/accept`, input);
+  return data;
+}
+
 export async function changeRequiredPassword(newPassword: string): Promise<SessionUser> {
   const { data } = await http.post<SessionUser>('/auth/change-required-password', { newPassword });
   return data;

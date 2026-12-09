@@ -9,6 +9,7 @@
 
 ## Entregas
 
+- [x] Definido (roadmap 5.17): o dono ocupa um lugar na capacidade; `rules/` deve contar `1 + participantes` (RF32)
 - [ ] `rules/`: funcionamento, antecedência, duração e capacidade
 - [ ] `locking/`: recursos antes de pessoas, ordenados por id
 - [ ] `projection/`: `RESERVATION_AGENDA_VIEW`

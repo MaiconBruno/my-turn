@@ -1,0 +1,72 @@
+import { z } from 'zod';
+import type { Category, Resource } from './types';
+
+export const CATEGORY_LABELS: Record<Category, string> = {
+  room: 'Sala',
+  workstation: 'Estação de trabalho',
+  vehicle: 'Veículo',
+  equipment: 'Equipamento',
+};
+
+/** RF16: campos que cada categoria pede, na ordem do formulário. */
+export const CATEGORY_FIELDS = {
+  room: ['location', 'capacity'],
+  workstation: ['location'],
+  vehicle: ['plate', 'model', 'capacity'],
+  equipment: ['quantity', 'bookingMode'],
+} as const;
+
+const NUMERIC = ['capacity', 'quantity'];
+
+export const resourceSchema = z
+  .object({
+    category: z.enum(['room', 'workstation', 'vehicle', 'equipment']),
+    name: z.string().trim().min(1, 'Informe o nome.').max(80, 'Use até 80 caracteres.'),
+    description: z.string().max(500, 'Use até 500 caracteres.'),
+    location: z.string(),
+    capacity: z.string(),
+    plate: z.string(),
+    model: z.string(),
+    quantity: z.string(),
+    bookingMode: z.enum(['hourly', 'daily']),
+  })
+  .superRefine((values, context) => {
+    for (const field of CATEGORY_FIELDS[values.category]) {
+      const value = values[field].trim();
+      const valid = NUMERIC.includes(field) ? /^[1-9]\d{0,3}$/.test(value) : value !== '';
+      if (!valid) {
+        const message = NUMERIC.includes(field)
+          ? 'Informe um número a partir de 1.'
+          : 'Campo obrigatório.';
+        context.addIssue({ code: 'custom', path: [field], message });
+      }
+    }
+  });
+
+export type ResourceValues = z.infer<typeof resourceSchema>;
+
+export const toValues = (resource?: Resource): ResourceValues => ({
+  category: resource?.category ?? 'room',
+  name: resource?.name ?? '',
+  description: resource?.description ?? '',
+  location: resource?.location ?? '',
+  capacity: String(resource?.capacity ?? ''),
+  plate: resource?.plate ?? '',
+  model: resource?.model ?? '',
+  quantity: String(resource?.quantity ?? ''),
+  bookingMode: resource?.bookingMode ?? 'hourly',
+});
+
+/** Só os campos da categoria vão para a API, com os números convertidos. */
+export function toPayload(values: ResourceValues) {
+  const { name, description, category } = values;
+  const own = CATEGORY_FIELDS[category].map((field) => [
+    field,
+    NUMERIC.includes(field) ? Number(values[field]) : values[field],
+  ]);
+  return {
+    name,
+    description,
+    ...(Object.fromEntries(own) as Record<string, string | number>),
+  };
+}

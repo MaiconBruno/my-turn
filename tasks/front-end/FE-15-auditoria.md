@@ -1,15 +1,18 @@
 # FE-15 · Tela de auditoria
 
-- **Status:** a fazer
+- **Status:** em revisão
 - **Área:** Front-end
 - **Fase:** 7
 - **Roadmap:** 7.4
 - **Origem:** UC23, RF45
 - **Depende de:** [FE-02](../front-end/FE-02-base-da-aplicacao.md), [BE-28](../back-end/BE-28-pendencias-auditoria-docs.md)
 
+> No PR do painel administrativo.
+
 ## Entregas
 
-- [ ] Lista com filtro por tipo e área na URL
+- [x] Lista com filtro por tipo e área na URL
+- [ ] Ação em português, e não o código em inglês (roadmap 7.5)
 
 ## Pronto quando
 

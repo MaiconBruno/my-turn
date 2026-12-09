@@ -11,6 +11,10 @@ const values: Record<string, number> = {
   THROTTLE_AUTHENTICATED_TTL_SECONDS: 60,
   THROTTLE_PUBLIC_LIMIT: 30,
   THROTTLE_PUBLIC_TTL_SECONDS: 60,
+  THROTTLE_TOKEN_LIMIT: 10,
+  THROTTLE_TOKEN_TTL_SECONDS: 900,
+  THROTTLE_INVITATION_LIMIT: 20,
+  THROTTLE_INVITATION_TTL_SECONDS: 3600,
 };
 
 async function ruleFor(profile: string | undefined, request: object) {
@@ -43,6 +47,14 @@ async function ruleFor(profile: string | undefined, request: object) {
 }
 
 describe('limite de requisições (arquitetura 6.1)', () => {
+  it.each([
+    ['token', { ip: '10.0.0.2', user: { id: 'u1' } }, [10, 900_000, '10.0.0.2']],
+    ['invitation', { ip: '10.0.0.2', user: { id: 'u1' } }, [20, 3_600_000, 'u1']],
+    ['invitation', { ip: '10.0.0.2' }, [20, 3_600_000, '10.0.0.2']],
+  ])('UC02, UC03: limite próprio de %s', async (profile, request, rule) => {
+    await expect(ruleFor(profile, request)).resolves.toEqual(rule);
+  });
+
   it('UC01: login: 5 a cada 15 min por IP + e-mail', async () => {
     await expect(
       ruleFor('login', { ip: '10.0.0.1', body: { email: ' Ana@Falqon.test ' } }),
