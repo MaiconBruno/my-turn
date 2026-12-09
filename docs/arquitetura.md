@@ -284,7 +284,7 @@ O Claude Code carrega o `CLAUDE.md` da raiz em toda sessão e o da pasta em que 
 - Convenção de chaves do Query e invalidação depois de mutações.
 - Formulários com react-hook-form + zod; mensagens do catálogo de erros.
 - Componentes do Shadcn adicionados pela CLI; `components/ui/` não é editado à mão.
-- Tema em `src/theme/` (cores e fonte, com teste de contraste); layout em `AppShell` (sidebar no desktop, folha no celular) e conteúdo em cartões do `components/shared/bento/` (ADR 0015).
+- Tema em `src/theme/` (cores e fonte, com teste de contraste); layout em `AppShell` (sidebar no desktop, folha no celular) e conteúdo em cartões do `components/shared/bento/` (ADR 0015). Telas montam `Page` e `Section` (cartão). Campos de formulário são `Field`, `SelectField`, `Textarea` e `FieldInput`, de `components/shared/`, no padrão sem borda de `field-style.ts` (ADR 0017). Aviso de sucesso de uma ação é toast com `sonner` (`Toaster` em `App`, `lib/notify.ts`, mensagem opcional no `useAction`); erro de regra fica no `ErrorAlert` do formulário.
 - Datas exibidas sempre por `lib/date.ts` (horário de Brasília).
 - Visibilidade e permissão vêm da API; o front não decide.
 - Textos da interface em português do Brasil, telas responsivas (RNF14, RNF15).

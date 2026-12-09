@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Documentação do redesenho em dia: arquitetura, CLAUDE.md e skill (ADR 0017, R.7)
+
+**O que foi feito** — revisão da documentação depois de R.5, R.9, R.7 e R.6 (partes 1 a 3). `docs/arquitetura.md` descreve `Page`/`Section`, os campos padronizados e o toast; o `CLAUDE.md` da raiz inclui o `sonner` na stack; o `web/CLAUDE.md` ganha as regras de usar os componentes de `shared/` e de toast para sucesso; a skill `nova-tela-web` aponta para os campos de `shared/` e para o toast. Faltavam esses quatro pontos.
+
+**Decisões e ADRs** — sem ADR nova.
+
+**Arquivos principais** — `docs/arquitetura.md`, `CLAUDE.md`, `web/CLAUDE.md`, `.claude/skills/nova-tela-web/SKILL.md`.
+
+**Documentação** — os próprios arquivos acima; `README.md` não cita nada disso e não precisou mudar.
+
+**Pendente** — parte 4 do R.6.
+
+---
+
 ## 2026-12-09 — R.6, parte 3: notificações, auditoria e configurações em bento (RNF33, RNF14)
 
 **O que foi feito** — notificações com cartão "Avisos" (marcar todas como lidas, erro, carregando e vazio) acima dos cartões por dia; auditoria com cartões "Filtros" e "Registros da auditoria" (lista e paginação); configurações com cartão de carregamento "Funcionamento e limites". O perfil já tinha dois cartões, então não mudou. Sem funcionalidade nova. Três testes novos em `bento.test.tsx`.
