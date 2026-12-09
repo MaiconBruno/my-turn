@@ -30,6 +30,7 @@ const RESOURCES: Prisma.ResourceCreateInput[] = [
     category: 'room',
     location: 'Térreo',
     capacity: 12,
+    layout: 'meeting',
     description: 'Espaço de trabalho compartilhado',
   },
   {
@@ -37,6 +38,7 @@ const RESOURCES: Prisma.ResourceCreateInput[] = [
     category: 'room',
     location: '2º andar',
     capacity: 8,
+    layout: 'meeting',
     description: 'Reuniões com TV e videoconferência',
   },
   {

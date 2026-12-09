@@ -5,6 +5,9 @@ export const base = {
   moduleFileExtensions: ['js', 'json', 'ts'],
   rootDir: '.',
   testEnvironment: 'node',
+  // Cada processo compila o programa inteiro: sem limite, um por núcleo estoura a RAM.
+  maxWorkers: 4,
+  workerIdleMemoryLimit: '768MB',
   transform: {
     '^.+\\.ts$': [
       'ts-jest',

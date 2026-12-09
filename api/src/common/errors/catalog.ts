@@ -87,6 +87,10 @@ export const ERROR_CATALOG = {
     status: 409,
     message: 'Não há unidades suficientes deste equipamento no período.',
   },
+  NO_SEATS_AVAILABLE: {
+    status: 409,
+    message: 'Todos os lugares desta mesa já estão ocupados no período.',
+  },
   VERSION_CONFLICT: {
     status: 409,
     message: 'Esta reserva foi alterada por outra pessoa. Recarregue e tente de novo.',

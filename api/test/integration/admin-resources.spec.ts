@@ -68,6 +68,84 @@ describe('painel: recursos, configurações, pendências e auditoria', () => {
     );
   });
 
+  it('RF87, ADR 0016: cadastra mesa compartilhada, deriva o tipo da sala e recusa o que não combina', async () => {
+    const table = await admin
+      .post('/resources', {
+        name: 'Mesa coletiva',
+        category: 'workstation',
+        location: '1',
+        layout: 'shared_table',
+        capacity: 4,
+      })
+      .expect(201);
+    expect(table.body).toMatchObject({
+      layout: 'shared_table',
+      occupancyMode: 'shared_seats',
+      capacity: 4,
+    });
+    const meeting = await admin
+      .post('/resources', { name: 'Sala R', category: 'room', location: '2', capacity: 6 })
+      .expect(201);
+    expect(meeting.body).toMatchObject({ layout: 'meeting', occupancyMode: 'exclusive' });
+    const solo = await admin
+      .post('/resources', { name: 'Cabine', category: 'room', location: '2', capacity: 1 })
+      .expect(201);
+    expect(solo.body).toMatchObject({ layout: 'single', occupancyMode: 'exclusive' });
+
+    const invalid = { name: 'Mesa', category: 'workstation', location: '1' };
+    expect(
+      code(await admin.post('/resources', { ...invalid, layout: 'shared_table', capacity: 1 })),
+    ).toBe('INVALID_CATEGORY_FIELDS');
+    expect(code(await admin.post('/resources', { ...invalid, layout: 'shared_table' }))).toBe(
+      'INVALID_CATEGORY_FIELDS',
+    );
+    expect(code(await admin.post('/resources', { ...invalid, layout: 'meeting' }))).toBe(
+      'INVALID_CATEGORY_FIELDS',
+    );
+    expect(
+      code(
+        await admin.post('/resources', {
+          name: 'Sala',
+          category: 'room',
+          location: '2',
+          capacity: 4,
+          layout: 'shared_table',
+        }),
+      ),
+    ).toBe('INVALID_CATEGORY_FIELDS');
+  });
+
+  it('RF87, RF69: a mesa não troca de tipo, e menos lugares cancela só o excedente', async () => {
+    const fields = { name: 'Mesa D', location: '1', capacity: 3 };
+    const tableId = await create({ ...fields, category: 'workstation', layout: 'shared_table' });
+    const third = await app.user('Terceira');
+    const first = await book(tableId, 6);
+    const second = await book(tableId, 6, { owner: guestId });
+    const last = await book(tableId, 6, { owner: third.id });
+    const apart = await book(tableId, 6, {}, '14:00', '15:00');
+
+    expect(code(await admin.patch(`/resources/${tableId}`, { ...fields, layout: 'single' }))).toBe(
+      'INVALID_CATEGORY_FIELDS',
+    );
+    // Mesa compartilhada precisa de ao menos 2 lugares.
+    expect(code(await admin.patch(`/resources/${tableId}`, { ...fields, capacity: 1 }))).toBe(
+      'INVALID_CATEGORY_FIELDS',
+    );
+    const smaller = { ...fields, capacity: 2 };
+    expect((await admin.post(`/resources/${tableId}/update-preview`, smaller)).body).toHaveLength(
+      1,
+    );
+    expect(code(await admin.patch(`/resources/${tableId}`, smaller))).toBe(
+      'IMPACT_CONFIRMATION_REQUIRED',
+    );
+    await admin.patch(`/resources/${tableId}`, { ...smaller, confirmImpact: true }).expect(200);
+
+    await expect(statusOf(app, first.id)).resolves.toBe('confirmed');
+    await expect(statusOf(app, second.id)).resolves.toBe('confirmed');
+    await expect(statusOf(app, last.id)).resolves.toBe('canceled');
+    await expect(statusOf(app, apart.id)).resolves.toBe('confirmed');
+  });
+
   it('RF69: edição que invalida reservas pede confirmação', async () => {
     const fields = { name: 'Sala B', location: '2', capacity: 4 };
     const roomId = await create({ ...fields, category: 'room' });

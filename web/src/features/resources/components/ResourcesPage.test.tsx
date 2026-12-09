@@ -84,6 +84,30 @@ describe('tela de recursos', () => {
     expect(screen.getByRole('button', { name: 'Cadastrar recurso' })).toBeInTheDocument();
   });
 
+  it('RF87: salvar a mesa compartilhada envia o total de lugares', async () => {
+    const table = resource('r3', 'Mesa coletiva', {
+      category: 'workstation',
+      occupancyMode: 'shared_seats',
+      location: '1º andar',
+      capacity: 4,
+    });
+    const calls = fakeApi(
+      { '/resources': [table] },
+      { 'POST /resources/r3/update-preview': () => Response.json([]) },
+    );
+    const { user } = await renderRoute('/recursos');
+    await user.click(await screen.findByRole('button', { name: 'Editar Mesa coletiva' }));
+    expect(screen.getByLabelText('Capacidade')).toHaveValue('4');
+    await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+
+    await waitFor(() => {
+      expect(writesOf(calls)[0]).toMatchObject({
+        path: '/resources/r3/update-preview',
+        body: { location: '1º andar', capacity: 4 },
+      });
+    });
+  });
+
   it('permite desistir da edição', async () => {
     fakeApi(reads);
     const { user } = await renderRoute('/recursos');

@@ -90,6 +90,7 @@ Formato da resposta, sempre:
 | `SLOT_UNAVAILABLE` | 409 | Este horário não está mais disponível. | RF29, RNF06 |
 | `PERSON_CONFLICT` | 409 | Uma das pessoas já tem outra reserva neste horário. | RF26, RF33 |
 | `NO_UNITS_AVAILABLE` | 409 | Não há unidades suficientes deste equipamento no período. | RF27 |
+| `NO_SEATS_AVAILABLE` | 409 | Todos os lugares desta mesa já estão ocupados no período. | RF87 |
 | `VERSION_CONFLICT` | 409 | Esta reserva foi alterada por outra pessoa. Recarregue e tente de novo. | RNF08 |
 | `OUTSIDE_BUSINESS_HOURS` | 422 | O horário escolhido está fora do funcionamento da empresa. | RF25 |
 | `ADVANCE_LIMIT_EXCEEDED` | 422 | Esta categoria só aceita reservas com até {dias} dias de antecedência. | RF25 |

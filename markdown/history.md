@@ -6,6 +6,42 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — BE-31: ajustes da revisão do PR #53
+
+**O que foi feito** — as restrições `CHECK` passam a recusar `capacity` nula (RF87); o formulário de recurso mantém e edita os lugares da mesa compartilhada, que antes não podia ser salva pela tela.
+
+**Arquivos principais** — migração do BE-31, `web/src/features/resources/`.
+
+**Documentação** — `docs/modelagem.md` e card do FE-19. **Pendente** — criar mesa pela tela e lugares livres na agenda (FE-19); quem já tinha aplicado a migração localmente precisa recriar o banco.
+
+---
+
+## 2026-12-09 — BE-31: tipo de espaço e modo de ocupação do recurso (ADR 0016, RF87)
+
+**O que foi feito** — `RESOURCES.layout` e `occupancy_mode`, com migração e duas restrições `CHECK`. A mesa compartilhada (estação com 2 lugares ou mais) soma lugares por período e recusa acima do total com `NO_SEATS_AVAILABLE`; cada pessoa segue com um lugar por vez (RF26). A edição que reduz lugares cancela o excedente (RF69). O `seed-dev` cria as salas coletivas como `meeting`. Testes unitários e de integração, inclusive pedidos simultâneos.
+
+**Decisões e ADRs** — ADR 0016. A sala deriva o tipo da capacidade; a estação escolhe na criação e não muda depois.
+
+**Arquivos principais** — `api/prisma/`, `reservations/commands/checks.ts`, `reservations/rules/reservation-rules.ts`, `resources/category-fields.ts`.
+
+**Documentação** — casos de uso, requisitos, modelagem, glossário, códigos de erro, arquitetura e a skill `comando-de-reserva`; `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — o formulário de recurso do front não envia `layout` nem os lugares da estação: não cria mesa compartilhada, e editar uma por ele é recusado (resolver no FE-19 ou antes). `seed-dev` e E2E não rodaram.
+
+---
+
+## 2026-12-09 — Testes limitados a 4 processos para não estourar a RAM
+
+**O que foi feito** — o `make check` congelava a máquina (12 núcleos, 15 GB). Jest e Vitest abriam um processo por núcleo; agora `maxWorkers: 4`, e o Jest recicla o processo acima de 768 MB. Com o limite, a rotina consumiu no máximo cerca de 4,3 GB. A causa é inferida: o consumo sem limite não foi medido.
+
+**Decisões e ADRs** — nenhuma ADR; cobertura e testes não mudam.
+
+**Arquivos principais** — `api/jest.config.mjs`, `web/vitest.config.ts`.
+
+**Documentação** — nada precisou mudar. **Pendente** — `make test-e2e` não foi medido.
+
+---
+
 ## 2026-12-09 — FE-17: ajustes da revisão do PR #52
 
 **O que foi feito** — o teste de `schemas.ts` só ignora a falta do arquivo (`ENOENT`) e relança qualquer outra falha de leitura; a linha dos 72 caracteres na seção 9 do catálogo diz que o limite é do algoritmo de hash e que a regra de força é o RF78.

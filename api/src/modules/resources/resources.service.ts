@@ -59,7 +59,7 @@ export class ResourcesService {
 
   async updatePreview(id: string, input: ResourceFieldsDto): Promise<ImpactItem[]> {
     const resource = await this.find(this.prisma, id);
-    const after = { ...resource, ...categoryColumns(resource.category, input) };
+    const after = { ...resource, ...categoryColumns(resource.category, input, resource) };
     const future = await findFuture(this.prisma, { resourceId: id });
     return toImpact(invalidatedBy(resource, after, future, await findOngoing(this.prisma, id)));
   }
@@ -68,7 +68,7 @@ export class ResourcesService {
     return this.prisma.transaction(async (tx) => {
       await lockResources(tx, [id]);
       const resource = await this.find(tx, id);
-      const data = categoryColumns(resource.category, input);
+      const data = categoryColumns(resource.category, input, resource);
       const future = await findFuture(tx, { resourceId: id });
       const ongoing = await findOngoing(tx, id);
       const affected = invalidatedBy(resource, { ...resource, ...data }, future, ongoing);

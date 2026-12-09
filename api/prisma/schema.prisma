@@ -27,6 +27,23 @@ enum ResourceCategory {
   @@map("resource_category")
 }
 
+/// Tipo de espaço: define o mapa mostrado (ADR 0016).
+enum ResourceLayout {
+  single
+  shared_table
+  meeting
+
+  @@map("resource_layout")
+}
+
+/// Como o recurso se ocupa: sozinho, ou por lugares somados como no equipamento (ADR 0016, RF87).
+enum OccupancyMode {
+  exclusive
+  shared_seats
+
+  @@map("occupancy_mode")
+}
+
 enum BookingMode {
   hourly
   daily
@@ -237,20 +254,22 @@ model TeamTransfer {
 }
 
 model Resource {
-  id          String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  name        String
-  description String?
-  category    ResourceCategory
-  isActive    Boolean          @default(true) @map("is_active")
-  location    String?
-  capacity    Int?
-  plate       String?
-  model       String?
-  quantity    Int?
-  bookingMode BookingMode?     @map("booking_mode")
-  maxHours    Int?             @map("max_hours")
-  createdAt   DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
-  updatedAt   DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
+  id            String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  name          String
+  description   String?
+  category      ResourceCategory
+  layout        ResourceLayout   @default(single)
+  occupancyMode OccupancyMode    @default(exclusive) @map("occupancy_mode")
+  isActive      Boolean          @default(true) @map("is_active")
+  location      String?
+  capacity      Int?
+  plate         String?
+  model         String?
+  quantity      Int?
+  bookingMode   BookingMode?     @map("booking_mode")
+  maxHours      Int?             @map("max_hours")
+  createdAt     DateTime         @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime         @default(now()) @updatedAt @map("updated_at") @db.Timestamptz(3)
 
   reservations   Reservation[]
   statusControls ReservationStatusControl[]

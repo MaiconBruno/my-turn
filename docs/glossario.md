@@ -52,7 +52,7 @@ Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipam
 |---|---|---|
 | tipo de espaço | `layout` | `single`, `shared_table` ou `meeting`: define o mapa mostrado |
 | modo de ocupação | `occupancy_mode` | `exclusive` ou `shared_seats` (mesa com lugares) |
-| mesa compartilhada | `shared_table` | recurso com total de lugares, várias reservas simultâneas |
+| mesa compartilhada | `shared_table` | estação de trabalho com total de lugares (2 ou mais), várias reservas simultâneas |
 | mapa do espaço | `SpaceMap` | desenho do ambiente com lugares livres, ocupados e meus |
 | caixa de periféricos | | ícone e lista dos equipamentos disponíveis |
 
