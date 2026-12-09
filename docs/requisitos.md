@@ -73,6 +73,10 @@ Histórico:
 | RF71 | Ao mudar o horário de funcionamento, o sistema mostra as reservas futuras que ficam fora do novo horário, e o administrador confirma o cancelamento (com aviso aos envolvidos) ou desiste. Mudanças de antecedência e de limite valem só para reservas novas. | UC12, 3.5 |
 | RF21 | Lista de recursos com filtro por categoria. | UC13, 3.10 |
 | RF22 | Agenda em calendário por recurso, mostrando horários livres e ocupados. | UC13, 3.10 |
+| RF86 | **Planejado (ADR 0016, aceita).** A tela do recurso mostra um mapa do espaço conforme o tipo: sala ou estação individual, mesa compartilhada (lugares A1 a An, ocupados em cinza, livres clicáveis) e sala de reunião (slots que acompanham o número de participantes). Ocupado, livre e meu aparecem com ícone e texto, não só com cor. Clicar num lugar livre inicia a reserva do recurso; o lugar não é escolhido. | UC13, UC14, 3.4 |
+| RF87 | **Planejado (ADR 0016).** Mesa compartilhada é um recurso com total de lugares (`capacity`) e modo de ocupação compartilhado: várias reservas no mesmo período, cada uma ocupando um lugar, até o total, com a soma feita como no equipamento (RF27). Não exige aprovação. | UC10, UC14, 3.4, 3.5 |
+| RF88 | **Planejado (ADR 0016).** Os equipamentos aparecem numa "caixa" (ícone genérico) com a lista dos itens e das unidades disponíveis; escolher um item abre o formulário de reserva. Uma reserva por item. | UC13, UC14, 3.4 |
+| RF89 | **Planejado (ADR 0016).** Os veículos aparecem numa lista com ícone de carro (placa, modelo, lugares); escolher um veículo abre o preenchimento das datas. | UC13, UC14, 3.4 |
 
 ### 1.4 Reservas
 
@@ -163,6 +167,7 @@ Histórico:
 | RNF15 | Interface em português do Brasil. |
 | RNF32 | Contraste: texto sobre superfície com pelo menos 4.5:1 (WCAG AA) e contorno de campo com pelo menos 3:1 (WCAG 1.4.11), com exceções explícitas e registradas no teste de contraste (ADR 0015). |
 | RNF33 | Layout consistente entre as telas da área logada: navegação lateral no desktop e menu em folha no celular; conteúdo em cartões de mesmo respiro interno e mesma sombra (ADR 0015). |
+| RNF34 | **Planejado (ADR 0017).** Campos de formulário no mesmo padrão dos cartões: sem borda, sombra leve e cantos quase retos. O contraste de 3:1 do RNF32 vem do fundo do campo contra o cartão; o contorno aparece só no foco e no erro. |
 | RNF16 | Mensagens de erro de regra de negócio claras para o usuário, por exemplo "horário não está mais disponível", "limite de reservas ativas atingido", "este gerente já atingiu o limite de equipes", "este e-mail já está cadastrado" e "já existe uma transferência pendente para este colaborador". |
 
 ### 2.5 Operação e implantação

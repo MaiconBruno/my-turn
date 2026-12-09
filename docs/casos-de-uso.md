@@ -48,7 +48,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **UC11** Inativar recurso, com conferência das reservas afetadas (admin).
 - **UC30** Reativar recurso inativo (admin), avisando os donos das reservas canceladas na inativação.
 - **UC12** Configurar funcionamento da empresa, antecedência máxima e limites de reservas ativas (admin). A mudança do horário de funcionamento mostra as reservas que ficam fora para confirmação.
-- **UC13** Consultar recursos: lista com filtro por categoria e agenda em calendário por recurso (todos).
+- **UC13** Consultar recursos: lista com filtro por categoria e agenda em calendário por recurso (todos). *Planejado (ADR 0016, RF86, RF88, RF89):* mapa do espaço (sala, mesa compartilhada, sala de reunião), caixa de periféricos e lista de veículos.
 
 ### Reservas
 - **UC14** Criar reserva. Colaborador, gerente e admin criam a própria. O gerente também cria em nome de colaborador das próprias equipes, e o admin em nome de qualquer usuário.
@@ -109,6 +109,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **Edição com reservas futuras:** se a edição deixa reservas futuras inválidas (capacidade abaixo do número de pessoas, contando o dono, quantidade de equipamento abaixo do reservado, troca do modo de reserva), o sistema mostra a lista afetada e o admin confirma (as reservas são canceladas e os envolvidos avisados) ou desiste. Edições que não afetam reservas, como nome, descrição ou localização, seguem sem aviso.
 - O histórico guarda o nome do recurso e os detalhes importantes, sem afetar reservas passadas.
 - O equipamento é reservado por horário ou por dia, conforme definido no cadastro. Padrão: por horário, com limite de 8 horas.
+- **Planejado (ADR 0016, RF86 a RF89):** o recurso passa a ter um tipo de espaço (individual, mesa compartilhada, sala de reunião) que define o mapa mostrado. Na **mesa compartilhada** o recurso tem um total de lugares, e várias reservas ocupam um lugar cada, no mesmo período, até o total (soma como no equipamento, sem aprovação). Não há assento nomeado: o mapa mostra os lugares ocupados e quem reservou, e o lugar não é escolhido. Na **sala de reunião** os slots ocupados são o dono mais os participantes ativos. Equipamentos aparecem numa caixa com lista, e veículos numa lista que abre as datas. A "estação compartilhada" citada em 3.6 passa a ser a mesa compartilhada, e só vale depois dessa mudança.
 
 ### 3.5 Reservas
 - Modelo de reserva por categoria:

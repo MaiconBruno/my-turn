@@ -1,0 +1,23 @@
+# FE-23 · Fluxo de reserva em passos (referência Koalendar)
+
+- **Feature:** reservas
+- **Área:** Front-end
+- **Fase:** 9 (Mapas de reserva)
+- **Roadmap:** 9.8
+- **Origem:** ADR 0016, RF23, RF25, RNF14, RNF33
+- **Depende de:** [FE-18](../../recursos/FE-18-mapa-sala-individual/card.md), [FE-19](../../recursos/FE-19-mapa-mesa-compartilhada/card.md), [FE-20](../../recursos/FE-20-mapa-sala-reuniao/card.md), [FE-21](../../recursos/FE-21-caixa-perifericos/card.md), [FE-22](../../recursos/FE-22-lista-veiculos/card.md)
+- **Progresso:** [roadmap.md](roadmap.md)
+
+## O quê e por quê
+
+Reorganizar `NewReservationForm` e `PeriodFields` em passos curtos, como no Koalendar: escolher o recurso (mapa, caixa ou lista), escolher data e horário em calendário, confirmar. Só UX: as regras e a chamada à API são as de hoje.
+
+## Fora do escopo
+
+Regra nova, recusa nova, passo que a API não valide.
+
+## Pronto quando
+
+Teste de componente por passo, E2E de UC14 em desktop e celular, e a definição de pronto do CLAUDE.md.
+
+E a definição de pronto do [CLAUDE.md](../../../CLAUDE.md).
