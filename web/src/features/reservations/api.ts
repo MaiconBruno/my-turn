@@ -1,5 +1,6 @@
 import { http } from '@/lib/http';
 import type {
+  Occupancy,
   NewReservation,
   Person,
   Reservation,
@@ -21,6 +22,9 @@ export const fetchTeamReservations = async (scope: Scope, teamId?: string) =>
 
 export const fetchReservation = async (id: string) =>
   (await http.get<Reservation>(`/reservations/${id}`)).data;
+
+export const fetchOccupancy = async (resourceId: string, date: string) =>
+  (await http.get<Occupancy>(`/resources/${resourceId}/occupancy`, { params: { date } })).data;
 
 export const searchPeople = async (q: string) =>
   (await http.get<Person[]>('/reservations/people', { params: { q } })).data;

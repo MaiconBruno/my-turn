@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-18: mapa do espaço e sala individual (RF86, RNF14, RNF32)
+
+**O que foi feito** — componente `SpaceMap` e o mapa da sala ou estação individual na tela do recurso, para o dia escolhido: livre, ocupado ou "sua reserva", com ícone e texto, os horários ocupados e quem reservou quando visível. "Abrir reserva" leva à nova reserva. Entrou na vitrine.
+
+**Decisões e ADRs** — como a ocupação é do dia, o lugar segue "livre" enquanto houver horário dentro do funcionamento e só vira "ocupado" com o dia tomado. Sem ADR nova; confirmar com a pessoa responsável.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`, `features/reservations/components/SingleSpaceMap.tsx`.
+
+**Documentação** — requisitos (RF86); `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — conferência visual, de contraste, em celular e com leitor de tela; E2E (FE-24).
+
+---
+
 ## 2026-12-09 — BE-32: ajustes da revisão do PR #54
 
 **O que foi feito** — teste da visibilidade do nome para o gerente (RF39). A revisão não achou bug.

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AppShell } from '@/components/shared/AppShell';
 import { Agenda } from '@/components/shared/agenda/Agenda';
 import { AgendaCalendar } from '@/components/shared/agenda/AgendaCalendar';
+import { SpaceMap } from '@/components/shared/agenda/SpaceMap';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { NotificationItem } from '@/features/notifications/components/NotificationItem';
 import type { Notification } from '@/features/notifications/types';
@@ -138,6 +139,16 @@ export function ComponentesPage() {
         <AgendaDemo />
       </Section>
 
+      <Section title="Mapa do espaço (SpaceMap)">
+        <SpaceMap
+          label="Exemplo de lugares"
+          seats={[
+            { id: '1', name: 'Cabine', state: 'free', details: ['Livre o dia todo'] },
+            { id: '2', name: 'Estação', state: 'occupied', details: ['09:00–10:00 · Lia'] },
+            { id: '3', name: 'Foco', state: 'mine', details: ['14:00–15:00'] },
+          ]}
+        />
+      </Section>
       <Section title="Selo de estado (StatusBadge)">
         <div className="flex flex-wrap items-center gap-2">
           {['pending', 'confirmed', 'refused', 'cancelled', 'outro'].map((status) => (

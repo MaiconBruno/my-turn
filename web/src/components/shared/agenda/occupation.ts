@@ -1,5 +1,5 @@
 import { addDays, toInstant, toTime } from '@/lib/date';
-import type { AgendaEntry } from './types';
+import type { AgendaEntry, Opening } from './types';
 
 const startOf = (day: string) => Date.parse(toInstant(day, '00:00'));
 
@@ -26,7 +26,7 @@ export function freeUnits(entries: AgendaEntry[], total: number): number {
 }
 
 /** Horário da ocupação dentro do dia: o que atravessa a meia-noite é cortado nele. */
-export function hoursOn(entry: AgendaEntry, day: string): string {
+export function hoursOn(entry: Pick<AgendaEntry, 'startAt' | 'endAt'>, day: string): string {
   const from = startOf(day);
   const to = startOf(addDays(day, 1));
   const starts = Date.parse(entry.startAt) <= from;
@@ -92,4 +92,17 @@ export function placeOn(entries: AgendaEntry[], day: string): Placed[] {
   }
   close();
   return placed;
+}
+
+/** O funcionamento inteiro do dia já está tomado? As ocupações vêm em ordem de início. */
+export function coversOpening(
+  periods: Pick<AgendaEntry, 'startAt' | 'endAt'>[],
+  day: string,
+  opening: Pick<Opening, 'opensAt' | 'closesAt'>,
+): boolean {
+  let covered = Date.parse(toInstant(day, opening.opensAt));
+  for (const { startAt, endAt } of periods) {
+    if (Date.parse(startAt) <= covered) covered = Math.max(covered, Date.parse(endAt));
+  }
+  return covered >= Date.parse(toInstant(day, opening.closesAt));
 }

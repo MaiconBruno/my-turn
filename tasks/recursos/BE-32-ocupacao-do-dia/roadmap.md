@@ -1,6 +1,6 @@
 # BE-32 · Leitura de ocupação do recurso no dia — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 9 (Mapas de reserva)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 9.2
 - **Card:** [card.md](card.md)
