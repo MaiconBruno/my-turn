@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.6, parte 4: autenticação em bento (RNF33, RNF14)
+
+**O que foi feito** — as cinco telas sem sessão (login, esqueci a senha, redefinir, aceitar convite e troca de senha) passam todas pelo `AuthCard`, que agora tem fundo `canvas` e põe o formulário num cartão bento (sem borda, `shadow-card`, mesmo respiro). Sem funcionalidade nova. `AuthCard.test.tsx`. Com isso, as quatro partes do R.6 estão entregues em PRs. No painel de PRs, o #48 ganhou o link.
+
+**Decisões e ADRs** — sem ADR. Branch empilhada sobre a da parte 3 (#48 ainda aberto). A revisão do #48 não achou nada importante.
+
+**Arquivos principais** — `web/src/features/auth/components/AuthCard.tsx`, `AuthCard.test.tsx`.
+
+**Documentação** — roadmap do R.6, `markdown/roadmap.md`, painel de PRs; `docs/` e `CLAUDE.md` não precisaram mudar (já citam o layout em cartões).
+
+**Pendente** — merge dos #47, #48 e #49; conferência em celular; E2E não rodou aqui; depois R.10.
+
+---
+
 ## 2026-12-09 — Documentação do redesenho em dia: arquitetura, CLAUDE.md e skill (ADR 0017, R.7)
 
 **O que foi feito** — revisão da documentação depois de R.5, R.9, R.7 e R.6 (partes 1 a 3). `docs/arquitetura.md` descreve `Page`/`Section`, os campos padronizados e o toast; o `CLAUDE.md` da raiz inclui o `sonner` na stack; o `web/CLAUDE.md` ganha as regras de usar os componentes de `shared/` e de toast para sucesso; a skill `nova-tela-web` aponta para os campos de `shared/` e para o toast. Faltavam esses quatro pontos.
