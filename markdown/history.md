@@ -6,6 +6,15 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Contrato da API em /api/docs com Scalar, só em desenvolvimento (ADR 0012)
+
+**O que foi feito** — `api/src/app.docs.ts` (`setupApiDocs`) serve o Scalar em `/api/docs` e o OpenAPI em `/api/docs/openapi.json` só quando `NODE_ENV=development`; em produção e em teste nenhuma rota existe. Dependências `@nestjs/swagger` e `@scalar/nestjs-api-reference`; o plugin do Swagger no `nest-cli.json` deriva os schemas dos DTOs. Conferido com a API compilada: `/api/docs` 200 e JSON com as rotas. `make test-integration` 134 de 134; cobertura da `api/` 99,7% de linhas.
+
+**Decisões e ADRs** — segue a ADR 0012. O `@scarf/scarf` (dependência transitiva do Scalar) tem script de instalação com telemetria; o npm não o executou (`install-scripts` não aprovado) e fica assim. **Fecha** roadmap 8.5.
+
+**Arquivos principais** — `api/src/app.docs.ts` e o spec, `api/src/main.ts`, `api/nest-cli.json`, `api/package.json`.
+
+**Pendente** — `@ApiTags`/`@ApiResponse` nos controllers (a ADR pede) ainda não existem; sem eles as rotas aparecem sem agrupamento.
 ## 2026-12-09 — E2E dos UC31, UC04 e UC06 (UC31, UC04, UC06, UC28)
 
 **O que foi feito** — `e2e/tests/users-teams.spec.ts`: o admin reenvia e cancela convite (UC31), convida um gerente e cria a equipe, promove e rebaixa um colaborador (UC04) e o coloca e remove da equipe (UC28, UC06). `acceptInvitation` foi para `steps.ts`. O teste do gerente ganhou 60 s de limite, pois estourava 30 s no celular com a carga paralela. `make test-e2e`: 18 de 18.
