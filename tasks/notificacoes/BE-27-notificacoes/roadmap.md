@@ -1,6 +1,6 @@
 # BE-27 · Notificações — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 7
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 7.1
 - **Card:** [card.md](card.md)

@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Board reconciliado e plano das pendências documentadas
+
+**O que foi feito** — os 21 cards em `em revisão` já estavam em `develop` (PRs #12, #15, #17 e seguintes) e passaram a `feito` nos `roadmap.md` e em `tasks/README.md`. Criado `markdown/plano-pendencias.md` com a ordem dos PRs das tarefas ainda abertas (7.5, E2E de UC04/UC06/UC31, FE-02, 8.1 a 8.6, INF-07).
+
+**Decisões e ADRs** — sem ADR. Um PR por tarefa, a pedido da pessoa responsável; tarefas novas (R.5 a R.7) serão estruturadas em outra sessão.
+
+**Arquivos principais** — `markdown/plano-pendencias.md`, `tasks/README.md`, `tasks/**/roadmap.md`.
+
+**Pendente** — executar os PRs do plano.
+
+---
+
 ## 2026-12-09 — Painel de PRs: promoção #28 de develop para main (RNF33)
 
 **O que foi feito** — registrada em `markdown/pull-requests.md` a promoção `develop` → `main` (#28), que leva o redesenho visual e a R.8 (#21 a #27). O PR foi aberto a pedido da pessoa responsável, depois de ela validar a agenda no celular; o merge é dela.
