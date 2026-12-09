@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Painel de PRs: #41 aberto com o planejamento dos mapas (RNF33)
+
+**O que foi feito** — `markdown/pull-requests.md` registra o #41 (`docs/planejamento-mapas-e-redesenho` para `develop`) como `aberto`.
+
+**Documentação** — nada além do painel precisou mudar.
+
+**Pendente** — merge do #41 pela pessoa responsável.
+
+---
+
 ## 2026-12-09 — ADRs 0016 e 0017 aceitas e numeração confirmada (RF86 a RF89, RNF34)
 
 **O que foi feito** — decisão da pessoa responsável em conversa: as ADRs 0016 (mapa de espaço e ocupação compartilhada) e 0017 (campos sem borda) passam a `aceita`; a numeração proposta (BE-31, BE-32, FE-18 a FE-24, R.9, RF86 a RF89, RNF34) fica confirmada; a pesquisa de referências e a imagem do Koalendar são dispensadas.

@@ -126,4 +126,4 @@ Nenhum PR ainda.
 | [#37](https://github.com/MaiconBruno/my-turn/pull/37) | `docs/painel-prs-34-35-36` | `develop` | painel de PRs | em develop | corrige as linhas "a abrir" |
 | [#38](https://github.com/MaiconBruno/my-turn/pull/38) | `feat/infra-be-29-revisao-final-api` | `develop` | documentação da BE-29 e do Scalar | em develop | commit que ficou fora do #35 |
 | [#39](https://github.com/MaiconBruno/my-turn/pull/39) | `docs/painel-pr-38` | `develop` | painel de PRs e situação do plano | em develop | registra o #37 e o #38 |
-| — (a abrir) | `docs/planejamento-mapas-e-redesenho` | `develop` | cards R.5, R.6, R.7, R.9 e fase 9 (BE-31, BE-32, FE-18 a FE-24), ADR 0016 e 0017 | a abrir | só documentação; ADRs 0016 e 0017 aceitas pela pessoa responsável |
+| [#41](https://github.com/MaiconBruno/my-turn/pull/41) | `docs/planejamento-mapas-e-redesenho` | `develop` | cards R.5, R.6, R.7, R.9 e fase 9 (BE-31, BE-32, FE-18 a FE-24), ADR 0016 e 0017 | a abrir | só documentação; ADRs 0016 e 0017 aceitas pela pessoa responsável |
