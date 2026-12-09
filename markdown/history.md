@@ -10,7 +10,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **O que foi feito** — `markdown/pull-requests.md` ganhou o #37 e o #38 como `em develop`; `markdown/plano-pendencias.md` ganhou a situação atual. Todos os PRs do plano, de #30 a #38, estão em `develop`.
 
-**Documentação** — nada além dos dois arquivos precisou mudar.
+**Também** — o #39 entrou no painel; INF-06 e INF-07 ganharam a nota "executada pela pessoa responsável" nos roadmaps das tarefas, em `markdown/roadmap.md` (8.6) e em `tasks/README.md`.
+
+**Documentação** — revisada: nada além disso precisou mudar.
 
 **Pendente** — FE-16 e FE-17 (aguardam o redesenho R.5 e R.6), INF-06 e INF-07 (pessoa responsável) e a promoção para `main`.
 
