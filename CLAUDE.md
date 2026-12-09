@@ -42,7 +42,7 @@ Na raiz há um `package.json` **só com ferramentas de repositório** (husky, co
 
 ## Stack e portas
 
-React + TypeScript + Vite (SPA), TanStack Router e Query, Shadcn/ui, react-hook-form + zod · Nest.js + Prisma, PostgreSQL 16 (`btree_gist`), Mailpit · Docker Compose.
+React + TypeScript + Vite (SPA), TanStack Router e Query, Shadcn/ui, sonner (toast), react-hook-form + zod · Nest.js + Prisma, PostgreSQL 16 (`btree_gist`), Mailpit · Docker Compose.
 
 `web` 47080 · `api` 47300 · `db` 47432 · Mailpit web 47025, SMTP 47125. Todas no `.env`.
 

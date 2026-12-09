@@ -45,14 +45,14 @@ Depois de uma mutação, invalide **tudo o que aquela mutação muda**. Criar re
 
 ## 4. Formulário
 
-react-hook-form + zod, com os componentes de formulário do Shadcn. O schema fica em `schemas.ts` e repete as regras da API (as regras de senha do RF78, por exemplo) — a API continua sendo quem decide.
+react-hook-form + zod, com os campos de `components/shared/` (`Field`, `SelectField`, `Textarea`, `FieldInput`; sem borda, ADR 0017), nunca `<input>` ou `<select>` crus. O schema fica em `schemas.ts` e repete as regras da API (as regras de senha do RF78, por exemplo) — a API continua sendo quem decide.
 
 ## 5. Erro
 
 Nenhuma mensagem escrita no componente. O `code` que a API devolveu passa por `lib/errors.ts`, que espelha `docs/codigos-de-erro.md`. Faltou um `code` lá? Acrescente primeiro no documento.
 
 - erro de campo → mostra no campo;
-- erro de regra (409, 422) → toast ou alerta no topo do formulário;
+- erro de regra (409, 422) → `ErrorAlert` no formulário; sucesso da ação → toast (3º argumento do `useAction`, `lib/notify.ts`);
 - 403 `USER_BLOCKED` → aviso de conta bloqueada para reservas;
 - 429 → mensagem de "muitas tentativas".
 

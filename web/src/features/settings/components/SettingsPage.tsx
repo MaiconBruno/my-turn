@@ -1,5 +1,5 @@
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
-import { Page } from '@/components/shared/Page';
+import { Page, Section } from '@/components/shared/Page';
 import { useSettings } from '../queries';
 import { BusinessHoursForm } from './BusinessHoursForm';
 import { CategoryRulesForm } from './CategoryRulesForm';
@@ -12,7 +12,11 @@ export function SettingsPage() {
   return (
     <Page title="Configurações">
       <ErrorAlert errors={[settings.error]} />
-      {!data && !settings.error && <p className="text-muted-foreground">Carregando…</p>}
+      {!data && !settings.error && (
+        <Section title="Funcionamento e limites">
+          <p className="text-muted-foreground">Carregando…</p>
+        </Section>
+      )}
       {data && (
         <>
           <BusinessHoursForm initial={data.businessHours} />

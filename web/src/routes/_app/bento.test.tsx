@@ -86,4 +86,29 @@ describe('R.6: telas em bento (RNF33)', () => {
       await within(card).findByText('Você ainda não gerencia nenhuma equipe.'),
     ).toBeInTheDocument();
   });
+
+  it('RNF33: a auditoria separa os filtros e os registros em cartões', async () => {
+    fakeApi({ '/audit': { items: [], total: 0, page: 1, pageSize: 50 } }, {}, admin);
+    await renderRoute('/auditoria');
+    expect(await screen.findByRole('region', { name: 'Filtros' })).toBeInTheDocument();
+    expect(screen.getByRole('region', { name: 'Registros da auditoria' })).toBeInTheDocument();
+  });
+
+  it('RNF33: as notificações têm o cartão Avisos com a ação e o estado vazio', async () => {
+    fakeApi({ '/notifications': [], '/notifications/summary': { unread: 0 } }, {}, manager);
+    await renderRoute('/notificacoes');
+    const card = await screen.findByRole('region', { name: 'Avisos' });
+    expect(
+      within(card).getByRole('button', { name: 'Marcar todas como lidas' }),
+    ).toBeInTheDocument();
+    expect(await within(card).findByText('Nenhuma notificação.')).toBeInTheDocument();
+  });
+
+  it('RNF33: as configurações mostram o cartão de carregamento antes dos dados', async () => {
+    fakeApi({}, {}, admin);
+    await renderRoute('/configuracoes');
+    expect(
+      await screen.findByRole('region', { name: 'Funcionamento e limites' }),
+    ).toBeInTheDocument();
+  });
 });
