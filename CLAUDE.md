@@ -55,7 +55,7 @@ make install | env | up | down | logs | migrate | seed | seed-dev
 make lint | typecheck | test | test-cov | test-integration | test-e2e | check
 ```
 
-`make check` roda lint e verificação de tipos (`api/`, `web/`, `e2e/`) e testes **com cobertura** em `api/` e `web/` (falha abaixo de 95%) e os testes de integração da API. Roda no host; a integração precisa do Postgres no ar (`docker compose up -d db`) e do `.env`. **É o critério objetivo de "terminei".** `make test-e2e` roda o Playwright contra o ambiente do `make up` (o Chromium do Playwright se instala uma vez com `npm --prefix e2e run browsers`). O motor do compose é configurável: `make up COMPOSE="podman compose"`.
+`make check` roda lint e verificação de tipos (`api/`, `web/`, `e2e/`) e testes **com cobertura** em `api/` e `web/` (falha abaixo de 95%) e os testes de integração da API. Roda no host; a integração precisa do Postgres no ar (`docker compose up -d db`) e do `.env`. **É o critério objetivo de "terminei".** `make test-e2e` sobe um ambiente próprio, roda o Playwright e apaga tudo ao final, sem tocar no banco do `make up` (ADR 0014; o Chromium do Playwright se instala uma vez com `npm --prefix e2e run browsers`). O motor do compose é configurável: `make up COMPOSE="podman compose"`.
 
 ## Regras de trabalho
 

@@ -7,7 +7,7 @@
 - **Origem:** ADR 0009
 - **Depende de:** [INF-04](../infraestrutura/INF-04-e2e-playwright.md), [BE-06](../back-end/BE-06-seeds.md)
 
-> Em `develop` pelo PR #8. O painel acrescentou contas de admin ao seed do E2E.
+> Em `develop` pelo PR #8. O E2E tem ambiente próprio e usa o único administrador, sem criar outro (ADR 0014).
 
 ## Entregas
 

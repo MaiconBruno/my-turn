@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Seeds com um único administrador e E2E em ambiente próprio
+
+**O que foi feito** (RF07) — o seed do E2E não cria mais administradores: reaproveita o do seed principal e recusa rodar fora do `make test-e2e`. O `make test-e2e` passa a subir um ambiente próprio (`falqon-e2e`), apagado ao final. Os seeds principal e de desenvolvimento já criavam no máximo um.
+
+**Decisões e ADRs** — ADR 0014 (proposta), que complementa a 0009.
+
+**Arquivos principais** — `api/prisma/seed-e2e.ts`, `Makefile`, `docker/compose.e2e.yml`, `e2e/tests/`.
+
+**Pendente** — o banco local ainda guarda os administradores criados por execuções antigas do E2E.
+
 ## 2026-12-08 — Painel de PRs: o #13 passa a incluir o administrador único
 
 **O que foi feito** — atualizada a linha do PR #13 com a definição do administrador único (3.15).

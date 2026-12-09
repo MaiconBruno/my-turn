@@ -124,8 +124,22 @@ describe('seed', () => {
     await expect(db.prisma.user.count()).resolves.toBe(before);
   });
 
-  it('ADR 0009: o seed do E2E cria os usuários pedidos, com troca obrigatória', async () => {
+  it('ADR 0014: o seed do E2E recusa o banco que não é o do `make test-e2e`', async () => {
+    const before = await db.prisma.user.count();
+
+    await expect(
+      seedE2e(db.prisma, { E2E_EMAILS: 'p@e2e.test', E2E_PASSWORD: env.SEED_DEV_PASSWORD }),
+    ).rejects.toThrow('make test-e2e');
+    await expect(db.prisma.user.count()).resolves.toBe(before);
+  });
+
+  it('ADR 0009, RF07: o seed do E2E cria os usuários pedidos e não cria outro admin', async () => {
+    const admins = () => db.prisma.user.findMany({ where: { role: 'admin' } });
+    const before = await admins();
+
     await seedE2e(db.prisma, {
+      E2E_STACK: '1',
+      E2E_ADMIN_EMAIL: 'admin@e2e.test',
       E2E_EMAILS: 'a@e2e.test,b@e2e.test',
       E2E_PASSWORD: env.SEED_DEV_PASSWORD,
     });
@@ -135,5 +149,9 @@ describe('seed', () => {
         where: { email: { endsWith: '@e2e.test' }, mustChangePassword: true },
       }),
     ).resolves.toBe(2);
+    await expect(admins()).resolves.toMatchObject([
+      { id: before[0]?.id, email: 'admin@e2e.test', mustChangePassword: false },
+    ]);
+    expect(before).toHaveLength(1);
   });
 });

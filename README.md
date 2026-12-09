@@ -88,7 +88,7 @@ Comandos do `Makefile` (`make` sozinho lista todos):
 | `make test-cov` | testes com cobertura; falha abaixo de 95% em `api/` ou `web/` |
 | `make test-integration` | testes de integração da API, com o Postgres no ar |
 | `make check` | lint, tipos, testes com cobertura e integração: o critério de "terminei" |
-| `make test-e2e` | Playwright contra o ambiente do `make up` (antes, uma vez: `npm --prefix e2e run browsers`; ou use o Chrome instalado com `E2E_BROWSER_CHANNEL=chrome`) |
+| `make test-e2e` | Playwright num ambiente próprio, apagado ao final (antes, uma vez: `npm --prefix e2e run browsers`; ou use o Chrome instalado com `E2E_BROWSER_CHANNEL=chrome`) |
 
 Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 
