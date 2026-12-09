@@ -32,10 +32,10 @@ Os cards citam UC/RF/RNF e não copiam a regra: ela está em [docs/](../docs/).
 | [BE-08](back-end/BE-08-auditoria-gravacao.md) | Gravação da auditoria | 3 | feito | BE-05, BE-07 |
 | [BE-09](back-end/BE-09-autorizacao.md) | Sessão, perfil, escopo e limite de requisições | 3 | em andamento | BE-05, BE-07 |
 | [BE-10](back-end/BE-10-auth.md) | Autenticação e senhas | 3 | em andamento | BE-08, BE-09, BE-11 |
-| [BE-11](back-end/BE-11-email-e-convites.md) | E-mail e convites | 3 | em andamento | BE-08, BE-09 |
+| [BE-11](back-end/BE-11-email-e-convites.md) | E-mail e convites | 3 | em revisão | BE-08, BE-09 |
 | [BE-12](back-end/BE-12-perfil.md) | Perfil do próprio usuário | 3 | a fazer | BE-10 |
-| [BE-13](back-end/BE-13-usuarios.md) | Usuários: consulta e níveis | 4 | em andamento | BE-10 |
-| [BE-14](back-end/BE-14-equipes.md) | Equipes e membros | 4 | em andamento | BE-13, BE-27 |
+| [BE-13](back-end/BE-13-usuarios.md) | Usuários: consulta e níveis | 4 | em revisão | BE-10 |
+| [BE-14](back-end/BE-14-equipes.md) | Equipes e membros | 4 | em revisão | BE-13, BE-27 |
 | [BE-15](back-end/BE-15-transferencias-e-pedidos.md) | Transferências e passagem de equipe | 4 | em andamento | BE-14 |
 | [BE-16](back-end/BE-16-recursos.md) | Cadastro e consulta de recursos | 5 | em andamento | BE-08, BE-09 |
 | [BE-17](back-end/BE-17-configuracoes.md) | Configurações do sistema | 5 | em revisão | BE-08, BE-09 |

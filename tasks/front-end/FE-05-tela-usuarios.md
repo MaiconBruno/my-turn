@@ -7,7 +7,7 @@
 - **Origem:** UC04, UC27, RF50, RF51, RF82
 - **Depende de:** [FE-02](../front-end/FE-02-base-da-aplicacao.md), [BE-13](../back-end/BE-13-usuarios.md)
 
-> No PR do painel administrativo, para o admin. A visão do gerente (RF51) depende do BE-13.
+> Admin no PR do painel administrativo; visão do gerente (RF51) no PR do painel do gerente. Falta o E2E do UC04.
 
 ## Entregas
 

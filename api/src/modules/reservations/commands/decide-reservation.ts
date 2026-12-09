@@ -1,3 +1,4 @@
+import { canActOnUser, type Actor } from '../../../common/access/access';
 import { BusinessRuleError } from '../../../common/errors/business-rule.error';
 import type { PrismaService } from '../../../common/prisma/prisma.service';
 import { describeInstant } from '../../../common/time/time';
@@ -9,7 +10,7 @@ import { lockPeople, lockResources } from '../locking/locks';
 const APPROVAL_DEADLINE_MS = 60 * 60 * 1000;
 
 interface Decision {
-  actorId: string;
+  actor: Actor;
   reservationId: string;
   approve: boolean;
   reason?: string;
@@ -19,7 +20,7 @@ interface Decision {
 export async function decideReservation(
   prisma: PrismaService,
   audit: AuditService,
-  { actorId, reservationId, approve, reason }: Decision,
+  { actor, reservationId, approve, reason }: Decision,
 ): Promise<void> {
   await prisma.transaction(async (tx) => {
     const target = await tx.reservation.findUnique({ where: { id: reservationId } });
@@ -32,6 +33,10 @@ export async function decideReservation(
       where: { id: reservationId },
       include: { statusControl: true, resource: true, participants: { where: { leftAt: null } } },
     });
+    // UC16: o gerente decide só as reservas de quem está nas equipes dele.
+    if (actor.role !== 'admin' && !(await canActOnUser(tx, actor.id, reservation.ownerId))) {
+      throw new BusinessRuleError('FORBIDDEN_SCOPE');
+    }
     if (reservation.statusControl?.status !== 'pending') {
       throw new BusinessRuleError('RESERVATION_ALREADY_DECIDED');
     }
@@ -52,7 +57,7 @@ export async function decideReservation(
     if (approve) {
       await tx.reservation.update({
         where: { id: reservationId },
-        data: { approvedById: actorId },
+        data: { approvedById: actor.id },
       });
     }
     await tx.reservationAgendaView.updateMany({ where: { reservationId }, data: { status } });
@@ -71,7 +76,7 @@ export async function decideReservation(
       {
         type: 'action',
         area: 'reservations',
-        actorId,
+        actorId: actor.id,
         action: approve ? 'reservation_approved' : 'reservation_refused',
         entity: 'reservation',
         entityId: reservationId,

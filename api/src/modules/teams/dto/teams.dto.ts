@@ -1,4 +1,13 @@
-import { ArrayUnique, IsArray, IsNotEmpty, IsString, IsUUID, MaxLength } from 'class-validator';
+import {
+  ArrayUnique,
+  IsArray,
+  IsIn,
+  IsNotEmpty,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+} from 'class-validator';
 import { Trim } from '../../../common/errors/request-input';
 
 export class TeamNameDto {
@@ -17,10 +26,31 @@ export class ManagersDto {
 }
 
 export class CreateTeamDto extends TeamNameDto {
+  /** Só o administrador envia: o gerente vira o gerente da equipe que cria (RF54). */
+  @IsOptional()
   @IsArray()
   @ArrayUnique()
   @IsUUID(undefined, { each: true })
-  managerIds!: string[];
+  managerIds?: string[];
+}
+
+export class TransferRequestDto {
+  @IsUUID()
+  userId!: string;
+
+  @IsUUID()
+  toTeamId!: string;
+}
+
+export class ManagerRequestDto {
+  @IsUUID()
+  teamId!: string;
+
+  @IsUUID()
+  toManagerId!: string;
+
+  @IsIn(['handover', 'join'])
+  type!: 'handover' | 'join';
 }
 
 export class AddMemberDto {

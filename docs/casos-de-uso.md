@@ -87,6 +87,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - O colaborador convidado por um gerente entra automaticamente na equipe dele.
 - O gerente só adiciona diretamente colaboradores **sem equipe**. Para trazer alguém de outra equipe, usa a solicitação de transferência.
 - **Transferência de colaborador:** pode ser iniciada pelo gerente da equipe de origem ou da equipe de destino. O pedido conta como o aceite da equipe de quem pediu, e falta o aceite de um gerente da outra equipe. O admin move direto, sem aceite.
+- Para pedir uma transferência, o gerente vê os colaboradores de outras equipes só com nome e equipe atual, sem e-mail.
 - Quem solicitou pode cancelar a transferência enquanto ela estiver pendente.
 - Só existe uma solicitação de transferência pendente por colaborador. Uma segunda é bloqueada com o aviso "já existe uma transferência pendente para este colaborador".
 - O colaborador confirma a leitura da mudança de equipe num popup. Os gerentes envolvidos e os membros da equipe de destino também são avisados.

@@ -5,14 +5,19 @@ import { IdParam } from '../../common/errors/request-input';
 import { AddMemberDto, CreateTeamDto, ManagersDto, TeamNameDto } from './dto/teams.dto';
 import { TeamsService } from './teams.service';
 
-@Roles('admin')
+@Roles('admin', 'manager')
 @Controller('teams')
 export class TeamsController {
   constructor(private readonly teams: TeamsService) {}
 
   @Get()
-  list() {
-    return this.teams.list();
+  list(@CurrentUser() actor: SessionUser) {
+    return this.teams.list(actor);
+  }
+
+  @Get('directory')
+  directory() {
+    return this.teams.directory();
   }
 
   @Post()
@@ -23,9 +28,10 @@ export class TeamsController {
   @Patch(':id')
   @HttpCode(204)
   rename(@CurrentUser() actor: SessionUser, @IdParam() id: string, @Body() body: TeamNameDto) {
-    return this.teams.rename(actor.id, id, body.name);
+    return this.teams.rename(actor, id, body.name);
   }
 
+  @Roles('admin')
   @Put(':id/managers')
   @HttpCode(204)
   setManagers(@CurrentUser() actor: SessionUser, @IdParam() id: string, @Body() body: ManagersDto) {
@@ -38,6 +44,7 @@ export class TeamsController {
     return this.teams.addMember(actor.id, id, body.userId);
   }
 
+  @Roles('admin')
   @Post(':id/members/:userId/remove')
   @HttpCode(204)
   removeMember(

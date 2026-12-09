@@ -2,7 +2,7 @@
 
 O que falta, por fase. A IA pega a próxima tarefa daqui, de cima para baixo. Status: `a fazer`, `em andamento`, `feito`.
 
-Regra: uma fase não começa antes de a anterior estar fechada. Exceção registrada em 2026-12-08: o painel administrativo foi adiantado para a v1, a pedido da pessoa responsável. Dentro da fase, a ordem das tarefas é a ordem de dependência.
+Regra: uma fase não começa antes de a anterior estar fechada. Exceção registrada em 2026-12-08: o painel administrativo foi adiantado para a v1, a pedido da pessoa responsável; em seguida, também a pedido dela, o painel do gerente. Dentro da fase, a ordem das tarefas é a ordem de dependência.
 
 ---
 
@@ -76,11 +76,11 @@ Regra: uma fase não começa antes de a anterior estar fechada. Exceção regist
 | 3.2 | `common/time`: UTC ↔ `America/Sao_Paulo` | feito | RNF19 |
 | 3.3 | `common/privacy`: máscara de e-mail | feito | RF82, RNF30 |
 | 3.4 | `common/auth`: guard de sessão, guard de perfil, `@CurrentUser` | feito | ADR 0006 |
-| 3.5 | `common/access`: `isManagerOf`, `canActOnUser`, `canAddParticipant` | a fazer | RNF02 |
+| 3.5 | `common/access`: `isManagerOf`, `canActOnUser`, `canAddParticipant` | feito | RNF02 |
 | 3.6 | `common/rate-limit`: throttler com as chaves e os limites por rota | em andamento | arquitetura 6.1 |
 | 3.7 | `modules/auth`: login, logout, sessão atual, troca obrigatória | feito | UC01, RF47 |
 | 3.8 | `modules/auth`: esqueci minha senha, redefinir senha | a fazer | UC24, RF48 |
-| 3.9 | `modules/mail` + `modules/invitations`: convidar, reenviar, cancelar, validar, aceitar | em andamento | UC02, UC03, UC31 |
+| 3.9 | `modules/mail` + `modules/invitations`: convidar, reenviar, cancelar, validar, aceitar (falta o E2E do UC31) | em andamento | UC02, UC03, UC31 |
 | 3.10 | `modules/profile`: nome e senha do próprio usuário | a fazer | UC33 |
 | 3.11 | `modules/audit`: gravação (as consultas vêm na fase 7) | feito | RF77 |
 | 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | em andamento | UC01, UC03, UC24, UC33 |
@@ -94,12 +94,12 @@ Regra: uma fase não começa antes de a anterior estar fechada. Exceção regist
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 4.1 | `modules/users`: consultar com filtro, promover, rebaixar | em andamento | UC27, UC04 |
-| 4.2 | `modules/teams`: criar, editar, gerentes, adicionar e remover membro, mover | em andamento | UC25, UC28, UC06, UC07 |
-| 4.3 | `team-transfers`: solicitar, aceitar, recusar, cancelar | em andamento | UC07, UC08, UC32 |
-| 4.4 | `team-manager-requests`: passar, integrar, aceitar, recusar | em andamento | UC26 |
-| 4.5 | Regra "equipe sempre com gerente" e limite de 3 equipes | em andamento | RF79, RF55, RNF24 |
-| 4.6 | Telas: usuários, equipes | em andamento | UC27, UC25 |
+| 4.1 | `modules/users`: consultar com filtro, promover, rebaixar (falta o E2E do UC04) | em andamento | UC27, UC04 |
+| 4.2 | `modules/teams`: criar, editar, gerentes, adicionar e remover membro, mover (falta o E2E do UC06) | em andamento | UC25, UC28, UC06, UC07 |
+| 4.3 | `team-transfers`: solicitar, aceitar, recusar, cancelar | feito | UC07, UC08, UC32 |
+| 4.4 | `team-manager-requests`: passar, integrar, aceitar, recusar | feito | UC26 |
+| 4.5 | Regra "equipe sempre com gerente" e limite de 3 equipes | feito | RF79, RF55, RNF24 |
+| 4.6 | Telas: usuários, equipes | feito | UC27, UC25 |
 
 Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelamento em massa.
 
@@ -153,7 +153,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
 | 7.1 | `modules/notifications`: criar, listar, contador, marcar como lida | em andamento | UC22, RF76 |
-| 7.2 | `modules/pending`: leitura agregada das três pendências | em andamento | UC29, RF60 |
+| 7.2 | `modules/pending`: leitura agregada das três pendências | feito | UC29, RF60 |
 | 7.3 | Consulta da auditoria, com filtro por tipo e área | feito | UC23, RF45 |
 | 7.4 | Telas: pendências, sininho, timeline, popup de mudança de equipe, auditoria | em andamento | UC29, UC22, UC09, UC23 |
 | 7.5 | Tela de auditoria: mostrar a ação em português, e não o código (`resource_deactivated`) | a fazer | UC23, RF45, FE-15 |

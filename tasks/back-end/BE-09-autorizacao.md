@@ -7,12 +7,12 @@
 - **Origem:** RNF02, RNF05, ADR 0006, arquitetura 6
 - **Depende de:** [BE-05](../back-end/BE-05-prisma-service.md), [BE-07](../back-end/BE-07-base-comum.md)
 
-> Guards em `develop`. O PR do painel administrativo trouxe os limites de convite e de link. Faltam o escopo de equipe do gerente (3.5), o limite de "esqueci minha senha" e a correção do [BE-30](BE-30-limite-de-login-por-email.md).
+> Guards em `develop`; o escopo de equipe do gerente (3.5) veio no PR do painel do gerente. Faltam o limite de "esqueci minha senha" e a correção do [BE-30](BE-30-limite-de-login-por-email.md).
 
 ## Entregas
 
 - [x] Guard de sessão, guard de perfil e `@CurrentUser`
-- [ ] `isManagerOf`, `canActOnUser`, `canAddParticipant`
+- [x] `isManagerOf`, `canActOnUser`, `canAddParticipant`
 - [ ] Throttler com as chaves e limites por rota
 
 ## Pronto quando

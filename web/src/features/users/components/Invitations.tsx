@@ -6,20 +6,23 @@ import { Section } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
+import { useIsManager } from '@/features/auth/queries';
 import { formatDateTime } from '@/lib/date';
 import { useAction } from '@/lib/use-action';
 import { cancelInvitation, invite, resendInvitation } from '../api';
 import { useInvitations, userKeys } from '../queries';
-import { inviteSchema, ROLE_LABELS, type InviteValues } from '../schemas';
+import { inviteSchema, managerInviteSchema, ROLE_LABELS, type InviteValues } from '../schemas';
 import type { Named } from '../types';
 
+/** O gerente convida colaboradores para uma equipe dele (RF04). */
 export function Invitations({ teams }: { teams: Named[] }) {
+  const isManager = useIsManager();
   const invitations = useInvitations();
   const send = useAction(invite, [userKeys.invitations]);
   const resend = useAction(resendInvitation, [userKeys.invitations]);
   const cancel = useAction(cancelInvitation, [userKeys.invitations]);
   const { register, handleSubmit, reset, formState } = useForm<InviteValues>({
-    resolver: zodResolver(inviteSchema),
+    resolver: zodResolver(isManager ? managerInviteSchema : inviteSchema),
     defaultValues: { email: '', role: 'collaborator', teamId: '' },
   });
   const sent = send.data ?? resend.data;
@@ -47,20 +50,23 @@ export function Invitations({ teams }: { teams: Named[] }) {
           error={formState.errors.email?.message}
           {...register('email')}
         />
-        <SelectField
-          id="role"
-          label="Nível"
-          options={[
-            { value: 'collaborator', label: ROLE_LABELS.collaborator },
-            { value: 'manager', label: ROLE_LABELS.manager },
-          ]}
-          {...register('role')}
-        />
+        {!isManager && (
+          <SelectField
+            id="role"
+            label="Nível"
+            options={[
+              { value: 'collaborator', label: ROLE_LABELS.collaborator },
+              { value: 'manager', label: ROLE_LABELS.manager },
+            ]}
+            {...register('role')}
+          />
+        )}
         <SelectField
           id="teamId"
           label="Equipe do convidado"
+          error={formState.errors.teamId?.message}
           options={[
-            { value: '', label: 'Sem equipe' },
+            { value: '', label: isManager ? 'Escolha…' : 'Sem equipe' },
             ...teams.map((team) => ({ value: team.id, label: team.name })),
           ]}
           {...register('teamId')}

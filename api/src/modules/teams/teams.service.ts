@@ -1,9 +1,11 @@
 import { Injectable } from '@nestjs/common';
+import { assertTeamScope, currentActor, type Actor } from '../../common/access/access';
 import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService, type TransactionClient } from '../../common/prisma/prisma.service';
+import { emailFor } from '../../common/privacy/mask-email';
 import { AuditService } from '../audit/audit.service';
 import { lockMembership } from '../reservations/locking/locks';
-import { cancelRequestsOf, moveCollaborator } from './membership';
+import { assertTeamLimit, cancelRequestsOf, moveCollaborator } from './membership';
 
 const person = { select: { id: true, name: true, email: true } };
 
@@ -14,26 +16,52 @@ export class TeamsService {
     private readonly audit: AuditService,
   ) {}
 
-  async list() {
+  /** O gerente vê só as equipes dele, com o e-mail dos outros mascarado (RF82). */
+  async list(actor: Actor) {
     const teams = await this.prisma.team.findMany({
+      where: actor.role === 'admin' ? {} : { managers: { some: { userId: actor.id } } },
       orderBy: [{ name: 'asc' }, { id: 'asc' }],
       include: {
         managers: { include: { user: person } },
         members: { ...person, orderBy: { name: 'asc' } },
       },
     });
+    const seen = (one: { id: string; name: string; email: string }) => ({
+      id: one.id,
+      name: one.name,
+      email: emailFor(actor, one),
+    });
     return teams.map(({ id, name, managers, members }) => ({
       id,
       name,
-      managers: managers.map((link) => link.user),
-      members,
+      managers: managers.map((link) => seen(link.user)),
+      members: members.map(seen),
     }));
   }
 
-  /** UC25, RF53: o admin cria já indicando quem gerencia (equipe sempre com gerente, RF79). */
-  async create(actorId: string, name: string, managerIds: string[]): Promise<{ id: string }> {
+  /** Só id e nome, para o gerente escolher o destino de uma transferência (RF11). */
+  directory() {
+    return this.prisma.team.findMany({
+      orderBy: [{ name: 'asc' }, { id: 'asc' }],
+      select: { id: true, name: true },
+    });
+  }
+
+  /**
+   * UC25: o admin cria indicando quem gerencia (RF53); o gerente vira gerente da equipe que cria
+   * (RF54), até o limite de 3 (RF55). Equipe sempre com gerente (RF79).
+   */
+  async create(actorId: string, name: string, chosen?: string[]): Promise<{ id: string }> {
     return this.prisma.transaction(async (tx) => {
       await lockMembership(tx);
+      const actor = await currentActor(tx, actorId);
+      let managerIds = chosen ?? [];
+      if (actor.role === 'manager') {
+        // Escolher quem gerencia é só do administrador.
+        if (chosen) throw new BusinessRuleError('FORBIDDEN_ROLE');
+        await assertTeamLimit(tx, actorId);
+        managerIds = [actorId];
+      }
       await this.assertManagers(tx, managerIds);
       const team = await tx.team.create({
         data: {
@@ -47,11 +75,12 @@ export class TeamsService {
     });
   }
 
-  async rename(actorId: string, teamId: string, name: string): Promise<void> {
+  async rename(actor: Actor, teamId: string, name: string): Promise<void> {
     await this.prisma.transaction(async (tx) => {
       const team = await this.find(tx, teamId);
+      await assertTeamScope(tx, actor, teamId);
       await tx.team.update({ where: { id: teamId }, data: { name } });
-      await this.record(tx, actorId, 'team_renamed', teamId, { before: team.name, after: name });
+      await this.record(tx, actor.id, 'team_renamed', teamId, { before: team.name, after: name });
     });
   }
 
@@ -82,11 +111,16 @@ export class TeamsService {
     });
   }
 
-  /** UC28 e RF10: o admin adiciona ou move direto, sem aceite. */
+  /**
+   * UC28: o admin adiciona ou move direto, sem aceite (RF10); o gerente só traz quem está sem
+   * equipe (RF52).
+   */
   async addMember(actorId: string, teamId: string, userId: string): Promise<void> {
     await this.prisma.transaction(async (tx) => {
       await lockMembership(tx);
+      const actor = await currentActor(tx, actorId);
       await this.find(tx, teamId);
+      await assertTeamScope(tx, actor, teamId);
       const user = await tx.user.findUnique({ where: { id: userId } });
       if (!user) throw new BusinessRuleError('USER_NOT_FOUND');
       if (user.anonymizedAt) throw new BusinessRuleError('USER_ALREADY_ANONYMIZED');
@@ -95,6 +129,9 @@ export class TeamsService {
         throw new BusinessRuleError('VALIDATION_ERROR', { fields: ['userId'] });
       }
       if (user.teamId === teamId) return;
+      if (actor.role === 'manager' && user.teamId) {
+        throw new BusinessRuleError('USER_ALREADY_IN_TEAM');
+      }
       const action = user.teamId ? 'member_moved' : 'member_added';
       await moveCollaborator(tx, this.audit, { user, toTeamId: teamId, actorId, action });
     });

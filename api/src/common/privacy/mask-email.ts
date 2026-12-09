@@ -16,3 +16,13 @@ const EMAIL = new RegExp(`${LOCAL}@${LABEL}(?:\\.${LABEL})*`, 'gu');
 export function maskEmailsIn(text: string): string {
   return text.replace(EMAIL, maskEmail);
 }
+
+/** RF82: só o administrador e a própria pessoa veem o e-mail inteiro. */
+export function emailFor(
+  viewer: { id: string; role: string },
+  person: { id: string; email: string },
+): string {
+  return viewer.role === 'admin' || viewer.id === person.id
+    ? person.email
+    : maskEmail(person.email);
+}

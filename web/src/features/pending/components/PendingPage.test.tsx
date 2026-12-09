@@ -1,6 +1,6 @@
 import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { fakeApi, refuse, writesOf } from '@/test/admin';
+import { fakeApi, manager, refuse, writesOf } from '@/test/admin';
 import { renderRoute } from '@/test/render';
 
 const pending = {
@@ -86,5 +86,32 @@ describe('tela de pendências', () => {
       });
     }
     expect(calls.map((c) => c.path)).toContain('/pending?type=transfers');
+  });
+});
+
+describe('pendências do gerente', () => {
+  const teams = [
+    { id: 't1', name: 'Produto', managers: [], members: [] },
+    { id: 't2', name: 'Dados', managers: [], members: [] },
+  ];
+
+  it('UC29, RF58: com mais de uma equipe, filtra por equipe', async () => {
+    const calls = fakeApi({ '/pending': pending, '/teams': teams }, {}, manager);
+    const { user } = await renderRoute('/pendencias');
+
+    await user.selectOptions(await screen.findByLabelText('Filtrar por equipe'), 't2');
+    await waitFor(() => {
+      expect(calls.map((call) => call.path)).toContain('/pending?teamId=t2');
+    });
+    await user.selectOptions(screen.getByLabelText('Filtrar por equipe'), '');
+    expect(screen.getByLabelText('Filtrar por equipe')).toHaveValue('');
+  });
+
+  it('RF58: com uma equipe só, não há o filtro', async () => {
+    fakeApi({ '/pending': pending, '/teams': teams.slice(0, 1) }, {}, manager);
+    await renderRoute('/pendencias');
+
+    expect(await screen.findByText(/Produto → Dados/)).toBeInTheDocument();
+    expect(screen.queryByLabelText('Filtrar por equipe')).not.toBeInTheDocument();
   });
 });

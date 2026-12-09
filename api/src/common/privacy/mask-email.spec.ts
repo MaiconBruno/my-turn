@@ -1,4 +1,4 @@
-import { maskEmail, maskEmailsIn } from './mask-email';
+import { emailFor, maskEmail, maskEmailsIn } from './mask-email';
 
 describe('máscara de e-mail', () => {
   it.each([
@@ -29,5 +29,17 @@ describe('máscara de e-mail', () => {
 
   it('RNF30: mascara todos os e-mails de um texto', () => {
     expect(maskEmailsIn('de ana@a.com para bia@b.com.')).toBe('de an***@a.com para bi***@b.com.');
+  });
+});
+
+describe('e-mail conforme quem vê', () => {
+  const person = { id: 'p', email: 'joana@empresa.com' };
+
+  it.each([
+    [{ id: 'a', role: 'admin' }, 'joana@empresa.com'],
+    [{ id: 'p', role: 'manager' }, 'joana@empresa.com'],
+    [{ id: 'g', role: 'manager' }, 'jo***@empresa.com'],
+  ])('RF82: para %o é %s', (viewer, seen) => {
+    expect(emailFor(viewer, person)).toBe(seen);
   });
 });

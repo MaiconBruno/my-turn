@@ -8,6 +8,21 @@ import { notify } from '../notifications/notify';
 export const MANAGER_TEAM_LIMIT = 3;
 
 /**
+ * RF55, RNF24: recusa quem já gerencia o máximo de equipes, sem contar `teamId`. Chamar com
+ * `lockMembership` já pega.
+ */
+export async function assertTeamLimit(
+  tx: TransactionClient,
+  userId: string,
+  teamId?: string,
+): Promise<void> {
+  const managed = await tx.teamManager.count({
+    where: { userId, ...(teamId ? { teamId: { not: teamId } } : {}) },
+  });
+  if (managed >= MANAGER_TEAM_LIMIT) throw new BusinessRuleError('MANAGER_TEAM_LIMIT');
+}
+
+/**
  * RF79, regra 3.2 ("equipe sempre com gerente"): recusa tirar quem é a única pessoa gerente de uma
  * equipe, mesmo vazia. Chamar com `lockMembership` já pega.
  */
