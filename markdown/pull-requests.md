@@ -131,4 +131,4 @@ Nenhum PR ainda.
 | [#43](https://github.com/MaiconBruno/my-turn/pull/43) | `refactor/ui-r9-campos-padronizados` | `refactor/ui-r5-wrappers-shadcn` (empilhado; retargetar para `develop` quando o #42 for mergeado) | R.9 | em develop (pelo #44) | campos sem borda e `Textarea` (ADR 0017); chega à `develop` pelo #44 |
 | [#44](https://github.com/MaiconBruno/my-turn/pull/44) | `refactor/ui-r5-wrappers-shadcn` | `develop` | R.9 | em develop | leva o R.9 (#43) à `develop`; o #43 foi mergeado na branch do R.5 depois do #42 |
 | [#45](https://github.com/MaiconBruno/my-turn/pull/45) | `feat/ui-r7-toast-sonner` | `refactor/ui-r5-wrappers-shadcn` (empilhado; retargetar para `develop` quando o #44 for mergeado) | R.7 | em develop (pelo #44) | toast de sucesso com `sonner` |
-| #46 | `refactor/ui-r6-1-recursos-e-reservas` | `develop` | R.6, parte 1 | aberto | Home, recursos e reservas em bento |
+| [#46](https://github.com/MaiconBruno/my-turn/pull/46) | `refactor/ui-r6-1-recursos-e-reservas` | `develop` | R.6, parte 1 | aberto | Home, recursos e reservas em bento |

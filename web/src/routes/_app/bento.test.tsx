@@ -12,7 +12,7 @@ describe('R.6: telas em bento (RNF33)', () => {
     expect(screen.getByRole('region', { name: 'Próximas reservas' })).toBeInTheDocument();
   });
 
-  it('RNF33: o catálogo, a gestão de recursos e a nova reserva ficam em cartões', async () => {
+  it('RNF33: o colaborador vê o catálogo de recursos em cartão', async () => {
     fakeApi({}, {}, { ...admin, role: 'collaborator' });
     await renderRoute('/recursos');
     expect(await screen.findByRole('region', { name: 'Catálogo' })).toBeInTheDocument();
@@ -35,5 +35,7 @@ describe('R.6: telas em bento (RNF33)', () => {
     fakeApi({}, {}, manager);
     await renderRoute('/reservas/nova');
     expect(await screen.findByRole('region', { name: 'Escolher recurso' })).toBeInTheDocument();
+    // Os dados da reserva só aparecem depois de escolher o recurso.
+    expect(screen.queryByRole('region', { name: 'Dados da reserva' })).not.toBeInTheDocument();
   });
 });
