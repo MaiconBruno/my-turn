@@ -6,6 +6,14 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-17: status nos itens 8.2 e 8.4 do roadmap geral
+
+**O que foi feito** — os itens 8.2 e 8.4 de `markdown/roadmap.md` diziam "em andamento" e passam a "em revisão (PR #52)", como o resto do registro do FE-17.
+
+**Documentação** — só o roadmap geral; nada mais precisou mudar. **Pendente** — merge do #52.
+
+---
+
 ## 2026-12-09 — FE-17: revisão de mensagens e privacidade (RNF15, RNF16, RNF20, RNF30)
 
 **O que foi feito** — conferência das mensagens em tela contra `docs/codigos-de-erro.md`: os 68 códigos da API batem com `lib/errors.ts`. Achado: as ~20 mensagens de validação dos formulários (`schemas.ts`, só no front) não estavam no catálogo, apesar da regra "erros só pelo catálogo". Criada a seção 9 do catálogo com elas, cada uma com a origem (RF/UC), e um teste em `lib/errors.test.ts` que falha se um `schemas.ts` ganhar mensagem fora da tabela (conferido removendo uma linha: o teste falha). Privacidade: nenhuma tela desmascara e-mail, o front exibe o que a API devolve; teste novo na auditoria (RNF30). Nenhuma mudança de comportamento em tela.
