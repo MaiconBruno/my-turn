@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { Agenda } from './Agenda';
 import { entriesOn, freeUnits, hoursOn } from './occupation';
 import { daysOf, step, titleOf } from './range';
@@ -35,6 +35,10 @@ const show = (view: AgendaViewMode, entries: AgendaEntry[], units?: number) => {
 };
 
 describe('calendário próprio (ADR 0011)', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('RF22: monta os dias de cada visão', () => {
     expect(daysOf('day', '2027-01-04')).toEqual(['2027-01-04']);
     expect(daysOf('week', '2027-01-06')).toHaveLength(7);
@@ -92,5 +96,29 @@ describe('calendário próprio (ADR 0011)', () => {
   it('RF22: o mês marca os dias com reserva', () => {
     show('month', [trip]);
     expect(screen.getAllByText('Dia inteiro')).toHaveLength(3);
+  });
+
+  it('RF22: o mês lista todo dia aberto sem reserva como "Livre", sem esconder nenhum', () => {
+    show('month', [morning]);
+    const monday = screen.getByRole('listitem', { name: /04\/01/ });
+
+    // Segundas-feiras do mês exibido: 28/12, 04/01, 11/01, 18/01, 25/01 e 01/02. Só a do dia
+    // 04/01 tem reserva; os dias fechados mostram "Fechado", não "Livre".
+    expect(screen.getAllByText('Livre')).toHaveLength(5);
+    expect(within(monday).queryByText('Livre')).not.toBeInTheDocument();
+    expect(within(monday).getByText('Ocupado')).toBeInTheDocument();
+    expect(screen.getByRole('listitem', { name: /05\/01/ })).not.toHaveTextContent('Livre');
+  });
+
+  it('RF22: só o dia de hoje é marcado como data atual', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2027-01-04T15:00:00-03:00'));
+    show('week', []);
+
+    expect(screen.getByRole('listitem', { name: /04\/01/ })).toHaveAttribute(
+      'aria-current',
+      'date',
+    );
+    expect(document.querySelectorAll('[aria-current="date"]')).toHaveLength(1);
   });
 });

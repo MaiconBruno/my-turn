@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Testes da `Agenda` e do `StatusBadge` após a revisão do #25 (RF22, RNF14)
+
+**O que foi feito** — dos achados da revisão automática do #25, dois foram tratados. (1) `Agenda.test.tsx` ganhou testes do que a etapa 2 acrescentou sem cobertura própria: o mês lista todo dia aberto sem reserva como "Livre" (cinco segundas-feiras na grade de jan/2027, nenhuma em dia fechado nem em dia com reserva) e só o dia de hoje recebe `aria-current="date"` (relógio fixado com `vi.useFakeTimers` só para `Date`). (2) `StatusBadge.test.tsx` ganhou o caso de textos que existem em `Object.prototype` (`constructor`, `toString`, `__proto__`).
+
+**Decisões e ADRs** — o achado do `StatusBadge` era um falso positivo: o selo já cai em "Status desconhecido" nesses casos, porque `entry?.label` e `entry?.className` ficam `undefined` e o `??` usa o texto e a cor neutros. Confirmado com o teste novo passando sem mudança no código; por isso o componente não foi alterado, e o teste fica como proteção contra regressão. Os dois achados de `components/ui/calendar.tsx` (`formatMonthDropdown` e `data-day` dependem do idioma do navegador) não foram mexidos, por ser arquivo gerado pelo Shadcn que o `web/CLAUDE.md` proíbe editar à mão; ficam para o pt2 junto do foco do teclado no `AgendaCalendar`.
+
+**Arquivos principais** — `web/src/components/shared/agenda/Agenda.test.tsx`, `web/src/components/shared/StatusBadge.test.tsx`, `markdown/history.md`, `tasks/ui/R8-calendario-agenda-timeline/roadmap.md`.
+
+**Pendente** — no pt2: foco do teclado no `AgendaCalendar` (mês controlado) e decidir o tratamento de `calendar.tsx`.
+
+---
+
 ## 2026-12-09 — PR #25 retargetado para `develop`; o restante da R.8 vai no pt2
 
 **O que foi feito** — o #24 foi mergeado em `develop` (`aa5aec0`), então o #25 passou de `refactor/componentes-globais` para `develop`; o diff contra `develop` traz só o trabalho da R.8, sem conflito. A branch foi publicada com as etapas 2 e 3. Decidido: o #25 fecha as etapas 1 a 3, e a etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13) e as verificações de E2E, contraste e celular seguem num segundo PR (pt2) da mesma feature. Painel de PRs atualizado.

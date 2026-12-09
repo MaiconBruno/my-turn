@@ -22,4 +22,13 @@ describe('selo de estado da reserva (StatusBadge)', () => {
     expect(badge).toHaveClass('bg-muted');
     expect(badge).not.toHaveClass('bg-status-pending');
   });
+
+  it.each(['constructor', 'toString', '__proto__'])(
+    'RNF14: o texto "%s", que existe em Object.prototype, aparece como desconhecido',
+    (status) => {
+      render(<StatusBadge status={status} />);
+
+      expect(screen.getByText('Status desconhecido')).toHaveClass('bg-muted');
+    },
+  );
 });
