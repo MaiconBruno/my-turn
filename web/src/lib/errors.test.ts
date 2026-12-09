@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { AxiosError, type AxiosResponse } from 'axios';
 import { describe, expect, it } from 'vitest';
 import { errorMessage, messageFor } from './errors';
@@ -16,4 +18,15 @@ describe('lib/errors', () => {
       expect(errorMessage(error)).toBe(messageFor('INTERNAL_ERROR'));
     },
   );
+});
+
+describe('catálogo do front', () => {
+  it('RNF16: cada código de docs/codigos-de-erro.md tem a mesma mensagem na tela', () => {
+    const text = readFileSync(resolve(process.cwd(), '../docs/codigos-de-erro.md'), 'utf8');
+    const rows = [...text.matchAll(/^\| `([A-Z_]+)` \| \d{3} \| (.+?) \|[^|]*\|$/gm)];
+    expect(rows.length).toBeGreaterThan(60);
+    for (const [, code, message] of rows) {
+      expect({ code, message: messageFor(code) }).toEqual({ code, message });
+    }
+  });
 });

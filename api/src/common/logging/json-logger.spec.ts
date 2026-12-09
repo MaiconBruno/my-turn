@@ -90,4 +90,16 @@ describe('JsonLogger', () => {
     expect(write).toHaveBeenCalledWith(expect.stringContaining('"message":"na saída padrão"'));
     write.mockRestore();
   });
+
+  it('RNF30: mascara o e-mail que escapar na mensagem, no objeto e na pilha', () => {
+    const { logger, lines } = capture();
+
+    logger.error('falha com joana@empresa.com', 'pilha de ana@x.com', 'Ctx');
+    logger.log({ to: 'carlos@empresa.com' });
+
+    const text = JSON.stringify(lines);
+    expect(text).not.toMatch(/joana@|ana@x|carlos@/);
+    expect(text).toContain('jo***@empresa.com');
+    expect(text).toContain('ca***@empresa.com');
+  });
 });

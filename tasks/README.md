@@ -24,7 +24,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [BE-05](infra/BE-05-prisma-service/roadmap.md) | PrismaService e helper de transação | 2 | feito | BE-03 |
 | [BE-06](infra/BE-06-seeds/roadmap.md) | Seeds inicial e de desenvolvimento | 2 | feito | BE-04 |
 | [BE-07](infra/BE-07-base-comum/roadmap.md) | Erros, tempo e privacidade | 3 | feito | BE-02 |
-| [BE-29](infra/BE-29-revisao-final-api/roadmap.md) | Revisão final da API | 8 | a fazer | BE-26, BE-28 |
+| [BE-29](infra/BE-29-revisao-final-api/roadmap.md) | Revisão final da API | 8 | feito | BE-26, BE-28 |
 | [FE-01](infra/FE-01-esqueleto-web/roadmap.md) | Esqueleto do front e testes | 1 | feito | — |
 | [INF-01](infra/INF-01-ambiente-docker/roadmap.md) | Ambiente local com Docker Compose | 1 | feito | — |
 | [INF-02](infra/INF-02-makefile/roadmap.md) | Makefile com os comandos únicos | 1 | feito | INF-01 |

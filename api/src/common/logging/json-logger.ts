@@ -1,4 +1,5 @@
 import { Injectable, type LoggerService, type LogLevel } from '@nestjs/common';
+import { maskEmailsIn } from '../privacy/mask-email';
 import { currentRequestId } from './request-context';
 
 /** Do mais grave ao mais detalhado. `LOG_LEVEL` liga o nível escolhido e todos acima dele. */
@@ -13,7 +14,8 @@ const stdoutWriter: LogWriter = (line) => {
 /**
  * Log técnico da API: uma linha JSON por evento na saída padrão, lida com `docker compose logs`
  * (arquitetura 5.6). Cada linha leva o `request_id` da requisição em curso, quando houver (RNF29).
- * Não registra e-mail sem máscara (RNF30): quem chama passa o dado já mascarado.
+ * Não registra e-mail sem máscara (RNF30): quem chama passa o dado já mascarado, e a linha final
+ * ainda passa por `maskEmailsIn` como rede de segurança.
  */
 @Injectable()
 export class JsonLogger implements LoggerService {
@@ -78,7 +80,8 @@ export class JsonLogger implements LoggerService {
     };
     if (stack !== undefined) entry.stack = stack;
 
-    this.write(`${JSON.stringify(entry)}\n`);
+    // Rede de segurança: mesmo que quem chama esqueça, nenhum e-mail sai inteiro no log (RNF30).
+    this.write(`${maskEmailsIn(JSON.stringify(entry))}\n`);
   }
 
   private static describe(message: unknown): Record<string, unknown> {

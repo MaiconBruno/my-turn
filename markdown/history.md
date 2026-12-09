@@ -6,6 +6,21 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — BE-29: revisão final da API (RNF12, RNF13, RNF16, RNF30)
+
+**O que foi feito** — três verificações automáticas, sem mudar regra de negócio.
+- **Mensagens x catálogo (RNF16):** `api/src/common/errors/catalog.spec.ts` e um teste em `web/src/lib/errors.test.ts` leem `docs/codigos-de-erro.md` e exigem o mesmo código, status e mensagem na API e no front, nos dois sentidos. Nenhuma divergência existia.
+- **Desempenho (RNF12, RNF13):** `api/test/integration/performance.spec.ts` monta 500 usuários, 200 recursos e 10 dias de 1.000 reservas (10 mil) e exige menos de 1 s na lista de recursos, na agenda da semana, em minhas reservas e nas reservas da equipe. Todas passaram, sem índice novo.
+- **Máscara de e-mail (RNF30):** a auditoria e o filtro de erro já mascaravam. O `JsonLogger` agora passa toda linha por `maskEmailsIn` como rede de segurança, com teste.
+
+**Decisões e ADRs** — sem ADR. A máscara no logger é defesa extra e não substitui mascarar na origem. **Fecha** roadmap 8.2 (lado da API), 8.3 e 8.4 (lado da API); a parte de telas segue na FE-17.
+
+**Arquivos principais** — `api/src/common/errors/catalog.spec.ts`, `api/src/common/logging/json-logger.ts` e o spec, `api/test/integration/performance.spec.ts`, `web/src/lib/errors.test.ts`.
+
+**Pendente** — telas: mensagens e e-mail mascarado (FE-17). Verificações: `make test-cov` (api 99,7%, web 99,3%) e integração 139 de 139.
+
+---
+
 ## 2026-12-09 — FE-02: aviso de conta bloqueada vira componente compartilhado (RF80)
 
 **O que foi feito** — `components/shared/BlockedNotice.tsx` (com teste) substitui o parágrafo repetido em `Home`, `NewReservationPage` e `ReservationPage`. Os três continuam cobertos pelos testes das telas. Também formatado o `AuditPage.tsx`, que escapou do Prettier no #31. Web: 218 testes, 99,3% de linhas.
