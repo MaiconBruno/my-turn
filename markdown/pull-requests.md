@@ -79,7 +79,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 |---|---|---|---|---|---|
 | [#21](https://github.com/MaiconBruno/my-turn/pull/21) | `refactor/componentes-globais` | `develop` | sistema de design (RNF14): tokens com contraste AA, componentes Shadcn, grade bento, favicon e vitrine `/componentes` | em develop | em develop | mergeado em develop (commit e5a9db1); a etapa 2 e a documentação ficaram de fora e entram pelo #24 |
 | [#24](https://github.com/MaiconBruno/my-turn/pull/24) | `refactor/componentes-globais` | `develop` | sistema de design, sidebar e cartões bento: etapas 1 e 2, ADR 0015, RNF32 e RNF33 (RNF14, RNF02, RNF33) | aberto | junta #21 e #22 e incorpora `develop` (`799f523`) |
-| (a abrir) | `refactor/ui-calendario-timeline` | `refactor/componentes-globais` (empilhado no #24) | calendário, agenda do recurso e timeline de notificações no bento (R.8; RNF14, RNF33) | aberto | sai da branch do #24 para não esperar a revisão; ao mergear o #24, rebasear em `develop` |
+| [#25](https://github.com/MaiconBruno/my-turn/pull/25) | `refactor/ui-calendario-timeline` | `refactor/componentes-globais` (empilhado no #24) | calendário, agenda do recurso e timeline de notificações no bento (R.8; RNF14, RNF33) | aberto | sai da branch do #24 para não esperar a revisão; ao mergear o #24, rebasear em `develop` |
 | [#22](https://github.com/MaiconBruno/my-turn/pull/22) | `refactor/ui-fase-2-estrutura-compartilhada` | `refactor/componentes-globais` | estrutura compartilhada (RNF14, RNF02): sidebar, Page/Section em cartão, QueryList e campos sem borda | mergeado na base | mergeado em `refactor/componentes-globais`, não em develop; entra em develop pelo #24 |
 
 ## Fase 6 — Impacto em reservas

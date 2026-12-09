@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — PR #25 aberto para o calendário, agenda e timeline
+
+**O que foi feito** — aberto o PR #25 (`refactor/ui-calendario-timeline`), empilhado sobre `refactor/componentes-globais` (#24). O painel de PRs passa a apontar para o número. Sem mudança de código.
+
+**Decisões e ADRs** — sem ADR; o PR é de escopo e registro.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão do #25; implementar R.8; rebasear em `develop` quando o #24 for mergeado.
+
+---
+
 ## 2026-12-09 — Branch do calendário, agenda e timeline (R.8), empilhada no #24
 
 **O que foi feito** — criada a branch `refactor/ui-calendario-timeline` a partir de `refactor/componentes-globais`, para ajustar calendário, agenda do recurso e timeline de notificações no bento sem esperar a revisão do #24. A tarefa R.8 entrou no roadmap do redesenho. Nenhum código foi alterado ainda.
