@@ -184,11 +184,11 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | R.2 | Componentes Shadcn, `BentoGrid` e `BentoCard`, favicon e vitrine `/componentes` | feito (PR #21) | ADR 0015, RNF14 |
 | R.3 | Cartão sem borda, sombra de camada, título como heading, respiro padrão | feito (PR #21) | ADR 0015, RNF33 |
 | R.4 | Sidebar fixa e folha no celular; `Page`/`Section` em cartão; `QueryList` e campos sem borda | feito (PR #24 em `develop`) | ADR 0015, RNF14, RNF33 |
-| R.5 | Wrappers Shadcn nos painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) e troca de `<button>`/`<input>` crus | em revisão ([card](../tasks/ui/R5-wrappers-shadcn/card.md)) | ADR 0015 |
+| R.5 | Wrappers Shadcn nos painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) e troca de `<button>`/`<input>` crus | feito (PR #42 em `develop`) | ADR 0015 |
 | R.6 | Telas em bento: Home, recursos e agenda, reservas, pendências, equipes, usuários, notificações, perfil, auditoria, configurações e autenticação | a fazer ([card](../tasks/ui/R6-telas-em-bento/card.md); depois de R.5, R.9 e R.7) | ADR 0015, RNF33 |
-| R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | a fazer ([card](../tasks/ui/R7-toast-sonner/card.md)) | ADR 0015 |
+| R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | em revisão ([card](../tasks/ui/R7-toast-sonner/card.md)) | ADR 0015 |
 | R.8 | Calendário, agenda do recurso e timeline de notificações no bento: cartões, cores de status e respiro padrão | feito (PRs #25 e #26 em `develop`; celular conferido pela pessoa responsável, ver [roadmap da tarefa](../tasks/ui/R8-calendario-agenda-timeline/roadmap.md)) | ADR 0015, RNF14, RNF33 |
-| R.9 | Campos de formulário sem borda, sombra leve e cantos quase retos (`Field`, `SelectField`, `Textarea`); entra antes de R.6 | em revisão ([card](../tasks/ui/R9-campos-padronizados/card.md)) | ADR 0017, RNF34 |
+| R.9 | Campos de formulário sem borda, sombra leve e cantos quase retos (`Field`, `SelectField`, `Textarea`); entra antes de R.6 | feito (#43; entrega na `develop` pelo #44) | ADR 0017, RNF34 |
 | R.10 | Aplicar todos os componentes da vitrine `/componentes` nas telas de administrador, gerente e colaborador; varredura depois de R.6 | a fazer ([card](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md)) | ADR 0015, ADR 0017, RNF33, RNF34 |
 
 ---

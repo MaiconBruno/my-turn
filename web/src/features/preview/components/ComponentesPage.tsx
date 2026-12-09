@@ -21,6 +21,7 @@ import { Textarea } from '@/components/shared/Textarea';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { addDays, toInstant, today } from '@/lib/date';
+import { notifySuccess } from '@/lib/notify';
 
 /**
  * Vitrine dos componentes de uso global (components/ui e components/shared), com dados de exemplo.
@@ -98,6 +99,17 @@ export function ComponentesPage() {
           <Label htmlFor="preview-bruto">Campo sem rótulo próprio (FieldInput)</Label>
           <FieldInput id="preview-bruto" placeholder="Campo sem wrapper" />
         </div>
+      </Section>
+
+      <Section title="Aviso de sucesso (toast)">
+        <Button
+          variant="outline"
+          onClick={() => {
+            notifySuccess('Ação concluída.');
+          }}
+        >
+          Mostrar aviso
+        </Button>
       </Section>
 
       <Section title="Mensagem de erro">

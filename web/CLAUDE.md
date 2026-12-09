@@ -50,7 +50,7 @@ features/<nome>/
 |---|---|
 | 401 | limpa a sessão e manda para `/login` |
 | 403 `USER_BLOCKED` | mostra o aviso de conta bloqueada para reservas |
-| 409 / 422 | mostra a mensagem do catálogo de erros no formulário ou em toast |
+| 409 / 422 | mostra a mensagem do catálogo de erros no formulário (`ErrorAlert`); o sucesso de uma ação usa toast (`useAction` com mensagem, `lib/notify.ts`) |
 | 429 `RATE_LIMITED` | mostra "muitas tentativas, tente novamente em alguns minutos" |
 | 500 | mensagem genérica; nada de detalhe técnico na tela |
 

@@ -16,7 +16,7 @@
   - *Header horizontal mantido:* com 8 destinos o header vira uma linha longa no celular e não deixa a grade ocupar a largura.
   - *Cartões com borda e cores só em CSS:* sem tipagem, sem teste de contraste e sem ponto único para trocar a paleta.
   - *Radix Select no lugar do `<select>`:* quebraria a interação com `selectOptions` em muitos testes sem ganho funcional.
-  - *Toast `sonner` agora:* a instalação foi bloqueada pelo npm do ambiente (`EALLOWSCRIPTS`); fica para quando isso for resolvido.
+  - *Toast `sonner` agora:* a instalação foi bloqueada pelo npm do ambiente (`EALLOWSCRIPTS`). Resolvido em 2026-12-09: `sonner` instalado e usado só para aviso de sucesso (R.7); o erro de regra segue no `ErrorAlert` do formulário.
 - **Consequências:**
   - Ganhamos um ponto único de tema, contraste verificado por teste e layout consistente entre telas.
   - Aceitamos dois pares abaixo de AA (laranja com texto branco), registrados como exceção. Revisitar quando a cor de marca for decidida.

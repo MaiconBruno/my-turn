@@ -73,7 +73,7 @@ describe('tela de configurações', () => {
     await user.type(limit, '2');
     await user.click(save);
 
-    expect(await screen.findByRole('status')).toHaveTextContent('Limites salvos.');
+    expect(await screen.findByText('Limites salvos.')).toBeInTheDocument();
     expect(writesOf(calls)).toEqual([
       {
         method: 'PUT',

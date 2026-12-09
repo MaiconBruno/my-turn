@@ -140,7 +140,11 @@ function Change({ reservation }: { reservation: Reservation }) {
   const resources = useResources();
   const active = resources.data?.filter((item) => item.isActive);
   // A escrita fica fora do formulário, que recomeça a cada versão nova: o aviso não se perde.
-  const change = useAction(updateReservation(reservation.id), RESERVATION_WRITES);
+  const change = useAction(
+    updateReservation(reservation.id),
+    RESERVATION_WRITES,
+    'Reserva alterada.',
+  );
   return (
     <Section title="Alterar reserva">
       <ErrorAlert errors={[resources.error]} />
@@ -154,7 +158,6 @@ function Change({ reservation }: { reservation: Reservation }) {
         />
       )}
       <ErrorAlert errors={[change.error]} />
-      {change.isSuccess && <p role="status">Reserva alterada.</p>}
     </Section>
   );
 }
