@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
 import { Section } from '@/components/shared/Page';
 import { Button } from '@/components/ui/button';
+import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
 import { messageFor } from '@/lib/errors';
 import { previewHours, saveHours } from '../api';
@@ -48,11 +49,10 @@ export function BusinessHoursForm({ initial }: { initial: Opening[] }) {
           return (
             <div key={day.weekday} className="flex items-center gap-3">
               <label className="flex w-28 items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
+                <Checkbox
                   checked={day.open}
-                  onChange={(event) => {
-                    change(day.weekday, { open: event.target.checked });
+                  onCheckedChange={(checked) => {
+                    change(day.weekday, { open: checked === true });
                   }}
                 />
                 {name}

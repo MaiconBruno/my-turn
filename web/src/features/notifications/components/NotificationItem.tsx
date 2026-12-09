@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { Button } from '@/components/ui/button';
 import { formatDateTime } from '@/lib/date';
 import type { Notification } from '../types';
 
@@ -18,16 +19,21 @@ export function NotificationItem({ notification, onRead, onNavigate }: Props) {
 
   return (
     <span className="flex w-full flex-col items-start gap-1 text-sm">
-      <button
+      <Button
         type="button"
-        className={unread ? 'text-left font-medium' : 'text-left text-muted-foreground'}
+        variant="link"
+        className={
+          unread
+            ? 'h-auto justify-start p-0 text-left font-medium whitespace-normal text-foreground'
+            : 'h-auto justify-start p-0 text-left whitespace-normal text-muted-foreground'
+        }
         onClick={() => {
           if (unread) onRead(notification.id);
         }}
       >
         {unread && <span className="sr-only">Não lida: </span>}
         {notification.message}
-      </button>
+      </Button>
       <span className="flex gap-3 text-xs text-muted-foreground">
         {formatDateTime(notification.createdAt)}
         {reservationId && (

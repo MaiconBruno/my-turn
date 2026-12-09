@@ -6,6 +6,42 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.5: ajustes da revisão do #42 (RNF32, RNF14)
+
+**O que foi feito** — revisão por subagente, sem achado grave. Corrigido: `InfoTip` mantém contorno (`outline`, `border-muted-foreground`) para o 3:1 do RNF32; `ImpactConfirm` perdeu o anel de 1px (a ADR 0015 pede cartão sem borda; ficam fundo e sombra); formatação do `NotificationBell` e ordem de import do `BusinessHoursForm`; nota no roadmap da tarefa sobre testes e vitrine.
+
+**Decisões e ADRs** — o contraste da borda do `ui/checkbox` gerado fica para o R.9 (ADR 0017).
+
+**Documentação** — roadmap da R.5 atualizado; o resto não precisou mudar.
+
+**Pendente** — merge do #42; R.9.
+
+---
+
+## 2026-12-09 — Painel de PRs: #41 em develop e #42 aberto (RNF33)
+
+**O que foi feito** — `markdown/pull-requests.md`: #41 passou a `em develop` (estava "a abrir"); #42 (R.5) registrado como `aberto`.
+
+**Documentação** — nada além do painel precisou mudar.
+
+**Pendente** — merge do #42 pela pessoa responsável; depois R.9.
+
+---
+
+## 2026-12-09 — R.5: wrappers Shadcn nos painéis feitos à mão (RNF14, RNF33)
+
+**O que foi feito** — `InfoTip` passa a usar `Tooltip` e `Button` do Shadcn; `NotificationBell`, `Popover`; `TeamChangeDialog`, `AlertDialog`; `ImpactConfirm` ganhou superfície sem borda com sombra de cartão. Os `<button>` do `PeoplePicker`, do `NotificationItem` e do sininho viraram `Button`, e o checkbox do horário de funcionamento virou `ui/checkbox` (adicionado pela CLI do Shadcn). Sem funcionalidade nova.
+
+**Decisões e ADRs** — o `<select>` nativo do `SelectField` fica (ADR 0015); o estilo dos campos é do R.9. `ResizeObserver` simulado no setup do Vitest porque o jsdom não o tem.
+
+**Arquivos principais** — `web/src/components/shared/InfoTip.tsx`, `ImpactConfirm.tsx`, `features/notifications/components/*`, `features/reservations/components/PeoplePicker.tsx`, `features/settings/components/BusinessHoursForm.tsx`, `components/ui/checkbox.tsx`, `src/test/setup.ts`.
+
+**Documentação** — roadmap da tarefa, `markdown/roadmap.md` e `tasks/README.md` atualizados; `docs/` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — erro de tipo antigo em `errors.test.ts`; PR e merge; seguir para R.9.
+
+---
+
 ## 2026-12-09 — Card R.10: aplicar os componentes da vitrine em todos os fluxos (RNF33, RNF34)
 
 **O que foi feito** — novo card [R.10](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md), a pedido da pessoa responsável: varredura de conformidade para que toda peça da vitrine `/componentes` seja usada nas telas de administrador, gerente, colaborador e sem sessão. Vem depois de R.6 e antes de FE-16 e FE-17. Sem funcionalidade nova.
