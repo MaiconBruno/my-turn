@@ -22,3 +22,10 @@ Redesenho R.5, R.6 e R.7 não têm card em `tasks/`; ficam para a sessão de est
 ## Regra de cada PR
 
 `make check` verde, teste citando UC/RF/RNF, entrada no topo de `markdown/history.md`, roadmap da tarefa, `markdown/roadmap.md`, `tasks/README.md` e `markdown/pull-requests.md` atualizados.
+
+## Definições da pessoa responsável (2026-12-09)
+
+- **INF-06 e INF-07 são feitos por ela, à mão.** A IA não executa nem tenta executar: só os mantém sinalizados como pendência quando perguntarem o que falta (INF-06 precisa da conta e das credenciais do Cloudflare; INF-07 é a gravação de tela e o link do repositório).
+- **BE-29 abre PR novo** só depois que os PRs já abertos (#30 a #33) forem mergeados em `develop`.
+- **FE-02 vira PR à parte e é a próxima tarefa**, a começar depois da confirmação do merge dos PRs acima.
+- Ordem de merge sugerida: #30, #31, #32, #33. Cada um edita o topo de `markdown/history.md` e o fim de `markdown/pull-requests.md`, então os seguintes pedem um rebase simples depois de cada merge.
