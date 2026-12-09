@@ -43,6 +43,14 @@ describe('tela de auditoria', () => {
     expect(screen.getByText('Página 1 de 3')).toBeInTheDocument();
   });
 
+  it('RNF30: o e-mail dos detalhes aparece mascarado, do jeito que a API devolveu', async () => {
+    const masked = { ...page.items[0], details: { target: 'jo***@falqon.test' } };
+    fakeApi({ '/audit': { ...page, items: [masked] } });
+    await renderRoute('/auditoria');
+
+    expect(await screen.findByText(/jo\*\*\*@falqon\.test/)).toBeInTheDocument();
+  });
+
   it('RF45: filtros e página ficam na URL', async () => {
     const calls = fakeApi({ '/audit': page });
     const { user, router } = await renderRoute('/auditoria?tipo=x&area=y&pagina=0');

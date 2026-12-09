@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-17: revisão de mensagens e privacidade (RNF15, RNF16, RNF20, RNF30)
+
+**O que foi feito** — conferência das mensagens em tela contra `docs/codigos-de-erro.md`: os 68 códigos da API batem com `lib/errors.ts`. Achado: as ~20 mensagens de validação dos formulários (`schemas.ts`, só no front) não estavam no catálogo, apesar da regra "erros só pelo catálogo". Criada a seção 9 do catálogo com elas, cada uma com a origem (RF/UC), e um teste em `lib/errors.test.ts` que falha se um `schemas.ts` ganhar mensagem fora da tabela (conferido removendo uma linha: o teste falha). Privacidade: nenhuma tela desmascara e-mail, o front exibe o que a API devolve; teste novo na auditoria (RNF30). Nenhuma mudança de comportamento em tela.
+
+**Decisões e ADRs** — nenhuma ADR; a seção 9 só documenta o que já existia. **Limite:** não comparei as mensagens de notificação e de mudança de equipe, que vêm da API, com o código da API.
+
+**Arquivos principais** — `docs/codigos-de-erro.md`, `web/src/lib/errors.test.ts`, `web/src/features/audit/components/AuditPage.test.tsx`, roadmap da tarefa.
+
+**Documentação** — `docs/codigos-de-erro.md` (seção 9), roadmap, `tasks/README.md`, painel de PRs (#51 mergeado, #52 aberto); `CLAUDE.md` não precisou mudar.
+
+**Pendente** — E2E dos UCs do card não rodou aqui.
+
+---
+
 ## 2026-12-09 — FE-16: revisão de responsividade (RNF14)
 
 **O que foi feito** — varredura de código em todas as telas atrás de largura fixa, grade sem quebra e overflow. Também: nomes longos nas listas de gerentes e colaboradores da equipe (`TeamCard`) passam a quebrar (`min-w-0 break-words`) em vez de empurrar o botão "Remover". Só um problema real: a linha de horários de funcionamento (`BusinessHoursForm`) somava ~392 px (mais que os 248 px úteis em 320 px) e estourava um celular de 320 px; agora quebra linha (`flex-wrap`, rótulo `w-full sm:w-28`). O resto já era responsivo (formulários `sm:grid-cols-*`, agenda com rolagem horizontal, sino e diálogos com largura máxima).

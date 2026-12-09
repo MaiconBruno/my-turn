@@ -126,3 +126,31 @@ Formato da resposta, sempre:
 3. Escreva a mensagem em português, na segunda pessoa, sem jargão e sem culpar o usuário.
 4. Acrescente a linha na seção certa deste arquivo, com a origem (RF/RNF/UC).
 5. Espelhe na API e no front, e cubra com teste citando o requisito.
+
+## 9. Validação nos formulários (só no front)
+
+Mensagens que o formulário mostra **antes de chamar a API**, por campo (zod, `web/src/features/*/schemas.ts`). Não têm código nem HTTP, porque a API nunca as devolve. As regras de negócio (horário ocupado, limite, permissão) continuam vindo do catálogo acima. Mensagem nova de formulário entra aqui antes de entrar no código; o teste `lib/errors.test.ts` falha se uma mensagem dos `schemas.ts` não estiver nesta tabela.
+
+| Mensagem | Quando aparece | Origem |
+|---|---|---|
+| As senhas não são iguais. | Confirmação diferente da nova senha (convite, recuperação, troca de senha) | UC03, UC24, RF47 |
+| Campo obrigatório. | Campo específico da categoria sem valor, no cadastro de recurso | RF16, UC10 |
+| Escolha a equipe. | Convite de colaborador sem equipe | UC02 |
+| Escolha o gerente. | Nova equipe sem gerente | UC25 |
+| Informe a data. | Reserva sem data ou sem primeiro dia | RF23 |
+| Informe a senha. | Login sem senha | UC01 |
+| Informe a senha atual. | Troca de senha no perfil sem a senha atual | UC24 |
+| Informe o fim. | Reserva por horário sem fim | RF23 |
+| Informe o início. | Reserva por horário sem início | RF23 |
+| Informe o nome. | Recurso sem nome | RF15, UC10 |
+| Informe o nome da equipe. | Equipe sem nome | UC25 |
+| Informe o último dia. | Reserva por dia sem último dia | RF23 |
+| Informe seu nome. | Perfil ou aceite de convite sem nome | UC03 |
+| Informe um e-mail válido. | E-mail com formato inválido (login, convite, recuperação) | UC01, UC02, UC24 |
+| Informe um número a partir de 1. | Quantidade de unidades ou capacidade menor que 1 | RF16, RF27 |
+| O fim precisa ser depois do início. | Reserva por horário com fim antes do início | RF23 |
+| O último dia não pode ser antes do primeiro. | Reserva por dia com período invertido | RF23 |
+| Senha longa demais: o máximo é 72 caracteres, e acentos contam mais. | Nova senha acima do limite do algoritmo de hash | RF78 |
+| Use até 80 caracteres. | Nome de recurso ou de equipe longo demais | RF15, UC25 |
+| Use até 120 caracteres. | Nome de pessoa longo demais | UC03 |
+| Use até 500 caracteres. | Descrição de recurso longa demais | RF15 |

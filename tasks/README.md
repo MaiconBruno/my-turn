@@ -42,7 +42,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 |---|---|---|---|---|
 | [FE-02](ui/FE-02-base-da-aplicacao/roadmap.md) | Base da aplicação: HTTP, erros, layout | 3 | feito | FE-01 |
 | [FE-16](ui/FE-16-responsividade/roadmap.md) | Revisão de responsividade | 8 | em revisão | FE-10, FE-11, FE-12, FE-13, FE-14, FE-15, R.6, R.10 |
-| [FE-17](ui/FE-17-revisao-mensagens-privacidade/roadmap.md) | Revisão de mensagens e privacidade | 8 | a fazer | FE-16, R.6, R.10 |
+| [FE-17](ui/FE-17-revisao-mensagens-privacidade/roadmap.md) | Revisão de mensagens e privacidade | 8 | em revisão | FE-16, R.6, R.10 |
 | [R.8](ui/R8-calendario-agenda-timeline/roadmap.md) | Calendário, agenda do recurso e timeline de notificações no bento | redesenho | feito | R.4 (PR #24) |
 | [R.5](ui/R5-wrappers-shadcn/roadmap.md) | Wrappers Shadcn nos painéis feitos à mão | redesenho | feito | R.4 |
 | [R.9](ui/R9-campos-padronizados/roadmap.md) | Campos de formulário padronizados (sem borda) | redesenho | feito | R.5 |
