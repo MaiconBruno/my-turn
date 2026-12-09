@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { adminAccount } from './accounts';
-import { emailLink, invitationLink, open, signIn, signOut } from './steps';
+import { emailLink, invitationLink, open, pickDate, signIn, signOut } from './steps';
 
 /** Próximo dia útil a partir de depois de amanhã, no formato `AAAA-MM-DD`. */
 function workday(): string {
@@ -77,7 +77,7 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await open(caio, 'Recursos');
     await caio.getByRole('link', { name: `Ver agenda de ${room}` }).click();
     await caio.getByRole('link', { name: 'Reservar' }).click();
-    await caio.getByLabel('Data', { exact: true }).fill(date);
+    await pickDate(caio, 'Data', date);
     await caio.getByLabel('Início').fill('10:00');
     await caio.getByLabel('Fim').fill('11:00');
     await caio.getByRole('searchbox', { name: 'Participantes' }).fill(names.lia);
@@ -124,8 +124,10 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
   await test.step('UC17, UC18: altera e cancela a mesa', async () => {
     await open(caio, 'Reservas');
     await caio.getByRole('link', { name: 'Nova reserva' }).click();
-    await caio.getByLabel('Recurso', { exact: true }).selectOption({ label: `${desk} (Estação de trabalho)` });
-    await caio.getByLabel('Data', { exact: true }).fill(date);
+    await caio
+      .getByLabel('Recurso', { exact: true })
+      .selectOption({ label: `${desk} (Estação de trabalho)` });
+    await pickDate(caio, 'Data', date);
     await caio.getByLabel('Início').fill('14:00');
     await caio.getByLabel('Fim').fill('15:00');
     await caio.getByRole('button', { name: 'Reservar' }).click();

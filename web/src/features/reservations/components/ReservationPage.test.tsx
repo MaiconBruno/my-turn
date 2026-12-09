@@ -131,7 +131,7 @@ describe('detalhe da reserva', () => {
     fakeApi(reads(daily), {}, manager);
     await renderRoute('/reservas/r1');
 
-    expect(await screen.findByLabelText('Último dia')).toHaveValue('2030-01-08');
+    expect(await screen.findByLabelText('Último dia')).toHaveTextContent('08 de janeiro de 2030');
     expect(screen.getByText('07 de janeiro de 2030 até 08 de janeiro de 2030')).toBeInTheDocument();
   });
 

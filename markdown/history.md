@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.10: seletor de data da reserva com calendário (RF23, RNF19, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, o `<input type="date">` da nova reserva e da alteração virou `DateField`: um botão com o dia por extenso que abre o `AgendaCalendar` (ADR 0011) num popover. O valor continua `AAAA-MM-DD` (`lib/date.ts`), então o payload e o schema não mudam. `PeriodFields` usa `Controller`; `AgendaCalendar` aceita data vazia. Teste novo `DateField.test.tsx`; testes de reserva ajustados (helper `pickDay`, prazo de 30 s no teste do veículo, que anda ~38 meses até 2030); E2E do colaborador usa o helper `pickDate` em `e2e/tests/steps.ts`.
+
+**Decisões e ADRs** — sem ADR nova (o calendário próprio é a ADR 0011). Hora de início e fim seguem `type="time"` nativo. **Risco:** o E2E não rodou aqui, então `pickDate` está conferido só por leitura, `tsc` e lint.
+
+**Arquivos principais** — `web/src/components/shared/DateField.tsx`, `agenda/AgendaCalendar.tsx`, `features/reservations/components/{PeriodFields,NewReservationForm,ChangeReservationForm}.tsx`, `e2e/tests/{steps,collaborator.spec}.ts`.
+
+**Documentação** — roadmap do R.10; `docs/` e `CLAUDE.md` não precisaram mudar (o calendário já está na ADR 0011 e na arquitetura).
+
+**Pendente** — rodar o E2E (`make test-e2e`); conferência em celular do calendário no popover (RNF14).
+
+---
+
 ## 2026-12-09 — R.10: componentes da vitrine aplicados nas telas (RNF16, RNF33)
 
 **O que foi feito** — varredura por busca de código: o que restava de marcação à mão eram três mensagens de erro (`LoginForm`, `ChangePasswordForm`, `BusinessHoursForm`) e o texto de estado de reserva das listas e do detalhe. Criado `AlertText` (usado pelo `ErrorAlert`); `ReservationSummary` passou a mostrar `StatusBadge`; `STATUS_LABELS` saiu. Sem funcionalidade nova.

@@ -36,4 +36,11 @@ describe('seletor de data da agenda (AgendaCalendar)', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('fevereiro 2030');
   });
+
+  it('R.10: sem data, mostra o mês de hoje e nenhum dia marcado', () => {
+    render(<AgendaCalendar date="" onSelect={vi.fn()} />);
+
+    expect(screen.queryByRole('gridcell', { selected: true })).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
+  });
 });
