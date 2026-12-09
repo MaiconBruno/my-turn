@@ -109,7 +109,7 @@ Nenhum PR ainda.
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
 | [#53](https://github.com/MaiconBruno/my-turn/pull/53) | `feat/be31-modo-ocupacao-espaco` | `develop` | BE-31 (ADR 0016, RF87) | em develop | leva também o limite de processos dos testes |
-| a abrir | `feat/be32-ocupacao-do-dia` | `develop` | BE-32 (ADR 0016, RF86, RNF12) | aberto | leitura de ocupação do recurso no dia |
+| [#54](https://github.com/MaiconBruno/my-turn/pull/54) | `feat/be32-ocupacao-do-dia` | `develop` | BE-32 (ADR 0016, RF86, RNF12) | aberto | leitura de ocupação do recurso no dia |
 
 ## Promoções para `main`
 

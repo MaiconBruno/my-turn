@@ -13,7 +13,12 @@ const row = (id: string, ownerId: string, participantIds: string[] = []) => ({
   endAt: new Date('2026-12-14T13:00:00Z'),
 });
 
-function prismaWith(resource: object, rows: object[], quantity: number | null = null) {
+function prismaWith(
+  resource: object,
+  rows: object[],
+  quantity: number | null = null,
+  managed: string[] = [],
+) {
   const list = (items: object[]) => ({ findMany: jest.fn(() => Promise.resolve(items)) });
   return {
     resource: {
@@ -32,7 +37,7 @@ function prismaWith(resource: object, rows: object[], quantity: number | null = 
     reservation: list(
       (rows as { reservationId: string }[]).map((item) => ({ id: item.reservationId, quantity })),
     ),
-    teamManager: { findMany: () => Promise.resolve([] as object[]) },
+    teamManager: { findMany: () => Promise.resolve(managed.map((teamId) => ({ teamId }))) },
   } as unknown as PrismaService;
 }
 
@@ -96,6 +101,16 @@ describe('resourceOccupancy', () => {
       ownerName: 'Nome dono',
       mine: false,
     });
+  });
+
+  it('RF39: o gerente vê o nome só nas equipes dele', async () => {
+    const nameFor = async (managed: string[]) => {
+      const desk = prismaWith({}, [row('a', 'dono')], null, managed);
+      return (await read(desk, actor('g', 'manager'))).entries[0]?.ownerName;
+    };
+
+    await expect(nameFor(['ti'])).resolves.toBe('Nome dono');
+    await expect(nameFor(['rh'])).resolves.toBeNull();
   });
 
   it('RF19: recurso inativo não existe para quem não é admin', async () => {
