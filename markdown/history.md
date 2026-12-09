@@ -14,6 +14,8 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Arquivos principais** — `tasks/ui/R8-calendario-agenda-timeline/roadmap.md`, `tasks/README.md`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
 
+**PR** — aberto como #27 para `develop`.
+
 **Pendente** — `make test-cov` da `api/` e a integração, com o Postgres no ar; `calendar.tsx` e o idioma do navegador; timeout do `main.test.tsx`; achados menores do #24.
 
 ---
