@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Correção: build do `web` falhava por erro de tipo em `errors.test.ts` (RNF16)
+
+**O que foi feito** — `make up` não gerava a imagem do `web`: o `npm run build` roda `tsc`, que acusava `errors.test.ts(29,42)` (`code` do `matchAll` é `string | undefined`). A imagem antiga seguia no ar, e as telas novas não apareciam. O desestruturador passou a ter valor padrão (`code = ''`). Era o erro de tipo antigo que as entradas do R.5 e do R.9 registravam como pendência. Depois da correção, `make up` reconstruiu e subiu `web`, `api`, `db` e `mailpit`, todos saudáveis.
+
+**Decisões e ADRs** — sem ADR. O teste continua sem baixar nada de cobertura.
+
+**Arquivos principais** — `web/src/lib/errors.test.ts`.
+
+**Documentação** — roadmaps do R.5 e do R.9 deixam de citar a pendência; o resto não precisou mudar.
+
+**Pendente** — conferir as telas na porta 47080; parte 2 do R.6.
+
+---
+
 ## 2026-12-09 — R.6, parte 1: Home, recursos e reservas em bento (RNF33, RNF14)
 
 **O que foi feito** — a Home virou grade bento (cartões Reservar, em destaque, e Próximas reservas); o catálogo e a gestão de recursos ganharam cartões "Catálogo" e "Recursos cadastrados"; as reservas, cartões "Filtros" e de lista; a nova reserva, "Escolher recurso" e "Dados da reserva". Só organização e aparência, sem funcionalidade nova. `bento.test.tsx` confere os cartões. O R.6 foi dividido em quatro PRs (esta é a parte 1); as partes 2 a 4 ficam pendentes no roadmap da tarefa.
