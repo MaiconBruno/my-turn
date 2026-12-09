@@ -6,6 +6,30 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Calendário, etapa 3: linha do tempo de avisos em cartões por dia
+
+**O que foi feito** — `NotificationsPage` passou a usar um `BentoCard` por dia, com linha vertical e um ponto por aviso: cheio na cor de marca quando não lido, apagado quando lido; o texto "Não lida" continua no item, então o estado não depende só da cor (UC22, RF43, RNF33). Novo teste em `Notifications.test.tsx` para os dois estados do ponto. Testes, typecheck e lint não foram rodados nesta sessão antes do commit.
+
+**Decisões e ADRs** — sem ADR nova.
+
+**Arquivos principais** — `web/src/features/notifications/components/NotificationsPage.tsx`, `Notifications.test.tsx`, `markdown/history.md`.
+
+**Pendente** — rodar `make check` e os testes do `web`; etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13).
+
+---
+
+## 2026-12-09 — Calendário, etapa 3: timeline de notificações no bento (R.8)
+
+**O que foi feito** — `NotificationsPage` (UC22, RF43, RNF33) passa a mostrar um cartão bento por dia (`BentoCard`, no lugar de `Section`) e cada aviso como um ponto numa linha do tempo vertical: ponto cheio na cor de marca quando não lido, apagado quando lido. O estado não depende só da cor, porque o item mantém o texto "Não lida:" para leitor de tela. `NotificationItem` não mudou, pois o sininho também o usa. Novo teste em `Notifications.test.tsx` para o estado do ponto; os de agrupamento por dia, link da reserva e marcar como lida seguem passando.
+
+**Decisões e ADRs** — sem ADR nova; segue a ADR 0015.
+
+**Arquivos principais** — `web/src/features/notifications/components/NotificationsPage.tsx`, `Notifications.test.tsx`, `markdown/roadmap.md`.
+
+**Pendente** — etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13).
+
+---
+
 ## 2026-12-09 — Calendário, etapa 2: agenda do recurso no bento com seletor de data (R.8)
 
 **O que foi feito** — `ResourceAgendaPage` passou a usar cartões bento: "Recurso" (dados e botão Reservar), "Escolher data" e "Agenda" (UC13, RF22, RNF14, RNF33). Novo `AgendaCalendar` (`components/shared/agenda/`) envolve o `Calendar` do Shadcn em português e troca o dia como `AAAA-MM-DD` por `lib/date.ts`, sem mudar de dia por fuso; remonta ao mudar o mês por fora (botão "Hoje"). `Agenda`: dias sem borda, com superfície (hoje em destaque, fechado apagado), reservas em cartão, e no mês do celular todos os dias aparecem, os livres em linha compacta com "Livre". O estado da reserva sai do nome do link e vai num `StatusBadge` ao lado (era "(aguardando aprovação)"). Testes: novo `AgendaCalendar.test.tsx` (mês em português, dia selecionado, retorno `AAAA-MM-DD` no dia 31, acompanhar mês) e `ReservationsPage.test.tsx` ajustado ao selo. typecheck e lint do `web` ok (`make check` completo não rodou aqui); 197 testes, cobertura 99,41% linhas e 96,84% ramos.
