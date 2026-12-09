@@ -1,6 +1,6 @@
 # BE-16 · Cadastro e consulta de recursos — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 5
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 5.1
 - **Card:** [card.md](card.md)

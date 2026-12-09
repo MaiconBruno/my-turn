@@ -1,6 +1,6 @@
 # BE-30 · Corrigir o limite de tentativas de login — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 3
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 3.13
 - **Card:** [card.md](card.md)

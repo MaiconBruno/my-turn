@@ -1,6 +1,6 @@
 # BE-18 · Núcleo de reservas: regras, travas, projeção, visibilidade — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 5
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 5.3, 5.4, 5.5, 5.6
 - **Card:** [card.md](card.md)
