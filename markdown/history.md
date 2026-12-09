@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.6, parte 2: ajustes de texto após a revisão do #47 (RNF33)
+
+**O que foi feito** — revisão por subagente sem achado importante. Corrigida só a redação do status do R.6 no roadmap da tarefa e em `markdown/roadmap.md` ("parte 1 de 4 feita; parte 2 em revisão").
+
+**Documentação** — os dois arquivos acima; o resto não precisou mudar.
+
+**Pendente** — partes 3 e 4 do R.6.
+
+---
+
 ## 2026-12-09 — R.6, parte 2: pendências, equipes e usuários em bento (RNF33, RNF14)
 
 **O que foi feito** — pendências com cartão "Filtros"; usuários com cartão "Lista de usuários" (filtro por equipe, erro e lista; a confirmação de impacto fica acima dele); as duas telas de equipes com cartão "Equipes" para os estados carregando e vazio. Os cartões de equipe, convites, transferências e pedidos já eram `Section`. Sem funcionalidade nova. Quatro testes novos em `bento.test.tsx`.

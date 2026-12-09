@@ -1,6 +1,6 @@
 # R.6 · Telas em bento — roadmap
 
-- **Status:** em andamento (partes 1 de 4 feita, 2 em revisão)
+- **Status:** em andamento (parte 1 de 4 feita; parte 2 em revisão)
 - **Fase:** Redesenho visual (ADR 0015)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item R.6
 - **Card:** [card.md](card.md)
