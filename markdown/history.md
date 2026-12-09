@@ -650,6 +650,30 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Pendente** — o prompt do levantamento não está no histórico local.
 
+## 2026-12-09 — PR #23 aberto para a regra de registro e o board por feature
+
+**O que foi feito** — aberto o PR #23 (`docs/tasks-por-feature`) para `develop`. O painel de PRs passa a apontar para o número. Sem mudança de código.
+
+**Decisões e ADRs** — sem ADR; o PR é só documentação.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão e merge do #23.
+
+---
+
+## 2026-12-09 — Regra de registro e board de tarefas por feature (`tasks/<feature>/<CARD>/`)
+
+**O que foi feito** — regra nova no `CLAUDE.md`: toda mudança no projeto é registrada no histórico, no mesmo commit, e mudança de tarefa atualiza o `roadmap.md` da própria tarefa. O board em `tasks/` deixou de ser um arquivo por card dentro de uma pasta de área e passou a ser uma pasta por feature, com uma subpasta por tarefa (`tasks/<feature>/<CARD>-<nome>/`) contendo dois arquivos: `card.md` (o quê e por quê: origem, dependências, critério de pronto) e `roadmap.md` (status e entregas). Os 54 cards foram migrados sem perda de conteúdo; os links entre cards e para a raiz do repositório foram reescritos e checados (zero quebrados). O índice `tasks/README.md` passou a listar as tarefas por feature. Isso separa o contexto: quem trabalha numa tarefa lê só a pasta dela, e não o board inteiro.
+
+**Decisões e ADRs** — as features das pastas usam os escopos de commit do `CLAUDE.md` (`infra`, `reservas`, `recursos`, `equipes`, `usuarios`, `acesso`, `notificacoes`, `auditoria`, `configuracoes`) e `ui` para o front de design. Pendências ficou em `reservas` (aprovação de reserva), e os cards de convite e perfil ficaram em `acesso` e `usuarios`. Sem ADR: é organização de documentação, não decisão de arquitetura.
+
+**Arquivos principais** — `CLAUDE.md`, `tasks/` (54 pastas de tarefa e `tasks/README.md`), `README.md`, `docs/arquitetura.md`, `.claude/skills/fechar-tarefa/SKILL.md`, `markdown/pull-requests.md`.
+
+**Pendente** — a tarefa de redesenho visual (ADR 0015, itens R.1 a R.7) ainda não tem pasta em `tasks/ui/`, porque o roadmap dela está nos PRs #21 e #22; criar a pasta quando esses PRs forem mergeados em `develop`.
+
+---
+
 ## 2026-12-08 — Board de tarefas em `tasks/`
 
 **O que foi feito** — criada a pasta `tasks/` com um card por tarefa, separados em front-end, back-end e infraestrutura, e o índice em `tasks/README.md`. Os cards cobrem as fases 1 a 8 do roadmap e os entregáveis do teste prático.

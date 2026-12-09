@@ -8,7 +8,7 @@ Este arquivo diz **como trabalhar aqui**. Ele aponta para `docs/`, e nunca copia
 
 ```
 docs/        o quê e por quê (regras, requisitos, modelagem, decisões)
-tasks/       board: um card por tarefa (front-end, back-end, infraestrutura)
+tasks/       board por feature: uma pasta por tarefa, com card.md (o quê e por quê) e roadmap.md (status e entregas)
 markdown/    acompanhamento (roadmap, histórico e controle de PRs)
 .claude/     settings e skills do projeto
 .husky/      hooks de git: commitlint e histórico obrigatório (ADR 0010)
@@ -61,7 +61,9 @@ make lint | typecheck | test | test-cov | test-integration | test-e2e | check
 
 - **Não criar feature que não está nos requisitos.** Se parecer necessária, proponha e registre antes de codar.
 - **Toda feature nova nasce com teste, na mesma tarefa.** Sem teste, a feature não existe. Veja "Testes" abaixo.
-- **Toda alteração ou definição gera histórico.** Código, documento, regra, ADR, configuração ou decisão tomada em conversa: entrada nova no topo de `markdown/history.md`, no mesmo commit. O hook `pre-commit` recusa commit sem ela.
+- **Toda mudança no projeto é registrada, sem exceção.** Código, documento, regra, ADR, configuração, dependência ou decisão tomada em conversa: entrada nova no topo de `markdown/history.md`, no mesmo commit. O hook `pre-commit` recusa commit sem ela.
+- **Mudou uma tarefa, atualize o roadmap dela no mesmo commit:** `tasks/<feature>/<CARD>-<nome>/roadmap.md` (status e entregas), a linha dela em `markdown/roadmap.md` (fase) e no índice `tasks/README.md`. Mudou só a definição, atualize o `card.md`.
+- **Board em `tasks/` por feature.** Cada tarefa tem uma pasta própria, `tasks/<feature>/<CARD>-<nome>/`, com `card.md` e `roadmap.md`. Não crie card solto na raiz de `tasks/` nem junte tarefas numa pasta de área.
 - **Não mudar decisão registrada em `docs/adr/`** sem propor uma nova ADR que substitua a anterior.
 - **Validar estrutura e modelagem antes de gerar código em lote.** Primeiro o `schema.prisma`, depois os módulos.
 - **Nada é apagado:** recurso é inativado, usuário é bloqueado ou anonimizado (RNF11).

@@ -1,0 +1,17 @@
+# BE-14 · Equipes e membros
+
+- **Feature:** equipes
+- **Área:** Back-end
+- **Fase:** 4
+- **Roadmap:** 4.2, 4.5
+- **Origem:** UC06, UC07, UC25, UC28, RF09, RF10, RF14, RF52–RF55, RF79
+- **Depende de:** [BE-13](../../usuarios/BE-13-usuarios/card.md), [BE-27](../../notificacoes/BE-27-notificacoes/card.md)
+- **Progresso:** [roadmap.md](roadmap.md)
+
+> Em `develop` pelos PRs #12 e #15. Falta o E2E do UC06.
+
+## Pronto quando
+
+Testes de cada regra e de cada recusa, citando o UC/RF/RNF.
+
+E a definição de pronto do [CLAUDE.md](../../../CLAUDE.md).
