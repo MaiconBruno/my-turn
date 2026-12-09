@@ -16,6 +16,8 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — ADR 0015, `web/CLAUDE.md` (tratamento de 409/422), roadmaps de R.5, R.7 e R.9, `markdown/roadmap.md`, `tasks/README.md`, painel de PRs; `README.md` e `docs/` não precisaram mudar.
 
+**Revisão do #45 (subagente)** — corrigido: as asserções de UC24 no E2E do colaborador usavam `getByRole('status')` e podiam achar o toast "Senha alterada." junto do aviso inline (modo estrito do Playwright); agora leem o texto. Registrado que o toast não tem ícone nem cor de sucesso e que o de senha no perfil some em 4 s.
+
 **Pendente** — E2E não rodou aqui; decidir se a pessoa responsável quer erro de regra em toast; merge do #44 e do #45; depois R.6.
 
 ---

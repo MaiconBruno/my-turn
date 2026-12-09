@@ -130,4 +130,4 @@ Nenhum PR ainda.
 | [#42](https://github.com/MaiconBruno/my-turn/pull/42) | `refactor/ui-r5-wrappers-shadcn` | `develop` | R.5 | em develop | wrappers Shadcn nos painéis feitos à mão |
 | [#43](https://github.com/MaiconBruno/my-turn/pull/43) | `refactor/ui-r9-campos-padronizados` | `refactor/ui-r5-wrappers-shadcn` (empilhado; retargetar para `develop` quando o #42 for mergeado) | R.9 | mergeado na branch do R.5 | campos sem borda e `Textarea` (ADR 0017); chega à `develop` pelo #44 |
 | [#44](https://github.com/MaiconBruno/my-turn/pull/44) | `refactor/ui-r5-wrappers-shadcn` | `develop` | R.9 | aberto | leva o R.9 (#43) à `develop`; o #43 foi mergeado na branch do R.5 depois do #42 |
-| #45 | `feat/ui-r7-toast-sonner` | `refactor/ui-r5-wrappers-shadcn` (empilhado; retargetar para `develop` quando o #44 for mergeado) | R.7 | aberto | toast de sucesso com `sonner` |
+| [#45](https://github.com/MaiconBruno/my-turn/pull/45) | `feat/ui-r7-toast-sonner` | `refactor/ui-r5-wrappers-shadcn` (empilhado; retargetar para `develop` quando o #44 for mergeado) | R.7 | aberto | toast de sucesso com `sonner` |
