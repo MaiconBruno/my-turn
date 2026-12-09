@@ -28,9 +28,6 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 ---
 
 ## Fase 0 — Contexto e documentação
-
-| PR | Branch | Destino | Tarefas | Status | Observação |
-|---|---|---|---|---|---|
 | [#1](https://github.com/MaiconBruno/my-turn/pull/1) | `docs/fase-0-contexto-e-documentacao` | `develop` | 1.8, regras de teste, commits, histórico e fluxo de PR | em develop | mergeado em 2026-12-08; inclui o commit do #2, o fluxo de PRs e este painel |
 | [#2](https://github.com/MaiconBruno/my-turn/pull/2) | `chore/commits-testes-historico` | `develop` | 1.8 | em develop | mergeado em 2026-12-08, antes do #1; o commit é o mesmo que está no #1 |
 | [#3](https://github.com/MaiconBruno/my-turn/pull/3) | `docs/fase-0-painel-de-prs` | `develop` | controle de PRs | em develop | mergeado em 2026-12-08; atualizou este painel: #1 e #2 em `develop` |
@@ -114,4 +111,12 @@ Nenhum PR ainda.
 | [#11](https://github.com/MaiconBruno/my-turn/pull/11) | `develop` → `main` | fases 0 a 2 e login (#1 a #8 e #10); mergeado | pessoa responsável (pediu a abertura) | 2026-12-08 |
 | [#14](https://github.com/MaiconBruno/my-turn/pull/14) | `develop` → `main` | painel do administrador (#12, #13); mergeado | pessoa responsável | 2026-12-08 |
 | [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-09 |
-| a abrir | `feat/ui-auditoria-acao-em-portugues` | `develop` | 7.5, FE-15 | aberto | ação da auditoria em português; timeout do `main.test.tsx` |
+
+## Plano das pendências (`markdown/plano-pendencias.md`)
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#30](https://github.com/MaiconBruno/my-turn/pull/30) | `docs/reconcilia-board-e-plano` | `develop` | reconciliação do board, plano e definições | em develop | só documentação |
+| [#31](https://github.com/MaiconBruno/my-turn/pull/31) | `feat/ui-auditoria-acao-em-portugues` | `develop` | 7.5, FE-15 | aberto | ação da auditoria em português |
+| [#32](https://github.com/MaiconBruno/my-turn/pull/32) | `test/e2e-uc04-uc06-uc31` | `develop` | E2E de UC31, UC04, UC06 | aberto | fecha BE-11, BE-13, BE-14, FE-04, FE-05, FE-06 |
+| [#33](https://github.com/MaiconBruno/my-turn/pull/33) | `feat/infra-scalar-api-docs` | `develop` | 8.5, BE-28 | aberto | Scalar em `/api/docs`, só em desenvolvimento |

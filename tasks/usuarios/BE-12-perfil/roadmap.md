@@ -1,6 +1,6 @@
 # BE-12 · Perfil do próprio usuário — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 3
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 3.10
 - **Card:** [card.md](card.md)
