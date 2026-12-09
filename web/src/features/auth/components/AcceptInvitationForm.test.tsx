@@ -1,6 +1,7 @@
+import { focusManager } from '@tanstack/react-query';
 import { screen, waitFor } from '@testing-library/react';
 import { HttpResponse } from 'msw';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { admin, fakeApi, refuse, writesOf } from '@/test/admin';
 import { renderRoute } from '@/test/render';
 
@@ -54,5 +55,21 @@ describe('aceite do convite', () => {
     await user.click(screen.getByRole('button', { name: 'Criar conta' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('já está cadastrado');
+  });
+
+  it('arquitetura 6.1: voltar à aba não consulta o convite de novo', async () => {
+    const calls = fakeApi(reads);
+    await renderRoute('/convite/abc');
+    await screen.findByRole('button', { name: 'Criar conta' });
+
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(Date.now() + 60_000);
+    focusManager.setFocused(false);
+    focusManager.setFocused(true);
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    vi.useRealTimers();
+    focusManager.setFocused(undefined);
+
+    expect(calls.filter((call) => call.path === '/invitation-links/abc')).toHaveLength(1);
   });
 });

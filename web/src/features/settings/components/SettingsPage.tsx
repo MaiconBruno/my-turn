@@ -6,15 +6,17 @@ import { CategoryRulesForm } from './CategoryRulesForm';
 
 export function SettingsPage() {
   const settings = useSettings();
+  // Os formulários copiam os dados ao montar: só montam com o que acabou de vir do servidor.
+  const data = settings.isFetchedAfterMount ? settings.data : undefined;
 
   return (
     <Page title="Configurações">
       <ErrorAlert errors={[settings.error]} />
-      {!settings.data && !settings.error && <p className="text-muted-foreground">Carregando…</p>}
-      {settings.data && (
+      {!data && !settings.error && <p className="text-muted-foreground">Carregando…</p>}
+      {data && (
         <>
-          <BusinessHoursForm initial={settings.data.businessHours} />
-          <CategoryRulesForm initial={settings.data.categoryRules} />
+          <BusinessHoursForm initial={data.businessHours} />
+          <CategoryRulesForm initial={data.categoryRules} />
         </>
       )}
     </Page>

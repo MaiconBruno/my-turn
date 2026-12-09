@@ -52,6 +52,10 @@ export function ResourcesPage({ category, onCategoryChange }: Props) {
           key={editing?.id ?? 'novo'}
           resource={editing}
           pending={create.isPending}
+          onChange={() => {
+            // A confirmação aberta guarda os valores do envio: mudou o campo, confirme de novo.
+            setSaving(undefined);
+          }}
           onSubmit={(values, reset) => {
             if (editing) setSaving({ resource: editing, values });
             else create.mutate(values, { onSuccess: reset });

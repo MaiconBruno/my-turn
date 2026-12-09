@@ -8,6 +8,7 @@ import { AuditService } from '../audit/audit.service';
 import { toSessionUser, type Authenticated } from '../auth/auth.service';
 import { assertStrongPassword, hashPassword } from '../auth/password';
 import { MailService } from '../mail/mail.service';
+import { lockMembership } from '../reservations/locking/locks';
 
 /** RF63. */
 const VALIDITY_MS = 7 * 24 * 60 * 60 * 1000;
@@ -110,6 +111,7 @@ export class InvitationsService {
     assertStrongPassword(password);
     const passwordHash = await hashPassword(password);
     const accept = this.prisma.transaction(async (tx) => {
+      await lockMembership(tx);
       const invitation = await this.findByToken(tx, token);
       const { count } = await tx.invitation.updateMany({
         where: { id: invitation.id, ...PENDING },

@@ -141,4 +141,16 @@ describe('tela de recursos', () => {
       expect(router.state.location.search).toEqual({});
     });
   });
+
+  it('RF69: mexer no formulário fecha a confirmação, para não salvar o valor antigo', async () => {
+    fakeApi(reads, { 'POST /resources/r1/update-preview': () => Response.json(impact) });
+    const { user } = await renderRoute('/recursos');
+    await user.click(await screen.findByRole('button', { name: 'Editar Sala Aurora' }));
+    await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+    await screen.findByRole('alertdialog');
+
+    await user.type(screen.getByLabelText('Capacidade'), '0');
+
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+  });
 });

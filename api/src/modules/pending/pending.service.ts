@@ -3,7 +3,7 @@ import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
 import { notify } from '../notifications/notify';
-import { lockTeams } from '../reservations/locking/locks';
+import { lockMembership } from '../reservations/locking/locks';
 import { MANAGER_TEAM_LIMIT, moveCollaborator } from '../teams/membership';
 import { decideReservation } from '../reservations/commands/decide-reservation';
 import type { ListPendingDto } from './dto/pending.dto';
@@ -50,6 +50,7 @@ export class PendingService {
   async decideTransfer(decision: Decision): Promise<void> {
     const { actorId, id, accept, reason } = decision;
     await this.prisma.transaction(async (tx) => {
+      await lockMembership(tx);
       const transfer = await tx.teamTransfer.findUnique({ where: { id }, include: { user: true } });
       if (!transfer) throw new BusinessRuleError('TRANSFER_NOT_FOUND');
       // Transição condicionada ao estado atual: a segunda decisão recebe 409 (arquitetura 5.3).
@@ -92,12 +93,12 @@ export class PendingService {
   async decideManagerRequest(decision: Decision): Promise<void> {
     const { actorId, id, accept, reason } = decision;
     await this.prisma.transaction(async (tx) => {
+      await lockMembership(tx);
       const request = await tx.teamManagerRequest.findUnique({
         where: { id },
         include: { toManager: true },
       });
       if (!request) throw new BusinessRuleError('MANAGER_REQUEST_NOT_FOUND');
-      await lockTeams(tx, [request.teamId]);
       const { count } = await tx.teamManagerRequest.updateMany({
         where: { id, status: 'pending' },
         data: { status: accept ? 'accepted' : 'refused', reason, decidedAt: new Date() },

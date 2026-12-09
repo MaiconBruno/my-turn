@@ -6,6 +6,25 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel administrativo: correções da revisão do PR #12
+
+**O que foi feito** — cada correção com um teste que falhava antes.
+
+- RNF04: o token do convite era gravado no log da API, na auditoria e no log do Nginx; agora sai como `:token`.
+- RF55, RF79, UC04: pedidos simultâneos podiam passar um gerente de 3 equipes, deixar o sistema sem administrador ou dar deadlock. Os comandos de pessoas e equipes passam por uma trava única.
+- RF79: o último gerente não sai nem de equipe vazia, como já valia na lista de gerentes ("equipe sempre com gerente").
+- RF69: a reserva em andamento passa a ocupar unidades na redução de equipamento.
+- RF13: quem sai da equipe por mudança de nível é avisado. Pedidos pendentes só são cancelados quando perdem a validade, com aviso e auditoria.
+- Telas: equipes não envia duas mudanças ao mesmo tempo; a confirmação de recurso fecha se o formulário muda; configurações parte do que está salvo; o convite não é consultado de novo ao voltar à aba.
+- Testes: `workday()` podia dar a mesma data para dias diferentes perto do fim de semana; E2E de UC05, UC30 e UC34, que estavam `feito` sem ele.
+- `make check` e `make test-e2e` passaram.
+
+**Decisões e ADRs** — `docs/arquitetura.md` registra a trava `lockMembership`, que não muda a ordem da ADR 0003 para reservas.
+
+**Arquivos principais** — `api/src/modules/{users,teams,pending,resources}`, `api/src/common/privacy/redact-path.ts`, `web/nginx.conf`.
+
+**Pendente** — duas regras a definir pela pessoa responsável: o dono da reserva ocupa um lugar na capacidade da sala? Convites enviados por um admin que foi anonimizado devem ser cancelados?
+
 ## 2026-12-08 — Painel de PRs: #12 aberto
 
 **O que foi feito** — aberto o PR #12 (painel administrativo) para `develop`.

@@ -40,6 +40,23 @@ export function findFuture(
   });
 }
 
+/** As que já começaram e ainda não terminaram: ocupam o recurso, mas não são canceladas. */
+export function findOngoing(
+  db: TransactionClient,
+  resourceId: string,
+): Promise<AffectedReservation[]> {
+  const now = new Date();
+  return db.reservation.findMany({
+    where: {
+      resourceId,
+      startAt: { lte: now },
+      endAt: { gt: now },
+      statusControl: { status: { in: ['pending', 'confirmed'] } },
+    },
+    include: INCLUDE,
+  });
+}
+
 export const peopleOf = (reservations: AffectedReservation[]): string[] =>
   reservations.flatMap((one) => [one.ownerId, ...one.participants.map((p) => p.userId)]);
 

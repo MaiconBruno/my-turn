@@ -25,10 +25,11 @@ interface Props {
   pending: boolean;
   onSubmit: (values: ResourceValues, reset: () => void) => void;
   onCancel?: () => void;
+  onChange?: () => void;
 }
 
 /** Cadastro e edição: os campos mudam com a categoria (RF16, RF17). */
-export function ResourceForm({ resource, pending, onSubmit, onCancel }: Props) {
+export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }: Props) {
   const { register, handleSubmit, reset, control, formState } = useForm<ResourceValues>({
     resolver: zodResolver(resourceSchema),
     defaultValues: toValues(resource),
@@ -38,6 +39,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel }: Props) {
   return (
     <form
       noValidate
+      onChange={onChange}
       className="grid items-end gap-3 sm:grid-cols-2"
       onSubmit={(event) =>
         void handleSubmit((values) => {

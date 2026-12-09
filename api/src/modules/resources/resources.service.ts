@@ -7,6 +7,7 @@ import { notify } from '../notifications/notify';
 import {
   cancelReservations,
   findFuture,
+  findOngoing,
   peopleOf,
   toImpact,
   type ImpactItem,
@@ -46,7 +47,7 @@ export class ResourcesService {
     const resource = await this.find(this.prisma, id);
     const after = { ...resource, ...categoryColumns(resource.category, input) };
     const future = await findFuture(this.prisma, { resourceId: id });
-    return toImpact(invalidatedBy(resource, after, future));
+    return toImpact(invalidatedBy(resource, after, future, await findOngoing(this.prisma, id)));
   }
 
   async update(actorId: string, id: string, input: UpdateResourceDto): Promise<ImpactItem[]> {
@@ -55,7 +56,8 @@ export class ResourcesService {
       const resource = await this.find(tx, id);
       const data = categoryColumns(resource.category, input);
       const future = await findFuture(tx, { resourceId: id });
-      const affected = invalidatedBy(resource, { ...resource, ...data }, future);
+      const ongoing = await findOngoing(tx, id);
+      const affected = invalidatedBy(resource, { ...resource, ...data }, future, ongoing);
       if (affected.length > 0 && !input.confirmImpact) {
         throw new BusinessRuleError('IMPACT_CONFIRMATION_REQUIRED');
       }

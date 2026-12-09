@@ -2,8 +2,8 @@ import { Injectable } from '@nestjs/common';
 import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService, type TransactionClient } from '../../common/prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
-import { lockTeams } from '../reservations/locking/locks';
-import { moveCollaborator } from './membership';
+import { lockMembership } from '../reservations/locking/locks';
+import { cancelRequestsOf, moveCollaborator } from './membership';
 
 const person = { select: { id: true, name: true, email: true } };
 
@@ -33,6 +33,7 @@ export class TeamsService {
   /** UC25, RF53: o admin cria já indicando quem gerencia (equipe sempre com gerente, RF79). */
   async create(actorId: string, name: string, managerIds: string[]): Promise<{ id: string }> {
     return this.prisma.transaction(async (tx) => {
+      await lockMembership(tx);
       await this.assertManagers(tx, managerIds);
       const team = await tx.team.create({
         data: {
@@ -57,8 +58,8 @@ export class TeamsService {
   /** RF53: o admin define os gerentes, sem o limite de 3 equipes. */
   async setManagers(actorId: string, teamId: string, managerIds: string[]): Promise<void> {
     await this.prisma.transaction(async (tx) => {
+      await lockMembership(tx);
       await this.find(tx, teamId);
-      await lockTeams(tx, [teamId]);
       if (managerIds.length === 0) throw new BusinessRuleError('LAST_TEAM_MANAGER');
       await this.assertManagers(tx, managerIds);
       const before = (await tx.teamManager.findMany({ where: { teamId } })).map((l) => l.userId);
@@ -67,8 +68,11 @@ export class TeamsService {
         data: managerIds.map((userId) => ({ teamId, userId })),
         skipDuplicates: true,
       });
+      const removed = before.filter((id) => !managerIds.includes(id));
+      await cancelRequestsOf(tx, this.audit, { userIds: removed, teamId, actorId });
+      // Quem o admin acabou de vincular não precisa mais responder ao pedido de entrada.
       await tx.teamManagerRequest.updateMany({
-        where: { teamId, status: 'pending' },
+        where: { teamId, status: 'pending', toManagerId: { in: managerIds } },
         data: { status: 'canceled', decidedAt: new Date() },
       });
       await this.record(tx, actorId, 'team_managers_changed', teamId, {
@@ -81,6 +85,7 @@ export class TeamsService {
   /** UC28 e RF10: o admin adiciona ou move direto, sem aceite. */
   async addMember(actorId: string, teamId: string, userId: string): Promise<void> {
     await this.prisma.transaction(async (tx) => {
+      await lockMembership(tx);
       await this.find(tx, teamId);
       const user = await tx.user.findUnique({ where: { id: userId } });
       if (!user) throw new BusinessRuleError('USER_NOT_FOUND');
@@ -98,6 +103,7 @@ export class TeamsService {
   /** UC06, RF09. */
   async removeMember(actorId: string, teamId: string, userId: string): Promise<void> {
     await this.prisma.transaction(async (tx) => {
+      await lockMembership(tx);
       await this.find(tx, teamId);
       const user = await tx.user.findFirst({ where: { id: userId, teamId } });
       if (!user) throw new BusinessRuleError('USER_NOT_FOUND');

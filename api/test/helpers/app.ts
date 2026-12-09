@@ -87,10 +87,16 @@ export async function startApp() {
 
 export type TestApp = Awaited<ReturnType<typeof startApp>>;
 
-/** Próximo dia útil daqui a pelo menos `days` dias, no horário de Brasília (UTC-3). */
+/**
+ * O `days`-ésimo dia útil depois de hoje, no horário de Brasília (UTC-3). Números diferentes dão
+ * sempre datas diferentes, em qualquer dia em que o teste rode.
+ */
 export function workday(days: number, time: string): Date {
-  const date = new Date(Date.now() + days * 86_400_000);
-  while ([0, 6].includes(date.getUTCDay())) date.setUTCDate(date.getUTCDate() + 1);
+  const date = new Date();
+  for (let left = days; left > 0;) {
+    date.setUTCDate(date.getUTCDate() + 1);
+    if (![0, 6].includes(date.getUTCDay())) left -= 1;
+  }
   return new Date(`${date.toISOString().slice(0, 10)}T${time}:00-03:00`);
 }
 

@@ -89,4 +89,21 @@ describe('tela de configurações', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível');
   });
+
+  it('RF71: ao voltar à tela, o formulário parte do que está salvo agora', async () => {
+    const reads: Record<string, unknown> = { '/settings': settings, '/resources': [] };
+    fakeApi(reads);
+    const { router } = await renderRoute('/configuracoes');
+    await screen.findByLabelText('Sala: dias de antecedência');
+
+    await router.navigate({ to: '/recursos' });
+    await screen.findByRole('heading', { name: 'Recursos', level: 1 });
+    reads['/settings'] = {
+      ...settings,
+      categoryRules: [{ category: 'room', maxAdvanceDays: 45, maxActiveReservations: 5 }],
+    };
+    await router.navigate({ to: '/configuracoes' });
+
+    expect(await screen.findByLabelText('Sala: dias de antecedência')).toHaveValue(45);
+  });
 });

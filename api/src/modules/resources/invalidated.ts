@@ -5,12 +5,14 @@ type Limits = Pick<Resource, 'category' | 'capacity' | 'quantity' | 'bookingMode
 
 /**
  * RF69: quais reservas futuras a edição deixa inválidas. Na redução de unidades, fica quem
- * reservou primeiro; sai o que passa da nova quantidade em algum instante.
+ * reservou primeiro; sai o que passa da nova quantidade em algum instante. As em andamento ocupam
+ * unidades, mas nunca entram na lista.
  */
 export function invalidatedBy(
   before: Limits,
   after: Limits,
   reservations: AffectedReservation[],
+  ongoing: AffectedReservation[] = [],
 ): AffectedReservation[] {
   if (before.bookingMode !== after.bookingMode && before.bookingMode !== null) return reservations;
   if (after.category === 'room') {
@@ -18,7 +20,7 @@ export function invalidatedBy(
   }
   if (after.category !== 'equipment') return [];
 
-  const kept: AffectedReservation[] = [];
+  const kept: AffectedReservation[] = [...ongoing];
   const canceled: AffectedReservation[] = [];
   const byRequest = [...reservations].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
   for (const one of byRequest) {

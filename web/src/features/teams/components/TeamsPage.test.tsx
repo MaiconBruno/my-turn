@@ -1,6 +1,8 @@
 import { screen, waitFor, within } from '@testing-library/react';
+import { delay, http } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { fakeApi, refuse, writesOf } from '@/test/admin';
+import { server } from '@/test/msw/server';
 import { renderRoute } from '@/test/render';
 
 const user = (id: string, name: string, role: string, team: object | null = null) => ({
@@ -61,12 +63,21 @@ describe('tela de equipes', () => {
     await person.type(name, ' Digital');
     await person.click(product.getByRole('button', { name: 'Renomear' }));
     await person.selectOptions(product.getByLabelText('Adicionar gerente a Produto'), 'bia');
-    await person.click(product.getByRole('button', { name: 'Remover gerente Gui' }));
-    await person.selectOptions(
-      product.getByLabelText('Adicionar ou mover colaborador para Produto'),
-      'lia',
-    );
-    await person.click(product.getByRole('button', { name: 'Remover Caio' }));
+    const removeGui = product.getByRole('button', { name: 'Remover gerente Gui' });
+    await waitFor(() => {
+      expect(removeGui).toBeEnabled();
+    });
+    await person.click(removeGui);
+    const addMember = product.getByLabelText('Adicionar ou mover colaborador para Produto');
+    await waitFor(() => {
+      expect(addMember).toBeEnabled();
+    });
+    await person.selectOptions(addMember, 'lia');
+    const removeCaio = product.getByRole('button', { name: 'Remover Caio' });
+    await waitFor(() => {
+      expect(removeCaio).toBeEnabled();
+    });
+    await person.click(removeCaio);
 
     await waitFor(() => {
       expect(writesOf(calls)).toEqual([
@@ -96,5 +107,22 @@ describe('tela de equipes', () => {
     await renderRoute('/equipes');
 
     expect(await screen.findByText(/Nenhuma equipe/)).toBeInTheDocument();
+  });
+
+  it('RF53: não envia outra mudança de gerentes antes de a anterior terminar', async () => {
+    fakeApi(reads);
+    server.use(
+      http.put('/api/teams/t1/managers', async () => {
+        await delay('infinite');
+        return new Response(null);
+      }),
+    );
+    const { user: person } = await renderRoute('/equipes');
+    const product = await card('Produto');
+
+    await person.click(product.getByRole('button', { name: 'Remover gerente Gui' }));
+
+    expect(product.getByRole('button', { name: 'Remover gerente Gui' })).toBeDisabled();
+    expect(product.getByLabelText('Adicionar gerente a Produto')).toBeDisabled();
   });
 });

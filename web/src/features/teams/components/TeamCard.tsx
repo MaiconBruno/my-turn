@@ -20,6 +20,8 @@ export function TeamCard({ team, users }: { team: Team; users: User[] }) {
   const managers = useAction((ids: string[]) => setManagers(team.id, ids), CHANGED);
   const add = useAction((userId: string) => addMember(team.id, userId), CHANGED);
   const remove = useAction((userId: string) => removeMember(team.id, userId), CHANGED);
+  // Cada gravação parte da lista da tela: enquanto uma não volta, nenhuma outra sai.
+  const busy = managers.isPending || add.isPending || remove.isPending;
   const managerIds = team.managers.map((manager) => manager.id);
   const memberIds = new Set(team.members.map((member) => member.id));
   const options = (list: User[], placeholder: string) => [
@@ -62,6 +64,7 @@ export function TeamCard({ team, users }: { team: Team; users: User[] }) {
             <Button
               variant="ghost"
               size="sm"
+              disabled={busy}
               aria-label={`Remover gerente ${manager.name}`}
               onClick={() => {
                 managers.mutate(managerIds.filter((id) => id !== manager.id));
@@ -76,6 +79,7 @@ export function TeamCard({ team, users }: { team: Team; users: User[] }) {
         id={`gerente-${team.id}`}
         label={`Adicionar gerente a ${team.name}`}
         value=""
+        disabled={busy}
         options={options(
           active.filter((user) => user.role === 'manager' && !managerIds.includes(user.id)),
           'Escolha…',
@@ -96,6 +100,7 @@ export function TeamCard({ team, users }: { team: Team; users: User[] }) {
             <Button
               variant="ghost"
               size="sm"
+              disabled={busy}
               aria-label={`Remover ${member.name}`}
               onClick={() => {
                 remove.mutate(member.id);
@@ -110,6 +115,7 @@ export function TeamCard({ team, users }: { team: Team; users: User[] }) {
         id={`membro-${team.id}`}
         label={`Adicionar ou mover colaborador para ${team.name}`}
         value=""
+        disabled={busy}
         options={options(
           active.filter((user) => user.role === 'collaborator' && !memberIds.has(user.id)),
           'Escolha…',

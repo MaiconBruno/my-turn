@@ -371,6 +371,8 @@ Três camadas, todas dentro da transação do comando de reserva:
 
 Ordem fixa das travas em qualquer comando: recursos (por id) → pessoas (por id). Os comandos em massa seguem a mesma ordem.
 
+Comandos que mudam papel, bloqueio, gerentes ou membros pegam, antes de tudo, uma trava consultiva única (`lockMembership`). Assim as regras que contam pessoas (limite de 3 equipes, equipe sempre com gerente, pelo menos um administrador) valem com pedidos simultâneos. Comando de reserva não usa essa trava.
+
 As travas ficam no banco, e não na memória da API, porque são elas que garantem a regra mesmo com várias requisições simultâneas na mesma instância.
 
 **Ajuste de modelagem proposto:** a restrição de exclusão precisa saber se o recurso é individual. Proposta: incluir em `RESERVATION_STATUS_CONTROL` o campo `is_exclusive` (verdadeiro para sala, estação e veículo; falso para equipamento), preenchido pelo comando.

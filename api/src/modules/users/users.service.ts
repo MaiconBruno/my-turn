@@ -13,8 +13,8 @@ import {
   toImpact,
   type ImpactItem,
 } from '../reservation-impact/reservation-impact';
-import { lockPeople, lockResources } from '../reservations/locking/locks';
-import { assertNotLastManager, movePendingReservations } from '../teams/membership';
+import { lockMembership, lockPeople, lockResources } from '../reservations/locking/locks';
+import { assertNotLastManager, cancelRequestsOf, moveCollaborator } from '../teams/membership';
 
 export const REMOVED_NAME = 'Usuário removido';
 
@@ -59,21 +59,22 @@ export class UsersService {
   /** UC04, RF07. Gerente e admin não são membros de equipe (modelagem 2.1). */
   async changeRole(actorId: string, userId: string, role: UserRole): Promise<void> {
     await this.prisma.transaction(async (tx) => {
-      const user = await this.target(tx, actorId, userId);
+      const user = await this.lockTarget(tx, actorId, userId);
       if (user.role === role) return;
       if (user.role === 'manager') {
         await assertNotLastManager(tx, userId);
         await tx.teamManager.deleteMany({ where: { userId } });
-        await this.cancelRequests(tx, userId);
+        await cancelRequestsOf(tx, this.audit, { userIds: [userId], actorId });
       }
-      const teamId = role === 'collaborator' ? user.teamId : null;
-      await tx.user.update({ where: { id: userId }, data: { role, teamId } });
-      if (teamId !== user.teamId) {
-        await tx.teamTransfer.updateMany({
-          where: { userId, status: 'pending' },
-          data: { status: 'canceled', decidedAt: new Date() },
+      await tx.user.update({ where: { id: userId }, data: { role } });
+      // Só colaborador é membro de equipe: ao mudar de nível, sai com os mesmos avisos (RF13).
+      if (role !== 'collaborator' && user.teamId) {
+        await moveCollaborator(tx, this.audit, {
+          user,
+          toTeamId: null,
+          actorId,
+          action: 'member_removed',
         });
-        await movePendingReservations(tx, userId, teamId);
       }
       await this.record(tx, actorId, 'role_changed', userId, { before: user.role, after: role });
     });
@@ -87,7 +88,7 @@ export class UsersService {
   /** UC05, RF08. */
   async block(actorId: string, userId: string): Promise<ImpactItem[]> {
     return this.prisma.transaction(async (tx) => {
-      const user = await this.target(tx, actorId, userId);
+      const user = await this.lockTarget(tx, actorId, userId);
       if (user.isBlocked) throw new BusinessRuleError('USER_ALREADY_BLOCKED');
       const impact = await this.cancelBookingsOf(tx, actorId, userId, 'Usuário bloqueado');
       await tx.user.update({ where: { id: userId }, data: { isBlocked: true } });
@@ -98,7 +99,7 @@ export class UsersService {
 
   async unblock(actorId: string, userId: string): Promise<void> {
     await this.prisma.transaction(async (tx) => {
-      const user = await this.target(tx, actorId, userId);
+      const user = await this.lockTarget(tx, actorId, userId);
       if (!user.isBlocked) return;
       await tx.user.update({ where: { id: userId }, data: { isBlocked: false } });
       await this.record(tx, actorId, 'user_unblocked', userId);
@@ -113,11 +114,11 @@ export class UsersService {
   async anonymize(actorId: string, userId: string): Promise<ImpactItem[]> {
     const passwordHash = await hashPassword(randomBytes(32).toString('base64url'));
     return this.prisma.transaction(async (tx) => {
-      const user = await this.target(tx, actorId, userId);
+      const user = await this.lockTarget(tx, actorId, userId);
       const impact = await this.cancelBookingsOf(tx, actorId, userId, 'Usuário removido');
       await assertNotLastManager(tx, userId);
       await tx.teamManager.deleteMany({ where: { userId } });
-      await this.cancelRequests(tx, userId);
+      await cancelRequestsOf(tx, this.audit, { userIds: [userId], actorId });
       await tx.teamTransfer.updateMany({
         where: { userId, status: 'pending' },
         data: { status: 'canceled', decidedAt: new Date() },
@@ -154,6 +155,17 @@ export class UsersService {
       await this.record(tx, actorId, 'user_anonymized', userId);
       return impact;
     });
+  }
+
+  /**
+   * Trava antes de ler e confere de novo quem pede: dois admins que se rebaixam ao mesmo tempo não
+   * deixam o sistema sem nenhum.
+   */
+  private async lockTarget(tx: TransactionClient, actorId: string, userId: string): Promise<User> {
+    await lockMembership(tx);
+    const actor = await tx.user.findUnique({ where: { id: actorId } });
+    if (actor?.role !== 'admin' || actor.isBlocked) throw new BusinessRuleError('FORBIDDEN_ROLE');
+    return this.target(tx, actorId, userId);
   }
 
   private async target(db: TransactionClient, actorId: string, userId: string): Promise<User> {
@@ -194,13 +206,6 @@ export class UsersService {
     });
     await removeParticipation(tx, this.audit, participations, userId, actorId);
     return [...toImpact(own), ...toImpact(participations, 'leave')];
-  }
-
-  private async cancelRequests(tx: TransactionClient, userId: string): Promise<void> {
-    await tx.teamManagerRequest.updateMany({
-      where: { status: 'pending', OR: [{ fromManagerId: userId }, { toManagerId: userId }] },
-      data: { status: 'canceled', decidedAt: new Date() },
-    });
   }
 
   private record(

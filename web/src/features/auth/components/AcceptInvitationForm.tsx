@@ -16,6 +16,8 @@ export function AcceptInvitationForm({ token }: { token: string }) {
     queryKey: ['invitation-link', token],
     queryFn: () => fetchInvitation(token),
     retry: false,
+    // Cada consulta conta no limite por IP, que a empresa inteira divide.
+    staleTime: Infinity,
   });
   const accept = useAcceptInvitation(token);
   const { register, handleSubmit, formState } = useForm<AcceptValues>({
