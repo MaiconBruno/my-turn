@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Configurações: títulos claros e ajuda nos limites de reserva
+
+**O que foi feito** (UC12, RF20, RF71) — "Antecedência e limites" virou "Regras de reserva por tipo de recurso", com os campos agrupados por categoria, rótulos mais claros e um botão "?" que explica cada um (mouse, teclado e toque, RNF14).
+
+**Decisões e ADRs** — nenhuma dependência nova: o tooltip usa o `radix-ui` que o projeto já tem.
+
+**Arquivos principais** — `web/src/components/shared/InfoTip.tsx`, `Field.tsx`, `web/src/features/settings/components/CategoryRulesForm.tsx` e o teste.
+
+**Pendente** — revisão do PR #12 pela pessoa responsável.
+
 ## 2026-12-08 — Painel de PRs: revisão do #12 publicada e #11 mergeado
 
 **O que foi feito** — link da revisão do #12 no painel; o #11 (`develop` → `main`) consta como mergeado no GitHub.

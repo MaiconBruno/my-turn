@@ -62,13 +62,13 @@ describe('tela de configurações', () => {
   it('RF20: salva antecedência e limites', async () => {
     const calls = fakeApi({ '/settings': settings });
     const { user } = await renderRoute('/configuracoes');
-    const advance = await screen.findByLabelText('Sala: dias de antecedência');
+    const advance = await screen.findByLabelText('Sala: antecedência máxima (dias)');
     const save = screen.getByRole('button', { name: 'Salvar limites' });
 
     await user.clear(advance);
     expect(save).toBeDisabled();
     await user.type(advance, '10');
-    const limit = screen.getByLabelText('Sala: reservas ativas por pessoa');
+    const limit = screen.getByLabelText('Sala: reservas ativas por pessoa (máximo)');
     await user.clear(limit);
     await user.type(limit, '2');
     await user.click(save);
@@ -94,7 +94,7 @@ describe('tela de configurações', () => {
     const reads: Record<string, unknown> = { '/settings': settings, '/resources': [] };
     fakeApi(reads);
     const { router } = await renderRoute('/configuracoes');
-    await screen.findByLabelText('Sala: dias de antecedência');
+    await screen.findByLabelText('Sala: antecedência máxima (dias)');
 
     await router.navigate({ to: '/recursos' });
     await screen.findByRole('heading', { name: 'Recursos', level: 1 });
@@ -104,6 +104,19 @@ describe('tela de configurações', () => {
     };
     await router.navigate({ to: '/configuracoes' });
 
-    expect(await screen.findByLabelText('Sala: dias de antecedência')).toHaveValue(45);
+    expect(await screen.findByLabelText('Sala: antecedência máxima (dias)')).toHaveValue(45);
+  });
+
+  it('UC12, RF20, RF71: cada campo explica para que serve, com clique ou toque', async () => {
+    fakeApi({ '/settings': settings });
+    const { user } = await renderRoute('/configuracoes');
+
+    expect(await screen.findByRole('group', { name: 'Sala' })).toBeInTheDocument();
+    expect(screen.getByText(/valem só para reservas novas/)).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Sobre a antecedência máxima de Sala' }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('Até quantos dias à frente');
+    await user.keyboard('{Escape}');
+    await user.click(screen.getByRole('button', { name: 'Sobre o limite de reservas de Sala' }));
+    expect(await screen.findByRole('tooltip')).toHaveTextContent('O administrador não tem limite');
   });
 });
