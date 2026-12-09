@@ -2,6 +2,7 @@ import { screen, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { fakeApi } from '@/test/admin';
 import { renderRoute } from '@/test/render';
+import { actionLabel } from '../labels';
 
 const page = {
   items: [
@@ -36,6 +37,8 @@ describe('tela de auditoria', () => {
 
     expect(await screen.findByText(/ficaria sem gerente/)).toBeInTheDocument();
     expect(screen.getByText(/Sistema/)).toBeInTheDocument();
+    expect(screen.getByText('Reserva cancelada')).toBeInTheDocument();
+    expect(screen.queryByText('reservation_canceled')).not.toBeInTheDocument();
     expect(screen.getByText('Detalhes')).toBeInTheDocument();
     expect(screen.getByText('Página 1 de 3')).toBeInTheDocument();
   });
@@ -68,5 +71,12 @@ describe('tela de auditoria', () => {
     await renderRoute('/auditoria');
 
     expect(await screen.findByText(/Nenhum registro/)).toBeInTheDocument();
+  });
+});
+
+describe('rótulo da ação', () => {
+  it('RF45: código desconhecido aparece como veio, sem quebrar', () => {
+    expect(actionLabel('resource_deactivated')).toBe('Recurso inativado');
+    expect(actionLabel('nova_acao')).toBe('nova_acao');
   });
 });

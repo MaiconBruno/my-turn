@@ -117,4 +117,4 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
 | [BE-08](auditoria/BE-08-auditoria-gravacao/roadmap.md) | Gravação da auditoria | 3 | feito | BE-05, BE-07 |
-| [FE-15](auditoria/FE-15-auditoria/roadmap.md) | Tela de auditoria | 7 | em andamento | FE-02, BE-28 |
+| [FE-15](auditoria/FE-15-auditoria/roadmap.md) | Tela de auditoria | 7 | feito | FE-02, BE-28 |
