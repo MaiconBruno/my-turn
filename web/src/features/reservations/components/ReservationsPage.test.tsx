@@ -37,7 +37,8 @@ describe('minhas reservas e reservas da equipe', () => {
     expect(await screen.findByText('Nenhuma reserva neste período.')).toBeInTheDocument();
 
     await user.selectOptions(screen.getByLabelText('Mostrar'), 'team');
-    expect(await screen.findByText(/Confirmada · Caio/)).toBeInTheDocument();
+    expect(await screen.findByText('Confirmada')).toBeInTheDocument();
+    expect(screen.getByText('Caio')).toBeInTheDocument();
     await user.selectOptions(await screen.findByLabelText('Filtrar por equipe'), 't2');
 
     await waitFor(() => {
@@ -118,7 +119,7 @@ describe('agenda do recurso', () => {
     expect(await screen.findByText('Ocupado')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Caio (você participa) · 2 un.' })).toBeInTheDocument();
     // O estado da reserva aparece num selo ao lado do nome (StatusBadge), não no nome do link.
-    expect(screen.getByText('Pendente')).toBeInTheDocument();
+    expect(screen.getByText('Aguardando aprovação')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Reservar' })).toHaveAttribute(
       'href',
       '/reservas/nova?recurso=s1&data=2030-01-07',

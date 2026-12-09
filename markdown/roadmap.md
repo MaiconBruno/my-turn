@@ -189,7 +189,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | feito (#45, entregue na `develop` pelo #44) | ADR 0015 |
 | R.8 | Calendário, agenda do recurso e timeline de notificações no bento: cartões, cores de status e respiro padrão | feito (PRs #25 e #26 em `develop`; celular conferido pela pessoa responsável, ver [roadmap da tarefa](../tasks/ui/R8-calendario-agenda-timeline/roadmap.md)) | ADR 0015, RNF14, RNF33 |
 | R.9 | Campos de formulário sem borda, sombra leve e cantos quase retos (`Field`, `SelectField`, `Textarea`); entra antes de R.6 | feito (#43; entrega na `develop` pelo #44) | ADR 0017, RNF34 |
-| R.10 | Aplicar todos os componentes da vitrine `/componentes` nas telas de administrador, gerente e colaborador; varredura depois de R.6 | a fazer ([card](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md)) | ADR 0015, ADR 0017, RNF33, RNF34 |
+| R.10 | Aplicar todos os componentes da vitrine `/componentes` nas telas de administrador, gerente e colaborador; varredura depois de R.6 | em revisão ([card](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md)) | ADR 0015, ADR 0017, RNF33, RNF34 |
 
 ---
 

@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.10: componentes da vitrine aplicados nas telas (RNF16, RNF33)
+
+**O que foi feito** — varredura por busca de código: o que restava de marcação à mão eram três mensagens de erro (`LoginForm`, `ChangePasswordForm`, `BusinessHoursForm`) e o texto de estado de reserva das listas e do detalhe. Criado `AlertText` (usado pelo `ErrorAlert`); `ReservationSummary` passou a mostrar `StatusBadge`; `STATUS_LABELS` saiu. Sem funcionalidade nova.
+
+**Decisões e ADRs** — decisão da pessoa responsável: o selo pendente diz "Aguardando aprovação" em todo o sistema (a agenda dizia "Pendente"). **Bug encontrado:** `StatusBadge` conhecia só `cancelled`, e a API escreve `canceled`, então reserva cancelada apareceria como "Status desconhecido"; agora aceita as duas grafias. Ficou de fora, por ser mudança de interação: trocar o `<input type="date">` da nova reserva pelo `AgendaCalendar`. Exceções justificadas (`<select>` e `<textarea>` dos próprios campos, `<details>` da auditoria, `<h3>` dos cartões de equipe) estão no roadmap da tarefa.
+
+**Arquivos principais** — `web/src/components/shared/{ErrorAlert,StatusBadge}.tsx`, `features/reservations/components/ReservationSummary.tsx`, `features/reservations/labels.ts`, `features/auth/components/{LoginForm,ChangePasswordForm}.tsx`, `features/settings/components/BusinessHoursForm.tsx`.
+
+**Documentação** — roadmap do R.10, `markdown/roadmap.md`, `tasks/README.md`, painel de PRs; `docs/` e `CLAUDE.md` não precisaram mudar. Este PR leva também o registro do R.6 concluído (commit `35a8d79`).
+
+**Pendente** — decidir o seletor de data da reserva; E2E não rodou aqui (o E2E do colaborador confere "Aguardando aprovação", "Confirmada" e "Cancelada", que seguem iguais); conferência em celular.
+
+---
+
 ## 2026-12-09 — R.6 concluído: #47, #48 e #49 mergeados na `develop` (RNF33)
 
 **O que foi feito** — por autorização da pessoa responsável (merge automático em ordem, já que todo PR passa por revisão de subagente), mergeei o #47 e retargetei o #48 e o #49 para `develop` antes de mergear cada um. As três revisões não acharam nada importante. `tsc`, lint e testes do `web` seguem verdes na `develop`. R.6 passa a `feito`; o que resta é a conferência em celular (RNF14) e o E2E, que não rodam aqui.

@@ -1,16 +1,22 @@
 # R.10 · Aplicar os componentes da vitrine em todos os fluxos — roadmap
 
-- **Status:** a fazer
+- **Status:** em revisão (branch `refactor/ui-r10-aplicar-componentes-vitrine`); seletor de data da reserva em decisão
 - **Fase:** Redesenho visual (ADR 0015)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item R.10
 - **Card:** [card.md](card.md)
 
 ## Entregas
 
-- [ ] Inventário: busca de marcação feita à mão por feature, com a lista de exceções justificadas
-- [ ] **Administrador:** recursos, configurações, auditoria, usuários e convites, equipes
-- [ ] **Gerente:** pendências, equipes e transferências, reservas da equipe, nova reserva em nome de colaborador
-- [ ] **Colaborador:** catálogo, agenda, nova reserva, minhas reservas, notificações, perfil, troca de senha
-- [ ] **Sem sessão:** login, esqueci a senha, redefinir, aceitar convite
-- [ ] Testes de componente ajustados e E2E por perfil em desktop e celular
-- [ ] Vitrine `/componentes` conferida com o que as telas usam
+- [x] **Inventário** (busca de marcação feita à mão em `web/src`, fora de `components/ui/`, testes e vitrine): restavam três mensagens de erro montadas à mão (`LoginForm`, `ChangePasswordForm`, `BusinessHoursForm`) e o texto de estado de reserva nas listas e no detalhe. Todo `<button>`, `<input>`, `<textarea>` e `<table>` cru já tinha sido trocado em R.5, R.9 e R.6
+- [x] **Erros:** novo `AlertText` em `shared/ErrorAlert.tsx` (o `ErrorAlert` o usa); as três mensagens à mão passam por ele. Vale para os perfis: sem sessão (login), todos (troca de senha) e administrador (horários)
+- [x] **Estado da reserva:** `ReservationSummary` (usado na Home, em Reservas, na equipe e no detalhe) mostra `StatusBadge` no lugar do texto; `STATUS_LABELS` saiu, por não ter mais uso
+- [x] **Correção encontrada na varredura:** `StatusBadge` só conhecia `cancelled`, e a API escreve `canceled`; uma reserva cancelada apareceria como "Status desconhecido". Agora aceita as duas grafias, com teste
+- [x] **Decisão da pessoa responsável:** o selo pendente passa a dizer "Aguardando aprovação" em todo o sistema (antes, "Pendente" na agenda). Agenda, vitrine e testes ajustados
+- [x] Testes ajustados (`ReservationsPage`, `StatusBadge`, vitrine); 242 testes verdes, cobertura do `web` em 99,3% de linhas
+- [ ] **Perfis:** a conferência por perfil (administrador, gerente, colaborador) foi feita pela busca de código, não por tela aberta; o E2E não rodou aqui
+
+## Exceções justificadas
+
+- `<select>` do `SelectField` e `<textarea>` do `Textarea`: são os próprios componentes compartilhados (ADR 0015 mantém o `<select>` nativo).
+- `<details>` dos detalhes da auditoria e `<h3>` de subtítulo dos cartões de equipe: a vitrine não tem componente para eles.
+- **Seletor de data da reserva:** a nova reserva usa `<input type="date">` dentro do `Field`, e o `AgendaCalendar` da vitrine só aparece na agenda do recurso. Trocar o campo por calendário é mudança de interação (não só de aparência) e fica para decisão da pessoa responsável.

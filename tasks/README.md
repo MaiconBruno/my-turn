@@ -48,7 +48,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [R.9](ui/R9-campos-padronizados/roadmap.md) | Campos de formulário padronizados (sem borda) | redesenho | feito | R.5 |
 | [R.7](ui/R7-toast-sonner/roadmap.md) | Toast de sucesso e erro com sonner | redesenho | feito | R.5 |
 | [R.6](ui/R6-telas-em-bento/roadmap.md) | Telas em bento | redesenho | feito | R.5, R.9, R.7 |
-| [R.10](ui/R10-aplicar-componentes-da-vitrine/roadmap.md) | Aplicar os componentes da vitrine em todos os fluxos | redesenho | a fazer | R.5, R.9, R.7, R.6 |
+| [R.10](ui/R10-aplicar-componentes-da-vitrine/roadmap.md) | Aplicar os componentes da vitrine em todos os fluxos | redesenho | em revisão | R.5, R.9, R.7, R.6 |
 
 ## Acesso e autenticação (`acesso`)
 
