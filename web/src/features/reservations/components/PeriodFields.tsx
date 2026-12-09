@@ -24,6 +24,7 @@ export function PeriodFields({ daily, equipment, register, control, errors }: Pr
             label={daily ? 'Primeiro dia' : 'Data'}
             value={field.value}
             onChange={field.onChange}
+            buttonRef={field.ref}
             error={errors.startDate?.message}
           />
         )}
@@ -38,6 +39,7 @@ export function PeriodFields({ daily, equipment, register, control, errors }: Pr
               label="Último dia"
               value={field.value}
               onChange={field.onChange}
+              buttonRef={field.ref}
               error={errors.endDate?.message}
             />
           )}

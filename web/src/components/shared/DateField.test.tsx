@@ -33,6 +33,20 @@ describe('R.10: campo de data com calendário (ADR 0011, RNF19)', () => {
 
     const field = screen.getByLabelText('Data');
     expect(field).toHaveAttribute('aria-invalid', 'true');
-    expect(field).toHaveAccessibleDescription('Informe a data.');
+    expect(field).toHaveAccessibleDescription('Escolha o dia Informe a data.');
+  });
+
+  it('RF23: escolher de novo o mesmo dia também fecha o calendário', async () => {
+    const user = userEvent.setup();
+    const onChange = vi.fn();
+    render(<DateField id="d" label="Data" value="2030-01-07" onChange={onChange} />);
+
+    await user.click(screen.getByLabelText('Data'));
+    await user.click(screen.getByRole('button', { name: /(^|\D)7 de janeiro de 2030/ }));
+
+    expect(onChange).toHaveBeenCalledWith('2030-01-07');
+    expect(
+      screen.queryByRole('button', { name: /próximo mês|next month/i }),
+    ).not.toBeInTheDocument();
   });
 });

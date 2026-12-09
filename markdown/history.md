@@ -6,6 +6,14 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.10: ajustes da revisão do seletor de data (RNF14, RNF32)
+
+**O que foi feito** — `DateField`: o dia escolhido entra na descrição acessível do botão (o nome continua o rótulo, para `getByLabel` achar o campo), o erro ganhou `role="alert"`, `ref` do react-hook-form chega ao botão (foco no campo com erro) e clicar de novo no dia já escolhido fecha o calendário (`required` no `AgendaCalendar`). Teste novo para o mesmo dia.
+
+**Documentação** — nada além do roadmap já atualizado; `docs/` e `CLAUDE.md` não mudaram. **Pendente** — E2E (`pickDate`) não rodou aqui.
+
+---
+
 ## 2026-12-09 — R.10: seletor de data da reserva com calendário (RF23, RNF19, RNF14)
 
 **O que foi feito** — a pedido da pessoa responsável, o `<input type="date">` da nova reserva e da alteração virou `DateField`: um botão com o dia por extenso que abre o `AgendaCalendar` (ADR 0011) num popover. O valor continua `AAAA-MM-DD` (`lib/date.ts`), então o payload e o schema não mudam. `PeriodFields` usa `Controller`; `AgendaCalendar` aceita data vazia. Teste novo `DateField.test.tsx`; testes de reserva ajustados (helper `pickDay`, prazo de 30 s no teste do veículo, que anda ~38 meses até 2030); E2E do colaborador usa o helper `pickDate` em `e2e/tests/steps.ts`.

@@ -25,12 +25,13 @@ export function AgendaCalendar({ date, onSelect }: Props) {
   return (
     <Calendar
       mode="single"
+      required
       selected={selected}
       month={month}
       onMonthChange={setMonth}
       locale={ptBR}
       onSelect={(next) => {
-        if (next) onSelect(dateToDay(next));
+        onSelect(dateToDay(next));
       }}
     />
   );
