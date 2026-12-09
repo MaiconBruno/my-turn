@@ -6,6 +6,14 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: o #13 passa a incluir o administrador único
+
+**O que foi feito** — atualizada a linha do PR #13 com a definição do administrador único (3.15).
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão do PR #13 pela pessoa responsável.
+
 ## 2026-12-08 — Definição: um único administrador, que não pode ser bloqueado
 
 **O que foi feito** (RF07, UC04, UC05, UC34) — a pessoa responsável definiu que há um só administrador e que ele não pode ser bloqueado. A API não promove mais ninguém a administrador e recusa rebaixar, bloquear ou anonimizar a conta (`ADMIN_PROTECTED`); a tela não oferece essas ações.
