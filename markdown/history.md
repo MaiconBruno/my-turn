@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Estrutura compartilhada: sidebar, Page/Section em cartão e campos sem borda (etapa 2 do redesenho)
+
+**O que foi feito** (RNF14, RNF02) — o `AppShell` vira sidebar fixa no desktop (`lg+`) com ícones decorativos e botão "Sair" no rodapé; no celular a navegação abre numa folha (`Sheet`) pelo botão "Abrir menu". A barra superior passa a levar as ações (sininho) uma única vez, em qualquer tamanho. A lista de navegação continua `nav aria-label="Principal"` com a mesma ordem e texto dos links, então os testes de menu por perfil seguem valendo. `Page` ganha largura de 6xl e `Section` vira um `BentoCard`, mantendo o nome da região. `QueryList` perde a borda externa, ganha hover suave e mostra `Skeleton` no carregamento, mantendo o texto "Carregando…". `Field` e `SelectField` passam a ter fundo preenchido, sem borda, com foco em anel.
+
+**Decisões e ADRs** — o `<select>` nativo continua sendo o campo de seleção (troca por Radix quebraria `selectOptions` em muitos testes sem ganho funcional). O menu do celular é o `Sheet` do Shadcn. Sem ADR nesta etapa; a ADR 0015 segue pendente na etapa 0 de documentação.
+
+**Arquivos principais** — `web/src/components/shared/AppShell.tsx`, `web/src/components/shared/AppShell.test.tsx`, `web/src/components/shared/Page.tsx`, `web/src/components/shared/QueryList.tsx`, `web/src/components/shared/Field.tsx`, `web/src/components/shared/SelectField.tsx`.
+
+**Pendente** — ações no cabeçalho de `Page` (não foi necessário nesta etapa); painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) ainda não foram trocados pelos wrappers Shadcn; `PeoplePicker`, `Agenda` e `BusinessHoursForm` ainda têm `<button>`/`<input>` crus; etapa 3 (telas) e documentação.
+
+---
+
 ## 2026-12-09 — Cartão bento sem borda, sombra de camada e título como heading (etapa 1 do redesenho)
 
 **O que foi feito** (RNF14, RNF15) — o cartão `BentoCard` deixa de ter borda: o contraste vem do fundo da página e de uma sombra suave em duas camadas (`--shadow-card`). O título passa a ser `<h2>` real, mantendo o nome acessível da região. Há quatro superfícies (`default`, `muted`, `highlight`, `transparent`); `highlight` é um gradiente suave de cor de marca com texto escuro, para não depender do laranja com texto branco. O respiro interno é um padrão único (`BENTO_PADDING`, `p-5 sm:p-6`), usado pelo cartão. Novo token `canvas` (`#f4f4f5`, fundo da página) com par de contraste testado. Raio de cantos reduzido de `0.625rem` para `0.375rem`, quase quadrado.

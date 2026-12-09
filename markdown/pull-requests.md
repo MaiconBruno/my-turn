@@ -77,6 +77,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
 | [#21](https://github.com/MaiconBruno/my-turn/pull/21) | `refactor/componentes-globais` | `develop` | sistema de design (RNF14): tokens com contraste AA, componentes Shadcn, grade bento, favicon e vitrine `/componentes` | aberto | fase 1 do redesenho; fases 2 (layout e autenticação) e 3 (telas) virão em PRs próprios |
+| (a abrir) | `refactor/ui-fase-2-estrutura-compartilhada` | `refactor/componentes-globais` (empilhado no #21) | estrutura compartilhada (RNF14, RNF02): sidebar, Page/Section em cartão, QueryList e campos sem borda | aberto | empilhado sobre o #21; ao mergear o #21, rebasear em `develop` |
 
 ## Fase 6 — Impacto em reservas
 
