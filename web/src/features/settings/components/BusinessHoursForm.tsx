@@ -3,7 +3,7 @@ import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
 import { Section } from '@/components/shared/Page';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
+import { FieldInput } from '@/components/shared/FieldInput';
 import { messageFor } from '@/lib/errors';
 import { previewHours, saveHours } from '../api';
 import { settingsKeys } from '../queries';
@@ -57,7 +57,7 @@ export function BusinessHoursForm({ initial }: { initial: Opening[] }) {
                 />
                 {name}
               </label>
-              <Input
+              <FieldInput
                 type="time"
                 className="w-32"
                 aria-label={`Abertura ${name}`}
@@ -67,7 +67,7 @@ export function BusinessHoursForm({ initial }: { initial: Opening[] }) {
                   change(day.weekday, { opensAt: event.target.value });
                 }}
               />
-              <Input
+              <FieldInput
                 type="time"
                 className="w-32"
                 aria-label={`Fechamento ${name}`}

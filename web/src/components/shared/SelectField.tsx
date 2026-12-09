@@ -1,5 +1,7 @@
 import type { ComponentProps } from 'react';
 import { Label } from '@/components/ui/label';
+import { cn } from '@/lib/utils';
+import { FIELD_CLASS } from './field-style';
 
 type Props = ComponentProps<'select'> & {
   label: string;
@@ -13,8 +15,9 @@ export function SelectField({ label, options, error, id, ...props }: Props) {
       <Label htmlFor={id}>{label}</Label>
       <select
         id={id}
-        className="h-9 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:ring-2 aria-invalid:ring-destructive/40"
+        className={cn('h-9 px-3 text-sm outline-none', FIELD_CLASS)}
         aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-erro` : undefined}
         {...props}
       >
         {options.map((option) => (
@@ -23,7 +26,11 @@ export function SelectField({ label, options, error, id, ...props }: Props) {
           </option>
         ))}
       </select>
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p id={`${id}-erro`} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
