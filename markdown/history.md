@@ -6,6 +6,318 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Painel de PRs: promoção #28 de develop para main (RNF33)
+
+**O que foi feito** — registrada em `markdown/pull-requests.md` a promoção `develop` → `main` (#28), que leva o redesenho visual e a R.8 (#21 a #27). O PR foi aberto a pedido da pessoa responsável, depois de ela validar a agenda no celular; o merge é dela.
+
+**Decisões e ADRs** — sem ADR; segue a regra de promoção do CLAUDE.md.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — merge do #28; marcar os PRs de #21 a #27 como `em main` depois dele.
+
+---
+
+## 2026-12-09 — R.8 fechada: #25 e #26 em develop e celular conferido (RF22, RNF14, RNF33)
+
+**O que foi feito** — registro de fechamento da R.8. O #26 (pt2) foi mergeado em `develop` (`5f00da1`) e a pessoa responsável conferiu e aprovou a agenda no celular. Atualizados: `tasks/ui/R8-*/roadmap.md` (status, PRs, conferência e fluxo do PR), `tasks/README.md`, `markdown/roadmap.md` (R.8 como feito) e `markdown/pull-requests.md` (#26 com número e em `develop`).
+
+**Decisões e ADRs** — sem ADR. A conferência em celular é decisão da pessoa responsável, dada em conversa.
+
+**Arquivos principais** — `tasks/ui/R8-calendario-agenda-timeline/roadmap.md`, `tasks/README.md`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**PR** — aberto como #27 para `develop`.
+
+**Pendente** — `make test-cov` da `api/` e a integração, com o Postgres no ar; `calendar.tsx` e o idioma do navegador; timeout do `main.test.tsx`; achados menores do #24.
+
+---
+
+## 2026-12-09 — Agenda no celular: o período ganha a linha de cima (RNF14)
+
+**O que foi feito** — no celular o título do período era espremido entre as setas pelo botão "Hoje" e pelos filtros Dia, Semana e Mês, e quebrava em duas linhas. Agora o bloco `‹ período ›` ocupa a linha inteira de cima (`w-full`) e "Hoje" e a visão descem para a linha de baixo; a partir de `sm` tudo continua numa linha só. O título do período usa 14px no celular (`text-sm`) e 16px a partir de `sm`. Um teste confere as classes da quebra e da fonte, já que o jsdom não avalia media query.
+
+**Também** — o título abrevia o mês: "jan. de 2027" no mês e "seg., 04 de jan. de 2027" no dia (`formatMonth` e `formatShortDay` em `lib/date.ts`); `formatLongDay` segue por extenso nas outras telas.
+
+**Decisões e ADRs** — sem ADR. **Pendente** — conferir a aparência em celular real.
+
+**Arquivos principais** — `web/src/components/shared/agenda/Agenda.tsx` e `Agenda.test.tsx`.
+
+---
+
+## 2026-12-09 — R.8 pt2 fechada: vitrine, contraste, roadmaps e verificações (RF22, RNF14, RNF32, RNF33)
+
+**O que foi feito** — etapa 4: `/componentes` ganhou `StatusBadge` (quatro estados e o desconhecido), `AgendaCalendar` e a linha do tempo de avisos, com três testes; `contrast.test.ts` ganhou os pares do chip da agenda; botão "Hoje" em contorno (`outline`); registro nos roadmaps de FE-09, FE-10, FE-13, da R.8, geral e do índice. Verificações: lint e tipos passam; cobertura do `web` 99,3% de linhas e 96,7% de ramos; `make test-e2e` 16 de 16 (UC13 e UC22 em desktop e celular), depois de uma rodada com 1 timeout intermitente no UC26 do celular.
+
+**Decisões e ADRs** — sem ADR. A conferência visual em celular fica com a pessoa responsável. `make test-cov` completo falhou só porque a integração da `api/` precisa do Postgres do `docker compose up -d db`, que não estava no ar; esta tarefa não toca a `api/`.
+
+**Arquivos principais** — `web/src/features/preview/components/ComponentesPage.tsx` e o teste, `web/src/theme/contrast.test.ts`, `web/src/components/shared/agenda/Agenda.tsx`, roadmaps em `tasks/` e `markdown/`.
+
+**Pendente** — conferência visual em celular; `main.test.tsx` (timeout conhecido, tarefa própria); atualizar a linha do PR no painel quando o pt2 abrir PR.
+
+---
+
+## 2026-12-09 — Agenda no estilo Google Agenda: grade de horas, chips no mês e mês controlado (RF22, RNF14)
+
+**O que foi feito** — a `Agenda` deixa de empilhar cartões no dia (que esticavam a altura com várias reservas). Semana e dia viram grade de horas (3 rem por hora, faixa visível = funcionamento da semana, ampliada se a ocupação pedir), com as ocupações posicionadas pelo horário e as sobrepostas lado a lado em colunas (`placeOn`, `minutesOn` em `occupation.ts`); horas fora do funcionamento apagadas; semana rola na horizontal no celular. O mês mostra até 2 chips neutros (selo de horário + nome) e "+N mais" que abre o dia. O cartão da reserva é neutro (substitui o laranja primário). `AgendaCalendar` passou a mês controlado (`month`/`onMonthChange`), sem remontar, o que preserva o foco do teclado.
+
+**Decisões e ADRs** — decisão do responsável em conversa; sem ADR. Reservas de dia inteiro não ampliam a faixa de horas. `make check` e E2E não rodaram; só `main.test.tsx` falhou (timeout já conhecido).
+
+**Arquivos principais** — `web/src/components/shared/agenda/Agenda.tsx`, `occupation.ts`, `AgendaCalendar.tsx` e os testes ao lado.
+
+**Pendente** — conferência visual em celular, E2E (UC13/UC22), vitrine (etapa 4), roadmaps FE-09/FE-10/FE-13, atualizar `tasks/ui/R8-*/roadmap.md`.
+
+---
+
+## 2026-12-09 — Agenda pt2: hoje com anel, reserva em laranja primário e "Hoje" sempre visível (RF22, RNF14)
+
+**O que foi feito** — na `Agenda`: o dia de hoje deixa o fundo laranja translúcido e ganha fundo de cartão com anel `ring-primary`; o cartão interno de cada reserva (hora e nome) passa a `bg-primary` com `text-primary-foreground` (antes branco com texto preto); a barra fica `‹ período ›` agrupada, com o botão "Hoje" sempre visível, desligado quando o período exibido já inclui hoje; no celular o título ocupa a linha entre as setas e a visão vai para a linha de baixo. Três testes novos.
+
+**Decisões e ADRs** — decisão do responsável em conversa. Texto branco sobre `#FB7B52` já é exceção de contraste declarada em `contrast.test.ts` (2026-12-09). Sem ADR.
+
+**Arquivos principais** — `web/src/components/shared/agenda/Agenda.tsx`, `Agenda.test.tsx`, `markdown/history.md`.
+
+**Pendente** — conferência visual em celular, E2E de UC13/UC22, `make check`, foco do teclado no `AgendaCalendar`, vitrine (etapa 4).
+
+---
+
+## 2026-12-09 — Testes da `Agenda` e do `StatusBadge` após a revisão do #25 (RF22, RNF14)
+
+**O que foi feito** — dos achados da revisão automática do #25, dois foram tratados. (1) `Agenda.test.tsx` ganhou testes do que a etapa 2 acrescentou sem cobertura própria: o mês lista todo dia aberto sem reserva como "Livre" (cinco segundas-feiras na grade de jan/2027, nenhuma em dia fechado nem em dia com reserva) e só o dia de hoje recebe `aria-current="date"` (relógio fixado com `vi.useFakeTimers` só para `Date`). (2) `StatusBadge.test.tsx` ganhou o caso de textos que existem em `Object.prototype` (`constructor`, `toString`, `__proto__`).
+
+**Decisões e ADRs** — o achado do `StatusBadge` era um falso positivo: o selo já cai em "Status desconhecido" nesses casos, porque `entry?.label` e `entry?.className` ficam `undefined` e o `??` usa o texto e a cor neutros. Confirmado com o teste novo passando sem mudança no código; por isso o componente não foi alterado, e o teste fica como proteção contra regressão. Os dois achados de `components/ui/calendar.tsx` (`formatMonthDropdown` e `data-day` dependem do idioma do navegador) não foram mexidos, por ser arquivo gerado pelo Shadcn que o `web/CLAUDE.md` proíbe editar à mão; ficam para o pt2 junto do foco do teclado no `AgendaCalendar`.
+
+**Arquivos principais** — `web/src/components/shared/agenda/Agenda.test.tsx`, `web/src/components/shared/StatusBadge.test.tsx`, `markdown/history.md`, `tasks/ui/R8-calendario-agenda-timeline/roadmap.md`.
+
+**Pendente** — no pt2: foco do teclado no `AgendaCalendar` (mês controlado) e decidir o tratamento de `calendar.tsx`.
+
+---
+
+## 2026-12-09 — PR #25 retargetado para `develop`; o restante da R.8 vai no pt2
+
+**O que foi feito** — o #24 foi mergeado em `develop` (`aa5aec0`), então o #25 passou de `refactor/componentes-globais` para `develop`; o diff contra `develop` traz só o trabalho da R.8, sem conflito. A branch foi publicada com as etapas 2 e 3. Decidido: o #25 fecha as etapas 1 a 3, e a etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13) e as verificações de E2E, contraste e celular seguem num segundo PR (pt2) da mesma feature. Painel de PRs atualizado.
+
+**Decisões e ADRs** — dividir a R.8 em dois PRs para o #25 ser revisado e mergeado sem esperar a vitrine. Sem ADR.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão do #25 e merge pela pessoa responsável; abrir a branch do pt2 a partir de `develop` depois do merge.
+
+---
+
+## 2026-12-09 — Documentado o que falta da R.8 (card e roadmap da tarefa)
+
+**O que foi feito** — criada a pasta `tasks/ui/R8-calendario-agenda-timeline/` com `card.md` (o quê, por quê, fora do escopo e critério de pronto) e `roadmap.md` (etapas 1 a 3 feitas; etapa 4, verificações que ainda não rodaram, pendências conhecidas e fluxo do PR). A R.8 entrou no índice de `tasks/README.md` e a linha dela em `markdown/roadmap.md` aponta para o roadmap da tarefa. Sem mudança de código.
+
+**Decisões e ADRs** — o que falta foi separado em quatro grupos: etapa 4 (vitrine `/componentes` e registro em FE-09, FE-10 e FE-13), verificações não executadas (`make check`, `make test-e2e`, contraste dos pares novos, conferência em celular), pendências já conhecidas (timeout do `main.test.tsx`, achados menores do #24) e fluxo do PR (push, painel, rebase após o #24). Nenhum item novo de funcionalidade. Sem ADR.
+
+**Arquivos principais** — `tasks/ui/R8-calendario-agenda-timeline/card.md`, `tasks/ui/R8-calendario-agenda-timeline/roadmap.md`, `tasks/README.md`, `markdown/roadmap.md`, `markdown/history.md`.
+
+**Pendente** — tudo o que está listado no roadmap da tarefa.
+
+---
+
+## 2026-12-09 — Calendário, etapa 3: timeline de notificações no bento (R.8)
+
+**O que foi feito** — `NotificationsPage` (UC22, RF43, RNF33) passa a mostrar um cartão bento por dia (`BentoCard`, no lugar de `Section`) e cada aviso como um ponto numa linha do tempo vertical: ponto cheio na cor de marca quando não lido, apagado quando lido. O estado não depende só da cor, porque o item mantém o texto "Não lida:" para leitor de tela. `NotificationItem` não mudou, pois o sininho também o usa. Commitada pelo `ae9d81d`, de outra sessão na mesma pasta; esta entrada substitui a dela, que dizia que os testes não rodaram. Typecheck, lint e 198 testes passam (cobertura 99,41% linhas, 96,85% ramos). Novo teste em `Notifications.test.tsx` para o estado do ponto; os de agrupamento por dia, link da reserva e marcar como lida seguem passando.
+
+**Decisões e ADRs** — sem ADR nova; segue a ADR 0015.
+
+**Arquivos principais** — `web/src/features/notifications/components/NotificationsPage.tsx`, `Notifications.test.tsx`, `markdown/roadmap.md`.
+
+**Pendente** — etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13).
+
+---
+
+## 2026-12-09 — Calendário, etapa 2: agenda do recurso no bento com seletor de data (R.8)
+
+**O que foi feito** — `ResourceAgendaPage` passou a usar cartões bento: "Recurso" (dados e botão Reservar), "Escolher data" e "Agenda" (UC13, RF22, RNF14, RNF33). Novo `AgendaCalendar` (`components/shared/agenda/`) envolve o `Calendar` do Shadcn em português e troca o dia como `AAAA-MM-DD` por `lib/date.ts`, sem mudar de dia por fuso; remonta ao mudar o mês por fora (botão "Hoje"). `Agenda`: dias sem borda, com superfície (hoje em destaque, fechado apagado), reservas em cartão, e no mês do celular todos os dias aparecem, os livres em linha compacta com "Livre". O estado da reserva sai do nome do link e vai num `StatusBadge` ao lado (era "(aguardando aprovação)"). Testes: novo `AgendaCalendar.test.tsx` (mês em português, dia selecionado, retorno `AAAA-MM-DD` no dia 31, acompanhar mês) e `ReservationsPage.test.tsx` ajustado ao selo. typecheck e lint do `web` ok (`make check` completo não rodou aqui); 197 testes, cobertura 99,41% linhas e 96,84% ramos.
+
+**Decisões e ADRs** — sem ADR nova (ADR 0011 prevê o `Calendar`). Permissões do projeto: `.claude/settings.json` ganhou `npm --prefix web|api|e2e run:*`, para rodar os scripts sem `npx`, que dispara o aviso de caminho calculado da trava `blockReadsOutsideWorkingDirectories`; a trava do usuário não foi alterada.
+
+**Arquivos principais** — `web/src/components/shared/agenda/AgendaCalendar.tsx`, `AgendaCalendar.test.tsx`, `Agenda.tsx`, `web/src/features/reservations/components/ResourceAgendaPage.tsx`, `ReservationsPage.test.tsx`, `.claude/settings.json`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — etapa 3 (timeline de notificações) e 4 (vitrine e registro em FE-09, FE-10 e FE-13). `src/main.test.tsx` estoura o timeout de 5 s quando a suíte inteira roda com cobertura (passa isolado e com `--testTimeout=30000`); não foi alterado aqui.
+
+---
+
+## 2026-12-09 — PR #25 aberto para o calendário, agenda e timeline
+
+**O que foi feito** — aberto o PR #25 (`refactor/ui-calendario-timeline`), empilhado sobre `refactor/componentes-globais` (#24). O painel de PRs passa a apontar para o número. Sem mudança de código.
+
+**Decisões e ADRs** — sem ADR; o PR é de escopo e registro.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão do #25; implementar R.8; rebasear em `develop` quando o #24 for mergeado.
+
+---
+
+## 2026-12-09 — Branch do calendário, agenda e timeline (R.8), empilhada no #24
+
+**O que foi feito** — criada a branch `refactor/ui-calendario-timeline` a partir de `refactor/componentes-globais`, para ajustar calendário, agenda do recurso e timeline de notificações no bento sem esperar a revisão do #24. A tarefa R.8 entrou no roadmap do redesenho. Nenhum código foi alterado ainda.
+
+**Decisões e ADRs** — empilhada no #24 e não em `develop`, para não ficar atrasada em relação ao redesenho; ao mergear o #24, a branch é rebaseada em `develop`. Sem ADR nova: o escopo segue a ADR 0015.
+
+**Arquivos principais** — `markdown/roadmap.md`, `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — implementar R.8 (calendário em `components/shared/agenda/`, `ResourceAgendaPage`, timeline em `NotificationsPage`); aguardar a revisão e o merge do #24.
+## 2026-12-09 — Calendário, etapa 1: selo de estado e conversão de datas do calendário (R.8)
+
+**O que foi feito** — base da frente R.8 (RF22, RNF14). Componente `StatusBadge` (`components/shared/StatusBadge.tsx`) mostra o estado da reserva em português com os tokens `status-*`: Pendente, Confirmada, Recusada e Cancelada; estado desconhecido aparece neutro. Em `lib/date.ts`, `dayToDate` e `dateToDay` convertem o dia `AAAA-MM-DD` de/para o `Date` do calendário, usando componentes locais e não UTC, para o dia não mudar. Novo `lib/date.test.ts` cobre a virada de mês, o dia 31, o fuso de Brasília e a validação de datas. Calendário do Shadcn (`components/ui/calendar.tsx`) com `react-day-picker` 10.0.2.
+
+**Decisões e ADRs** — o `calendar` foi gerado a partir do próprio registro do Shadcn (`shadcn view calendar`), porque a CLI falhou ao reinstalar dependências (`EALLOWSCRIPTS`). O único ajuste é o import de `button`, que aponta para `@/components/ui/button`, o alias do projeto. Sem ADR nova: a ADR 0011 já prevê o `Calendar`.
+
+**Arquivos principais** — `web/src/components/shared/StatusBadge.tsx`, `web/src/components/shared/StatusBadge.test.tsx`, `web/src/lib/date.ts`, `web/src/lib/date.test.ts`, `web/src/components/ui/calendar.tsx`, `web/package.json`, `web/package-lock.json`.
+
+**Pendente** — etapas 2 (agenda no bento com seletor de data), 3 (timeline de notificações) e 4 (vitrine e registro nas tarefas FE-09, FE-10 e FE-13) da R.8.
+
+---
+
+## 2026-12-09 — Correções da revisão do #24 (menu no celular, contorno de campo, contraste)
+
+**O que foi feito** — correções da revisão automática do #24. E2E: `open()` e um novo `signOut()` em `e2e/tests/steps.ts` abrem o menu em folha quando a tela é menor que `lg`, e os testes de saída (`uc01-login`, `collaborator`) usam o helper, para o celular (RNF14). Menu: tocar no nome "Falqon" dentro da folha agora fecha o menu; a folha ganhou botão "Fechar menu" próprio (o do Shadcn trazia "Close" em inglês), e Escape fecha. Campos: voltam a ter contorno visível (`border-input`, `#8f8f8f`, 3:1 sobre branco), no lugar do fundo cinza sem borda, que não identificava o controle (WCAG 1.4.11). Contraste: o teste passa a conferir o texto laranja de link sobre o cartão (`card|primary`, exceção registrada) e os contornos de campo (3:1). Docs: RNF32 reescrito para o que o teste cobre; R.4 aponta para o #24; linha do #21 com a tabela corrigida.
+
+**Decisões e ADRs** — contorno de campo com 3:1 em vez de exceção, por decisão de acessibilidade: o contorno é o que identifica o controle. O texto laranja de link entra como exceção, como consequência da exceção já registrada do laranja. Sem ADR nova.
+
+**Arquivos principais** — `web/src/components/shared/AppShell.tsx`, `web/src/components/shared/AppShell.test.tsx`, `web/src/components/shared/Field.tsx`, `web/src/components/shared/SelectField.tsx`, `web/src/theme/palette.ts`, `web/src/theme/contrast.test.ts`, `e2e/tests/steps.ts`, `e2e/tests/uc01-login.spec.ts`, `e2e/tests/collaborator.spec.ts`, `docs/requisitos.md`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — o E2E completo não foi executado aqui (precisa do ambiente com Docker); `make test-e2e` fica como verificação do PR. Achados menores ainda abertos: testes de `Field`, `SelectField`, `Page`/`Section` e `QueryList` sem arquivo próprio; asserções de classe no `BentoCard`; ordem dos RNF32 e RNF33 na tabela.
+
+---
+
+## 2026-12-09 — PR #24 junta o redesenho em `develop` (etapas 1 e 2)
+
+**O que foi feito** — o #21 foi mesclado em `develop` antes de a etapa 2 e a documentação entrarem; o #22 foi mesclado na branch `refactor/componentes-globais`, não em `develop`. Para corrigir isso, `refactor/componentes-globais` incorporou `develop` (merge `799f523`, sem conflitos) e foi publicada sem force-push. Aberto o PR #24 para `develop`, com as etapas 1 e 2 e a documentação. Verificação antes da publicação: lint, typecheck e 179 testes passando, com cobertura de 99,49% em linhas e 96,93% em ramos.
+
+**Decisões e ADRs** — nenhuma decisão nova; o PR junta o que já foi decidido (ADR 0015, RNF32, RNF33).
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão e merge do #24; a etapa 3 (telas) e os itens R.5 a R.7 do roadmap continuam pendentes.
+
+---
+
+## 2026-12-09 — Documentação do redesenho: ADR 0015, RNF32 e RNF33, arquitetura e roadmap
+
+**O que foi feito** — registrada a decisão de identidade visual (ADR 0015, aceita): tema em TypeScript, Inter self-hosted, só modo claro, laranja como cor de marca com as duas exceções de contraste, layout bento com cartão sem borda e sidebar. Novos requisitos: RNF32 (contraste WCAG AA com exceções registradas no teste) e RNF33 (layout consistente entre telas). `docs/arquitetura.md` ganhou a linha de ícones (lucide-react) e a regra de tema e layout do front. `markdown/roadmap.md` ganhou a seção "Redesenho visual (ADR 0015)" com as tarefas R.1 a R.7 e seus status.
+
+**Decisões e ADRs** — ADR 0015 criada e indexada em `docs/adr/README.md`. Os RNF32 e RNF33 são novos e foram decididos pelo responsável ao aprovar o plano; eles entram em `docs/requisitos.md` na seção de interface. Não há mudança de regra de negócio nem de modelagem.
+
+**Arquivos principais** — `docs/adr/0015-identidade-visual-bento-e-sidebar.md`, `docs/adr/README.md`, `docs/requisitos.md`, `docs/arquitetura.md`, `markdown/roadmap.md`.
+
+**Pendente** — tarefas R.5 a R.7 do roadmap (wrappers Shadcn nos painéis, telas em bento, toast); revisão do PR #21 e do PR #22; decisão do responsável sobre a cor de marca, para revisitar a ADR 0015 se mudar.
+
+---
+
+## 2026-12-09 — PR #22 aberto para a etapa 2 do redesenho
+
+**O que foi feito** — aberto o PR #22 (`refactor/ui-fase-2-estrutura-compartilhada`), empilhado sobre `refactor/componentes-globais` (#21). O painel de PRs passa a apontar para o número. Sem mudança de código nesta entrada.
+
+**Decisões e ADRs** — o PR é empilhado porque a etapa 2 depende do `BentoCard` da etapa 1; ao mergear o #21, a branch é rebaseada em `develop`.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão e merge do #21 e do #22; rebase do #22 em `develop`; etapa 3 (telas) e documentação.
+
+---
+
+## 2026-12-09 — Estrutura compartilhada: sidebar, Page/Section em cartão e campos sem borda (etapa 2 do redesenho)
+
+**O que foi feito** (RNF14, RNF02) — o `AppShell` vira sidebar fixa no desktop (`lg+`) com ícones decorativos e botão "Sair" no rodapé; no celular a navegação abre numa folha (`Sheet`) pelo botão "Abrir menu". A barra superior passa a levar as ações (sininho) uma única vez, em qualquer tamanho. A lista de navegação continua `nav aria-label="Principal"` com a mesma ordem e texto dos links, então os testes de menu por perfil seguem valendo. `Page` ganha largura de 6xl e `Section` vira um `BentoCard`, mantendo o nome da região. `QueryList` perde a borda externa, ganha hover suave e mostra `Skeleton` no carregamento, mantendo o texto "Carregando…". `Field` e `SelectField` passam a ter fundo preenchido, sem borda, com foco em anel.
+
+**Decisões e ADRs** — o `<select>` nativo continua sendo o campo de seleção (troca por Radix quebraria `selectOptions` em muitos testes sem ganho funcional). O menu do celular é o `Sheet` do Shadcn. Sem ADR nesta etapa; a ADR 0015 segue pendente na etapa 0 de documentação.
+
+**Arquivos principais** — `web/src/components/shared/AppShell.tsx`, `web/src/components/shared/AppShell.test.tsx`, `web/src/components/shared/Page.tsx`, `web/src/components/shared/QueryList.tsx`, `web/src/components/shared/Field.tsx`, `web/src/components/shared/SelectField.tsx`.
+
+**Pendente** — ações no cabeçalho de `Page` (não foi necessário nesta etapa); painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) ainda não foram trocados pelos wrappers Shadcn; `PeoplePicker`, `Agenda` e `BusinessHoursForm` ainda têm `<button>`/`<input>` crus; etapa 3 (telas) e documentação.
+
+---
+
+## 2026-12-09 — Cartão bento sem borda, sombra de camada e título como heading (etapa 1 do redesenho)
+
+**O que foi feito** (RNF14, RNF15) — o cartão `BentoCard` deixa de ter borda: o contraste vem do fundo da página e de uma sombra suave em duas camadas (`--shadow-card`). O título passa a ser `<h2>` real, mantendo o nome acessível da região. Há quatro superfícies (`default`, `muted`, `highlight`, `transparent`); `highlight` é um gradiente suave de cor de marca com texto escuro, para não depender do laranja com texto branco. O respiro interno é um padrão único (`BENTO_PADDING`, `p-5 sm:p-6`), usado pelo cartão. Novo token `canvas` (`#f4f4f5`, fundo da página) com par de contraste testado. Raio de cantos reduzido de `0.625rem` para `0.375rem`, quase quadrado.
+
+**Decisões e ADRs** — decisões do responsável em 2026-12-09 para o visual: cartão sem borda, superfícies sólidas, em gradiente ou transparentes, sombra de camada, cantos quase quadrados e respiro padrão. A ADR 0015 e o requisito de layout ficam para a etapa 0 de documentação. Sem ADR nesta etapa.
+
+**Arquivos principais** — `web/src/components/shared/bento/BentoCard.tsx`, `web/src/components/shared/bento/BentoCard.test.tsx`, `web/src/theme/palette.ts`, `web/src/theme/palette.test.ts`, `web/src/theme/contrast.test.ts`, `web/src/index.css`.
+
+**Pendente** — etapa 2 (estrutura compartilhada: `Page`, `Section`, `QueryList`, sidebar no `AppShell`, campos sem borda) e etapa 3 (telas por área). Documentação (ADR 0015, requisitos, roadmap) ainda não atualizada.
+
+---
+
+## 2026-12-09 — Componentes Shadcn, grade bento, favicon e vitrine (fase 1 do redesenho)
+
+**O que foi feito** (RNF14, RNF15) — instalados pela CLI do Shadcn os componentes que faltavam: `card`, `badge`, `dialog`, `alert-dialog`, `select`, `table`, `tabs`, `skeleton`, `dropdown-menu`, `sheet`, `tooltip`, `popover`, `separator`. Criados os primitivos da grade bento em `components/shared/bento/`: `BentoGrid` (1 coluna no celular, 2 a partir de `sm`, 4 a partir de `lg`) e `BentoCard` (tamanhos `sm`, `wide`, `tall` e `lg`, com título acessível, ação opcional no cabeçalho e região nomeada). Adicionado `web/public/favicon.svg` (quadrado laranja com "F") e `theme-color` no `index.html`. A vitrine `/componentes` ganhou a seção "Grade bento".
+
+**Decisões e ADRs** — o toast (`sonner`) ficou de fora: a CLI tentou instalar `sonner` e `next-themes`, e o npm do ambiente recusou a instalação com `EALLOWSCRIPTS`; fica para depois. `lucide-react` entrou como dependência nova, porque os componentes gerados pelo Shadcn importam ícones dele (`components.json`, `iconLibrary: lucide`). O `button.tsx` e o `input.tsx` não foram sobrescritos pela CLI, então mantêm os ajustes de tema. Sem ADR nova nesta etapa.
+
+**Arquivos principais** — `web/src/components/ui/` (componentes gerados), `web/src/components/shared/bento/BentoGrid.tsx`, `web/src/components/shared/bento/BentoCard.tsx`, `web/src/components/shared/bento/BentoCard.test.tsx`, `web/src/features/preview/components/ComponentesPage.tsx`, `web/public/favicon.svg`, `web/index.html`, `web/package.json` (nova dependência `lucide-react`).
+
+**Pendente** — toast (`sonner`) quando o npm do ambiente permitir a instalação; os componentes gerados ainda trazem classes `dark:` (código morto, app só claro); ADR 0015 e requisito de contraste em `docs/requisitos.md`; decisão sobre o laranja de marca (ver entrada de contraste); substituição do `bg-black/50` do overlay em `TeamChangeDialog.tsx`; fase 2 (layout e autenticação) e fase 3 (telas) ainda não começaram.
+
+---
+
+## 2026-12-09 — Tokens de estado e verificação de contraste WCAG AA (com exceção do laranja) (`web/src/theme/`)
+
+**O que foi feito** (RNF14, acessibilidade) — a paleta ganha os tokens de sinal `success`, `warning` e `info`, os tokens dos estados de reserva (`status-pending`, `status-confirmed`, `status-refused`, `status-cancelled`) e `destructive-foreground`, cada um com seu par de texto. Todos são mapeados no `@theme` de `index.css`. Um novo módulo `web/src/theme/contrast.ts` calcula a razão de contraste WCAG, e `contrast.test.ts` exige no mínimo 4.5:1 em todos os pares fundo/texto da paleta, salvo as duas exceções acima. O teste foi confirmado contra os valores antigos, que reprovavam: laranja com texto claro 2.50:1, `#FC9E42` com branco 2.08:1, `#E35252` com branco 3.75:1 e `muted-foreground` 4.35:1.
+
+**Decisões e ADRs** — texto branco sobre a primária laranja (`#FB7B52`, 2.61:1) e a secundária (`#FC9E42`) fica abaixo de AA por decisão do responsável; o teste lista essas duas exceções explicitamente (`KNOWN_BELOW_AA`) e reprova qualquer outro par abaixo de 4.5:1. Pendente: decidir o laranja de marca (escurecer ou aceitar) e registrar isso no requisito de contraste. `destructive` foi escurecido para `#c53030` e `muted-foreground` para `#6b6b6b`. Os `dark:` mortos de `components/ui/button.tsx` e `input.tsx` foram removidos (o app é só claro) e `text-white` virou `text-destructive-foreground`. A ADR de identidade visual (0015) fica para a fase de documentação do redesenho.
+
+**Arquivos principais** — `web/src/theme/palette.ts`, `web/src/theme/palette.test.ts`, `web/src/theme/contrast.ts`, `web/src/theme/contrast.test.ts`, `web/src/index.css`, `web/src/components/ui/button.tsx`, `web/src/components/ui/input.tsx`.
+
+**Pendente** — ADR 0015 e requisito de contraste em `docs/requisitos.md`; componentes Shadcn (card, badge, dialog, select, table, toast etc.); primitivos bento em `components/shared/bento/`; logo e favicon; atualização da vitrine `/componentes`; substituição do `bg-black/50` do overlay em `TeamChangeDialog.tsx`. Tudo isso segue o plano aprovado em `/home/pascal/.claude/plans/`.
+
+---
+
+## 2026-12-09 — Fonte Inter global e configuração de tipografia (`web/src/theme/typography.ts`)
+
+**O que foi feito** (RNF14) — a fonte Inter passa a valer em todo o app. Ela é hospedada no próprio front pelo pacote `@fontsource-variable/inter` (importado em `typography.ts`), sem chamada a CDN de terceiros. A família e as reservas ficam num único arquivo, `web/src/theme/typography.ts`, no mesmo formato de `palette.ts`: `TYPOGRAPHY`, `typographyCss()` e `applyTypography()`, chamado no boot em `main.tsx`. O `@theme` de `index.css` mapeia `--font-sans` para `--font-app`, então as classes `font-sans` e o `body` do Tailwind usam a Inter.
+
+**Decisões e ADRs** — fonte self-hosted em vez de Google Fonts, para não expor o IP do usuário a terceiros e não depender de rede externa. Sem ADR.
+
+**Arquivos principais** — `web/src/theme/typography.ts`, `web/src/theme/typography.test.ts`, `web/src/index.css`, `web/src/main.tsx`, `web/package.json` (nova dependência `@fontsource-variable/inter`).
+
+**Configurado depois** — `TYPOGRAPHY.features` liga o recurso OpenType `cv11` (a de um andar) no corpo do app, via `--font-features` e `font-feature-settings` no `body` de `index.css`; lista vazia volta ao padrão da fonte. Pesos não foram restringidos: a Inter variável já traz todos (100 a 900).
+
+**Pendente** — nenhum nesta entrada.
+
+---
+
+## 2026-12-09 — Schema da paleta de cores (`web/src/theme/palette.ts`)
+
+**O que foi feito** (RNF14) — as cores do tema saíram do `index.css` e passam a ficar num único arquivo, `web/src/theme/palette.ts`. Ele tem a lista fechada dos 18 tokens do Shadcn, só para o modo claro (o app não terá modo escuro por enquanto), mais o raio base. Os valores atuais são os mesmos de antes; trocar a paleta é editar esse arquivo. `applyPalette()` gera o CSS e o coloca numa tag `<style id="falqon-palette">`, chamada no boot em `main.tsx`. Sem modo escuro: a decisão é simplificar por enquanto.
+
+**Decisões e ADRs** — o tema fica em TypeScript para que o compilador acuse token faltando. O `@theme` do `index.css` continua mapeando as variáveis para as classes do Tailwind. Sem ADR.
+
+**Arquivos principais** — `web/src/theme/palette.ts`, `web/src/theme/palette.test.ts`, `web/src/index.css`, `web/src/main.tsx`.
+
+**Pendente** — definir as cores de marca e de estado (sucesso, aviso, estados de reserva); a verificação de contraste WCAG AA ainda não existe.
+
+---
+
+## 2026-12-09 — Página de preview dos componentes globais (`/componentes`)
+
+**O que foi feito** — nova rota `/componentes` com a vitrine dos componentes de uso global: botões, campos (`Field`, `SelectField`, `Input`, `Label`), mensagem de erro (`ErrorAlert`), ajuda (`InfoTip`), lista com os quatro estados (`QueryList`), confirmação de impacto (`ImpactConfirm`), agenda (`Agenda`) e moldura da área logada (`AppShell`). Os dados são fixos e a página não chama a API. Sem RF/UC: ferramenta de desenvolvimento para ver os componentes isolados. Testes em `ComponentesPage.test.tsx` cobrem os oito grupos, os quatro estados da lista, a confirmação, a agenda e o 404 fora de desenvolvimento.
+
+**Decisões e ADRs** — a rota só responde com `import.meta.env.DEV` verdadeiro; em build de produção ela cai no 404 da aplicação. A rota fica fora de `_app`, então abre sem sessão. Sem ADR.
+
+**Arquivos principais** — `web/src/routes/componentes.tsx`, `web/src/features/preview/components/ComponentesPage.tsx`, `web/src/features/preview/components/ComponentesPage.test.tsx`.
+
+**Pendente** — a página não entra no `make up` (imagem de produção do Nginx); para ver, rodar `npm --prefix web run dev` e abrir `http://localhost:5173/componentes`. Os componentes de `features/` (sininho, pop-up de equipe) ficam de fora por dependerem de sessão e da API.
+---
+
+## 2026-12-09 — Início da alteração dos componentes globais React
+
+**O que foi feito** — branch `refactor/componentes-globais` aberta a partir de `develop` para alterar os componentes globais do front (`web/src/components/shared/` e, pela CLI do Shadcn, `web/src/components/ui/`). Esta entrada abre o PR como ponto de partida; a mudança concreta ainda não foi definida. Sem UC/RF: é refatoração de componentes já existentes.
+
+**Decisões e ADRs** — `components/ui/` continua sendo gerado pela CLI do Shadcn (`web/CLAUDE.md`), então qualquer ajuste ali entra pela CLI ou por componente em `shared/` que o envolva. Sem ADR.
+
+**Arquivos principais** — `markdown/history.md`, `markdown/pull-requests.md`.
+
+**Pendente** — definir quais componentes globais mudam e o que muda em cada um; cada mudança precisa de teste com React Testing Library (ADR 0009) e de atualização de `web/CLAUDE.md` se a convenção mudar.
+
+---
+
 ## 2026-12-09 — Correções da revisão do PR #19 (versão piloto)
 
 **O que foi feito** (RF46, RNF29, RNF30, RNF31) — corrigidos os pontos da revisão por subagente. `get-account` do admin passa a usar o admin do seed (`SEED_ADMIN_EMAIL`), e não o primeiro admin que aparecer. O log do limite excedido só mascara valor com formato de e-mail; outro texto no campo vira `***`, para uma senha digitada no lugar errado não aparecer. O `ErrorFilter` deixa de registrar o 429, que passa a ter uma linha só, a do `RateLimitGuard`. Testes novos: cada escopo do limite de login, perfil sem escopo, e-mail inválido, erro que não é de limite, e `get-account` (papéis, produção, conta ausente, papel mudado, variável ausente, sem escrita). O teste do `seed-dev` esperava `[7, 2, 2, 6]` e já falhava com os dados novos do PR; agora espera `[8, 2, 2, 11]`.
@@ -564,6 +876,30 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 **Arquivos principais** — `docs/prompt-inicial.md`, `tasks/infraestrutura/INF-07-entregaveis-teste-pratico.md`.
 
 **Pendente** — o prompt do levantamento não está no histórico local.
+
+## 2026-12-09 — PR #23 aberto para a regra de registro e o board por feature
+
+**O que foi feito** — aberto o PR #23 (`docs/tasks-por-feature`) para `develop`. O painel de PRs passa a apontar para o número. Sem mudança de código.
+
+**Decisões e ADRs** — sem ADR; o PR é só documentação.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão e merge do #23.
+
+---
+
+## 2026-12-09 — Regra de registro e board de tarefas por feature (`tasks/<feature>/<CARD>/`)
+
+**O que foi feito** — regra nova no `CLAUDE.md`: toda mudança no projeto é registrada no histórico, no mesmo commit, e mudança de tarefa atualiza o `roadmap.md` da própria tarefa. O board em `tasks/` deixou de ser um arquivo por card dentro de uma pasta de área e passou a ser uma pasta por feature, com uma subpasta por tarefa (`tasks/<feature>/<CARD>-<nome>/`) contendo dois arquivos: `card.md` (o quê e por quê: origem, dependências, critério de pronto) e `roadmap.md` (status e entregas). Os 54 cards foram migrados sem perda de conteúdo; os links entre cards e para a raiz do repositório foram reescritos e checados (zero quebrados). O índice `tasks/README.md` passou a listar as tarefas por feature. Isso separa o contexto: quem trabalha numa tarefa lê só a pasta dela, e não o board inteiro.
+
+**Decisões e ADRs** — as features das pastas usam os escopos de commit do `CLAUDE.md` (`infra`, `reservas`, `recursos`, `equipes`, `usuarios`, `acesso`, `notificacoes`, `auditoria`, `configuracoes`) e `ui` para o front de design. Pendências ficou em `reservas` (aprovação de reserva), e os cards de convite e perfil ficaram em `acesso` e `usuarios`. Sem ADR: é organização de documentação, não decisão de arquitetura.
+
+**Arquivos principais** — `CLAUDE.md`, `tasks/` (54 pastas de tarefa e `tasks/README.md`), `README.md`, `docs/arquitetura.md`, `.claude/skills/fechar-tarefa/SKILL.md`, `markdown/pull-requests.md`.
+
+**Pendente** — a tarefa de redesenho visual (ADR 0015, itens R.1 a R.7) ainda não tem pasta em `tasks/ui/`, porque o roadmap dela está nos PRs #21 e #22; criar a pasta quando esses PRs forem mergeados em `develop`.
+
+---
 
 ## 2026-12-08 — Board de tarefas em `tasks/`
 

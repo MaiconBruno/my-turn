@@ -37,6 +37,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 | [#4](https://github.com/MaiconBruno/my-turn/pull/4) | `docs/fase-0-pontos-de-validacao` | `develop` | 0.12 | em develop | mergeado; fecha os 9 pontos da seção 13; ADRs 0011 e 0012 |
 | [#6](https://github.com/MaiconBruno/my-turn/pull/6) | `docs/fase-0-board-de-tarefas` | `develop` | board em `tasks/` e prompts do projeto | em develop | só documentação |
 
+| [#23](https://github.com/MaiconBruno/my-turn/pull/23) | `docs/tasks-por-feature` | `develop` | regra de registro no `CLAUDE.md` e board de `tasks/` por feature, com `card.md` e `roadmap.md` por tarefa | aberto | sai de `develop`, independente dos PRs #21 e #22 |
 ## Fase 1 — Infraestrutura local
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
@@ -72,6 +73,17 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 |---|---|---|---|---|---|
 | [#17](https://github.com/MaiconBruno/my-turn/pull/17) | `feat/colaborador` | `develop` | painel do colaborador: 3.6, 3.8, 3.10, 3.12, 3.13, 5.1, 5.3, 5.5 a 5.16, 7.1, 7.4 | aberto | atravessa as fases 3, 5 e 7; revisado por subagente, pontos corrigidos; aguarda a pessoa responsável |
 
+## Trabalho fora de fase
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#21](https://github.com/MaiconBruno/my-turn/pull/21) | `refactor/componentes-globais` | `develop` | sistema de design (RNF14): tokens com contraste AA, componentes Shadcn, grade bento, favicon e vitrine `/componentes` | em develop | mergeado em develop (commit e5a9db1); a etapa 2 e a documentação ficaram de fora e entram pelo #24 |
+| [#24](https://github.com/MaiconBruno/my-turn/pull/24) | `refactor/componentes-globais` | `develop` | sistema de design, sidebar e cartões bento: etapas 1 e 2, ADR 0015, RNF32 e RNF33 (RNF14, RNF02, RNF33) | aberto | junta #21 e #22 e incorpora `develop` (`799f523`) |
+| [#27](https://github.com/MaiconBruno/my-turn/pull/27) | `docs/ui-fecha-r8` | `develop` | fecha a R.8: registros nos roadmaps, no painel e no histórico (RF22, RNF14, RNF33) | aberto | só documentação |
+| [#26](https://github.com/MaiconBruno/my-turn/pull/26) | `refactor/ui-agenda-pt2` | `develop` | R.8 pt2: agenda em grade de horas, chips no mês, botão Hoje, cartão neutro, título abreviado, vitrine e contraste (RF22, RNF14, RNF32, RNF33) | em develop | mergeado em `develop` (`5f00da1`); celular conferido pela pessoa responsável; fecha a R.8 |
+| [#25](https://github.com/MaiconBruno/my-turn/pull/25) | `refactor/ui-calendario-timeline` | `develop` | calendário, agenda do recurso e timeline de notificações no bento (R.8 etapas 1 a 3; RF22, RF43, RNF14, RNF33) | em develop | o #24 foi mergeado em `develop` (`aa5aec0`), então o PR foi retargetado de `refactor/componentes-globais` para `develop`, sem conflito; a etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13) e as verificações de E2E seguem em um PR seguinte (pt2), conforme o [roadmap da R.8](../tasks/ui/R8-calendario-agenda-timeline/roadmap.md) |
+| [#22](https://github.com/MaiconBruno/my-turn/pull/22) | `refactor/ui-fase-2-estrutura-compartilhada` | `refactor/componentes-globais` | estrutura compartilhada (RNF14, RNF02): sidebar, Page/Section em cartão, QueryList e campos sem borda | mergeado na base | mergeado em `refactor/componentes-globais`, não em develop; entra em develop pelo #24 |
+
 ## Fase 6 — Impacto em reservas
 
 Nenhum PR ainda.
@@ -101,3 +113,4 @@ Nenhum PR ainda.
 |---|---|---|---|---|
 | [#11](https://github.com/MaiconBruno/my-turn/pull/11) | `develop` → `main` | fases 0 a 2 e login (#1 a #8 e #10); mergeado | pessoa responsável (pediu a abertura) | 2026-12-08 |
 | [#14](https://github.com/MaiconBruno/my-turn/pull/14) | `develop` → `main` | painel do administrador (#12, #13); mergeado | pessoa responsável | 2026-12-08 |
+| [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-09 |

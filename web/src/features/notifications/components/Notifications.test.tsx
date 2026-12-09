@@ -76,6 +76,19 @@ describe('notificações', () => {
     });
   });
 
+  it('RNF33: o ponto da linha do tempo é cheio no aviso não lido e apagado no lido', async () => {
+    fakeApi(reads, {}, me);
+    await renderRoute('/notificacoes');
+    const unread = within(await screen.findByRole('region', { name: '04 de janeiro de 2027' }));
+    const read = within(screen.getByRole('region', { name: '02 de janeiro de 2027' }));
+
+    const dot = (item: HTMLElement) => item.closest('li')?.querySelector('[aria-hidden="true"]');
+    expect(dot(unread.getByRole('button', { name: /Aviso n1/ }))).toHaveClass('bg-primary');
+    expect(dot(read.getByRole('button', { name: 'Aviso n2' }))).toHaveClass('bg-border');
+    // O estado não depende só da cor: o aviso não lido também é anunciado em texto.
+    expect(unread.getByText('Não lida:')).toBeInTheDocument();
+  });
+
   it('UC22: linha do tempo vazia e com erro', async () => {
     fakeApi({ ...reads, '/notifications': [] }, {}, me);
     await renderRoute('/notificacoes');

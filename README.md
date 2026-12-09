@@ -116,7 +116,7 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 ├── CLAUDE.md        # contexto raiz para a IA
 ├── .claude/         # settings e skills do projeto
 ├── docs/            # o quê e por quê: regras, requisitos, modelagem, decisões
-├── tasks/           # board: um card por tarefa
+├── tasks/           # board por feature: uma pasta por tarefa (card.md e roadmap.md)
 ├── markdown/        # acompanhamento: roadmap, histórico e controle de PRs
 ├── docker-compose.yml
 ├── Makefile         # comandos únicos
@@ -143,7 +143,7 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 | [`markdown/roadmap.md`](markdown/roadmap.md) | O que falta, por fase |
 | [`markdown/history.md`](markdown/history.md) | O que já foi feito, uma entrada por alteração ou definição |
 | [`markdown/pull-requests.md`](markdown/pull-requests.md) | O que está em revisão, em `develop` e em `main` |
-| [`tasks/`](tasks/README.md) | Board com o status de cada tarefa |
+| [`tasks/`](tasks/README.md) | Board por feature, com o status de cada tarefa |
 
 ## Convenções
 

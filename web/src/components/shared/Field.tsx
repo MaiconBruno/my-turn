@@ -22,6 +22,7 @@ export function Field({ label, error, hint, id, ...props }: FieldProps) {
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
+        className="bg-background shadow-none"
         {...props}
       />
       {error && (

@@ -66,7 +66,7 @@ Decisões:
 | Front-end | React + TypeScript + Vite, gerando SPA estática | Validada |
 | Rotas | TanStack Router (rotas e parâmetros de URL tipados) | Validada |
 | Estado de servidor | TanStack Query sobre o Axios (cache, recarga após mutação, polling do sininho) | Validada |
-| Componentes | Shadcn/ui | Herdada |
+| Componentes | Shadcn/ui, ícones lucide-react | Herdada |
 | Formulários | react-hook-form + zod | Validada |
 | Calendário | Grade de dia, semana e mês própria, com componentes Shadcn e date-fns | Validada (ADR 0011) |
 | Back-end | Nest.js + TypeScript, Prisma ORM | Herdada |
@@ -114,7 +114,7 @@ falqon/
 │       ├── 0002-instancia-unica-sem-redis.md
 │       ├── 0003-travas-no-postgres.md
 │       └── …
-├── tasks/                    # board: um card por tarefa
+├── tasks/                    # board por feature: uma pasta por tarefa (card.md e roadmap.md)
 ├── markdown/                 # acompanhamento do trabalho
 │   ├── roadmap.md            # o que falta, por fase, com status e ligação a UC/RF
 │   ├── history.md            # o que já foi feito, uma entrada por alteração ou definição
@@ -284,6 +284,7 @@ O Claude Code carrega o `CLAUDE.md` da raiz em toda sessão e o da pasta em que 
 - Convenção de chaves do Query e invalidação depois de mutações.
 - Formulários com react-hook-form + zod; mensagens do catálogo de erros.
 - Componentes do Shadcn adicionados pela CLI; `components/ui/` não é editado à mão.
+- Tema em `src/theme/` (cores e fonte, com teste de contraste); layout em `AppShell` (sidebar no desktop, folha no celular) e conteúdo em cartões do `components/shared/bento/` (ADR 0015).
 - Datas exibidas sempre por `lib/date.ts` (horário de Brasília).
 - Visibilidade e permissão vêm da API; o front não decide.
 - Textos da interface em português do Brasil, telas responsivas (RNF14, RNF15).

@@ -1,5 +1,6 @@
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
-import { Page, Section } from '@/components/shared/Page';
+import { BENTO_GRID_GAP, BentoCard } from '@/components/shared/bento/BentoCard';
+import { Page } from '@/components/shared/Page';
 import { Button } from '@/components/ui/button';
 import { formatLongDay, toDate } from '@/lib/date';
 import { useAction } from '@/lib/use-action';
@@ -8,7 +9,11 @@ import { notificationKeys, useNotifications } from '../queries';
 import type { Notification } from '../types';
 import { NotificationItem } from './NotificationItem';
 
-/** UC22, RF43: linha do tempo dos avisos, agrupada por dia. */
+/**
+ * UC22, RF43: linha do tempo dos avisos, um cartão por dia. Cada aviso tem um ponto na linha:
+ * cheio na cor de marca quando não lido, apagado quando lido (o texto "Não lida" continua
+ * no item, então o estado não depende só da cor).
+ */
 export function NotificationsPage() {
   const list = useNotifications();
   const read = useAction(markRead, [notificationKeys.all]);
@@ -34,22 +39,35 @@ export function NotificationsPage() {
       <ErrorAlert errors={[list.error, read.error, readAll.error]} />
       {!list.data && !list.error && <p className="text-muted-foreground">Carregando…</p>}
       {list.data?.length === 0 && <p className="text-muted-foreground">Nenhuma notificação.</p>}
-      {[...days].map(([day, notifications]) => (
-        <Section key={day} title={formatLongDay(day)}>
-          <ul className="flex flex-col divide-y">
-            {notifications.map((notification) => (
-              <li key={notification.id} className="py-2">
-                <NotificationItem
-                  notification={notification}
-                  onRead={(id) => {
-                    read.mutate(id);
-                  }}
-                />
-              </li>
-            ))}
-          </ul>
-        </Section>
-      ))}
+      <div className={`flex flex-col ${BENTO_GRID_GAP}`}>
+        {[...days].map(([day, notifications]) => (
+          <BentoCard key={day} title={formatLongDay(day)}>
+            <ul className="flex flex-col">
+              {notifications.map((notification) => (
+                <li
+                  key={notification.id}
+                  className="relative border-l-2 border-border pb-4 pl-5 last:pb-0"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={
+                      notification.readAt
+                        ? 'absolute top-1.5 -left-[7px] size-3 rounded-full bg-border'
+                        : 'absolute top-1.5 -left-[7px] size-3 rounded-full bg-primary'
+                    }
+                  />
+                  <NotificationItem
+                    notification={notification}
+                    onRead={(id) => {
+                      read.mutate(id);
+                    }}
+                  />
+                </li>
+              ))}
+            </ul>
+          </BentoCard>
+        ))}
+      </div>
     </Page>
   );
 }
