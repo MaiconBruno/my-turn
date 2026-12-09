@@ -123,3 +123,6 @@ Nenhum PR ainda.
 | [#34](https://github.com/MaiconBruno/my-turn/pull/34) | `feat/ui-fe-02-componentes-compartilhados` | `develop` | FE-02 | em develop | `BlockedNotice` compartilhado (RF80) |
 | [#35](https://github.com/MaiconBruno/my-turn/pull/35) | `feat/infra-be-29-revisao-final-api` | `develop` | BE-29, 8.2 a 8.4 (API) | em develop | catálogo x docs, desempenho no volume de referência, máscara no logger |
 | [#36](https://github.com/MaiconBruno/my-turn/pull/36) | `docs/regra-atualizar-documentacao` | `develop` | regra de processo | em develop | atualizar a documentação ao fechar toda rotina |
+| [#37](https://github.com/MaiconBruno/my-turn/pull/37) | `docs/painel-prs-34-35-36` | `develop` | painel de PRs | em develop | corrige as linhas "a abrir" |
+| [#38](https://github.com/MaiconBruno/my-turn/pull/38) | `feat/infra-be-29-revisao-final-api` | `develop` | documentação da BE-29 e do Scalar | em develop | commit que ficou fora do #35 |
+| [#39](https://github.com/MaiconBruno/my-turn/pull/39) | `docs/painel-pr-38` | `develop` | painel de PRs e situação do plano | aberto | registra o #37 e o #38 |

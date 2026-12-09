@@ -16,6 +16,8 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 
 ## Infraestrutura (`infra`)
 
+> INF-06 e INF-07 são executadas pela pessoa responsável; a IA só as lista como pendência.
+
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
 | [BE-01](infra/BE-01-esqueleto-api/roadmap.md) | Esqueleto da API e Jest | 1 | feito | — |
