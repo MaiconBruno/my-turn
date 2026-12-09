@@ -11,13 +11,14 @@ import { BentoGrid } from '@/components/shared/bento/BentoGrid';
 import type { AgendaEntry, AgendaViewMode, Opening } from '@/components/shared/agenda/types';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
+import { FieldInput } from '@/components/shared/FieldInput';
 import { ImpactConfirm, type ImpactItem } from '@/components/shared/ImpactConfirm';
 import { InfoTip } from '@/components/shared/InfoTip';
 import { Page, Section } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
+import { Textarea } from '@/components/shared/Textarea';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { addDays, toInstant, today } from '@/lib/date';
 
@@ -92,9 +93,10 @@ export function ComponentesPage() {
           error="Escolha um papel."
           options={[{ value: 'colaborador', label: 'Colaborador' }]}
         />
+        <Textarea id="preview-descricao" label="Descrição" placeholder="Campo de várias linhas" />
         <div className="flex flex-col gap-2">
-          <Label htmlFor="preview-bruto">Input direto (ui)</Label>
-          <Input id="preview-bruto" placeholder="Campo sem wrapper" />
+          <Label htmlFor="preview-bruto">Campo sem rótulo próprio (FieldInput)</Label>
+          <FieldInput id="preview-bruto" placeholder="Campo sem wrapper" />
         </div>
       </Section>
 

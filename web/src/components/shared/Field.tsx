@@ -1,6 +1,6 @@
 import type { ComponentProps, ReactNode } from 'react';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { FieldInput } from './FieldInput';
 
 type FieldProps = ComponentProps<'input'> & {
   label: string;
@@ -18,11 +18,10 @@ export function Field({ label, error, hint, id, ...props }: FieldProps) {
         <Label htmlFor={id}>{label}</Label>
         {hint}
       </div>
-      <Input
+      <FieldInput
         id={id}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? errorId : undefined}
-        className="bg-background shadow-none"
         {...props}
       />
       {error && (

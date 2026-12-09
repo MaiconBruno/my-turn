@@ -26,13 +26,27 @@ const PAIRS: Array<[bg: keyof typeof PALETTE.colors, fg: keyof typeof PALETTE.co
   // Agenda: chip de reserva (selo de horário e nome) e dia por superfície.
   ['card', 'muted-foreground'],
   ['muted', 'foreground'],
+  // Campos sem borda (ADR 0017): texto digitado, texto de apoio e mensagem de erro sobre o fundo do campo.
+  ['field', 'foreground'],
+  ['field', 'muted-foreground'],
+  ['field', 'destructive'],
 ];
 
 /** Contornos de controles (campos e botões de contorno): WCAG 1.4.11 pede 3:1 sobre a superfície. */
 const NON_TEXT: Array<[bg: keyof typeof PALETTE.colors, edge: keyof typeof PALETTE.colors]> = [
   ['card', 'input'],
   ['background', 'input'],
+  // Campo sem borda (ADR 0017): o anel de foco e o de erro precisam de 3:1 sobre o campo.
+  ['field', 'foreground'],
+  ['field', 'destructive'],
 ];
+
+/**
+ * ADR 0017: o preenchimento do campo contra o cartão fica abaixo de 3:1 de propósito (um campo
+ * com 3:1 de fundo ficaria pesado e sem leitura do texto). Quem sinaliza o campo é o anel de foco
+ * e o de erro, que passam de 3:1 acima.
+ */
+const FIELD_FILL_BELOW_3 = ['card|field', 'background|field'];
 
 describe('contraste WCAG (src/theme/contrast.ts)', () => {
   it('calcula os extremos: preto sobre branco dá 21:1 e a mesma cor dá 1:1', () => {
@@ -71,6 +85,18 @@ describe('contraste WCAG (src/theme/contrast.ts)', () => {
     for (const [bg, edge] of NON_TEXT) {
       const ratio = contrastRatio(PALETTE.colors[bg], PALETTE.colors[edge]);
       expect(ratio, `contorno ${edge} sobre ${bg}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it('RNF32/RNF34 (ADR 0017): o preenchimento do campo é a exceção registrada, e o texto dele passa', () => {
+    for (const key of FIELD_FILL_BELOW_3) {
+      const [bg, fill] = key.split('|') as [
+        keyof typeof PALETTE.colors,
+        keyof typeof PALETTE.colors,
+      ];
+      const ratio = contrastRatio(PALETTE.colors[bg], PALETTE.colors[fill]);
+      expect(ratio, `${fill} sobre ${bg}`).toBeLessThan(3);
+      expect(ratio, `${fill} sobre ${bg}`).toBeGreaterThan(1);
     }
   });
 

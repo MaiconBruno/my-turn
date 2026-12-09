@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { FieldInput } from '@/components/shared/FieldInput';
 import { teamKeys } from '@/features/teams/queries';
 import { userKeys } from '@/features/users/queries';
 import { useAction } from '@/lib/use-action';
@@ -23,7 +23,7 @@ export function Decision({ type, id, label }: { type: PendingType; id: string; l
     <span className="flex flex-col items-end gap-2">
       {refusing ? (
         <span className="flex flex-wrap justify-end gap-2">
-          <Input
+          <FieldInput
             aria-label={`Motivo da recusa de ${label}`}
             placeholder="Motivo (opcional)"
             maxLength={300}

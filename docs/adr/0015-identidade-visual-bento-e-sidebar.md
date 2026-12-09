@@ -1,6 +1,6 @@
 # 0015 — Identidade visual: bento grid, sidebar, só modo claro e tema em TypeScript
 
-- **Status:** aceita
+- **Status:** aceita; a parte da borda escura do campo (`input`) foi substituída pela [0017](0017-campos-de-formulario-sem-borda.md)
 - **Data:** 2026-12-09
 - **Contexto:** o projeto não tem designer. O visual inicial era genérico (header horizontal, cartões com borda, cores em CSS solto). O redesenho precisa de um sistema único, com contraste acessível (RNF14) e telas consistentes, sem criar funcionalidade nova. Não há requisito de tema nem de identidade visual; este registro cobre essa lacuna junto com os RNF32 e RNF33.
 - **Decisão:**
