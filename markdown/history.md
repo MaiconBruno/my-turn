@@ -6,6 +6,91 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Cartão bento sem borda, sombra de camada e título como heading (etapa 1 do redesenho)
+
+**O que foi feito** (RNF14, RNF15) — o cartão `BentoCard` deixa de ter borda: o contraste vem do fundo da página e de uma sombra suave em duas camadas (`--shadow-card`). O título passa a ser `<h2>` real, mantendo o nome acessível da região. Há quatro superfícies (`default`, `muted`, `highlight`, `transparent`); `highlight` é um gradiente suave de cor de marca com texto escuro, para não depender do laranja com texto branco. O respiro interno é um padrão único (`BENTO_PADDING`, `p-5 sm:p-6`), usado pelo cartão. Novo token `canvas` (`#f4f4f5`, fundo da página) com par de contraste testado. Raio de cantos reduzido de `0.625rem` para `0.375rem`, quase quadrado.
+
+**Decisões e ADRs** — decisões do responsável em 2026-12-09 para o visual: cartão sem borda, superfícies sólidas, em gradiente ou transparentes, sombra de camada, cantos quase quadrados e respiro padrão. A ADR 0015 e o requisito de layout ficam para a etapa 0 de documentação. Sem ADR nesta etapa.
+
+**Arquivos principais** — `web/src/components/shared/bento/BentoCard.tsx`, `web/src/components/shared/bento/BentoCard.test.tsx`, `web/src/theme/palette.ts`, `web/src/theme/palette.test.ts`, `web/src/theme/contrast.test.ts`, `web/src/index.css`.
+
+**Pendente** — etapa 2 (estrutura compartilhada: `Page`, `Section`, `QueryList`, sidebar no `AppShell`, campos sem borda) e etapa 3 (telas por área). Documentação (ADR 0015, requisitos, roadmap) ainda não atualizada.
+
+---
+
+## 2026-12-09 — Componentes Shadcn, grade bento, favicon e vitrine (fase 1 do redesenho)
+
+**O que foi feito** (RNF14, RNF15) — instalados pela CLI do Shadcn os componentes que faltavam: `card`, `badge`, `dialog`, `alert-dialog`, `select`, `table`, `tabs`, `skeleton`, `dropdown-menu`, `sheet`, `tooltip`, `popover`, `separator`. Criados os primitivos da grade bento em `components/shared/bento/`: `BentoGrid` (1 coluna no celular, 2 a partir de `sm`, 4 a partir de `lg`) e `BentoCard` (tamanhos `sm`, `wide`, `tall` e `lg`, com título acessível, ação opcional no cabeçalho e região nomeada). Adicionado `web/public/favicon.svg` (quadrado laranja com "F") e `theme-color` no `index.html`. A vitrine `/componentes` ganhou a seção "Grade bento".
+
+**Decisões e ADRs** — o toast (`sonner`) ficou de fora: a CLI tentou instalar `sonner` e `next-themes`, e o npm do ambiente recusou a instalação com `EALLOWSCRIPTS`; fica para depois. `lucide-react` entrou como dependência nova, porque os componentes gerados pelo Shadcn importam ícones dele (`components.json`, `iconLibrary: lucide`). O `button.tsx` e o `input.tsx` não foram sobrescritos pela CLI, então mantêm os ajustes de tema. Sem ADR nova nesta etapa.
+
+**Arquivos principais** — `web/src/components/ui/` (componentes gerados), `web/src/components/shared/bento/BentoGrid.tsx`, `web/src/components/shared/bento/BentoCard.tsx`, `web/src/components/shared/bento/BentoCard.test.tsx`, `web/src/features/preview/components/ComponentesPage.tsx`, `web/public/favicon.svg`, `web/index.html`, `web/package.json` (nova dependência `lucide-react`).
+
+**Pendente** — toast (`sonner`) quando o npm do ambiente permitir a instalação; os componentes gerados ainda trazem classes `dark:` (código morto, app só claro); ADR 0015 e requisito de contraste em `docs/requisitos.md`; decisão sobre o laranja de marca (ver entrada de contraste); substituição do `bg-black/50` do overlay em `TeamChangeDialog.tsx`; fase 2 (layout e autenticação) e fase 3 (telas) ainda não começaram.
+
+---
+
+## 2026-12-09 — Tokens de estado e verificação de contraste WCAG AA (com exceção do laranja) (`web/src/theme/`)
+
+**O que foi feito** (RNF14, acessibilidade) — a paleta ganha os tokens de sinal `success`, `warning` e `info`, os tokens dos estados de reserva (`status-pending`, `status-confirmed`, `status-refused`, `status-cancelled`) e `destructive-foreground`, cada um com seu par de texto. Todos são mapeados no `@theme` de `index.css`. Um novo módulo `web/src/theme/contrast.ts` calcula a razão de contraste WCAG, e `contrast.test.ts` exige no mínimo 4.5:1 em todos os pares fundo/texto da paleta, salvo as duas exceções acima. O teste foi confirmado contra os valores antigos, que reprovavam: laranja com texto claro 2.50:1, `#FC9E42` com branco 2.08:1, `#E35252` com branco 3.75:1 e `muted-foreground` 4.35:1.
+
+**Decisões e ADRs** — texto branco sobre a primária laranja (`#FB7B52`, 2.61:1) e a secundária (`#FC9E42`) fica abaixo de AA por decisão do responsável; o teste lista essas duas exceções explicitamente (`KNOWN_BELOW_AA`) e reprova qualquer outro par abaixo de 4.5:1. Pendente: decidir o laranja de marca (escurecer ou aceitar) e registrar isso no requisito de contraste. `destructive` foi escurecido para `#c53030` e `muted-foreground` para `#6b6b6b`. Os `dark:` mortos de `components/ui/button.tsx` e `input.tsx` foram removidos (o app é só claro) e `text-white` virou `text-destructive-foreground`. A ADR de identidade visual (0015) fica para a fase de documentação do redesenho.
+
+**Arquivos principais** — `web/src/theme/palette.ts`, `web/src/theme/palette.test.ts`, `web/src/theme/contrast.ts`, `web/src/theme/contrast.test.ts`, `web/src/index.css`, `web/src/components/ui/button.tsx`, `web/src/components/ui/input.tsx`.
+
+**Pendente** — ADR 0015 e requisito de contraste em `docs/requisitos.md`; componentes Shadcn (card, badge, dialog, select, table, toast etc.); primitivos bento em `components/shared/bento/`; logo e favicon; atualização da vitrine `/componentes`; substituição do `bg-black/50` do overlay em `TeamChangeDialog.tsx`. Tudo isso segue o plano aprovado em `/home/pascal/.claude/plans/`.
+
+---
+
+## 2026-12-09 — Fonte Inter global e configuração de tipografia (`web/src/theme/typography.ts`)
+
+**O que foi feito** (RNF14) — a fonte Inter passa a valer em todo o app. Ela é hospedada no próprio front pelo pacote `@fontsource-variable/inter` (importado em `typography.ts`), sem chamada a CDN de terceiros. A família e as reservas ficam num único arquivo, `web/src/theme/typography.ts`, no mesmo formato de `palette.ts`: `TYPOGRAPHY`, `typographyCss()` e `applyTypography()`, chamado no boot em `main.tsx`. O `@theme` de `index.css` mapeia `--font-sans` para `--font-app`, então as classes `font-sans` e o `body` do Tailwind usam a Inter.
+
+**Decisões e ADRs** — fonte self-hosted em vez de Google Fonts, para não expor o IP do usuário a terceiros e não depender de rede externa. Sem ADR.
+
+**Arquivos principais** — `web/src/theme/typography.ts`, `web/src/theme/typography.test.ts`, `web/src/index.css`, `web/src/main.tsx`, `web/package.json` (nova dependência `@fontsource-variable/inter`).
+
+**Configurado depois** — `TYPOGRAPHY.features` liga o recurso OpenType `cv11` (a de um andar) no corpo do app, via `--font-features` e `font-feature-settings` no `body` de `index.css`; lista vazia volta ao padrão da fonte. Pesos não foram restringidos: a Inter variável já traz todos (100 a 900).
+
+**Pendente** — nenhum nesta entrada.
+
+---
+
+## 2026-12-09 — Schema da paleta de cores (`web/src/theme/palette.ts`)
+
+**O que foi feito** (RNF14) — as cores do tema saíram do `index.css` e passam a ficar num único arquivo, `web/src/theme/palette.ts`. Ele tem a lista fechada dos 18 tokens do Shadcn, só para o modo claro (o app não terá modo escuro por enquanto), mais o raio base. Os valores atuais são os mesmos de antes; trocar a paleta é editar esse arquivo. `applyPalette()` gera o CSS e o coloca numa tag `<style id="falqon-palette">`, chamada no boot em `main.tsx`. Sem modo escuro: a decisão é simplificar por enquanto.
+
+**Decisões e ADRs** — o tema fica em TypeScript para que o compilador acuse token faltando. O `@theme` do `index.css` continua mapeando as variáveis para as classes do Tailwind. Sem ADR.
+
+**Arquivos principais** — `web/src/theme/palette.ts`, `web/src/theme/palette.test.ts`, `web/src/index.css`, `web/src/main.tsx`.
+
+**Pendente** — definir as cores de marca e de estado (sucesso, aviso, estados de reserva); a verificação de contraste WCAG AA ainda não existe.
+
+---
+
+## 2026-12-09 — Página de preview dos componentes globais (`/componentes`)
+
+**O que foi feito** — nova rota `/componentes` com a vitrine dos componentes de uso global: botões, campos (`Field`, `SelectField`, `Input`, `Label`), mensagem de erro (`ErrorAlert`), ajuda (`InfoTip`), lista com os quatro estados (`QueryList`), confirmação de impacto (`ImpactConfirm`), agenda (`Agenda`) e moldura da área logada (`AppShell`). Os dados são fixos e a página não chama a API. Sem RF/UC: ferramenta de desenvolvimento para ver os componentes isolados. Testes em `ComponentesPage.test.tsx` cobrem os oito grupos, os quatro estados da lista, a confirmação, a agenda e o 404 fora de desenvolvimento.
+
+**Decisões e ADRs** — a rota só responde com `import.meta.env.DEV` verdadeiro; em build de produção ela cai no 404 da aplicação. A rota fica fora de `_app`, então abre sem sessão. Sem ADR.
+
+**Arquivos principais** — `web/src/routes/componentes.tsx`, `web/src/features/preview/components/ComponentesPage.tsx`, `web/src/features/preview/components/ComponentesPage.test.tsx`.
+
+**Pendente** — a página não entra no `make up` (imagem de produção do Nginx); para ver, rodar `npm --prefix web run dev` e abrir `http://localhost:5173/componentes`. Os componentes de `features/` (sininho, pop-up de equipe) ficam de fora por dependerem de sessão e da API.
+---
+
+## 2026-12-09 — Início da alteração dos componentes globais React
+
+**O que foi feito** — branch `refactor/componentes-globais` aberta a partir de `develop` para alterar os componentes globais do front (`web/src/components/shared/` e, pela CLI do Shadcn, `web/src/components/ui/`). Esta entrada abre o PR como ponto de partida; a mudança concreta ainda não foi definida. Sem UC/RF: é refatoração de componentes já existentes.
+
+**Decisões e ADRs** — `components/ui/` continua sendo gerado pela CLI do Shadcn (`web/CLAUDE.md`), então qualquer ajuste ali entra pela CLI ou por componente em `shared/` que o envolva. Sem ADR.
+
+**Arquivos principais** — `markdown/history.md`, `markdown/pull-requests.md`.
+
+**Pendente** — definir quais componentes globais mudam e o que muda em cada um; cada mudança precisa de teste com React Testing Library (ADR 0009) e de atualização de `web/CLAUDE.md` se a convenção mudar.
+
+---
+
 ## 2026-12-09 — Correções da revisão do PR #19 (versão piloto)
 
 **O que foi feito** (RF46, RNF29, RNF30, RNF31) — corrigidos os pontos da revisão por subagente. `get-account` do admin passa a usar o admin do seed (`SEED_ADMIN_EMAIL`), e não o primeiro admin que aparecer. O log do limite excedido só mascara valor com formato de e-mail; outro texto no campo vira `***`, para uma senha digitada no lugar errado não aparecer. O `ErrorFilter` deixa de registrar o 429, que passa a ter uma linha só, a do `RateLimitGuard`. Testes novos: cada escopo do limite de login, perfil sem escopo, e-mail inválido, erro que não é de limite, e `get-account` (papéis, produção, conta ausente, papel mudado, variável ausente, sem escrita). O teste do `seed-dev` esperava `[7, 2, 2, 6]` e já falhava com os dados novos do PR; agora espera `[8, 2, 2, 11]`.

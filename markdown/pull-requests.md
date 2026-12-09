@@ -72,6 +72,12 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 |---|---|---|---|---|---|
 | [#17](https://github.com/MaiconBruno/my-turn/pull/17) | `feat/colaborador` | `develop` | painel do colaborador: 3.6, 3.8, 3.10, 3.12, 3.13, 5.1, 5.3, 5.5 a 5.16, 7.1, 7.4 | aberto | atravessa as fases 3, 5 e 7; revisado por subagente, pontos corrigidos; aguarda a pessoa responsável |
 
+## Trabalho fora de fase
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#21](https://github.com/MaiconBruno/my-turn/pull/21) | `refactor/componentes-globais` | `develop` | sistema de design (RNF14): tokens com contraste AA, componentes Shadcn, grade bento, favicon e vitrine `/componentes` | aberto | fase 1 do redesenho; fases 2 (layout e autenticação) e 3 (telas) virão em PRs próprios |
+
 ## Fase 6 — Impacto em reservas
 
 Nenhum PR ainda.
