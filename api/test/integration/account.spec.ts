@@ -88,4 +88,19 @@ describe('Conta própria: redefinição de senha e perfil', () => {
     const after = await session.get('/notifications/summary').expect(200);
     expect(after.body).toEqual({ unread: 0, teamChange: null });
   });
+
+  it('RNF31: a recusa na redefinição entra na auditoria sem o token', async () => {
+    const user = await app.user('Tito Token');
+    await app.anonymous().post('/api/auth/forgot-password').send({ email: user.email }).expect(204);
+    const token = app.outbox.filter((mail) => mail.to === user.email).at(-1)?.token ?? '';
+
+    await app
+      .anonymous()
+      .post(`/api/auth/reset-password/${token}`)
+      .send({ newPassword: PASSWORD })
+      .expect(422);
+
+    const logs = await app.db.prisma.auditLog.findMany();
+    expect(JSON.stringify(logs)).not.toContain(token);
+  });
 });

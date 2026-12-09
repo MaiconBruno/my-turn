@@ -63,6 +63,14 @@ describe('minhas reservas e reservas da equipe', () => {
     expect(screen.getByRole('link', { name: 'Nova reserva' })).toBeInTheDocument();
   });
 
+  it('UC20: avisa quando a lista foi cortada', async () => {
+    const many = Array.from({ length: 100 }, (_, index) => booking({ id: `r${String(index)}` }));
+    fakeApi({ '/reservations/mine': many }, {}, me);
+    await renderRoute('/reservas');
+
+    expect(await screen.findByRole('status')).toHaveTextContent('só as 100 primeiras');
+  });
+
   it('UC13: o colaborador consulta os recursos por categoria', async () => {
     const calls = fakeApi(
       { '/resources': [{ ...room, description: 'Com projetor' }, camera] },

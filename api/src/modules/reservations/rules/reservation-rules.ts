@@ -41,6 +41,13 @@ export const isExclusive = (category: ResourceCategory): boolean => category !==
 export const isLastHour = (startAt: Date, now: Date): boolean =>
   startAt.getTime() - now.getTime() < HOUR_MS;
 
+/** RF85: pedido de aprovação na última hora nasceria vencido e a rotina o cancelaria (RF73). */
+export function assertApprovalWindow(status: string, startAt: Date, now: Date): void {
+  if (status === 'pending' && isLastHour(startAt, now)) {
+    throw new BusinessRuleError('APPROVAL_DEADLINE_PASSED');
+  }
+}
+
 /** Dia inteiro vai da meia-noite do primeiro dia à meia-noite seguinte ao último (RNF19). */
 export function resolvePeriod(mode: BookingMode | null, input: PeriodInput, now: Date): Period {
   const daily = mode === 'daily';
@@ -50,8 +57,9 @@ export function resolvePeriod(mode: BookingMode | null, input: PeriodInput, now:
   const startAt = daily ? startOfDay(from) : new Date(from);
   const endAt = daily ? startOfDay(addDays(to, 1)) : new Date(to);
   if (endAt <= startAt) throw invalid('endAt');
-  const past = daily ? from < toLocal(now).date : startAt <= now;
-  if (past) throw invalid('startAt');
+  // RF85: o dia de hoje já começou, e a reserva nasceria sem poder ser alterada nem cancelada.
+  if (daily && from === toLocal(now).date) throw new BusinessRuleError('DAILY_STARTS_TOMORROW');
+  if (daily ? from < toLocal(now).date : startAt <= now) throw invalid('startAt');
   return { startAt, endAt };
 }
 

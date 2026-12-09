@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Correções da revisão do #17 e regra sobre segredos em registro
+
+**O que foi feito** (UC14, UC15, UC17, UC19, UC22, UC24, UC33, RF40, RF80, RF81, RF85, RNF02, RNF07, RNF08, RNF26, RNF31) — corrigidos os 18 achados da revisão feita por subagente. Os principais: o token de redefinição de senha ia para o log e a auditoria; a tela da reserva duplicava o bloco de participantes; bloqueado ou anonimizado entrava como participante; a agenda mantinha a equipe antiga nas reservas confirmadas; "Reservar" falhava em HTTP fora de `localhost`; a anonimização deixava o nome nos avisos; participantes sem controle de versão.
+
+**Decisões e ADRs** — definido pela pessoa responsável: reserva por dia começa a partir de amanhã (RF85) e participante bloqueado é recusado com `PARTICIPANT_UNAVAILABLE`. Novas regras: nenhum segredo em log ou auditoria (RNF31) e nada além do que os requisitos pedem. Pedido de aprovação não é aceito a menos de 1 hora do início. Sem ADR nova.
+
+**Arquivos principais** — `e2e/tests/collaborator.spec.ts` (espera a saída terminar antes de pedir o link), `docker/compose.e2e.yml`, `api/src/common/privacy/`, `web/nginx.conf`, `api/src/modules/reservations/`, `web/src/features/reservations/`, `CLAUDE.md`, `docs/`.
+
+**Pendente** — revisão e merge do #17. Avisos gravados antes desta correção não têm a marca que permite apagar o nome na anonimização (só em bancos locais).
+
 ## 2026-12-09 — Painel de PRs: #17 aberto
 
 **O que foi feito** — commit, push e abertura do PR do painel do colaborador para `develop`.

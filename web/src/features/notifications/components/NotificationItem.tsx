@@ -5,10 +5,12 @@ import type { Notification } from '../types';
 interface Props {
   notification: Notification;
   onRead: (id: string) => void;
+  /** Quem mostra o aviso por cima da tela fecha ao navegar. */
+  onNavigate?: () => void;
 }
 
 /** RF44: o aviso fica lido quando a pessoa clica nele. */
-export function NotificationItem({ notification, onRead }: Props) {
+export function NotificationItem({ notification, onRead, onNavigate }: Props) {
   const unread = !notification.readAt;
   // Quem saiu da reserva não a abre mais.
   const reservationId =
@@ -35,6 +37,7 @@ export function NotificationItem({ notification, onRead }: Props) {
             className="underline"
             onClick={() => {
               if (unread) onRead(notification.id);
+              onNavigate?.();
             }}
           >
             Ver reserva

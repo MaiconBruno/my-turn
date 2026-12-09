@@ -8,6 +8,7 @@ import {
   requiresApproval,
   resolvePeriod,
   resolveQuantity,
+  assertApprovalWindow,
 } from './reservation-rules';
 
 const room: BookableResource = {
@@ -57,8 +58,8 @@ describe('regras de reserva', () => {
   });
 
   it('RNF19: reserva por dia vai da meia-noite à meia-noite de Brasília', () => {
-    expect(resolvePeriod('daily', { startDate: '2026-12-08', endDate: '2026-12-09' }, now)).toEqual(
-      period('2026-12-08T00:00', '2026-12-10T00:00'),
+    expect(resolvePeriod('daily', { startDate: '2026-12-09', endDate: '2026-12-10' }, now)).toEqual(
+      period('2026-12-09T00:00', '2026-12-11T00:00'),
     );
     expect(
       resolvePeriod(
@@ -150,5 +151,28 @@ describe('regras de reserva', () => {
         wanted,
       ),
     ).toBe(3);
+  });
+});
+
+describe('RF85: prazos de quem reserva', () => {
+  const now = new Date('2030-01-07T12:00:00Z');
+
+  it('recusa pedido de aprovação na última hora, mas não reserva já confirmada', () => {
+    const soon = new Date('2030-01-07T12:30:00Z');
+    expect(() => {
+      assertApprovalWindow('pending', soon, now);
+    }).toThrow('prazo de aprovação');
+    expect(() => {
+      assertApprovalWindow('confirmed', soon, now);
+    }).not.toThrow();
+    const later = new Date('2030-01-07T14:00:00Z');
+    expect(() => {
+      assertApprovalWindow('pending', later, now);
+    }).not.toThrow();
+  });
+
+  it('reserva por dia não começa hoje', () => {
+    const today = { startDate: '2030-01-07', endDate: '2030-01-07' };
+    expect(() => resolvePeriod('daily', today, now)).toThrow('a partir de amanhã');
   });
 });

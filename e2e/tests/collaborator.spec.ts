@@ -162,7 +162,10 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
 
   await test.step('UC24: recupera a senha pelo e-mail', async () => {
     await caio.getByRole('button', { name: 'Sair' }).click();
+    // Espera a saída terminar: senão ela leva a tela de volta ao login no meio do pedido.
+    await expect(caio.getByRole('button', { name: 'Entrar' })).toBeVisible();
     await caio.getByRole('link', { name: 'Esqueci minha senha' }).click();
+    await expect(caio.getByRole('button', { name: 'Enviar link' })).toBeVisible();
     await caio.getByLabel('E-mail').fill(email('caio'));
     await caio.getByRole('button', { name: 'Enviar link' }).click();
     await expect(caio.getByRole('status')).toContainText('Se o e-mail estiver cadastrado');

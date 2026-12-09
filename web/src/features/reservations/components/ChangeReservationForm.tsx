@@ -1,30 +1,27 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import type { UseMutationResult } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
 import type { Resource } from '@/features/resources/types';
-import { useAction } from '@/lib/use-action';
-import { updateReservation } from '../api';
-import { RESERVATION_WRITES } from '../queries';
 import { bookingSchema, bookingValues, toPeriod, type BookingValues } from '../schemas';
-import type { Reservation } from '../types';
+import type { Reservation, ReservationChange } from '../types';
 import { PeriodFields } from './PeriodFields';
 
 interface Props {
   reservation: Reservation;
   resources: Resource[];
+  change: UseMutationResult<unknown, Error, ReservationChange>;
 }
 
 /** UC17: recurso, período e unidades. Participantes têm bloco próprio (RF74). */
-export function ChangeReservationForm({ reservation, resources }: Props) {
+export function ChangeReservationForm({ reservation, resources, change }: Props) {
   const [resourceId, setResourceId] = useState(reservation.resource.id);
   const resource = resources.find((item) => item.id === resourceId);
   const daily = (resource ?? reservation.resource).bookingMode === 'daily';
   const equipment = (resource ?? reservation.resource).category === 'equipment';
   const collective = resource?.category === 'room' && (resource.capacity ?? 1) > 1;
-  const change = useAction(updateReservation(reservation.id), RESERVATION_WRITES);
   const { register, handleSubmit, formState } = useForm<BookingValues>({
     resolver: zodResolver(bookingSchema(daily, equipment)),
     defaultValues: bookingValues(undefined, reservation),
@@ -62,8 +59,6 @@ export function ChangeReservationForm({ reservation, resources }: Props) {
         register={register}
         errors={formState.errors}
       />
-      <ErrorAlert errors={[change.error]} />
-      {change.isSuccess && <p role="status">Reserva alterada.</p>}
       <Button type="submit" className="self-start" disabled={change.isPending}>
         Salvar alteração
       </Button>

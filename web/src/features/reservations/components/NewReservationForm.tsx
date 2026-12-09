@@ -6,6 +6,7 @@ import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Button } from '@/components/ui/button';
 import type { Resource } from '@/features/resources/types';
 import { useAction } from '@/lib/use-action';
+import { uuid } from '@/lib/uuid';
 import { createReservation } from '../api';
 import { RESERVATION_WRITES } from '../queries';
 import { bookingSchema, bookingValues, toPeriod, type BookingValues } from '../schemas';
@@ -46,7 +47,7 @@ export function NewReservationForm({ resource, date, onBehalf }: Props) {
     // RNF07: repetir o mesmo pedido reusa a chave; mudar qualquer campo é um pedido novo.
     const content = JSON.stringify(body);
     if (command.current.content !== content) {
-      command.current = { content, id: crypto.randomUUID() };
+      command.current = { content, id: uuid() };
     }
     create.mutate(
       { ...body, commandId: command.current.id },

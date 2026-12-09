@@ -75,7 +75,7 @@ export class ReservationsController {
     @IdParam() id: string,
     @Body() body: SetParticipantsDto,
   ) {
-    return this.reservations.setParticipants(actor, id, body.participantIds);
+    return this.reservations.setParticipants(actor, id, body.participantIds, body.version);
   }
 
   @Post('reservations/:id/leave')

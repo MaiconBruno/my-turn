@@ -8,7 +8,7 @@ const PAGE = 100;
 
 const INCLUDE = {
   resource: true,
-  owner: { select: { id: true, name: true } },
+  owner: { select: { id: true, name: true, teamId: true } },
   statusControl: true,
   participants: {
     where: { leftAt: null },
@@ -19,7 +19,18 @@ const INCLUDE = {
 
 type Listed = Prisma.ReservationGetPayload<{ include: typeof INCLUDE }>;
 
-const toItem = (reservation: Listed, actorId: string) => ({
+/** Quem consulta, com as equipes que gerencia. */
+async function viewerOf(prisma: PrismaService, actor: Actor) {
+  const managed = await prisma.teamManager.findMany({
+    where: { userId: actor.id },
+    select: { teamId: true },
+  });
+  return { ...actor, teamIds: managed.map((item) => item.teamId) };
+}
+
+type Viewer = Awaited<ReturnType<typeof viewerOf>>;
+
+const toItem = (reservation: Listed, viewer: Viewer) => ({
   id: reservation.id,
   resource: {
     id: reservation.resource.id,
@@ -34,17 +45,22 @@ const toItem = (reservation: Listed, actorId: string) => ({
   statusReason: reservation.statusControl?.statusReason,
   version: reservation.statusControl?.version,
   requiresApproval: requiresApproval(reservation.resource),
-  owner: reservation.owner,
+  owner: { id: reservation.owner.id, name: reservation.owner.name },
+  // Dono, admin ou gerente da equipe do dono: a tela mostra as ações conforme isto.
+  canManage:
+    viewer.role === 'admin' ||
+    reservation.owner.id === viewer.id ||
+    viewer.teamIds.includes(reservation.owner.teamId ?? ''),
   participants: reservation.participants.map((participant) => participant.user),
   // RF38: participação aparece identificada.
-  participating: reservation.participants.some((item) => item.user.id === actorId),
+  participating: reservation.participants.some((item) => item.user.id === viewer.id),
 });
 
 export type ReservationScope = 'upcoming' | 'past';
 
 async function list(
   prisma: PrismaService,
-  actorId: string,
+  actor: Actor,
   where: Prisma.ReservationWhereInput,
   scope: ReservationScope,
 ) {
@@ -56,15 +72,16 @@ async function list(
     orderBy: [{ startAt: upcoming ? 'asc' : 'desc' }, { id: 'asc' }],
     take: PAGE,
   });
-  return found.map((reservation) => toItem(reservation, actorId));
+  const viewer = await viewerOf(prisma, actor);
+  return found.map((reservation) => toItem(reservation, viewer));
 }
 
 /** UC20 e RF38: as reservas de que sou dono e as de que participo. */
-export const myReservations = (prisma: PrismaService, actorId: string, scope: ReservationScope) =>
+export const myReservations = (prisma: PrismaService, actor: Actor, scope: ReservationScope) =>
   list(
     prisma,
-    actorId,
-    { OR: [{ ownerId: actorId }, { participants: { some: { userId: actorId, leftAt: null } } }] },
+    actor,
+    { OR: [{ ownerId: actor.id }, { participants: { some: { userId: actor.id, leftAt: null } } }] },
     scope,
   );
 
@@ -77,7 +94,7 @@ export const teamReservations = (
 ) =>
   list(
     prisma,
-    actor.id,
+    actor,
     {
       owner: {
         teamId,
@@ -99,7 +116,7 @@ export async function reservationDetail(prisma: PrismaService, actor: Actor, id:
     include: INCLUDE,
   });
   if (!found) throw new BusinessRuleError('RESERVATION_NOT_FOUND');
-  return toItem(found, actor.id);
+  return toItem(found, await viewerOf(prisma, actor));
 }
 
 /**
@@ -119,6 +136,7 @@ export async function searchPeople(prisma: PrismaService, actor: Actor, q = '') 
       ...scope,
       id: { not: actor.id },
       anonymizedAt: null,
+      isBlocked: false,
       name: { contains: q, mode: 'insensitive' },
     },
     select: { id: true, name: true, team: { select: { name: true } } },

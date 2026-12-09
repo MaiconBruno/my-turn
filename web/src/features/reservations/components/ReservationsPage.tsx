@@ -11,6 +11,9 @@ import { useMine, useTeamReservations } from '../queries';
 import type { Reservation, Scope } from '../types';
 import { ReservationSummary } from './ReservationSummary';
 
+/** A API devolve no máximo isto por lista. */
+const PAGE_LIMIT = 100;
+
 export interface ListFilters {
   team: boolean;
   scope: Scope;
@@ -87,22 +90,29 @@ function List({
   showOwner: boolean;
 }) {
   return (
-    <QueryList label={label} query={query} items={items} empty="Nenhuma reserva neste período.">
-      {(reservation) => (
-        <>
-          <ReservationSummary reservation={reservation} showOwner={showOwner} />
-          <Button asChild variant="outline" size="sm">
-            <Link
-              to="/reservas/$id"
-              params={{ id: reservation.id }}
-              aria-label={`Abrir ${reservation.resource.name}`}
-            >
-              Abrir
-            </Link>
-          </Button>
-        </>
+    <>
+      {items?.length === PAGE_LIMIT && (
+        <p role="status" className="text-sm text-muted-foreground">
+          Mostrando só as {PAGE_LIMIT} primeiras reservas.
+        </p>
       )}
-    </QueryList>
+      <QueryList label={label} query={query} items={items} empty="Nenhuma reserva neste período.">
+        {(reservation) => (
+          <>
+            <ReservationSummary reservation={reservation} showOwner={showOwner} />
+            <Button asChild variant="outline" size="sm">
+              <Link
+                to="/reservas/$id"
+                params={{ id: reservation.id }}
+                aria-label={`Abrir ${reservation.resource.name}`}
+              >
+                Abrir
+              </Link>
+            </Button>
+          </>
+        )}
+      </QueryList>
+    </>
   );
 }
 

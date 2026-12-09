@@ -329,16 +329,30 @@ describe('reservas', () => {
 
   it('UC15 e UC19: troca participantes e o participante sai', async () => {
     const id = idOf(await book(who.caio, rooms.big, slot(2, '09:00', '10:00')));
-    const set = (client: Client, participantIds: string[]) =>
-      client.put(`/reservations/${id}/participants`, { participantIds });
-    await set(who.caio, [ids.lia, ids.bia]).expect(204);
-    await set(who.caio, [ids.lia, ids.bia]).expect(204);
+    const version = async () =>
+      (
+        await app.db.prisma.reservationStatusControl.findUniqueOrThrow({
+          where: { reservationId: id },
+        })
+      ).version;
+    const set = async (client: Client, participantIds: string[]) =>
+      client.put(`/reservations/${id}/participants`, {
+        participantIds,
+        version: await version(),
+      });
+    expect((await set(who.caio, [ids.lia, ids.bia])).status).toBe(204);
+    expect((await set(who.caio, [ids.lia, ids.bia])).status).toBe(204);
+    // RNF08: quem leu a lista antiga não a troca.
+    const stale = { participantIds: [], version: 1 };
+    expect(code(await who.caio.put(`/reservations/${id}/participants`, stale))).toBe(
+      'VERSION_CONFLICT',
+    );
     expect(code(await set(who.lia, []))).toBe('FORBIDDEN_SCOPE');
     expect(code(await set(who.caio, [ids.rui]))).toBe('PARTICIPANT_OUT_OF_SCOPE');
     await who.bia.post(`/reservations/${id}/leave`, {}).expect(204);
     expect(code(await who.bia.post(`/reservations/${id}/leave`, {}))).toBe('NOT_A_PARTICIPANT');
     // Quem saiu pode voltar.
-    await set(who.caio, [ids.bia]).expect(204);
+    expect((await set(who.caio, [ids.bia])).status).toBe(204);
     const view = await app.db.prisma.reservationAgendaView.findUniqueOrThrow({
       where: { reservationId: id },
     });
@@ -356,7 +370,12 @@ describe('reservas', () => {
     const id = soon.id;
     expect(code(await who.lia.post(`/reservations/${id}/leave`, {}))).toBe('LEAVE_DEADLINE_PASSED');
     expect(
-      code(await who.caio.put(`/reservations/${id}/participants`, { participantIds: [] })),
+      code(
+        await who.caio.put(`/reservations/${id}/participants`, {
+          participantIds: [],
+          version: 1,
+        }),
+      ),
     ).toBe('CHANGE_DEADLINE_PASSED');
   });
 
@@ -483,5 +502,97 @@ describe('reservas', () => {
     expect(after.unread).toBe(1);
     await who.rui.post(`/notifications/${after.teamChange?.id ?? ''}/read`, {}).expect(204);
     expect(await summary()).toEqual({ unread: 0, teamChange: null });
+  });
+
+  it('RF80 e RF81: bloqueado e anonimizado não entram nem aparecem na busca', async () => {
+    await reset();
+    const gone = { isBlocked: true };
+    await app.db.prisma.user.update({ where: { id: ids.bia }, data: gone });
+    const found = await who.caio.get('/reservations/people').expect(200);
+    expect((found.body as { id: string }[]).map((one) => one.id)).not.toContain(ids.bia);
+    const attempt = { ...slot(3, '09:00', '10:00'), participantIds: [ids.bia] };
+    expect(code(await book(who.caio, rooms.big, attempt))).toBe('PARTICIPANT_UNAVAILABLE');
+    const unknown = { ...slot(3, '09:00', '10:00'), participantIds: [MISSING] };
+    expect(code(await book(who.ada, rooms.big, unknown))).toBe('PARTICIPANT_UNAVAILABLE');
+    await app.db.prisma.user.update({ where: { id: ids.bia }, data: { isBlocked: false } });
+  });
+
+  it('RF85: reserva por dia começa amanhã, e data impossível é recusada', async () => {
+    const date = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format();
+    const today = { startDate: date, endDate: date };
+    expect(code(await book(who.caio, rooms.car, today))).toBe('DAILY_STARTS_TOMORROW');
+    const impossible = { startDate: '2030-02-30', endDate: '2030-02-30' };
+    expect(code(await book(who.caio, rooms.car, impossible))).toBe('VALIDATION_ERROR');
+  });
+
+  it('UC17: recusa meio período e não cobra antecedência de data mantida', async () => {
+    await reset();
+    const period = slot(4, '09:00', '10:00');
+    const id = idOf(await book(who.caio, rooms.desk, period));
+    const half = { version: 1, endAt: period.endAt };
+    expect(code(await who.caio.patch(`/reservations/${id}`, half))).toBe('VALIDATION_ERROR');
+    const rules = { where: { category: 'workstation' as const } };
+    const before = await app.db.prisma.categoryRules.findUniqueOrThrow(rules);
+    await app.db.prisma.categoryRules.update({ ...rules, data: { maxAdvanceDays: 1 } });
+    await who.caio.patch(`/reservations/${id}`, { version: 1, ...period }).expect(200);
+    await app.db.prisma.categoryRules.update({
+      ...rules,
+      data: { maxAdvanceDays: before.maxAdvanceDays },
+    });
+  });
+
+  it('RF40 e RF83: na troca de equipe, quem vê o nome acompanha o dono', async () => {
+    await reset();
+    const id = idOf(await book(who.caio, rooms.desk, slot(5, '09:00', '10:00')));
+    const teamOf = async () =>
+      (
+        await app.db.prisma.reservationAgendaView.findUniqueOrThrow({
+          where: { reservationId: id },
+        })
+      ).teamId;
+    expect(await teamOf()).toBe(ids.produto);
+    await who.ada
+      .post(`/teams/${ids.operacoes}/members`, { userId: ids.caio })
+      .expect((response) => {
+        expect(response.status).toBeLessThan(300);
+      });
+    expect(await teamOf()).toBe(ids.operacoes);
+    const detail = await who.marina.get(`/reservations/${id}`);
+    expect(code(detail)).toBe('RESERVATION_NOT_FOUND');
+    await who.ada.post(`/teams/${ids.produto}/members`, { userId: ids.caio }).expect((response) => {
+      expect(response.status).toBeLessThan(300);
+    });
+  });
+
+  it('RNF02: a API diz quem pode mexer na reserva', async () => {
+    await reset();
+    const id = idOf(
+      await book(who.caio, rooms.big, {
+        ...slot(6, '09:00', '10:00'),
+        participantIds: [ids.lia],
+      }),
+    );
+    const may = async (client: Client) =>
+      ((await client.get(`/reservations/${id}`).expect(200)).body as { canManage: boolean })
+        .canManage;
+    expect(await may(who.caio)).toBe(true);
+    expect(await may(who.marina)).toBe(true);
+    expect(await may(who.ada)).toBe(true);
+    expect(await may(who.lia)).toBe(false);
+  });
+
+  it('RF81: a anonimização apaga o nome também dos avisos já gravados', async () => {
+    await reset();
+    const eva = await app.user('Eva Souza', 'collaborator', ids.produto);
+    const session = await app.signIn(eva.email);
+    await book(session, rooms.big, slot(7, '09:00', '10:00')).expect(201);
+    const mine = { userId: ids.marina, type: 'approval_requested' as const };
+    const mentioned = async () =>
+      (await app.db.prisma.notification.findMany({ where: mine })).filter((one) =>
+        JSON.stringify([one.message, one.payload]).includes('Eva Souza'),
+      ).length;
+    expect(await mentioned()).toBe(1);
+    await who.ada.post(`/users/${eva.id}/anonymize`, {}).expect(200);
+    expect(await mentioned()).toBe(0);
   });
 });

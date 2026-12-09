@@ -7,6 +7,9 @@ describe('ProfileService', () => {
   const tx = {
     user: { update: jest.fn() },
     reservationAgendaView: { updateMany: jest.fn() },
+    passwordReset: { updateMany: jest.fn() },
+    $executeRaw: jest.fn(),
+    $queryRaw: jest.fn(),
   };
   const prisma = {
     user: { findUniqueOrThrow: jest.fn() },
@@ -65,6 +68,10 @@ describe('ProfileService', () => {
     prisma.user.findUniqueOrThrow.mockResolvedValue({ ...stored, passwordHash });
 
     await expect(service.changePassword('u1', 'Senha-atual-1', 'Senha-nova-2')).resolves.toBe(3);
+    // RNF26: link de redefinição pedido antes deixa de valer.
+    expect(tx.passwordReset.updateMany).toHaveBeenCalledWith(
+      expect.objectContaining({ where: { userId: 'u1', usedAt: null } }),
+    );
     expect(audit.record).toHaveBeenCalledWith(
       expect.objectContaining({ action: 'password_changed' }),
       tx,

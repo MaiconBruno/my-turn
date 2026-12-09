@@ -2,10 +2,11 @@ import type { SessionUser } from '../../../common/auth/types';
 import { BusinessRuleError } from '../../../common/errors/business-rule.error';
 import type { PrismaService } from '../../../common/prisma/prisma.service';
 import type { AuditService } from '../../audit/audit.service';
-import { notify } from '../../notifications/notify';
+import { named, notify } from '../../notifications/notify';
 import type { UpdateReservationDto } from '../dto/reservations.dto';
 import { projectReservation } from '../projection/agenda';
 import {
+  assertApprovalWindow,
   assertParticipantRules,
   assertPeriodRules,
   isExclusive,
@@ -67,7 +68,8 @@ export async function updateReservation(
       throw new BusinessRuleError('APPROVAL_REQUIRED_TO_CHANGE');
     }
 
-    const moved = input.startAt !== undefined || input.startDate !== undefined;
+    // Qualquer campo de período conta: meio período é recusado, e não ignorado.
+    const moved = [input.startAt, input.endAt, input.startDate, input.endDate].some(Boolean);
     if (!moved && resource.bookingMode !== current.resource.bookingMode) {
       throw new BusinessRuleError('VALIDATION_ERROR', { field: 'period' });
     }
@@ -85,7 +87,12 @@ export async function updateReservation(
     );
 
     const calendar = await loadCalendar(tx, resource.category);
-    assertPeriodRules(resource, period, calendar.hours, calendar.maxAdvanceDays, now);
+    // Antecedência vale para data nova: mudar o limite não trava as reservas já feitas (3.5).
+    const keptDate =
+      period.startAt.getTime() === current.startAt.getTime() &&
+      resource.category === current.resource.category;
+    const advance = keptDate ? Number.POSITIVE_INFINITY : calendar.maxAdvanceDays;
+    assertPeriodRules(resource, period, calendar.hours, advance, now);
     assertParticipantRules(resource, participantIds.length);
     if (resource.category !== current.resource.category) {
       const limit = calendar.maxActiveReservations;
@@ -102,6 +109,7 @@ export async function updateReservation(
 
     // A aprovação continua valendo; sem exigência de aprovação, o pedido pendente se confirma.
     const status = requiresApproval(resource) ? current.statusControl.status : 'confirmed';
+    assertApprovalWindow(status, period.startAt, now);
     await tx.reservation.update({
       where: { id: reservationId },
       data: { resourceId: resource.id, quantity, ...period },
@@ -135,7 +143,7 @@ export async function updateReservation(
       [current.ownerId, ...kept].filter((id) => id !== actor.id),
       'reservation_changed',
       `${actor.name} alterou a reserva: ${booking}.`,
-      { reservationId },
+      { reservationId, ...named(actor) },
     );
     await audit.record(
       {

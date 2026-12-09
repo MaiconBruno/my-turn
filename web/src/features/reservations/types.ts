@@ -27,6 +27,8 @@ export interface Reservation {
   owner: Named;
   participants: Named[];
   participating: boolean;
+  /** Dono, admin ou gerente da equipe do dono, conforme a API. */
+  canManage: boolean;
 }
 
 export interface ResourceAgenda {

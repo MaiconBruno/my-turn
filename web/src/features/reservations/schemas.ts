@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { addDays, toDate, toInstant, toTime } from '@/lib/date';
+import { addDays, toDate, today, toInstant, toTime } from '@/lib/date';
+import { messageFor } from '@/lib/errors';
 import type { PeriodPayload, Reservation } from './types';
 
 const base = z.object({
@@ -19,6 +20,7 @@ export const bookingSchema = (daily: boolean, equipment: boolean) =>
       context.addIssue({ code: 'custom', path: [path], message });
     };
     if (daily) {
+      if (values.startDate === today()) fail('startDate', messageFor('DAILY_STARTS_TOMORROW'));
       if (!values.endDate) fail('endDate', 'Informe o último dia.');
       else if (values.endDate < values.startDate) {
         fail('endDate', 'O último dia não pode ser antes do primeiro.');

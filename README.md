@@ -116,7 +116,7 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 | Arquivo | Responde |
 |---|---|
 | [`docs/casos-de-uso.md`](docs/casos-de-uso.md) | Atores, 34 casos de uso e todas as regras de negócio |
-| [`docs/requisitos.md`](docs/requisitos.md) | 84 requisitos funcionais e 30 não funcionais, com rastreio aos UC |
+| [`docs/requisitos.md`](docs/requisitos.md) | 85 requisitos funcionais e 31 não funcionais, com rastreio aos UC |
 | [`docs/arquitetura.md`](docs/arquitetura.md) | Estrutura do sistema, stack, pastas, travas, fluxos |
 | [`docs/modelagem.md`](docs/modelagem.md) | UML do banco: entidades, enums, índices e restrições |
 | [`docs/fluxos.md`](docs/fluxos.md) | Diagramas de casos de uso, sequência e estados da reserva |

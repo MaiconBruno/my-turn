@@ -25,11 +25,15 @@ export async function setParticipants(
   actor: SessionUser,
   reservationId: string,
   requested: string[],
+  version: number,
 ): Promise<void> {
   assertNotBlocked(actor);
   await prisma.transaction(async (tx) => {
     const current = await lockReservation(tx, reservationId, { personIds: requested });
     await assertCanManage(tx, actor, current.ownerId);
+    if (current.statusControl.version !== version) {
+      throw new BusinessRuleError('VERSION_CONFLICT');
+    }
     assertOpen(current);
     const now = new Date();
     if (isLastHour(current.startAt, now)) throw new BusinessRuleError('CHANGE_DEADLINE_PASSED');

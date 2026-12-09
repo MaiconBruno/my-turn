@@ -36,8 +36,8 @@ export class ReservationsService {
     return cancelReservation(this.prisma, this.audit, actor, id, reason || undefined);
   }
 
-  setParticipants(actor: SessionUser, id: string, participantIds: string[]) {
-    return setParticipants(this.prisma, this.audit, actor, id, participantIds);
+  setParticipants(actor: SessionUser, id: string, participantIds: string[], version: number) {
+    return setParticipants(this.prisma, this.audit, actor, id, participantIds, version);
   }
 
   leave(actor: SessionUser, id: string) {
@@ -45,7 +45,7 @@ export class ReservationsService {
   }
 
   mine(actor: SessionUser, scope: ReservationScope = 'upcoming') {
-    return myReservations(this.prisma, actor.id, scope);
+    return myReservations(this.prisma, actor, scope);
   }
 
   team(actor: SessionUser, scope: ReservationScope = 'upcoming', teamId?: string) {

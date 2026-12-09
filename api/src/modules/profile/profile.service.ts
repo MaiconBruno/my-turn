@@ -3,6 +3,7 @@ import type { UserRole } from '@prisma/client';
 import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
+import { lockPeople } from '../reservations/locking/locks';
 import { assertStrongPassword, hashPassword, verifyPassword } from '../auth/password';
 
 export interface Profile {
@@ -32,6 +33,8 @@ export class ProfileService {
   /** UC33, RF66: o nome também aparece nas agendas, então a projeção muda junto. */
   async rename(userId: string, name: string): Promise<void> {
     await this.prisma.transaction(async (tx) => {
+      // Sem a trava, uma reserva criada ao mesmo tempo projetaria o nome antigo.
+      await lockPeople(tx, [userId]);
       await tx.user.update({ where: { id: userId }, data: { name } });
       await tx.reservationAgendaView.updateMany({
         where: { ownerId: userId },
@@ -66,6 +69,11 @@ export class ProfileService {
       const updated = await tx.user.update({
         where: { id: userId },
         data: { passwordHash, sessionVersion: { increment: 1 } },
+      });
+      // Link de redefinição pedido antes da troca deixa de valer (RNF26).
+      await tx.passwordReset.updateMany({
+        where: { userId, usedAt: null },
+        data: { usedAt: new Date() },
       });
       await this.audit.record(
         {

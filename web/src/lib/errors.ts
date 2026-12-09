@@ -69,6 +69,8 @@ const MESSAGES: Record<string, string> = {
     'Reservas que exigem aprovação só podem ser alteradas por um gerente ou pelo administrador.',
   PARTICIPANT_OUT_OF_SCOPE: 'Você só pode incluir participantes da sua equipe.',
   PARTICIPANT_NOT_ALLOWED: 'Esta categoria de recurso não aceita participantes.',
+  PARTICIPANT_UNAVAILABLE: 'Esta pessoa não pode ser incluída em reservas.',
+  DAILY_STARTS_TOMORROW: 'Reserva por dia precisa começar a partir de amanhã.',
   NOT_A_PARTICIPANT: 'Você não é participante desta reserva.',
   VALIDATION_ERROR: 'Verifique os campos destacados.',
   INTERNAL_ERROR: 'Não foi possível concluir a operação. Tente novamente.',

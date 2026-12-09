@@ -2,7 +2,7 @@ import type { SessionUser } from '../../../common/auth/types';
 import { BusinessRuleError } from '../../../common/errors/business-rule.error';
 import type { PrismaService } from '../../../common/prisma/prisma.service';
 import type { AuditService } from '../../audit/audit.service';
-import { notify } from '../../notifications/notify';
+import { named, notify } from '../../notifications/notify';
 import { projectReservation } from '../projection/agenda';
 import { assertCanManage, assertNotBlocked, isPrivileged } from './checks';
 import { assertOpen, describeBooking, lockReservation } from './shared';
@@ -42,7 +42,7 @@ export async function cancelReservation(
       [current.ownerId, ...current.participantIds].filter((id) => id !== actor.id),
       'reservation_canceled',
       `${actor.name} cancelou a reserva de ${booking}.${reason ? ` Motivo: ${reason}` : ''}`,
-      { reservationId },
+      { reservationId, ...named(actor) },
     );
     await audit.record(
       {

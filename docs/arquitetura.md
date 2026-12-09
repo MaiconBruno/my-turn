@@ -357,7 +357,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `resources` | listar (filtro por categoria), detalhar, criar, editar (com prévia de impacto), inativar (com prévia), reativar | UC10, UC11, UC13, UC30 |
 | `resources/:id/agenda` | ocupação do recurso num período | UC13 |
 | `settings` | funcionamento (com prévia de impacto), antecedência, limites | UC12 |
-| `reservations` | criar, alterar, cancelar, participantes, sair, detalhar, minhas, da equipe, busca de pessoas (`people`); aprovar e recusar ficam no módulo `pending` | UC14 a UC21 |
+| `reservations` | criar, alterar, cancelar, participantes (com a versão lida), sair, detalhar, minhas, da equipe, busca de pessoas (`people`); aprovar e recusar ficam no módulo `pending` | UC14 a UC21 |
 | `pending` | lista única com filtro por tipo | UC29 |
 | `notifications` | listar (timeline), contador de não lidas, marcar uma, marcar todas, confirmar mudança de equipe | UC09, UC22 |
 | `audit` | listar com filtro por tipo e área | UC23 |
@@ -424,6 +424,7 @@ Não é necessário um cabeçalho de idempotência genérico além do `command_i
 - Cada requisição recebe um identificador (`request_id`) que vai no log técnico e no `details` da auditoria, ligando os dois.
 - Log técnico: logger do Nest em JSON na saída padrão, lido com `docker compose logs`. Sem ferramenta extra.
 - A máscara de e-mail é aplicada antes de gravar `details`.
+- Tokens que vão na URL (convite e redefinição de senha) são trocados por `:token` na API (`common/privacy`) e no Nginx antes de qualquer registro (RNF31). Um teste falha se uma rota com `:token` ficar sem máscara.
 - O excesso de requisições não vai para a auditoria do admin: não é recusa por regra de negócio, e um ataque encheria o log.
 - A recusa de origem também não: é proteção contra CSRF, não tentativa de uma pessoa sem permissão, e pode ser repetida sem sessão.
 

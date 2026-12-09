@@ -3,11 +3,12 @@ import type { SessionUser } from '../../../common/auth/types';
 import { BusinessRuleError } from '../../../common/errors/business-rule.error';
 import type { PrismaService, TransactionClient } from '../../../common/prisma/prisma.service';
 import type { AuditService } from '../../audit/audit.service';
-import { notify } from '../../notifications/notify';
+import { named, notify } from '../../notifications/notify';
 import type { CreateReservationDto } from '../dto/reservations.dto';
 import { lockMembershipShared, lockPeople, lockResources } from '../locking/locks';
 import { projectReservation } from '../projection/agenda';
 import {
+  assertApprovalWindow,
   assertParticipantRules,
   assertPeriodRules,
   isExclusive,
@@ -76,6 +77,7 @@ export async function createReservation(
     // RF28 e RF30: gerente e administrador já nascem aprovados.
     const status =
       requiresApproval(resource) && actor.role === 'collaborator' ? 'pending' : 'confirmed';
+    assertApprovalWindow(status, period.startAt, now);
     const { id } = await tx.reservation.create({
       data: {
         resourceId: resource.id,
@@ -106,7 +108,7 @@ export async function createReservation(
         await approversOf(tx, owner.teamId),
         'approval_requested',
         `${owner.name} pediu aprovação para ${booking}.`,
-        { reservationId: id },
+        { reservationId: id, ...named(owner) },
       );
     }
     if (ownerId !== actor.id) {
@@ -115,7 +117,7 @@ export async function createReservation(
         [ownerId],
         'reservation_changed',
         `${actor.name} reservou ${booking} em seu nome.`,
-        { reservationId: id },
+        { reservationId: id, ...named(actor) },
       );
     }
     await notifyParticipantChanges(tx, { added: participantIds, removed: [] }, booking, id);

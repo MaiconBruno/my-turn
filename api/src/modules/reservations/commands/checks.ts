@@ -31,7 +31,7 @@ export async function isPrivileged(
   return actor.role === 'manager' && (await canActOnUser(tx, actor.id, ownerId));
 }
 
-/** RF59: cada participante novo precisa estar no alcance de quem inclui. */
+/** RF59 e RF80: quem entra está no alcance de quem inclui e pode participar de reservas. */
 export async function assertParticipantScope(
   tx: TransactionClient,
   actorId: string,
@@ -42,6 +42,10 @@ export async function assertParticipantScope(
       throw new BusinessRuleError('PARTICIPANT_OUT_OF_SCOPE');
     }
   }
+  const available = await tx.user.count({
+    where: { id: { in: participantIds }, isBlocked: false, anonymizedAt: null },
+  });
+  if (available < participantIds.length) throw new BusinessRuleError('PARTICIPANT_UNAVAILABLE');
 }
 
 export async function loadCalendar(

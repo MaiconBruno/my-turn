@@ -40,6 +40,7 @@ export const booking = (extra: object = {}) => ({
   owner: { id: 'me', name: 'Caio' },
   participants: [] as { id: string; name: string }[],
   participating: false,
+  canManage: true,
   ...extra,
 });
 

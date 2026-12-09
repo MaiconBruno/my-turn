@@ -3,7 +3,7 @@ import { currentActor, isManagerOf, type Actor } from '../../common/access/acces
 import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService, type TransactionClient } from '../../common/prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
-import { notify } from '../notifications/notify';
+import { named, notify } from '../notifications/notify';
 import { lockMembership } from '../reservations/locking/locks';
 
 const name = { select: { name: true } };
@@ -84,7 +84,7 @@ export class TeamTransfersService {
         others.map((link) => link.userId),
         'transfer_requested',
         `Há uma transferência de ${user.name} aguardando a sua decisão.`,
-        { transferId: transfer.id },
+        { transferId: transfer.id, ...named(user) },
       );
       await this.record(tx, actorId, 'transfer_requested', transfer.id, {
         userId,

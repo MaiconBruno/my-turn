@@ -26,10 +26,12 @@ class PeriodDto {
 
   @IsOptional()
   @Matches(DATE)
+  @IsISO8601({ strict: true })
   startDate?: string;
 
   @IsOptional()
   @Matches(DATE)
+  @IsISO8601({ strict: true })
   endDate?: string;
 }
 
@@ -87,6 +89,10 @@ export class CancelReservationDto {
 }
 
 export class SetParticipantsDto {
+  /** Versão que a tela leu; se mudou, a lista não é trocada (RNF08). */
+  @IsInt()
+  version!: number;
+
   @IsArray()
   @ArrayMaxSize(100)
   @IsUUID(undefined, { each: true })
@@ -95,9 +101,11 @@ export class SetParticipantsDto {
 
 export class AgendaQueryDto {
   @Matches(DATE)
+  @IsISO8601({ strict: true })
   from!: string;
 
   @Matches(DATE)
+  @IsISO8601({ strict: true })
   to!: string;
 }
 

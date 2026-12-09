@@ -59,6 +59,7 @@ function Latest({ onNavigate }: { onNavigate: () => void }) {
           <li key={notification.id}>
             <NotificationItem
               notification={notification}
+              onNavigate={onNavigate}
               onRead={(id) => {
                 read.mutate(id);
               }}

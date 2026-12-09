@@ -1,23 +1,18 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
 import { Button } from '@/components/ui/button';
-import { checkResetToken, resetPassword } from '../api';
+import { resetPassword } from '../api';
+import { useResetLink } from '../queries';
 import { newPasswordSchema, type NewPasswordValues } from '../schemas';
 import { AuthCard } from './AuthCard';
 
 /** UC24, RF49: senha nova pelo link; link vencido ou usado mostra o motivo. */
 export function ResetPasswordForm({ token }: { token: string }) {
-  const link = useQuery({
-    queryKey: ['reset-link', token],
-    queryFn: () => checkResetToken(token),
-    retry: false,
-    // Cada consulta conta no limite por IP, que a empresa inteira divide.
-    staleTime: Infinity,
-  });
+  const link = useResetLink(token);
   const queryClient = useQueryClient();
   const reset = useMutation({
     mutationFn: (newPassword: string) => resetPassword(token, newPassword),

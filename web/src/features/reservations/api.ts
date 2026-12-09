@@ -34,7 +34,8 @@ export const updateReservation = (id: string) => (input: ReservationChange) =>
 export const cancelReservation = (id: string) => (reason: string) =>
   http.post(`/reservations/${id}/cancel`, reason ? { reason } : {});
 
-export const setParticipants = (id: string) => (participantIds: string[]) =>
-  http.put(`/reservations/${id}/participants`, { participantIds });
+export const setParticipants =
+  (id: string) => (input: { participantIds: string[]; version: number }) =>
+    http.put(`/reservations/${id}/participants`, input);
 
 export const leaveReservation = (id: string) => () => http.post(`/reservations/${id}/leave`);

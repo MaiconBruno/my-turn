@@ -1,4 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from '@tanstack/react-router';
 import { notificationKeys } from '@/features/notifications/queries';
 import { LIVE } from '@/lib/query';
 import {
@@ -6,6 +7,7 @@ import {
   fetchMine,
   fetchReservation,
   fetchTeamReservations,
+  leaveReservation,
   searchPeople,
 } from './api';
 import type { Scope } from './types';
@@ -51,3 +53,19 @@ export const useReservation = (id: string) =>
 
 export const usePeople = (q: string, enabled: boolean) =>
   useQuery({ queryKey: reservationKeys.people(q), queryFn: () => searchPeople(q), enabled });
+
+/** Quem sai deixa de ver a reserva: volta para a lista antes de atualizar o que mudou. */
+export function useLeave(id: string) {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+  return useMutation({
+    mutationFn: leaveReservation(id),
+    onSuccess: async () => {
+      await navigate({ to: '/reservas' });
+      queryClient.removeQueries({ queryKey: reservationKeys.detail(id) });
+      await Promise.all(
+        RESERVATION_WRITES.map((queryKey) => queryClient.invalidateQueries({ queryKey })),
+      );
+    },
+  });
+}

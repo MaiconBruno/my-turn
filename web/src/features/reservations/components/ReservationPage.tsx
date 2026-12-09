@@ -10,8 +10,8 @@ import type { SessionUser } from '@/features/auth/types';
 import { useResources } from '@/features/resources/queries';
 import { messageFor } from '@/lib/errors';
 import { useAction } from '@/lib/use-action';
-import { cancelReservation, leaveReservation, setParticipants } from '../api';
-import { RESERVATION_WRITES, useReservation } from '../queries';
+import { cancelReservation, setParticipants, updateReservation } from '../api';
+import { RESERVATION_WRITES, useLeave, useReservation } from '../queries';
 import type { Named, Reservation } from '../types';
 import { ChangeReservationForm } from './ChangeReservationForm';
 import { PeoplePicker } from './PeoplePicker';
@@ -46,7 +46,7 @@ function Details({ reservation, user }: { reservation: Reservation; user: Sessio
   const open =
     (reservation.status === 'pending' || reservation.status === 'confirmed') &&
     Date.parse(reservation.endAt) > now;
-  const manages = reservation.owner.id === user.id || user.role !== 'collaborator';
+  const manages = reservation.canManage;
   const mayChange = user.role !== 'collaborator' || !reservation.requiresApproval;
   const collective = reservation.resource.category === 'room' && reservation.requiresApproval;
 
@@ -68,9 +68,12 @@ function Details({ reservation, user }: { reservation: Reservation; user: Sessio
           {reservation.participating && <Leave id={reservation.id} />}
           {manages && collective && (
             // A lista salva pode mudar por fora: a versão reinicia o bloco.
-            <Participants key={reservation.version} reservation={reservation} />
+            <Participants
+              key={`participants-${String(reservation.version)}`}
+              reservation={reservation}
+            />
           )}
-          {manages && mayChange && <Change key={reservation.version} reservation={reservation} />}
+          {manages && mayChange && <Change reservation={reservation} />}
           {manages && !mayChange && (
             <p className="text-sm text-muted-foreground">
               {messageFor('APPROVAL_REQUIRED_TO_CHANGE')}
@@ -84,7 +87,7 @@ function Details({ reservation, user }: { reservation: Reservation; user: Sessio
 }
 
 function Leave({ id }: { id: string }) {
-  const leave = useAction(leaveReservation(id), RESERVATION_WRITES);
+  const leave = useLeave(id);
   return (
     <Section title="Participação">
       <ErrorAlert errors={[leave.error]} />
@@ -124,7 +127,10 @@ function Participants({ reservation }: { reservation: Reservation }) {
         className="self-start"
         disabled={save.isPending}
         onClick={() => {
-          save.mutate(chosen.map((person) => person.id));
+          save.mutate({
+            participantIds: chosen.map((person) => person.id),
+            version: reservation.version,
+          });
         }}
       >
         Salvar participantes
@@ -136,11 +142,22 @@ function Participants({ reservation }: { reservation: Reservation }) {
 function Change({ reservation }: { reservation: Reservation }) {
   const resources = useResources();
   const active = resources.data?.filter((item) => item.isActive);
+  // A escrita fica fora do formulário, que recomeça a cada versão nova: o aviso não se perde.
+  const change = useAction(updateReservation(reservation.id), RESERVATION_WRITES);
   return (
     <Section title="Alterar reserva">
       <ErrorAlert errors={[resources.error]} />
       {!active && !resources.error && <p className="text-muted-foreground">Carregando…</p>}
-      {active && <ChangeReservationForm reservation={reservation} resources={active} />}
+      {active && (
+        <ChangeReservationForm
+          key={reservation.version}
+          reservation={reservation}
+          resources={active}
+          change={change}
+        />
+      )}
+      <ErrorAlert errors={[change.error]} />
+      {change.isSuccess && <p role="status">Reserva alterada.</p>}
     </Section>
   );
 }

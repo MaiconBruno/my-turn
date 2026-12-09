@@ -47,6 +47,8 @@ modules/reservations/
 - **Escopo sempre conferido no service** com `common/access`, além do guard de perfil. O guard diz o nível; o service diz se é a equipe dele.
 - **Datas sempre por `common/time`.** Nunca `new Date()` numa regra de calendário.
 - **E-mail mascarado** antes de gravar em `details` da auditoria ou no log técnico.
+- **URL com token passa por `redactPath`** antes de qualquer log ou auditoria (RNF31); nunca registre corpo, cookie ou cabeçalho de autorização.
+- **Aviso que cita alguém pelo nome leva `named(pessoa)` no payload**, para a anonimização apagar o nome (RF81).
 - **Ações com impacto têm duas rotas:** uma de prévia (só lista o que será afetado) e uma de execução, que **reconfere a lista dentro da transação** (RNF28).
 - **Nada é apagado.** `is_active = false`, `is_blocked`, `anonymized_at`.
 

@@ -88,6 +88,7 @@ Histórico:
 | RF29 | Enquanto a reserva aguarda aprovação, o horário fica bloqueado para os outros. Se for recusada ou cancelada, o horário é liberado. | 3.5 |
 | RF30 | Qualquer gerente da equipe do solicitante, ou o administrador, pode aprovar ou recusar, com motivo opcional na recusa. Se o solicitante for gerente ou administrador, a reserva é aprovada automaticamente. | UC16, 3.6 |
 | RF84 | As reservas de colaborador sem equipe são aprovadas pelo administrador e aparecem nas pendências dele marcadas como "sem gerente". | UC16, UC29, 3.6 |
+| RF85 | Reserva por dia começa no mínimo no dia seguinte. Reserva que depende de aprovação não é aceita, nem alterada, para começar em menos de 1 hora. | UC14, UC17, 3.5, 3.6 |
 | RF73 | A reserva não aprovada até 1 hora antes do início é cancelada automaticamente, com o motivo "não aprovada a tempo", e quem pediu é avisado. | 3.6 |
 | RF31 | Ao criar reserva de sala coletiva, o usuário escolhe os participantes. Os participantes recebem as notificações da reserva. | UC15, 3.7 |
 | RF59 | O colaborador escolhe participantes só da própria equipe. O gerente pode incluir pessoas de qualquer uma das equipes dele. O administrador pode incluir qualquer usuário. A busca de participantes mostra apenas nome e equipe. | UC15, 3.7 |
@@ -130,7 +131,8 @@ Histórico:
 | RNF04 | Links de convite (7 dias) e de recuperação de senha (1 hora) são de uso único e guardados somente como hash. |
 | RNF05 | O bloqueio é verificado pela API a cada ação de reserva, sem depender de nova autenticação. |
 | RNF23 | As credenciais do admin inicial ficam apenas em variáveis de ambiente, fora do código e do repositório. |
-| RNF26 | A troca de senha pelo perfil exige a senha atual. |
+| RNF26 | A troca de senha pelo perfil exige a senha atual e invalida os links de redefinição ainda abertos. |
+| RNF31 | Nenhum segredo aparece em log técnico, log de acesso do proxy ou auditoria: senha, hash, token, cookie e link de convite ou de redefinição de senha (a URL é gravada com `:token`). |
 
 ### 2.2 Integridade e consistência
 

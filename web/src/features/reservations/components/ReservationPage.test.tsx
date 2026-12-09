@@ -1,5 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
+import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
+import { server } from '@/test/msw/server';
 import { fakeApi, manager, refuse, writesOf } from '@/test/admin';
 import { renderRoute } from '@/test/render';
 import { booking, camera, car, desk, me, meeting, people, room } from '@/test/reservations';
@@ -87,7 +89,7 @@ describe('detalhe da reserva', () => {
         {
           method: 'PUT',
           path: '/reservations/r1/participants',
-          body: { participantIds: ['p1', 'p2'] },
+          body: { participantIds: ['p1', 'p2'], version: 1 },
         },
       ]);
     });
@@ -95,7 +97,7 @@ describe('detalhe da reserva', () => {
 
   it('UC19, RF34: o participante só sai da reserva', async () => {
     const calls = fakeApi(
-      reads(meeting({ owner: { id: 'p1', name: 'Lia' }, participating: true })),
+      reads(meeting({ owner: { id: 'p1', name: 'Lia' }, participating: true, canManage: false })),
       { 'POST /reservations/r1/leave': () => refuse('LEAVE_DEADLINE_PASSED') },
       me,
     );
@@ -154,5 +156,48 @@ describe('detalhe da reserva', () => {
     await renderRoute('/reservas/r1');
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Reserva não encontrada.');
+  });
+
+  it('UC19: quem sai volta para a lista, sem erro na tela', async () => {
+    const part = meeting({ owner: { id: 'p1', name: 'Lia' }, participating: true });
+    fakeApi({ ...reads(part), '/reservations/mine': [] }, {}, me);
+    const { user, router } = await renderRoute('/reservas/r1');
+
+    await user.click(await screen.findByRole('button', { name: 'Sair da reserva' }));
+
+    await waitFor(() => {
+      expect(router.state.location.pathname).toBe('/reservas');
+    });
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('RNF02: gerente que só participa não vê as ações de quem responde pela reserva', async () => {
+    fakeApi(reads(meeting({ participating: true, canManage: false })), {}, manager);
+    await renderRoute('/reservas/r1');
+
+    expect(await screen.findByRole('button', { name: 'Sair da reserva' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Cancelar reserva' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Salvar alteração' })).not.toBeInTheDocument();
+  });
+
+  it('UC15, UC17: a versão nova não duplica blocos nem apaga o aviso de alteração', async () => {
+    let version = 1;
+    server.use(
+      http.get('/api/auth/me', () => HttpResponse.json(manager)),
+      http.get('/api/resources', () => HttpResponse.json(resources)),
+      http.get('/api/reservations/r1', () => HttpResponse.json(meeting({ version }))),
+      http.get('/api/notifications/summary', () => HttpResponse.json({ unread: 0 })),
+      http.patch('/api/reservations/r1', () => {
+        version += 1;
+        return new HttpResponse(null, { status: 204 });
+      }),
+    );
+    const { user } = await renderRoute('/reservas/r1');
+
+    await user.click(await screen.findByRole('button', { name: 'Salvar alteração' }));
+
+    expect(await screen.findByText('Reserva alterada.')).toBeInTheDocument();
+    expect(screen.getAllByRole('region', { name: 'Participantes' })).toHaveLength(1);
+    expect(screen.getAllByRole('button', { name: 'Salvar participantes' })).toHaveLength(1);
   });
 });

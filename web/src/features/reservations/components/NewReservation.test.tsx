@@ -1,6 +1,7 @@
 import { screen, waitFor } from '@testing-library/react';
 import { HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
+import { today } from '@/lib/date';
 import { fakeApi, manager, refuse, writesOf } from '@/test/admin';
 import { renderRoute } from '@/test/render';
 import { booking, camera, car, desk, me, people, resource, room } from '@/test/reservations';
@@ -145,6 +146,16 @@ describe('nova reserva', () => {
         endDate: '2030-01-09',
       });
     });
+  });
+
+  it('RF85: reserva por dia não aceita começar hoje', async () => {
+    const calls = fakeApi(reads, {}, me);
+    const { user } = await renderRoute(`/reservas/nova?recurso=v1&data=${today()}`);
+
+    await user.click(await screen.findByRole('button', { name: 'Reservar' }));
+
+    expect(await screen.findByText(/a partir de amanhã/)).toBeInTheDocument();
+    expect(writesOf(calls)).toEqual([]);
   });
 
   it('RF80: bloqueado não reserva', async () => {
