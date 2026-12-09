@@ -1,8 +1,16 @@
-import { queryOptions, useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import {
+  queryOptions,
+  useMutation,
+  useQuery,
+  useQueryClient,
+  useSuspenseQuery,
+  type QueryClient,
+} from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import {
   acceptInvitation,
   changeRequiredPassword,
+  checkResetToken,
   fetchSession,
   isRateLimited,
   login,
@@ -25,6 +33,9 @@ export async function loadSession(queryClient: QueryClient) {
     return { user: queryClient.getQueryData(sessionQuery.queryKey) ?? null, rateLimited: true };
   }
 }
+
+/** Para a tela mostrar só o que a pessoa pode fazer; quem recusa é a API (RNF02). */
+export const useIsManager = () => useSuspenseQuery(sessionQuery).data?.role === 'manager';
 
 export function useLogin() {
   const queryClient = useQueryClient();
@@ -76,3 +87,12 @@ export function useLogout() {
     },
   });
 }
+
+export const useResetLink = (token: string) =>
+  useQuery({
+    queryKey: ['reset-link', token],
+    queryFn: () => checkResetToken(token),
+    retry: false,
+    // Cada consulta conta no limite por IP, que a empresa inteira divide.
+    staleTime: Infinity,
+  });

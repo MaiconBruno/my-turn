@@ -7,7 +7,7 @@
 - **Origem:** UC02, UC03, UC31, RF02–RF06, RF63–RF65
 - **Depende de:** [BE-08](../back-end/BE-08-auditoria-gravacao.md), [BE-09](../back-end/BE-09-autorizacao.md)
 
-> No PR do painel administrativo: SMTP, convite pelo admin, reenvio, cancelamento e aceite. Falta o convite feito pelo gerente (RF04).
+> Em `develop` pelos PRs #12 e #15. Falta o E2E do UC31.
 
 ## Entregas
 
@@ -15,7 +15,7 @@
 - [x] Convidar, listar pendentes, reenviar e cancelar
 - [x] Validar token e aceitar convite
 - [x] Anonimizar quem convidou cancela os convites pendentes (RF81, roadmap 3.14)
-- [ ] Quando o gerente puder convidar (RF04): criar e reenviar convite devem pegar a `lockMembership` e reconferir quem pede, para o convite não escapar do cancelamento do RF81
+- [x] Quando o gerente puder convidar (RF04): criar e reenviar convite devem pegar a `lockMembership` e reconferir quem pede, para o convite não escapar do cancelamento do RF81
 
 ## Pronto quando
 

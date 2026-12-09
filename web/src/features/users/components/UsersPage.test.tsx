@@ -1,7 +1,8 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import { HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
-import { admin, fakeApi, impact, refuse, writesOf } from '@/test/admin';
+import { admin, fakeApi, impact, manager, refuse, writesOf } from '@/test/admin';
+import { server } from '@/test/msw/server';
 import { renderRoute } from '@/test/render';
 
 const user = (id: string, name: string, extra: object = {}) => ({
@@ -185,6 +186,29 @@ describe('tela de usuários', () => {
     });
   });
 
+  it('UC31, RF64: não repete o reenvio nem o cancelamento em andamento', async () => {
+    fakeApi(reads);
+    const hang = async () => {
+      await delay('infinite');
+    };
+    const { user: person } = await renderRoute('/usuarios');
+    server.use(
+      http.post('/api/invitations/i1/resend', hang),
+      http.post('/api/invitations/i2/cancel', hang),
+    );
+    const list = within(await screen.findByRole('list', { name: 'Convites pendentes' }));
+    const resend = list.getAllByRole('button', { name: 'Reenviar' })[0] as HTMLElement;
+    const cancel = list.getAllByRole('button', { name: 'Cancelar convite' })[1] as HTMLElement;
+
+    await person.click(resend);
+    await person.click(cancel);
+
+    await waitFor(() => {
+      expect(resend).toBeDisabled();
+    });
+    expect(cancel).toBeDisabled();
+  });
+
   it('mostra o erro de carregamento e a lista vazia', async () => {
     fakeApi({ '/users': refuse('INTERNAL_ERROR', 500), '/teams': [], '/invitations': [] });
     await renderRoute('/usuarios');
@@ -193,12 +217,47 @@ describe('tela de usuários', () => {
     expect(await screen.findByText('Nenhum convite pendente.')).toBeInTheDocument();
   });
 
-  it('RNF02: quem não é admin não vê o menu nem entra no painel', async () => {
-    fakeApi({}, {}, { ...admin, role: 'manager' });
+  it('RNF02: o colaborador não vê o menu nem entra na tela', async () => {
+    fakeApi({}, {}, { ...admin, role: 'collaborator' });
     const { router } = await renderRoute('/usuarios');
 
     expect(await screen.findByRole('heading', { name: 'Olá, Ada' })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/');
     expect(screen.queryByRole('link', { name: 'Usuários' })).not.toBeInTheDocument();
+  });
+});
+
+describe('tela de usuários do gerente', () => {
+  it('UC27, RF51: consulta sem mudar nível, bloquear nem anonimizar', async () => {
+    fakeApi(reads, {}, manager);
+    await renderRoute('/usuarios');
+
+    expect(await screen.findByText('Caio')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Nível de Caio')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Bloquear' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Anonimizar' })).not.toBeInTheDocument();
+  });
+
+  it('UC02, RF04: convida colaborador, sempre para uma equipe', async () => {
+    const calls = fakeApi(reads, {}, manager);
+    const { user: person } = await renderRoute('/usuarios');
+    const submit = await screen.findByRole('button', { name: 'Enviar convite' });
+    const team = screen.getByLabelText('Equipe do convidado');
+
+    expect(screen.queryByLabelText('Nível')).not.toBeInTheDocument();
+    await person.type(screen.getByLabelText('E-mail do convidado'), 'novo@falqon.test');
+    await person.click(submit);
+    expect(await screen.findByText('Escolha a equipe.')).toBeInTheDocument();
+    await within(team).findByRole('option', { name: 'Produto' });
+    await person.selectOptions(team, 't1');
+    await person.click(submit);
+
+    await waitFor(() => {
+      expect(writesOf(calls)[0]?.body).toEqual({
+        email: 'novo@falqon.test',
+        role: 'collaborator',
+        teamId: 't1',
+      });
+    });
   });
 });

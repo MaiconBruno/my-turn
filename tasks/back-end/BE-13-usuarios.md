@@ -7,12 +7,12 @@
 - **Origem:** UC04, UC27, RF07, RF50, RF51, RF82
 - **Depende de:** [BE-10](../back-end/BE-10-auth.md)
 
-> No PR do painel administrativo: consulta e níveis pelo admin. Falta a visão do gerente (RF51).
+> Em `develop` pelos PRs #12 e #15. Falta o E2E do UC04.
 
 ## Entregas
 
-- [ ] Listar com filtro por equipe e escopo por perfil
-- [ ] Promover e rebaixar
+- [x] Listar com filtro por equipe e escopo por perfil
+- [x] Promover e rebaixar
 
 ## Pronto quando
 

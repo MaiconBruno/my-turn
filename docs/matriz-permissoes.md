@@ -94,7 +94,8 @@ Limites do gerente:
 
 - no máximo **3 equipes** (RF55), reconferido no aceite (RNF24);
 - só adiciona diretamente colaborador **sem equipe** (RF52);
-- não gerencia usuários fora das equipes dele, exceto ver a lista de colaboradores sem equipe (RF51).
+- não gerencia usuários fora das equipes dele, exceto ver a lista de colaboradores sem equipe (RF51);
+- para escolher o destino de um pedido, vê só o nome das equipes e dos outros gerentes; para pedir uma transferência, vê nome e equipe atual dos colaboradores, sem e-mail (RF11).
 
 ## 6. O que o bloqueio muda
 

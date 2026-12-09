@@ -15,3 +15,27 @@ export async function notify(
     data: recipients.map((userId) => ({ userId, type, message, payload })),
   });
 }
+
+/**
+ * Vai no `payload` de todo aviso cuja mensagem cita alguém pelo nome, para a anonimização achar
+ * e apagar o nome (RF81).
+ */
+export const named = ({ id, name }: { id: string; name: string }) => ({ person: { id, name } });
+
+/** RF81: troca o nome de quem saiu nos avisos já gravados. */
+export async function forgetName(
+  tx: TransactionClient,
+  personId: string,
+  placeholder: string,
+): Promise<void> {
+  const mentions = await tx.notification.findMany({
+    where: { payload: { path: ['person', 'id'], equals: personId } },
+  });
+  for (const { id, message, payload } of mentions) {
+    const { person, ...rest } = payload as { person: { name: string } } & Prisma.JsonObject;
+    await tx.notification.update({
+      where: { id },
+      data: { message: message.replaceAll(person.name, placeholder), payload: rest },
+    });
+  }
+}

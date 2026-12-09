@@ -7,7 +7,7 @@
 - **Origem:** RNF14–RNF16, RNF19, arquitetura 3.3
 - **Depende de:** [FE-01](../front-end/FE-01-esqueleto-web.md)
 
-> No PR do painel administrativo: `lib/date.ts`, menu por perfil e `components/shared/`. Falta o aviso de conta bloqueada nas telas de reserva.
+> Base em `develop` (PR #12). O aviso de conta bloqueada aparece nas telas de reserva (`feat/colaborador`), mas não virou componente compartilhado.
 
 ## Entregas
 

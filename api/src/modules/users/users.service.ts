@@ -1,8 +1,10 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import type { Prisma, User, UserRole } from '@prisma/client';
+import { assertTeamScope, type Actor } from '../../common/access/access';
 import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService, type TransactionClient } from '../../common/prisma/prisma.service';
+import { emailFor } from '../../common/privacy/mask-email';
 import { AuditService } from '../audit/audit.service';
 import { hashPassword } from '../auth/password';
 import {
@@ -15,6 +17,7 @@ import {
 } from '../reservation-impact/reservation-impact';
 import { lockMembership, lockPeople, lockResources } from '../reservations/locking/locks';
 import { assertNotLastManager, cancelRequestsOf, moveCollaborator } from '../teams/membership';
+import { forgetName } from '../notifications/notify';
 
 export const REMOVED_NAME = 'Usuário removido';
 
@@ -31,14 +34,12 @@ export class UsersService {
     private readonly audit: AuditService,
   ) {}
 
-  /** UC27: o admin vê todos, com filtro por equipe (membros e gerentes) e o e-mail completo. */
-  async list(teamId?: string) {
-    const where: Prisma.UserWhereInput =
-      teamId === 'none'
-        ? { role: 'collaborator', teamId: null, anonymizedAt: null }
-        : teamId
-          ? { OR: [{ teamId }, { managedTeams: { some: { teamId } } }] }
-          : {};
+  /**
+   * UC27: o admin vê todos, com filtro por equipe (membros e gerentes) e o e-mail completo. O
+   * gerente vê os membros das equipes dele e quem está sem equipe (RF51), com o e-mail mascarado.
+   */
+  async list(actor: Actor, teamId?: string) {
+    const where = await this.listFilter(actor, teamId);
     const users = await this.prisma.user.findMany({
       where,
       orderBy: [{ name: 'asc' }, { id: 'asc' }],
@@ -47,13 +48,26 @@ export class UsersService {
     return users.map((user) => ({
       id: user.id,
       name: user.name,
-      email: user.email,
+      email: emailFor(actor, user),
       role: user.role,
       isBlocked: user.isBlocked,
       isAnonymized: user.anonymizedAt !== null,
       team: user.team && { id: user.team.id, name: user.team.name },
       managedTeams: user.managedTeams.map(({ team }) => ({ id: team.id, name: team.name })),
     }));
+  }
+
+  private async listFilter(actor: Actor, teamId?: string): Promise<Prisma.UserWhereInput> {
+    const teamless = { role: 'collaborator' as const, teamId: null, anonymizedAt: null };
+    if (teamId === 'none') return teamless;
+    if (actor.role === 'admin') {
+      return teamId ? { OR: [{ teamId }, { managedTeams: { some: { teamId } } }] } : {};
+    }
+    if (teamId) {
+      await assertTeamScope(this.prisma, actor, teamId);
+      return { teamId };
+    }
+    return { OR: [{ team: { managers: { some: { userId: actor.id } } } }, teamless] };
   }
 
   /** UC04, RF07. Gerente e admin não são membros de equipe (modelagem 2.1). */
@@ -153,6 +167,7 @@ export class UsersService {
         where: { ownerId: userId },
         data: { ownerName: REMOVED_NAME },
       });
+      await forgetName(tx, userId, REMOVED_NAME);
       await this.record(tx, actorId, 'user_anonymized', userId);
       return impact;
     });

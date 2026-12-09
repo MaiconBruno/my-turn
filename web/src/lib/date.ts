@@ -12,3 +12,55 @@ export const formatDateTime = (iso: string): string => FORMAT.format(new Date(is
 
 export const formatPeriod = (startAt: string, endAt: string): string =>
   `${formatDateTime(startAt)} até ${formatDateTime(endAt)}`;
+
+// Calendário: o dia é sempre `AAAA-MM-DD` de Brasília, que não tem mais horário de verão.
+const PARTS = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'America/Sao_Paulo',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+});
+const TIME = new Intl.DateTimeFormat('pt-BR', {
+  timeZone: 'America/Sao_Paulo',
+  hour: '2-digit',
+  minute: '2-digit',
+});
+const utc = (date: string) => new Date(`${date}T00:00:00Z`);
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+
+export const toDate = (instant: string | Date): string => PARTS.format(new Date(instant));
+export const toTime = (instant: string): string => TIME.format(new Date(instant));
+export const today = (): string => toDate(new Date());
+export const toInstant = (date: string, time: string): string => `${date}T${time}:00-03:00`;
+
+export const isDate = (value: unknown): value is string =>
+  typeof value === 'string' &&
+  /^\d{4}-\d{2}-\d{2}$/.test(value) &&
+  !Number.isNaN(utc(value).getTime()) &&
+  iso(utc(value)) === value;
+
+export function addDays(date: string, days: number): string {
+  const result = utc(date);
+  result.setUTCDate(result.getUTCDate() + days);
+  return iso(result);
+}
+
+/** Primeiro dia do mês, deslocado em `months`. */
+export function addMonths(date: string, months: number): string {
+  const result = utc(date);
+  result.setUTCDate(1);
+  result.setUTCMonth(result.getUTCMonth() + months);
+  return iso(result);
+}
+
+/** 0 = domingo. */
+export const weekdayOf = (date: string): number => utc(date).getUTCDay();
+
+const label = (options: Intl.DateTimeFormatOptions) => {
+  const format = new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC', ...options });
+  return (date: string) => format.format(utc(date));
+};
+
+export const formatDay = label({ weekday: 'short', day: '2-digit', month: '2-digit' });
+export const formatLongDay = label({ day: '2-digit', month: 'long', year: 'numeric' });
+export const formatMonth = label({ month: 'long', year: 'numeric' });

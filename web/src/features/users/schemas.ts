@@ -6,6 +6,10 @@ export const inviteSchema = z.object({
   teamId: z.string(),
 });
 
+export const managerInviteSchema = inviteSchema.extend({
+  teamId: z.string().min(1, 'Escolha a equipe.'),
+});
+
 export type InviteValues = z.infer<typeof inviteSchema>;
 
 export const ROLE_LABELS = {

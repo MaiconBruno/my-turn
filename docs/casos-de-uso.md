@@ -87,6 +87,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - O colaborador convidado por um gerente entra automaticamente na equipe dele.
 - O gerente só adiciona diretamente colaboradores **sem equipe**. Para trazer alguém de outra equipe, usa a solicitação de transferência.
 - **Transferência de colaborador:** pode ser iniciada pelo gerente da equipe de origem ou da equipe de destino. O pedido conta como o aceite da equipe de quem pediu, e falta o aceite de um gerente da outra equipe. O admin move direto, sem aceite.
+- Para pedir uma transferência, o gerente vê os colaboradores de outras equipes só com nome e equipe atual, sem e-mail.
 - Quem solicitou pode cancelar a transferência enquanto ela estiver pendente.
 - Só existe uma solicitação de transferência pendente por colaborador. Uma segunda é bloqueada com o aviso "já existe uma transferência pendente para este colaborador".
 - O colaborador confirma a leitura da mudança de equipe num popup. Os gerentes envolvidos e os membros da equipe de destino também são avisados.
@@ -119,6 +120,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 | Veículo | por dia | 1 ou mais dias |
 | Equipamento | horário ou dia (definido no cadastro) | padrão: por horário, 8 horas |
 
+- **Reserva por dia** começa no mínimo no dia seguinte: o dia de hoje já começou, e ela não poderia ser alterada nem cancelada.
 - **Fuso horário:** o sistema usa o horário de Brasília (`America/Sao_Paulo`) para funcionamento, reservas, prazos e exibição. No banco, as datas ficam em UTC.
 - As reservas só são aceitas dentro dos dias e horários de funcionamento cadastrados pelo admin.
 - **Veículo:** a reserva começa e termina em dias de funcionamento, mas pode atravessar dias em que a empresa está fechada, como uso contínuo (por exemplo, de sexta a segunda). O horário de funcionamento não se aplica.
@@ -135,6 +137,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - Qualquer gerente da equipe do solicitante pode aprovar. Se o solicitante for gerente ou admin, a reserva é aprovada automaticamente.
 - **Sem gerente:** as reservas de colaborador sem equipe são aprovadas pelo admin e aparecem nas pendências dele marcadas como "sem gerente".
 - **Prazo de aprovação:** se a reserva não for aprovada até **1 hora antes do início**, ela é cancelada automaticamente, o horário é liberado e quem pediu é avisado com o motivo "não aprovada a tempo".
+- Um pedido que depende de aprovação não é aceito, nem alterado, para começar em menos de 1 hora: ele já nasceria fora do prazo.
 - **Tela de pendências:** reúne reservas para aprovar, transferências de colaborador e passagens ou integrações de equipe, com filtro por tipo e botões aceitar e recusar. O gerente vê as pendências das próprias equipes. O admin vê as de todas.
 - A recusa aceita um motivo opcional, que vai na notificação para quem pediu.
 
@@ -203,6 +206,8 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - O sistema coleta só nome e e-mail dos usuários.
 - **E-mail mascarado:** aparece parcialmente oculto com asteriscos (por exemplo, `jo***@empresa.com`) para todos, exceto para o próprio usuário e para o admin.
 - **Logs:** nos registros de auditoria e nas mensagens de erro técnico, o e-mail fica mascarado inclusive para o admin.
+- **Nada de segredo em registro:** senha, token, cookie e link de convite ou de redefinição de senha nunca vão para log, auditoria ou log do proxy. A URL que carrega um token é gravada com `:token` no lugar dele.
+- **Só o previsto é registrado:** log e auditoria guardam o que esta documentação pede. Registrar ou expor um dado novo exige decisão e registro antes do código.
 - O nome aparece completo, controlado pelas regras de visibilidade (seção 3.10).
 - Os dados ficam guardados enquanto a pessoa for usuária. Quem sai da empresa é anonimizado pelo admin (seção 3.9).
 

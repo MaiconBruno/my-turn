@@ -1,7 +1,9 @@
 import { compare } from 'bcrypt';
+import { getTestAccount, parseTestingRole } from '../../prisma/get-account';
 import { seed } from '../../prisma/seed';
 import { seedE2e } from '../../prisma/seed-e2e';
 import { seedDev } from '../../prisma/seed-dev';
+import { TEST_ACCOUNTS } from '../../prisma/test-accounts';
 import { createTestDatabase, type TestDatabase } from '../helpers/database';
 
 const env = {
@@ -10,6 +12,9 @@ const env = {
   SEED_ADMIN_PASSWORD: ` Teste-${Date.now()} `,
   SEED_DEV_PASSWORD: `Dev-${Date.now()}`,
 };
+
+// Sem espaços nas pontas: `get-account` lê as senhas como o `.env` as entrega, já aparadas.
+const accountEnv = { ...env, SEED_ADMIN_PASSWORD: env.SEED_ADMIN_PASSWORD.trim() };
 
 describe('seed', () => {
   let db: TestDatabase;
@@ -95,6 +100,15 @@ describe('seed', () => {
     await expect(db.prisma.user.count()).resolves.toBe(1);
   });
 
+  it('RF46: get-account recusa conta de teste que o seed-dev ainda não criou', async () => {
+    await expect(getTestAccount(db.prisma, accountEnv, 'manager')).rejects.toThrow(
+      'Conta de teste não cadastrada',
+    );
+    await expect(getTestAccount(db.prisma, accountEnv, 'collaborator')).rejects.toThrow(
+      'make seed-dev',
+    );
+  });
+
   it('ADR 0009: o seed de desenvolvimento cria exemplos sem duplicar na segunda vez', async () => {
     const totals = async () => [
       await db.prisma.user.count(),
@@ -107,8 +121,92 @@ describe('seed', () => {
     const first = await totals();
     await seedDev(db.prisma, env);
 
-    expect(first).toEqual([7, 2, 2, 6]);
+    expect(first).toEqual([8, 2, 2, 11]);
     await expect(totals()).resolves.toEqual(first);
+  });
+
+  it.each([
+    ['admin', 'admin'],
+    ['manager', 'manager'],
+    ['collaborator', 'collaborator'],
+  ])('RF46: get-account lê o papel %s da linha de comando', (arg, role) => {
+    expect(parseTestingRole(['--testing', arg])).toBe(role);
+  });
+
+  it.each([[[]], [['--testing']], [['--testing', 'dono']], [['manager']]])(
+    'RF46: get-account recusa a linha de comando %j',
+    (argv) => {
+      expect(() => parseTestingRole(argv)).toThrow('Uso: get-account --testing <');
+    },
+  );
+
+  it('RF46: get-account mostra login e senha das contas, sem criar nem alterar nada', async () => {
+    const totals = async () => [
+      await db.prisma.user.count(),
+      await db.prisma.team.count(),
+      await db.prisma.resource.count(),
+    ];
+    const before = await totals();
+
+    await expect(getTestAccount(db.prisma, accountEnv, 'admin')).resolves.toEqual({
+      role: 'admin',
+      email: env.SEED_ADMIN_EMAIL,
+      password: accountEnv.SEED_ADMIN_PASSWORD,
+      mustChangePassword: true,
+    });
+    for (const role of ['manager', 'collaborator'] as const) {
+      await expect(getTestAccount(db.prisma, accountEnv, role)).resolves.toEqual({
+        role,
+        email: TEST_ACCOUNTS[role].email,
+        password: env.SEED_DEV_PASSWORD,
+        mustChangePassword: false,
+      });
+    }
+
+    await expect(totals()).resolves.toEqual(before);
+  });
+
+  it('ADR 0009: get-account recusa rodar em produção, para qualquer papel', async () => {
+    for (const role of ['admin', 'manager', 'collaborator'] as const) {
+      await expect(
+        getTestAccount(db.prisma, { ...accountEnv, NODE_ENV: 'production' }, role),
+      ).rejects.toThrow('produção');
+    }
+  });
+
+  it('RF46: get-account recusa o admin que não é o do seed', async () => {
+    await expect(
+      getTestAccount(db.prisma, { ...accountEnv, SEED_ADMIN_EMAIL: 'outro@falqon.test' }, 'admin'),
+    ).rejects.toThrow('Não há administrador');
+    await expect(
+      getTestAccount(
+        db.prisma,
+        { ...accountEnv, SEED_ADMIN_EMAIL: TEST_ACCOUNTS.manager.email },
+        'admin',
+      ),
+    ).rejects.toThrow('Não há administrador');
+  });
+
+  it('RF46: get-account recusa conta cujo papel mudou e variável de ambiente ausente', async () => {
+    const email = TEST_ACCOUNTS.collaborator.email;
+    await db.prisma.user.update({ where: { email }, data: { role: 'manager' } });
+    try {
+      await expect(getTestAccount(db.prisma, accountEnv, 'collaborator')).rejects.toThrow(
+        'Conta de teste não cadastrada',
+      );
+    } finally {
+      await db.prisma.user.update({ where: { email }, data: { role: 'collaborator' } });
+    }
+
+    await expect(
+      getTestAccount(db.prisma, { ...accountEnv, SEED_DEV_PASSWORD: ' ' }, 'manager'),
+    ).rejects.toThrow('SEED_DEV_PASSWORD');
+    await expect(
+      getTestAccount(db.prisma, { ...accountEnv, SEED_ADMIN_PASSWORD: '' }, 'admin'),
+    ).rejects.toThrow('SEED_ADMIN_PASSWORD');
+    await expect(getTestAccount(db.prisma, { SEED_DEV_PASSWORD: 'x' }, 'admin')).rejects.toThrow(
+      'SEED_ADMIN_EMAIL',
+    );
   });
 
   it('ADR 0009: o seed do E2E recusa rodar em produção', async () => {

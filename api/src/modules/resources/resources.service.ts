@@ -16,8 +16,13 @@ import { lockPeople, lockResources } from '../reservations/locking/locks';
 import { categoryColumns } from './category-fields';
 import type { CreateResourceDto, ResourceFieldsDto, UpdateResourceDto } from './dto/resources.dto';
 import { invalidatedBy } from './invalidated';
+import type { Actor } from '../../common/access/access';
 
 export const DEACTIVATED_REASON = 'Recurso inativado';
+
+function visibleTo(actor: Actor): { isActive?: boolean } {
+  return actor.role === 'admin' ? {} : { isActive: true };
+}
 
 @Injectable()
 export class ResourcesService {
@@ -26,11 +31,20 @@ export class ResourcesService {
     private readonly audit: AuditService,
   ) {}
 
-  list(category?: ResourceCategory): Promise<Resource[]> {
+  /** Recurso inativo só aparece para o admin (RF19). */
+  list(actor: Actor, category?: ResourceCategory): Promise<Resource[]> {
     return this.prisma.resource.findMany({
-      where: { category },
+      where: { category, ...visibleTo(actor) },
       orderBy: [{ name: 'asc' }, { id: 'asc' }],
     });
+  }
+
+  async detail(actor: Actor, id: string): Promise<Resource> {
+    const resource = await this.prisma.resource.findFirst({
+      where: { id, ...visibleTo(actor) },
+    });
+    if (!resource) throw new BusinessRuleError('RESOURCE_NOT_FOUND');
+    return resource;
   }
 
   /** UC10, RF15–RF17. */

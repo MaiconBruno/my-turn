@@ -11,6 +11,14 @@ export const admin = {
   mustChangePassword: false,
 };
 
+export const manager = {
+  ...admin,
+  id: 'manager',
+  name: 'Marina',
+  email: 'marina@falqon.test',
+  role: 'manager',
+};
+
 export const refuse = (code: string, status = 422) =>
   HttpResponse.json({ code, message: '' }, { status });
 

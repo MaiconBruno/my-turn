@@ -6,6 +6,133 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Correções da revisão do PR #19 (versão piloto)
+
+**O que foi feito** (RF46, RNF29, RNF30, RNF31) — corrigidos os pontos da revisão por subagente. `get-account` do admin passa a usar o admin do seed (`SEED_ADMIN_EMAIL`), e não o primeiro admin que aparecer. O log do limite excedido só mascara valor com formato de e-mail; outro texto no campo vira `***`, para uma senha digitada no lugar errado não aparecer. O `ErrorFilter` deixa de registrar o 429, que passa a ter uma linha só, a do `RateLimitGuard`. Testes novos: cada escopo do limite de login, perfil sem escopo, e-mail inválido, erro que não é de limite, e `get-account` (papéis, produção, conta ausente, papel mudado, variável ausente, sem escrita). O teste do `seed-dev` esperava `[7, 2, 2, 6]` e já falhava com os dados novos do PR; agora espera `[8, 2, 2, 11]`.
+
+**Decisões e ADRs** — o IP continua no log, porque é a chave do contador e sem ele o registro não diz de onde veio o bloqueio. A lista de negações do `.claude/settings.json` ganhou `.env.bak`, `.env.backup`, `.env.staging` e `.env.*.bak`; o padrão genérico `.env.*` não volta, porque a negação vence a permissão e bloquearia o `.env.example`. Nova tarefa 8.7 no roadmap, `feito`. Sem ADR.
+
+**Arquivos principais** — `api/src/common/rate-limit/`, `api/src/common/errors/error.filter.ts`, `api/prisma/get-account.ts`, `api/test/integration/seed.spec.ts`, `.claude/settings.json`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — o contador de login ainda conta logins bem-sucedidos. O aviso "a senha já foi trocada" do `get-account` olha só `mustChangePassword` e erra para as contas de teste. Dois pontos pré-existentes, fora do PR: a chave `email:undefined` quando o pedido não traz e-mail, e o `console.error(error)` completo no fim do `seed-dev.ts`.
+
+---
+
+## 2026-12-09 — Log técnico do limite de requisições excedido
+
+**O que foi feito** (RNF29, RNF30, arquitetura 6.1) — quando um limite de requisições estoura, o `RateLimitGuard` grava uma linha `rate limit exceeded` no log técnico, com o perfil da rota, o escopo do contador que estourou (`ip+email`, `ip`, `email` ou `default`), o limite, a janela, o IP e o e-mail mascarado. Senha, token e corpo do pedido não entram. A recusa continua igual para o cliente (429, `RATE_LIMITED`). Diagnóstico feito no caso do colaborador: o contador de login é por IP + e-mail e conta também logins bem-sucedidos.
+
+**Decisões e ADRs** — sem ADR. Pedido explícito do dono do projeto para registrar esses casos. O IP entra no log porque é a chave do contador; o e-mail só aparece mascarado.
+
+**Arquivos principais** — `api/src/common/rate-limit/rate-limit.ts`, `api/src/common/rate-limit/rate-limit.spec.ts`.
+
+**Pendente** — o contador de login ainda conta tentativas bem-sucedidas. A correção (contar só `INVALID_CREDENTIALS`) não foi feita e precisa de decisão.
+
+---
+
+## 2026-12-09 — Sincroniza o `.env.example` com as variáveis lidas pela API
+
+**O que foi feito** — conferidas as variáveis lidas pela API (`api/src/config/env.validation.ts` e `config.get`) contra o `.env.example`. Faltavam `THROTTLE_LOGIN_IP_LIMIT` e `THROTTLE_LOGIN_EMAIL_LIMIT`, que entraram no exemplo. No `.env` local, acrescentadas as chaves que faltavam: `JWT_SECRET` (valor aleatório de 64 caracteres), `SEED_DEV_PASSWORD` (vazia, precisa ser preenchida), e os dois limites. Os valores que já existiam não mudaram. Cópia anterior em `.env.bak`. Sem RF/UC: configuração de ambiente (RNF23).
+
+**Decisões e ADRs** — as variáveis `E2E_*` e `CI` ficam fora do `.env`: são definidas pelo runner do E2E e pelo `docker/compose.e2e.yml`. Sem ADR.
+
+**Arquivos principais** — `.env.example`, `.env` (local, não versionado), `markdown/history.md`.
+
+**Pendente** — preencher `SEED_DEV_PASSWORD` no `.env` antes de rodar `make seed-dev`.
+
+---
+
+## 2026-12-09 — Seeds de desenvolvimento: dados realistas e contas de teste
+
+**O que foi feito** — o seed de desenvolvimento passa a usar nomes de pessoas brasileiros, recursos com nome e descrição do dia a dia (Mesa do Salão Principal, capacidade 12, "Espaço de trabalho compartilhado") e veículos populares (Fiat Argo, Chevrolet Onix, Toyota Corolla) com placas simuladas. Há um gerente e um colaborador de teste fixos. O comando `make get-account TESTING=<admin|manager|collaborator>` mostra login e senha de uma conta de teste já cadastrada; não cria nem altera nada e recusa rodar em produção. O admin de teste é o único admin do seed principal (RF07).
+
+**Decisões e ADRs** — sem ADR. As senhas de teste vêm das variáveis `SEED_DEV_PASSWORD` e `SEED_ADMIN_PASSWORD`, porque o banco guarda só o hash. A senha do admin é provisória: depois da troca obrigatória, o comando avisa que a senha exibida pode não valer mais.
+
+**Arquivos principais** — `api/prisma/seed-dev.ts`, `api/prisma/test-accounts.ts`, `api/prisma/get-account.ts`, `api/package.json`, `Makefile`.
+
+**Pendente** — o `.env` precisa de `JWT_SECRET` com pelo menos 32 caracteres e de `SEED_DEV_PASSWORD`; sem isso a API não sobe e o `make seed-dev` não roda. Depois, `make up`, `make seed-dev` e conferir `make get-account TESTING=admin|manager|collaborator`.
+
+---
+
+## 2026-12-09 — Correções da revisão do #17 e regra sobre segredos em registro
+
+**O que foi feito** (UC14, UC15, UC17, UC19, UC22, UC24, UC33, RF40, RF80, RF81, RF85, RNF02, RNF07, RNF08, RNF26, RNF31) — corrigidos os 18 achados da revisão feita por subagente. Os principais: o token de redefinição de senha ia para o log e a auditoria; a tela da reserva duplicava o bloco de participantes; bloqueado ou anonimizado entrava como participante; a agenda mantinha a equipe antiga nas reservas confirmadas; "Reservar" falhava em HTTP fora de `localhost`; a anonimização deixava o nome nos avisos; participantes sem controle de versão.
+
+**Decisões e ADRs** — definido pela pessoa responsável: reserva por dia começa a partir de amanhã (RF85) e participante bloqueado é recusado com `PARTICIPANT_UNAVAILABLE`. Novas regras: nenhum segredo em log ou auditoria (RNF31) e nada além do que os requisitos pedem. Pedido de aprovação não é aceito a menos de 1 hora do início. Sem ADR nova.
+
+**Arquivos principais** — `e2e/tests/collaborator.spec.ts` (espera a saída terminar antes de pedir o link), `docker/compose.e2e.yml`, `api/src/common/privacy/`, `web/nginx.conf`, `api/src/modules/reservations/`, `web/src/features/reservations/`, `CLAUDE.md`, `docs/`.
+
+**Pendente** — revisão e merge do #17. Avisos gravados antes desta correção não têm a marca que permite apagar o nome na anonimização (só em bancos locais).
+
+## 2026-12-09 — Painel de PRs: #17 aberto
+
+**O que foi feito** — commit, push e abertura do PR do painel do colaborador para `develop`.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #17 pela pessoa responsável.
+
+## 2026-12-09 — Documentação e board alinhados ao estado do projeto
+
+**O que foi feito** — o `README.md` deixa de dizer que o projeto está na fase 1. Arquitetura, modelagem e glossário passam a descrever as rotas e telas de reserva e o popup só de quem mudou de equipe (RF13). No board, cards já mergeados e completos viram `feito`; os que têm pendência voltam para `em andamento`, com o que falta; os desta entrega ficam `em revisão`, e as notas antigas foram reescritas.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `docs/arquitetura.md`, `docs/modelagem.md`, `docs/glossario.md`, `tasks/`.
+
+**Pendente** — commit e PR da `feat/colaborador`.
+
+## 2026-12-09 — Painel do colaborador: telas, API e reservas
+
+**O que foi feito** (UC09, UC13 a UC22, UC24, UC33, RF13, RF22 a RF44, RF48, RF49, RF66, RF73 a RF76, RNF06 a RNF08, RNF14) — todos passam a consultar recursos e agenda num calendário próprio (dia, semana e mês; lista no celular), reservar, alterar, cancelar, escolher participantes, sair de reunião, ver "minhas reservas", usar o sininho, a linha do tempo e o popup de mudança de equipe, editar o próprio perfil e recuperar a senha. Gerente e administrador também reservam em nome de outro e veem as reservas da equipe. A API ganhou o núcleo e os comandos de reserva, consultas, notificações, perfil, redefinição de senha e o cancelamento automático.
+
+- Correção (RF13): gerentes e colegas avisados de uma mudança de equipe recebiam o popup de confirmação, que é só de quem mudou.
+- Correção (arquitetura 6.1): o login passa a contar também por IP e por e-mail (BE-30).
+
+**Decisões e ADRs** — sem ADR nova; `@nestjs/schedule` entrou para o job. A página inicial lista as próximas reservas. O ambiente descartável do E2E afrouxa os limites de requisições, porque a suíte sai de um IP e entra várias vezes com o único administrador.
+
+**Arquivos principais** — `api/src/modules/reservations/`, `notifications/`, `profile/`, `jobs/`, `auth/`, `web/src/features/reservations/`, `notifications/`, `profile/`, `web/src/components/shared/agenda/`, `e2e/tests/collaborator.spec.ts`, `docker/compose.e2e.yml`.
+
+**Pendente** — commit e PR para `develop`; incluir `THROTTLE_LOGIN_IP_LIMIT` e `THROTTLE_LOGIN_EMAIL_LIMIT` no `.env.example` (a API usa 100 e 20 por padrão); revisão visual das telas; E2E de UC04, UC06 e UC31.
+
+## 2026-12-08 — Arquivos irrelevantes fora do contexto do Claude Code
+
+**O que foi feito** — `permissions.deny` do `.claude/settings.json` passa a recusar a leitura de dependências, builds, cobertura, relatórios do Playwright, `package-lock.json`, `*.tsbuildinfo` e `routeTree.gen.ts`.
+
+**Decisões e ADRs** — sem ADR nova. Não foi criado `.claudeignore`: a documentação do Claude Code diz que o arquivo não tem efeito e manda usar regras `Read` em `deny`. Quem precisar ler algo dentro de `node_modules` (tipos de uma biblioteca, por exemplo) retira a regra temporariamente.
+
+**Arquivos principais** — `.claude/settings.json`, `markdown/pull-requests.md` (#16 aberto; #15 em `develop`).
+
+**Pendente** — discutir as outras medidas de economia de tokens, a começar pelo tamanho do `markdown/history.md`.
+
+## 2026-12-08 — Correções da revisão do painel do gerente (#15)
+
+**O que foi feito** (UC02, UC16, UC26, UC28, UC31, RF11, RF52, RF56, RF58, RF64, RF67, RNF14) — adicionar membro passa a exigir o botão "Adicionar"; reenviar convite mantém quem convidou; trocar os gerentes pelo administrador cancela só os pedidos de integração, não os de passagem; aprovar reserva e renomear equipe passam pela trava de equipes; "Integrar" não oferece quem já gerencia; Pendências ignora equipe da URL que não é mais sua; botões ficam desabilitados durante o envio, erros antigos somem e o gerente sem equipe vê uma explicação. O E2E ganhou a passagem de equipe.
+
+**Decisões e ADRs** — sem ADR nova. O #14 foi mergeado antes do #15: o painel do gerente ainda não está na `main`.
+
+**Arquivos principais** — `api/src/modules/teams/`, `invitations/`, `reservations/`, `web/src/features/teams/`, `pending/`, `users/`, `e2e/tests/manager.spec.ts`, `docs/arquitetura.md`, `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #15 pela pessoa responsável.
+
+## 2026-12-08 — Painel de PRs: #15 aberto e #14 registrado
+
+**O que foi feito** — incluídos o PR #15 (painel do gerente) e o #14 (promoção de `develop` para `main`, ainda aberto).
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — o #14 acompanha a `develop`: se o #15 entrar antes, o painel do gerente vai junto para a `main`.
+
+## 2026-12-08 — Painel do gerente
+
+**O que foi feito** (UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC31, UC32, RF04, RF11, RF51 a RF58, RF64, RF67, RNF02) — o gerente passa a ter Usuários, Equipes e Pendências: consulta os membros e quem está sem equipe, convida colaboradores, cria e renomeia equipes, adiciona quem está sem equipe, pede e cancela transferências, passa ou integra gerente e decide as pendências das próprias equipes. O escopo é conferido na API (`common/access`), dentro da transação nas escritas. O e-mail de outras pessoas chega mascarado (RF82).
+
+**Decisões e ADRs** — definido pela pessoa responsável: na transferência, o gerente vê colaboradores de outras equipes só com nome e equipe atual (RF11). Escolhas desta entrega: o gerente vê o nome de todas as equipes e dos outros gerentes, para indicar o destino; pedir transferência de quem está sem equipe é recusado; não há cancelamento de passagem ou integração (sem requisito); aceitar uma passagem cancela os pedidos pendentes de quem saiu; criar e reenviar convite voltam a pegar a trava de equipes e reconferir quem pede. Sem ADR nova.
+
+**Arquivos principais** — `api/src/common/access/`, `api/src/modules/teams/`, `pending/`, `invitations/`, `users/`, `web/src/routes/_app/_staff/`, `web/src/features/teams/`, `e2e/tests/manager.spec.ts`.
+
+**Pendente** — reservas da equipe e reserva em nome de outro (dependem do núcleo de reservas, BE-18 a BE-23); E2E de UC04, UC06, UC16 e UC31; sininho e popup (FE-13).
+
 ## 2026-12-08 — Seeds com um único administrador e E2E em ambiente próprio
 
 **O que foi feito** (RF07) — o seed do E2E não cria mais administradores: reaproveita o do seed principal e recusa rodar fora do `make test-e2e`. O `make test-e2e` passa a subir um ambiente próprio (`falqon-e2e`), apagado ao final. Os seeds principal e de desenvolvimento já criavam no máximo um.

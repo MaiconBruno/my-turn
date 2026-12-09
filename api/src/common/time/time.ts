@@ -38,3 +38,14 @@ export function describeInstant(instant: Date): string {
 /** Coluna `time` do Postgres: o Prisma usa só a parte de hora. */
 export const toTimeColumn = (value: string): Date => new Date(`1970-01-01T${value}:00Z`);
 export const fromTimeColumn = (value: Date): string => value.toISOString().slice(11, 16);
+
+const DAY_MS = 24 * 60 * 60 * 1000;
+
+/** Meia-noite de Brasília no dia `AAAA-MM-DD`. O Brasil não tem mais horário de verão. */
+export const startOfDay = (date: string): Date => new Date(`${date}T00:00:00-03:00`);
+
+export const addDays = (date: string, days: number): string =>
+  new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
+
+export const daysBetween = (from: string, to: string): number =>
+  Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / DAY_MS);

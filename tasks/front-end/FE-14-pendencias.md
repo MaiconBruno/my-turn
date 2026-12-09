@@ -7,7 +7,7 @@
 - **Origem:** UC16, UC29, RF60–RF62, RF84
 - **Depende de:** [FE-02](../front-end/FE-02-base-da-aplicacao.md), [BE-28](../back-end/BE-28-pendencias-auditoria-docs.md)
 
-> No PR do painel administrativo, para o admin.
+> Tela em `develop` (PRs #12 e #15); o E2E do UC16 está na `feat/colaborador`.
 
 ## Entregas
 

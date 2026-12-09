@@ -5,6 +5,7 @@ import { Page } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
+import { useIsManager } from '@/features/auth/queries';
 import { teamKeys, useTeams } from '@/features/teams/queries';
 import { useAction } from '@/lib/use-action';
 import { applyImpact, changeRole, previewImpact, unblockUser } from '../api';
@@ -30,8 +31,9 @@ interface Props {
   onTeamChange: (teamId?: string) => void;
 }
 
-/** UC27, UC04, UC05, UC34 e convites (UC02, UC31). */
+/** UC27 e convites (UC02, UC31). Nível, bloqueio e anonimização (UC04, UC05, UC34) só do admin. */
 export function UsersPage({ teamId, onTeamChange }: Props) {
+  const isManager = useIsManager();
   const users = useUsers(teamId);
   const teams = useTeams();
   const [pending, setPending] = useState<{ user: User; action: 'block' | 'anonymize' }>();
@@ -90,7 +92,7 @@ export function UsersPage({ teamId, onTeamChange }: Props) {
                 {user.isBlocked && ' · bloqueado'}
               </span>
             </span>
-            {user.role !== 'admin' && !user.isAnonymized && (
+            {!isManager && user.role !== 'admin' && !user.isAnonymized && (
               <span className="flex flex-wrap items-end gap-2">
                 <SelectField
                   id={`nivel-${user.id}`}

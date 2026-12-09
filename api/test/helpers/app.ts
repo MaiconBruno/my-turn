@@ -35,6 +35,11 @@ export async function startApp() {
         outbox.push({ to, token });
         return Promise.resolve();
       },
+      sendPasswordReset: (to: string, token: string) => {
+        if (mail.failing) return Promise.reject(new Error(`SMTP recusou ${to}`));
+        outbox.push({ to, token });
+        return Promise.resolve();
+      },
     })
     .compile();
   const app = module.createNestApplication<NestExpressApplication>({ logger: false });
@@ -102,7 +107,7 @@ export function workday(days: number, time: string): Date {
 
 let commands = 0;
 
-/** Reserva gravada direto: o comando de criar ainda não existe. */
+/** Reserva gravada direto, para montar estados que o comando de criar recusaria. */
 export async function reserve(
   app: TestApp,
   input: {

@@ -44,3 +44,13 @@ export async function changeRequiredPassword(newPassword: string): Promise<Sessi
   const { data } = await http.post<SessionUser>('/auth/change-required-password', { newPassword });
   return data;
 }
+
+export const forgotPassword = (email: string) => http.post('/auth/forgot-password', { email });
+
+export const checkResetToken = async (token: string) => {
+  await http.get(`/auth/reset-password/${token}`);
+  return true;
+};
+
+export const resetPassword = (token: string, newPassword: string) =>
+  http.post(`/auth/reset-password/${token}`, { newPassword });

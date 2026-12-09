@@ -1,9 +1,10 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { Injectable } from '@nestjs/common';
 import { Prisma, type Invitation, type UserRole } from '@prisma/client';
+import { assertTeamScope, currentActor, type Actor } from '../../common/access/access';
 import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService, type TransactionClient } from '../../common/prisma/prisma.service';
-import { maskEmailsIn } from '../../common/privacy/mask-email';
+import { maskEmail, maskEmailsIn } from '../../common/privacy/mask-email';
 import { AuditService } from '../audit/audit.service';
 import { toSessionUser, type Authenticated } from '../auth/auth.service';
 import { assertStrongPassword, hashPassword } from '../auth/password';
@@ -35,15 +36,17 @@ export class InvitationsService {
     private readonly mail: MailService,
   ) {}
 
-  async listPending() {
+  /** O gerente vê só os convites que enviou, com o e-mail mascarado (RF64, RF82). */
+  async listPending(actor: Actor) {
+    const own = actor.role === 'admin' ? {} : { invitedById: actor.id };
     const invitations = await this.prisma.invitation.findMany({
-      where: PENDING,
+      where: { ...PENDING, ...own },
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       include: { team: true, invitedBy: { select: { name: true } } },
     });
     return invitations.map((one) => ({
       id: one.id,
-      email: one.email,
+      email: actor.role === 'admin' ? one.email : maskEmail(one.email),
       role: one.role,
       teamName: one.team?.name ?? null,
       invitedByName: one.invitedBy.name,
@@ -52,7 +55,7 @@ export class InvitationsService {
     }));
   }
 
-  /** UC02, RF03, RF65. */
+  /** UC02, RF03, RF04, RF65. */
   async create(
     actorId: string,
     input: { email: string; role: UserRole; teamId?: string },
@@ -60,6 +63,7 @@ export class InvitationsService {
     const { email, role, teamId } = input;
     const token = randomBytes(32).toString('base64url');
     const create = this.prisma.transaction(async (tx) => {
+      await this.assertCanInvite(tx, actorId, role, teamId);
       if (teamId && !(await tx.team.findUnique({ where: { id: teamId } }))) {
         throw new BusinessRuleError('TEAM_NOT_FOUND');
       }
@@ -82,22 +86,27 @@ export class InvitationsService {
   async resend(actorId: string, id: string): Promise<SentInvitation> {
     const token = randomBytes(32).toString('base64url');
     const invitation = await this.prisma.transaction(async (tx) => {
-      const old = await this.close(tx, id);
+      await lockMembership(tx);
+      const actor = await currentActor(tx, actorId);
+      const old = await this.close(tx, actor, id);
+      await this.assertCanInvite(tx, actorId, old.role, old.teamId ?? undefined);
       return this.insert(
         tx,
         actorId,
         'invitation_resent',
         { email: old.email, role: old.role, teamId: old.teamId ?? undefined },
         token,
+        // RF64: o convite continua de quem convidou, mesmo quando é o admin que reenvia.
+        old.invitedById,
       );
     });
     return this.deliver(actorId, invitation, token);
   }
 
-  async cancel(actorId: string, id: string): Promise<void> {
+  async cancel(actor: Actor, id: string): Promise<void> {
     await this.prisma.transaction(async (tx) => {
-      await this.close(tx, id);
-      await this.record(tx, actorId, 'invitation_canceled', id);
+      await this.close(tx, actor, id);
+      await this.record(tx, actor.id, 'invitation_canceled', id);
     });
   }
 
@@ -148,10 +157,32 @@ export class InvitationsService {
     return invitation;
   }
 
+  /**
+   * RF04, RF05: o gerente só convida colaborador, para uma equipe dele. A trava de membros impede o
+   * convite de sair enquanto quem convida perde o nível ou a equipe (RF81).
+   */
+  private async assertCanInvite(
+    tx: TransactionClient,
+    actorId: string,
+    role: UserRole,
+    teamId?: string,
+  ): Promise<void> {
+    await lockMembership(tx);
+    const actor = await currentActor(tx, actorId);
+    if (actor.role === 'admin') return;
+    if (role !== 'collaborator') throw new BusinessRuleError('MANAGER_INVITE_FORBIDDEN');
+    if (!teamId) throw new BusinessRuleError('VALIDATION_ERROR', { fields: ['teamId'] });
+    await assertTeamScope(tx, actor, teamId);
+  }
+
   /** Cancela o pendente; a segunda decisão sobre o mesmo convite recebe 409. */
-  private async close(tx: TransactionClient, id: string): Promise<Invitation> {
+  private async close(tx: TransactionClient, actor: Actor, id: string): Promise<Invitation> {
     const invitation = await tx.invitation.findUnique({ where: { id } });
     if (!invitation) throw new BusinessRuleError('INVITATION_INVALID');
+    // RF64: além do admin, só quem convidou.
+    if (actor.role !== 'admin' && invitation.invitedById !== actor.id) {
+      throw new BusinessRuleError('FORBIDDEN_SCOPE');
+    }
     const { count } = await tx.invitation.updateMany({
       where: { id, ...PENDING },
       data: { canceledAt: new Date() },
@@ -166,11 +197,12 @@ export class InvitationsService {
     action: string,
     data: { email: string; role: UserRole; teamId?: string },
     token: string,
+    invitedById = actorId,
   ): Promise<Invitation> {
     const invitation = await tx.invitation.create({
       data: {
         ...data,
-        invitedById: actorId,
+        invitedById,
         tokenHash: hashToken(token),
         expiresAt: new Date(Date.now() + VALIDITY_MS),
       },

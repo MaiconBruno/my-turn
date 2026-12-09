@@ -10,9 +10,10 @@ import { UsersService } from './users.service';
 export class UsersController {
   constructor(private readonly users: UsersService) {}
 
+  @Roles('admin', 'manager')
   @Get()
-  list(@Query() query: ListUsersDto) {
-    return this.users.list(query.teamId);
+  list(@CurrentUser() actor: SessionUser, @Query() query: ListUsersDto) {
+    return this.users.list(actor, query.teamId);
   }
 
   @Patch(':id/role')

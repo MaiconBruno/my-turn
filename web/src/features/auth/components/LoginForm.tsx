@@ -1,4 +1,5 @@
 import { zodResolver } from '@hookform/resolvers/zod';
+import { Link } from '@tanstack/react-router';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { errorMessage, messageFor } from '@/lib/errors';
@@ -53,6 +54,9 @@ export function LoginForm({ rateLimited }: { rateLimited: boolean }) {
         <Button type="submit" disabled={login.isPending}>
           {login.isPending ? 'Entrando…' : 'Entrar'}
         </Button>
+        <Link to="/esqueci-senha" className="text-sm underline">
+          Esqueci minha senha
+        </Link>
       </form>
     </AuthCard>
   );

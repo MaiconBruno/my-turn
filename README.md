@@ -4,8 +4,8 @@ Sistema web interno para **gerenciamento e reserva de recursos compartilhados** 
 
 O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *quem pode reservar o quê* e *quem precisa aprovar*. Tudo com histórico, e sem apagar nada.
 
-> **Estado atual: infraestrutura local (fase 1).**
-> O ambiente sobe com `make up` e o `make check` roda com cobertura mínima de 95%, mas ainda **não há telas nem tabelas**: elas chegam a partir da fase 2. O que vale como fonte de verdade está em [`docs/`](docs/), e o que falta fazer está em [`markdown/roadmap.md`](markdown/roadmap.md).
+> **Estado atual: painéis do administrador, do gerente e do colaborador prontos (fases 1 a 7).**
+> O do colaborador, com as reservas, está na branch `feat/colaborador`, ainda fora da `develop`. Falta a fase 8 (responsividade, revisão de mensagens e privacidade, desempenho, contrato da API e publicação) e as pendências listadas no [roadmap](markdown/roadmap.md). As regras que valem estão em [`docs/`](docs/).
 
 ## O que o sistema faz
 
@@ -78,12 +78,28 @@ make migrate       # aplica as migrações do banco
 - Credenciais do primeiro administrador: definidas no `.env` (`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`). A troca de senha é obrigatória no primeiro acesso.
 - `JWT_SECRET` (mínimo de 32 caracteres) assina o cookie de sessão. Um `.env` criado antes do login precisa receber essa linha.
 
+### Contas de teste (`make get-account`)
+
+Depois de `make seed-dev`, o comando mostra o login e a senha de uma conta de teste:
+
+```bash
+make get-account TESTING=admin          # administrador
+make get-account TESTING=manager        # gerente
+make get-account TESTING=collaborator   # colaborador
+```
+
+- Não cria nem altera nada. Só lê a conta já cadastrada e imprime o login e a senha.
+- A senha vem do `.env`: `SEED_DEV_PASSWORD` para gerente e colaborador, `SEED_ADMIN_PASSWORD` para o admin. Por isso o `.env` precisa dessas variáveis preenchidas antes do `make seed-dev`.
+- Se a conta já trocou a senha, o comando avisa que a senha exibida pode não valer mais.
+- Recusa rodar com `NODE_ENV=production`.
+
 Comandos do `Makefile` (`make` sozinho lista todos):
 
 | Comando | O que faz |
 |---|---|
 | `make up` / `down` / `logs` | sobe, derruba e acompanha os containers |
 | `make migrate` / `seed` / `seed-dev` | migrações, dados iniciais e dados de exemplo, dentro do container da API |
+| `make get-account TESTING=<admin\|manager\|collaborator>` | mostra login e senha de uma conta de teste (ver acima) |
 | `make lint` / `typecheck` / `test` | qualidade e testes, no host |
 | `make test-cov` | testes com cobertura; falha abaixo de 95% em `api/` ou `web/` |
 | `make test-integration` | testes de integração da API, com o Postgres no ar |
@@ -100,7 +116,8 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 ├── CLAUDE.md        # contexto raiz para a IA
 ├── .claude/         # settings e skills do projeto
 ├── docs/            # o quê e por quê: regras, requisitos, modelagem, decisões
-├── markdown/        # acompanhamento: roadmap e histórico de sessões
+├── tasks/           # board: um card por tarefa
+├── markdown/        # acompanhamento: roadmap, histórico e controle de PRs
 ├── docker-compose.yml
 ├── Makefile         # comandos únicos
 ├── .env.example     # variáveis do ambiente local (copie para .env)
@@ -115,7 +132,7 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 | Arquivo | Responde |
 |---|---|
 | [`docs/casos-de-uso.md`](docs/casos-de-uso.md) | Atores, 34 casos de uso e todas as regras de negócio |
-| [`docs/requisitos.md`](docs/requisitos.md) | 84 requisitos funcionais e 30 não funcionais, com rastreio aos UC |
+| [`docs/requisitos.md`](docs/requisitos.md) | 85 requisitos funcionais e 31 não funcionais, com rastreio aos UC |
 | [`docs/arquitetura.md`](docs/arquitetura.md) | Estrutura do sistema, stack, pastas, travas, fluxos |
 | [`docs/modelagem.md`](docs/modelagem.md) | UML do banco: entidades, enums, índices e restrições |
 | [`docs/fluxos.md`](docs/fluxos.md) | Diagramas de casos de uso, sequência e estados da reserva |
@@ -124,7 +141,9 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 | [`docs/glossario.md`](docs/glossario.md) | Termo de negócio em português ↔ nome no código em inglês |
 | [`docs/adr/`](docs/adr/) | Decisões de arquitetura, uma por arquivo, com o que foi descartado |
 | [`markdown/roadmap.md`](markdown/roadmap.md) | O que falta, por fase |
-| [`markdown/history.md`](markdown/history.md) | O que já foi feito, uma entrada por sessão |
+| [`markdown/history.md`](markdown/history.md) | O que já foi feito, uma entrada por alteração ou definição |
+| [`markdown/pull-requests.md`](markdown/pull-requests.md) | O que está em revisão, em `develop` e em `main` |
+| [`tasks/`](tasks/README.md) | Board com o status de cada tarefa |
 
 ## Convenções
 

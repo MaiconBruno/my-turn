@@ -1,9 +1,14 @@
 import { z } from 'zod';
 import { messageFor } from '@/lib/errors';
 
+// A API aceita acento e domínio sem ponto, como `admin@localhost`.
+const email = z.email({ pattern: z.regexes.unicodeEmail, error: 'Informe um e-mail válido.' });
+
+export const forgotSchema = z.object({ email });
+export type ForgotValues = z.infer<typeof forgotSchema>;
+
 export const loginSchema = z.object({
-  // A API aceita acento e domínio sem ponto, como `admin@localhost`.
-  email: z.email({ pattern: z.regexes.unicodeEmail, error: 'Informe um e-mail válido.' }),
+  email,
   password: z.string().min(1, 'Informe a senha.'),
 });
 
@@ -37,3 +42,14 @@ export const acceptSchema = z
 export type AcceptValues = z.infer<typeof acceptSchema>;
 export type LoginValues = z.infer<typeof loginSchema>;
 export type NewPasswordValues = z.infer<typeof newPasswordSchema>;
+
+/** UC33: trocar a senha pede a atual. */
+export const ownPasswordSchema = z
+  .object({
+    currentPassword: z.string().min(1, 'Informe a senha atual.'),
+    newPassword: password,
+    confirmation: z.string(),
+  })
+  .refine((values) => values.newPassword === values.confirmation, DIFFERENT);
+
+export type OwnPasswordValues = z.infer<typeof ownPasswordSchema>;

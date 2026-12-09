@@ -69,6 +69,8 @@ make lint | typecheck | test | test-cov | test-integration | test-e2e | check
 - **Erros só pelo catálogo** de `docs/codigos-de-erro.md`. Nunca mensagem solta no código.
 - **Datas:** regra de calendário sempre em `America/Sao_Paulo`; o banco grava em UTC (RNF19).
 - **E-mail sempre mascarado** em auditoria e em log técnico, inclusive para o admin (RNF30).
+- **Nunca registrar segredo** (RNF31): senha, token, cookie ou link de convite e de redefinição não vão para log, auditoria nem log do Nginx. Rota nova com token na URL entra, na mesma tarefa, em `api/src/common/privacy/redact-path.ts` e em `web/nginx.conf`.
+- **Nada além do pedido:** nenhum log, envio, coleta ou exposição de dado que os requisitos não pedem. Se parecer necessário, pergunte antes.
 
 ## Convenção de idioma e nomes
 
