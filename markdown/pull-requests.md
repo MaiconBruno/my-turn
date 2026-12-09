@@ -42,6 +42,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
 | [#5](https://github.com/MaiconBruno/my-turn/pull/5) | `feat/fase-1-infraestrutura` | `develop` | 1.1 a 1.7, 1.9 a 1.12 | em develop | ambiente Docker, esqueletos de `api/`, `web/` e `e2e/`, cobertura de 95%; [revisão](https://github.com/MaiconBruno/my-turn/pull/5#issuecomment-7529104845): `make check` falhava no lint do `web/` em clone limpo; itens corrigidos e mergeado |
+| [#16](https://github.com/MaiconBruno/my-turn/pull/16) | `chore/optimize-context` | `develop` | optimize context: arquivos irrelevantes fora da leitura do Claude Code | aberto | só configuração; aguarda a pessoa responsável |
 
 ## Fase 2 — Banco
 
@@ -63,7 +64,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 |---|---|---|---|---|---|
 | [#12](https://github.com/MaiconBruno/my-turn/pull/12) | `feat/painel-administrativo` | `develop` | painel do admin: partes das fases 3 a 7 (3.2, 3.9, 4.1 a 4.6, 5.1, 5.2, 5.4, 5.9, 5.16, 6.1 a 6.8, 7.1 a 7.4) | em develop | listado só aqui, embora atravesse as fases 3 a 7; [revisão](https://github.com/MaiconBruno/my-turn/pull/12#issuecomment-7535468843): pontos corrigidos, mergeado em 2026-12-08; as duas regras em aberto seguem no #13 |
 | [#13](https://github.com/MaiconBruno/my-turn/pull/13) | `feat/capacidade-e-convites` | `develop` | capacidade conta o dono (RF32) e anonimizar cancela convites (3.14, 5.17); um único administrador (3.15) | em develop | [revisão](https://github.com/MaiconBruno/my-turn/pull/13#issuecomment-7536321103): pontos corrigidos; a 3.15 foi definida depois da revisão; mergeado |
-| [#15](https://github.com/MaiconBruno/my-turn/pull/15) | `feat/painel-do-gerente` | `develop` | painel do gerente: 3.5, 4.3 a 4.6, 7.2 e partes da 3.9, 4.1 e 4.2 | aberto | revisado por subagente, pontos corrigidos; aguarda a pessoa responsável |
+| [#15](https://github.com/MaiconBruno/my-turn/pull/15) | `feat/painel-do-gerente` | `develop` | painel do gerente: 3.5, 4.3 a 4.6, 7.2 e partes da 3.9, 4.1 e 4.2 | em develop | revisado por subagente, pontos corrigidos; mergeado |
 
 ## Fase 5 — Recursos, configurações e reservas
 
