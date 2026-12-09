@@ -63,9 +63,14 @@ export function TeamsPage() {
         </form>
       </Section>
       <ErrorAlert errors={[create.error, teams.error, users.error]} />
-      {!teams.data && !teams.error && <p className="text-muted-foreground">Carregando…</p>}
-      {teams.data?.length === 0 && (
-        <p className="text-muted-foreground">Nenhuma equipe. Crie a primeira acima.</p>
+      {(!teams.data || teams.data.length === 0) && !teams.error && (
+        <Section title="Equipes">
+          {teams.data ? (
+            <p className="text-muted-foreground">Nenhuma equipe. Crie a primeira acima.</p>
+          ) : (
+            <p className="text-muted-foreground">Carregando…</p>
+          )}
+        </Section>
       )}
       {teams.data?.map((team) => (
         <TeamCard key={`${team.id}-${team.name}`} team={team} users={users.data ?? []} />

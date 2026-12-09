@@ -55,9 +55,14 @@ export function ManagerTeamsPage() {
         </form>
       </Section>
       <ErrorAlert errors={[create.error, teams.error, teamless.error, managers.error]} />
-      {!teams.data && !teams.error && <p className="text-muted-foreground">Carregando…</p>}
-      {teams.data?.length === 0 && (
-        <p className="text-muted-foreground">Você ainda não gerencia nenhuma equipe.</p>
+      {(!teams.data || teams.data.length === 0) && !teams.error && (
+        <Section title="Equipes">
+          {teams.data ? (
+            <p className="text-muted-foreground">Você ainda não gerencia nenhuma equipe.</p>
+          ) : (
+            <p className="text-muted-foreground">Carregando…</p>
+          )}
+        </Section>
       )}
       {teams.data?.map((team) => (
         <ManagerTeamCard

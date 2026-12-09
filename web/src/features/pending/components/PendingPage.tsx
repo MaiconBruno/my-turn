@@ -30,33 +30,35 @@ export function PendingPage({ type, teamId, onTypeChange, onTeamChange }: Props)
 
   return (
     <Page title="Pendências">
-      <SelectField
-        id="filtro-tipo"
-        label="Filtrar por tipo"
-        value={type ?? ''}
-        onChange={(event) => {
-          onTypeChange((event.target.value || undefined) as PendingType | undefined);
-        }}
-        options={[
-          { value: '', label: 'Todos' },
-          ...Object.entries(PENDING_LABELS).map(([value, label]) => ({ value, label })),
-        ]}
-      />
-      <ErrorAlert errors={[teams.error]} />
-      {options.length > 1 && (
+      <Section title="Filtros">
         <SelectField
-          id="filtro-equipe"
-          label="Filtrar por equipe"
-          value={selected ?? ''}
+          id="filtro-tipo"
+          label="Filtrar por tipo"
+          value={type ?? ''}
           onChange={(event) => {
-            onTeamChange(event.target.value || undefined);
+            onTypeChange((event.target.value || undefined) as PendingType | undefined);
           }}
           options={[
-            { value: '', label: 'Todas' },
-            ...options.map((team) => ({ value: team.id, label: team.name })),
+            { value: '', label: 'Todos' },
+            ...Object.entries(PENDING_LABELS).map(([value, label]) => ({ value, label })),
           ]}
         />
-      )}
+        <ErrorAlert errors={[teams.error]} />
+        {options.length > 1 && (
+          <SelectField
+            id="filtro-equipe"
+            label="Filtrar por equipe"
+            value={selected ?? ''}
+            onChange={(event) => {
+              onTeamChange(event.target.value || undefined);
+            }}
+            options={[
+              { value: '', label: 'Todas' },
+              ...options.map((team) => ({ value: team.id, label: team.name })),
+            ]}
+          />
+        )}
+      </Section>
       {shows('reservations') && (
         <Section title={PENDING_LABELS.reservations}>
           <QueryList

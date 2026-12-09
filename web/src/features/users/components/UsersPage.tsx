@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
-import { Page } from '@/components/shared/Page';
+import { Page, Section } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
@@ -47,20 +47,6 @@ export function UsersPage({ teamId, onTeamChange }: Props) {
   return (
     <Page title="Usuários">
       <Invitations teams={teamList} />
-      <SelectField
-        id="filtro-equipe"
-        label="Filtrar por equipe"
-        value={teamId ?? ''}
-        onChange={(event) => {
-          onTeamChange(event.target.value || undefined);
-        }}
-        options={[
-          { value: '', label: 'Todas' },
-          { value: 'none', label: 'Sem equipe' },
-          ...teamList.map((team) => ({ value: team.id, label: team.name })),
-        ]}
-      />
-      <ErrorAlert errors={[role.error, unblock.error, teams.error]} />
       {pending && (
         <ImpactConfirm
           key={`${pending.action}-${pending.user.id}`}
@@ -74,59 +60,75 @@ export function UsersPage({ teamId, onTeamChange }: Props) {
           }}
         />
       )}
-      <QueryList
-        label="Usuários"
-        query={users}
-        items={users.data}
-        empty="Nenhum usuário neste filtro."
-      >
-        {(user) => (
-          <>
-            <span className="flex flex-col text-sm">
-              <strong>{user.name}</strong>
-              {!user.isAnonymized && <span>{user.email}</span>}
-              <span className="text-muted-foreground">
-                {[user.team?.name, ...user.managedTeams.map((team) => `gerencia ${team.name}`)]
-                  .filter(Boolean)
-                  .join(', ') || 'Sem equipe'}
-                {user.isBlocked && ' · bloqueado'}
+      <Section title="Lista de usuários">
+        <SelectField
+          id="filtro-equipe"
+          label="Filtrar por equipe"
+          value={teamId ?? ''}
+          onChange={(event) => {
+            onTeamChange(event.target.value || undefined);
+          }}
+          options={[
+            { value: '', label: 'Todas' },
+            { value: 'none', label: 'Sem equipe' },
+            ...teamList.map((team) => ({ value: team.id, label: team.name })),
+          ]}
+        />
+        <ErrorAlert errors={[role.error, unblock.error, teams.error]} />
+        <QueryList
+          label="Usuários"
+          query={users}
+          items={users.data}
+          empty="Nenhum usuário neste filtro."
+        >
+          {(user) => (
+            <>
+              <span className="flex flex-col text-sm">
+                <strong>{user.name}</strong>
+                {!user.isAnonymized && <span>{user.email}</span>}
+                <span className="text-muted-foreground">
+                  {[user.team?.name, ...user.managedTeams.map((team) => `gerencia ${team.name}`)]
+                    .filter(Boolean)
+                    .join(', ') || 'Sem equipe'}
+                  {user.isBlocked && ' · bloqueado'}
+                </span>
               </span>
-            </span>
-            {!isManager && user.role !== 'admin' && !user.isAnonymized && (
-              <span className="flex flex-wrap items-end gap-2">
-                <SelectField
-                  id={`nivel-${user.id}`}
-                  label={`Nível de ${user.name}`}
-                  value={user.role}
-                  options={ROLE_OPTIONS}
-                  onChange={(event) => {
-                    role.mutate({ id: user.id, role: event.target.value as Role });
-                  }}
-                />
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    if (user.isBlocked) unblock.mutate(user.id);
-                    else setPending({ user, action: 'block' });
-                  }}
-                >
-                  {user.isBlocked ? 'Desbloquear' : 'Bloquear'}
-                </Button>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => {
-                    setPending({ user, action: 'anonymize' });
-                  }}
-                >
-                  Anonimizar
-                </Button>
-              </span>
-            )}
-          </>
-        )}
-      </QueryList>
+              {!isManager && user.role !== 'admin' && !user.isAnonymized && (
+                <span className="flex flex-wrap items-end gap-2">
+                  <SelectField
+                    id={`nivel-${user.id}`}
+                    label={`Nível de ${user.name}`}
+                    value={user.role}
+                    options={ROLE_OPTIONS}
+                    onChange={(event) => {
+                      role.mutate({ id: user.id, role: event.target.value as Role });
+                    }}
+                  />
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
+                      if (user.isBlocked) unblock.mutate(user.id);
+                      else setPending({ user, action: 'block' });
+                    }}
+                  >
+                    {user.isBlocked ? 'Desbloquear' : 'Bloquear'}
+                  </Button>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => {
+                      setPending({ user, action: 'anonymize' });
+                    }}
+                  >
+                    Anonimizar
+                  </Button>
+                </span>
+              )}
+            </>
+          )}
+        </QueryList>
+      </Section>
     </Page>
   );
 }
