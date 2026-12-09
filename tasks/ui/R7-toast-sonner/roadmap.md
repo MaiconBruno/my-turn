@@ -1,6 +1,6 @@
 # R.7 · Toast de sucesso e erro com sonner — roadmap
 
-- **Status:** em revisão (branch `feat/ui-r7-toast-sonner`, derivada da do R.5, que já contém o R.9)
+- **Status:** feito (#45, entregue na `develop` pelo #44)
 - **Fase:** Redesenho visual (ADR 0015)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item R.7
 - **Card:** [card.md](card.md)

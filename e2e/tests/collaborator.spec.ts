@@ -124,7 +124,7 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
   await test.step('UC17, UC18: altera e cancela a mesa', async () => {
     await open(caio, 'Reservas');
     await caio.getByRole('link', { name: 'Nova reserva' }).click();
-    await caio.getByLabel('Recurso').selectOption({ label: `${desk} (Estação de trabalho)` });
+    await caio.getByLabel('Recurso', { exact: true }).selectOption({ label: `${desk} (Estação de trabalho)` });
     await caio.getByLabel('Data', { exact: true }).fill(date);
     await caio.getByLabel('Início').fill('14:00');
     await caio.getByLabel('Fim').fill('15:00');

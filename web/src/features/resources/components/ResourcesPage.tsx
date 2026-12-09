@@ -83,56 +83,58 @@ export function ResourcesPage({ category, onCategoryChange }: CategoryFilterProp
           }}
         />
       )}
-      <CategoryFilter category={category} onCategoryChange={onCategoryChange} />
-      <ErrorAlert errors={[create.error, activate.error]} />
-      <QueryList
-        label="Recursos"
-        query={resources}
-        items={resources.data}
-        empty="Nenhum recurso. Cadastre o primeiro acima."
-      >
-        {(resource) => (
-          <>
-            <span className="flex flex-col text-sm">
-              <strong>{resource.name}</strong>
-              <span className="text-muted-foreground">{resourceDetails(resource)}</span>
-            </span>
-            <span className="flex flex-wrap gap-2">
-              <Button asChild variant="outline" size="sm">
-                <Link
-                  to="/recursos/$id"
-                  params={{ id: resource.id }}
-                  aria-label={`Ver agenda de ${resource.name}`}
+      <Section title="Recursos cadastrados">
+        <CategoryFilter category={category} onCategoryChange={onCategoryChange} />
+        <ErrorAlert errors={[create.error, activate.error]} />
+        <QueryList
+          label="Recursos"
+          query={resources}
+          items={resources.data}
+          empty="Nenhum recurso. Cadastre o primeiro acima."
+        >
+          {(resource) => (
+            <>
+              <span className="flex flex-col text-sm">
+                <strong>{resource.name}</strong>
+                <span className="text-muted-foreground">{resourceDetails(resource)}</span>
+              </span>
+              <span className="flex flex-wrap gap-2">
+                <Button asChild variant="outline" size="sm">
+                  <Link
+                    to="/recursos/$id"
+                    params={{ id: resource.id }}
+                    aria-label={`Ver agenda de ${resource.name}`}
+                  >
+                    Agenda
+                  </Link>
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  aria-label={`Editar ${resource.name}`}
+                  onClick={() => {
+                    setSaving(undefined);
+                    setEditing(resource);
+                  }}
                 >
-                  Agenda
-                </Link>
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                aria-label={`Editar ${resource.name}`}
-                onClick={() => {
-                  setSaving(undefined);
-                  setEditing(resource);
-                }}
-              >
-                Editar
-              </Button>
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label={`${resource.isActive ? 'Inativar' : 'Reativar'} ${resource.name}`}
-                onClick={() => {
-                  if (resource.isActive) setDeactivating(resource);
-                  else activate.mutate(resource.id);
-                }}
-              >
-                {resource.isActive ? 'Inativar' : 'Reativar'}
-              </Button>
-            </span>
-          </>
-        )}
-      </QueryList>
+                  Editar
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  aria-label={`${resource.isActive ? 'Inativar' : 'Reativar'} ${resource.name}`}
+                  onClick={() => {
+                    if (resource.isActive) setDeactivating(resource);
+                    else activate.mutate(resource.id);
+                  }}
+                >
+                  {resource.isActive ? 'Inativar' : 'Reativar'}
+                </Button>
+              </span>
+            </>
+          )}
+        </QueryList>
+      </Section>
     </Page>
   );
 }
