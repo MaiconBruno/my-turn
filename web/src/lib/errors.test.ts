@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { AxiosError, type AxiosResponse } from 'axios';
 import { describe, expect, it } from 'vitest';
@@ -27,6 +27,32 @@ describe('catálogo do front', () => {
     expect(rows.length).toBeGreaterThan(60);
     for (const [, code = '', message] of rows) {
       expect({ code, message: messageFor(code) }).toEqual({ code, message });
+    }
+  });
+});
+
+describe('validação dos formulários', () => {
+  it('RNF16: toda mensagem de zod em schemas.ts está na seção 9 do catálogo', () => {
+    const features = resolve(process.cwd(), 'src/features');
+    const doc = readFileSync(resolve(process.cwd(), '../docs/codigos-de-erro.md'), 'utf8');
+    const messages = readdirSync(features, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .flatMap((entry) => {
+        try {
+          const source = readFileSync(resolve(features, entry.name, 'schemas.ts'), 'utf8');
+          return [...source.matchAll(/'([A-ZÀ-Ú][^'\n]*\.)'/g)].map((match) => match[1] ?? '');
+        } catch (error) {
+          // Feature sem schemas.ts é normal; qualquer outra falha de leitura precisa aparecer.
+          if ((error as NodeJS.ErrnoException).code === 'ENOENT') return [];
+          throw error;
+        }
+      });
+    expect(messages.length).toBeGreaterThan(15);
+    for (const message of messages) {
+      expect({ message, listed: doc.includes(`| ${message} |`) }).toEqual({
+        message,
+        listed: true,
+      });
     }
   });
 });

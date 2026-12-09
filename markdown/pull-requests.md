@@ -136,4 +136,5 @@ Nenhum PR ainda.
 | [#48](https://github.com/MaiconBruno/my-turn/pull/48) | `refactor/ui-r6-3-notificacoes-perfil-auditoria-config` | `refactor/ui-r6-2-pendencias-equipes-usuarios` (empilhado sobre o #47; retargetado e mergeado) | R.6, parte 3 | em develop | notificações, auditoria e configurações em bento |
 | [#49](https://github.com/MaiconBruno/my-turn/pull/49) | `refactor/ui-r6-4-autenticacao` | `refactor/ui-r6-3-notificacoes-perfil-auditoria-config` (empilhado sobre o #48; retargetado e mergeado) | R.6, parte 4 | em develop | telas de autenticação em bento |
 | #50 | `refactor/ui-r10-aplicar-componentes-vitrine` | `develop` | R.10; leva também o registro do R.6 concluído | mergeado | erros por `AlertText`, `StatusBadge` nas listas, correção `canceled`, `DateField` com calendário |
-| #51 | `refactor/ui-fe16-responsividade` | `develop` | FE-16 (RNF14) | aberto | horários de funcionamento e nomes longos de equipe quebram linha no celular |
+| #51 | `refactor/ui-fe16-responsividade` | `develop` | FE-16 (RNF14) | mergeado | horários de funcionamento e nomes longos de equipe quebram linha no celular |
+| #52 | `refactor/ui-fe17-mensagens-privacidade` | `develop` | FE-17 (RNF15, RNF16, RNF20, RNF30) | mergeado | seção 9 do catálogo e teste que a cobra |

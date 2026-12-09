@@ -165,9 +165,9 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
 | 8.1 | Revisão de responsividade em celular | em revisão | RNF14 |
-| 8.2 | Revisão das mensagens de erro contra o catálogo | em andamento (API feita, telas na FE-17) | RNF16 |
+| 8.2 | Revisão das mensagens de erro contra o catálogo | em revisão (API feita; telas na FE-17, PR #52) | RNF16 |
 | 8.3 | Conferência de desempenho das consultas principais | feito | RNF12 |
-| 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | em andamento (API feita, telas na FE-17) | RNF20, RNF30 |
+| 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | em revisão (API feita; telas na FE-17, PR #52) | RNF20, RNF30 |
 | 8.5 | Contrato da API em `/api/docs` com Scalar (só em desenvolvimento) | feito | arquitetura 3.4.4, ADR 0012 |
 | 8.6 | Publicação no Cloudflare Pages | a fazer (pessoa responsável executa; a IA não) | ADR 0008 |
 | 8.7 | `make get-account` (contas de teste do `seed-dev`) e log técnico do limite de requisições excedido | feito | RF46, RNF29, RNF30 |
