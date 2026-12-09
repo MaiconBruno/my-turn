@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.6, parte 3: notificações, auditoria e configurações em bento (RNF33, RNF14)
+
+**O que foi feito** — notificações com cartão "Avisos" (marcar todas como lidas, erro, carregando e vazio) acima dos cartões por dia; auditoria com cartões "Filtros" e "Registros da auditoria" (lista e paginação); configurações com cartão de carregamento "Funcionamento e limites". O perfil já tinha dois cartões, então não mudou. Sem funcionalidade nova. Três testes novos em `bento.test.tsx`.
+
+**Decisões e ADRs** — sem ADR. O erro das configurações continua fora do cartão, como antes. Branch empilhada sobre a da parte 2, porque o #47 ainda não foi mergeado.
+
+**Arquivos principais** — `web/src/features/notifications/components/NotificationsPage.tsx`, `features/audit/components/AuditPage.tsx`, `features/settings/components/SettingsPage.tsx`, `routes/_app/bento.test.tsx`.
+
+**Documentação** — roadmap do R.6, `markdown/roadmap.md`, painel de PRs; `README.md` e `docs/` não precisaram mudar.
+
+**Pendente** — parte 4 do R.6 (autenticação); conferência em celular; E2E não rodou aqui.
+
+---
+
 ## 2026-12-09 — R.6, parte 2: ajustes de texto após a revisão do #47 (RNF33)
 
 **O que foi feito** — revisão por subagente sem achado importante. Corrigida só a redação do status do R.6 no roadmap da tarefa e em `markdown/roadmap.md` ("parte 1 de 4 feita; parte 2 em revisão").
