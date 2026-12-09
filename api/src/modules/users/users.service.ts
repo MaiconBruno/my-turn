@@ -127,6 +127,7 @@ export class UsersService {
         where: { userId, usedAt: null },
         data: { usedAt: new Date() },
       });
+      await this.cancelInvitationsSentBy(tx, actorId, userId);
       for (const invitation of await tx.invitation.findMany({ where: { email: user.email } })) {
         await tx.invitation.update({
           where: { id: invitation.id },
@@ -155,6 +156,31 @@ export class UsersService {
       await this.record(tx, actorId, 'user_anonymized', userId);
       return impact;
     });
+  }
+
+  /** RF81: quem saiu da empresa não deixa convite aberto. */
+  private async cancelInvitationsSentBy(
+    tx: TransactionClient,
+    actorId: string,
+    inviterId: string,
+  ): Promise<void> {
+    const open = await tx.invitation.findMany({
+      where: { invitedById: inviterId, acceptedAt: null, canceledAt: null },
+    });
+    for (const { id } of open) {
+      await tx.invitation.update({ where: { id }, data: { canceledAt: new Date() } });
+      await this.audit.record(
+        {
+          type: 'automatic',
+          area: 'users',
+          actorId,
+          action: 'invitation_canceled',
+          entity: 'invitation',
+          entityId: id,
+        },
+        tx,
+      );
+    }
   }
 
   /**

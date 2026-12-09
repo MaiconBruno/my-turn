@@ -32,7 +32,7 @@ Histórico:
 | RF79 | O último gerente de uma equipe não pode ser rebaixado nem removido sem que o administrador indique outro gerente ou transfira os colaboradores. | UC04, UC06, 3.2 |
 | RF08 | O administrador bloqueia e desbloqueia usuários. O bloqueio impede novas reservas e dispara as regras da seção 3.9 (cancelamento de reservas futuras, remoção de participações, cancelamento de sala coletiva organizada pelo bloqueado, aviso aos envolvidos). A reserva em andamento segue até o término. | UC05, 3.9 |
 | RF80 | O usuário bloqueado continua acessando o sistema para consulta, vê um aviso de conta bloqueada para reservas e é barrado em qualquer ação de reserva, mesmo com a sessão já aberta. | UC05, 3.9 |
-| RF81 | O administrador anonimiza um usuário que saiu da empresa: nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, as reservas futuras seguem a regra do bloqueio, e o histórico e a auditoria continuam íntegros. A ação pede confirmação e não pode ser desfeita. | UC34, 3.9, 3.13 |
+| RF81 | O administrador anonimiza um usuário que saiu da empresa: nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, as reservas futuras seguem a regra do bloqueio, os convites que a pessoa enviou e ninguém aceitou são cancelados, e o histórico e a auditoria continuam íntegros. A ação pede confirmação e não pode ser desfeita. | UC34, 3.9, 3.13 |
 | RF50 | O administrador consulta todos os usuários, com filtro por equipe, e vincula qualquer usuário a qualquer equipe. | UC27, UC28, 3.3 |
 | RF51 | O gerente consulta os membros das próprias equipes e a lista de colaboradores sem equipe. | UC27, 3.3 |
 | RF82 | O e-mail aparece parcialmente oculto com asteriscos (por exemplo, `jo***@empresa.com`) para todos, exceto para o próprio usuário e para o administrador. | 3.13 |
@@ -65,7 +65,7 @@ Histórico:
 | RF15 | O administrador cadastra e edita recursos nas categorias sala, estação de trabalho, veículo e equipamento. Campos comuns: nome, descrição e status. | UC10, 3.4 |
 | RF16 | Campos específicos por categoria: sala (localização, capacidade), estação (localização), veículo (placa, modelo, número de lugares), equipamento (quantidade de unidades e modo de reserva). O número de lugares do veículo é informativo. | UC10, 3.4 |
 | RF17 | No cadastro de equipamento, o administrador define se a reserva é por horário ou por dia. O padrão é por horário, com limite de 8 horas. | 3.4 |
-| RF69 | Se a edição de um recurso deixa reservas futuras inválidas (capacidade abaixo do número de participantes, quantidade abaixo do reservado, troca do modo de reserva), o sistema mostra as reservas afetadas e o administrador confirma (as reservas são canceladas e os envolvidos avisados) ou desiste. Edições que não afetam reservas seguem sem aviso. | UC10, 3.4 |
+| RF69 | Se a edição de um recurso deixa reservas futuras inválidas (capacidade abaixo do número de pessoas, contando o dono, quantidade abaixo do reservado, troca do modo de reserva), o sistema mostra as reservas afetadas e o administrador confirma (as reservas são canceladas e os envolvidos avisados) ou desiste. Edições que não afetam reservas seguem sem aviso. | UC10, 3.4 |
 | RF18 | O administrador inativa recurso. Antes de confirmar, o sistema avisa das reservas afetadas e reconfere a lista na hora de executar. Reservas futuras são canceladas, a em andamento segue até o término, e todos os envolvidos são avisados. | UC11, 3.4 |
 | RF19 | Recurso inativo fica preservado, indisponível para agendamento e visualização. O histórico mantém o nome do recurso sem afetar reservas passadas. | 3.4 |
 | RF70 | O administrador reativa recurso inativo, que volta a aceitar reservas. O sistema não recria reservas: avisa os donos das reservas canceladas na inativação que ainda seriam futuras. | UC30, 3.4 |
@@ -91,7 +91,7 @@ Histórico:
 | RF73 | A reserva não aprovada até 1 hora antes do início é cancelada automaticamente, com o motivo "não aprovada a tempo", e quem pediu é avisado. | 3.6 |
 | RF31 | Ao criar reserva de sala coletiva, o usuário escolhe os participantes. Os participantes recebem as notificações da reserva. | UC15, 3.7 |
 | RF59 | O colaborador escolhe participantes só da própria equipe. O gerente pode incluir pessoas de qualquer uma das equipes dele. O administrador pode incluir qualquer usuário. A busca de participantes mostra apenas nome e equipe. | UC15, 3.7 |
-| RF32 | O número de participantes não pode ultrapassar a capacidade da sala. | 3.7 |
+| RF32 | A reserva de sala não pode ultrapassar a capacidade: o dono ocupa um lugar, e os participantes, os demais. | 3.7 |
 | RF74 | O dono adiciona e remove participantes até 1 hora antes do início, respeitando capacidade, conflito de pessoa e regra de equipe. A mudança de participantes não exige nova aprovação. | UC15, 3.7 |
 | RF33 | Participante de sala coletiva fica impedido de ter outra reserva de sala, estação ou veículo no mesmo horário, a menos que saia da participação. | 3.5 |
 | RF34 | Participante sai de reserva coletiva somente com no mínimo 1 hora de antecedência. | UC19, 3.8 |

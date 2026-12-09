@@ -6,6 +6,19 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Capacidade da sala conta o dono; anonimizar cancela convites
+
+**O que foi feito** — duas regras que estavam em aberto desde a revisão do #12, definidas a partir da sugestão feita à pessoa responsável. O #12 foi mergeado antes do registro das pendências, que segue neste PR.
+
+- RF32, RF69: a edição de sala conta o dono mais os participantes.
+- UC34, RF81: anonimizar cancela os convites pendentes que a pessoa enviou, com auditoria; a confirmação na tela avisa.
+
+**Decisões e ADRs** — as duas regras acima, em `docs/casos-de-uso.md` e `docs/requisitos.md`. Sem ADR.
+
+**Arquivos principais** — `api/src/modules/resources/invalidated.ts`, `api/src/modules/users/users.service.ts`, `UsersPage.tsx`.
+
+**Pendente** — a recusa por capacidade na criação da reserva vem com a 5.3.
+
 ## 2026-12-08 — Três pendências do painel registradas no roadmap e nos cards
 
 **O que foi feito** — para voltar depois, a pedido da pessoa responsável: convites de admin anonimizado (3.14, BE-11), dono da reserva na capacidade da sala (5.17, BE-18) e ação da auditoria em português (7.5, FE-15).

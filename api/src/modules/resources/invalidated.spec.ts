@@ -21,6 +21,25 @@ describe('invalidatedBy', () => {
     expect(invalidatedBy(equipment(3), equipment(1), list)).toEqual([list[1], list[2]]);
   });
 
+  it('RF32, RF69: o dono ocupa um lugar na capacidade da sala', () => {
+    const room = (capacity: number) =>
+      ({ category: 'room', quantity: null, capacity, bookingMode: 'hourly' }) as const;
+    const alone = { ...booking(9, 10, 1), ownerId: 'dono' };
+    const withGuest = {
+      ...alone,
+      participants: [{ userId: 'convidada' }],
+    } as unknown as AffectedReservation;
+    // O dono também listado como participante não conta duas vezes.
+    const ownerListed = {
+      ...alone,
+      participants: [{ userId: 'dono' }],
+    } as unknown as AffectedReservation;
+
+    expect(invalidatedBy(room(4), room(1), [alone, ownerListed])).toEqual([]);
+    expect(invalidatedBy(room(4), room(2), [withGuest])).toEqual([]);
+    expect(invalidatedBy(room(4), room(1), [withGuest])).toEqual([withGuest]);
+  });
+
   it('RF69: categorias sem limite de lotação não são afetadas', () => {
     const station = {
       category: 'workstation',

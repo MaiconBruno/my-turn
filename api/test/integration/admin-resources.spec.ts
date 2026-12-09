@@ -72,10 +72,10 @@ describe('painel: recursos, configurações, pendências e auditoria', () => {
     const fields = { name: 'Sala B', location: '2', capacity: 4 };
     const roomId = await create({ ...fields, category: 'room' });
     const reservation = await book(roomId, 3, { participants: [guestId] }, '11:00', '12:00');
-    const smaller = { ...fields, name: 'Sala Beta', capacity: 1 };
+    const smaller = { ...fields, name: 'Sala Beta', capacity: 2 };
     await admin.patch(`/resources/${roomId}`, { ...fields, description: 'nova' }).expect(200);
 
-    // Um participante cabe em 1 lugar; reduzir não afeta.
+    // RF32: o dono e um participante cabem em 2 lugares; reduzir não afeta.
     expect((await admin.post(`/resources/${roomId}/update-preview`, smaller)).body).toEqual([]);
     const extra = await app.user('Extra');
     await app.db.prisma.reservationParticipant.create({

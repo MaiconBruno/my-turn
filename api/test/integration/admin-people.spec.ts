@@ -291,4 +291,26 @@ describe('painel: convites, usuários e equipes', () => {
       'USER_ALREADY_ANONYMIZED',
     );
   });
+
+  it('UC34, RF81: anonimizar cancela os convites que a pessoa enviou e ninguém aceitou', async () => {
+    const inviter = await app.user('Admin Que Sai', 'admin');
+    const other = await app.signIn('admin.que.sai@falqon.test');
+    await other
+      .post('/invitations', { email: 'orfao@falqon.test', role: 'collaborator' })
+      .expect(201);
+    const token = lastToken();
+
+    await admin.post(`/users/${inviter.id}/anonymize`).expect(200);
+
+    expect(code(await accept(token, 'Órfão'))).toBe('INVITATION_INVALID');
+    const invitation = await app.db.prisma.invitation.findFirstOrThrow({
+      where: { email: 'orfao@falqon.test' },
+    });
+    expect(invitation.canceledAt).not.toBeNull();
+    await expect(
+      app.db.prisma.auditLog.count({
+        where: { action: 'invitation_canceled', entityId: invitation.id },
+      }),
+    ).resolves.toBe(1);
+  });
 });

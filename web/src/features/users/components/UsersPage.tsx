@@ -19,7 +19,7 @@ const ROLE_OPTIONS = Object.entries(ROLE_LABELS).map(([value, label]) => ({ valu
 const WARNINGS = {
   block: 'As reservas futuras são canceladas e as participações, removidas.',
   anonymize:
-    'Nome e e-mail são apagados e a conta fica bloqueada para sempre. Não dá para desfazer.',
+    'Nome e e-mail são apagados, a conta fica bloqueada para sempre e os convites que a pessoa enviou e ninguém aceitou são cancelados. Não dá para desfazer.',
 };
 const TITLES = { block: 'Bloquear', anonymize: 'Anonimizar' };
 
@@ -65,7 +65,7 @@ export function UsersPage({ teamId, onTeamChange }: Props) {
           description={WARNINGS[pending.action]}
           preview={previewImpact(pending.user.id, pending.action)}
           execute={applyImpact(pending.user.id, pending.action)}
-          invalidates={[userKeys.all, teamKeys.all]}
+          invalidates={[userKeys.all, userKeys.invitations, teamKeys.all]}
           onClose={() => {
             setPending(undefined);
           }}

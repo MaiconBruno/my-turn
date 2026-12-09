@@ -133,7 +133,9 @@ describe('tela de usuários', () => {
     await person.click((await rowOf('Caio')).getByRole('button', { name: 'Anonimizar' }));
 
     expect(await screen.findByText('Nenhuma reserva futura é afetada.')).toBeInTheDocument();
-    expect(screen.getByText(/Não dá para desfazer/)).toBeInTheDocument();
+    expect(screen.getByText(/Não dá para desfazer/)).toHaveTextContent(
+      'convites que a pessoa enviou',
+    );
     await person.click(screen.getByRole('button', { name: 'Voltar' }));
 
     expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
