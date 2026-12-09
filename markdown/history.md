@@ -41,6 +41,8 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Arquivos principais** — `api/src/common/errors/catalog.spec.ts`, `api/src/common/logging/json-logger.ts` e o spec, `api/test/integration/performance.spec.ts`, `web/src/lib/errors.test.ts`.
 
+**Documentação** — `README.md` (aviso de status e endereço do `/api/docs`), `docs/arquitetura.md` 5.6 (máscara no logger), `docs/adr/0009` (verificações transversais) e `api/CLAUDE.md`.
+
 **Pendente** — telas: mensagens e e-mail mascarado (FE-17). Verificações: `make test-cov` (api 99,7%, web 99,3%) e integração 139 de 139.
 
 ---

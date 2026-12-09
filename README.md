@@ -5,7 +5,7 @@ Sistema web interno para **gerenciamento e reserva de recursos compartilhados** 
 O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *quem pode reservar o quê* e *quem precisa aprovar*. Tudo com histórico, e sem apagar nada.
 
 > **Estado atual: painéis do administrador, do gerente e do colaborador prontos (fases 1 a 7).**
-> O do colaborador, com as reservas, está na branch `feat/colaborador`, ainda fora da `develop`. Falta a fase 8 (responsividade, revisão de mensagens e privacidade, desempenho, contrato da API e publicação) e as pendências listadas no [roadmap](markdown/roadmap.md). As regras que valem estão em [`docs/`](docs/).
+> Os painéis do administrador, do gerente e do colaborador estão em `develop`. Falta a publicação no Cloudflare Pages, a revisão de responsividade e de mensagens das telas e o restante do redesenho visual; veja o [roadmap](markdown/roadmap.md). As regras que valem estão em [`docs/`](docs/).
 
 ## O que o sistema faz
 
@@ -75,6 +75,7 @@ make migrate       # aplica as migrações do banco
 
 - Aplicação: <http://localhost:47080>
 - Caixa de entrada de teste (Mailpit): <http://localhost:47025>
+- Contrato da API (Scalar), só em desenvolvimento: <http://localhost:47080/api/docs>; o JSON do OpenAPI fica em `/api/docs/openapi.json` (ADR 0012)
 - Credenciais do primeiro administrador: definidas no `.env` (`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`). A troca de senha é obrigatória no primeiro acesso.
 - `JWT_SECRET` (mínimo de 32 caracteres) assina o cookie de sessão. Um `.env` criado antes do login precisa receber essa linha.
 

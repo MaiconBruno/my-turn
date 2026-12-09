@@ -27,6 +27,8 @@ Três camadas, cada uma com sua ferramenta:
 
 **Fora da conta de cobertura**, e só estes: `web/src/components/ui/` (gerado pelo Shadcn), `web/src/routeTree.gen.ts`, `api/prisma/`, `main.ts`, `*.module.ts`, `*.dto.ts`, arquivos de tipos (`types.ts`, `*.d.ts`) e as próprias pastas de teste. Acrescentar um item a esta lista exige nova ADR.
 
+**Verificações transversais:** `api/src/common/errors/catalog.spec.ts` e `web/src/lib/errors.test.ts` comparam os catálogos com `docs/codigos-de-erro.md` (RNF16); `api/test/integration/performance.spec.ts` confere as consultas principais em até 1 s no volume de referência (RNF12, RNF13).
+
 **Toda feature nova cria teste** na mesma tarefa: regra nova → unitário; comando de reserva ou trava → integração (skill `teste-de-concorrencia`); tela nova → teste de componente com RTL; UC completo → E2E.
 
 ## Alternativas descartadas
