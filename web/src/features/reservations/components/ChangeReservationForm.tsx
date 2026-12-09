@@ -22,7 +22,7 @@ export function ChangeReservationForm({ reservation, resources, change }: Props)
   const daily = (resource ?? reservation.resource).bookingMode === 'daily';
   const equipment = (resource ?? reservation.resource).category === 'equipment';
   const collective = resource?.category === 'room' && (resource.capacity ?? 1) > 1;
-  const { register, handleSubmit, formState } = useForm<BookingValues>({
+  const { register, control, handleSubmit, formState } = useForm<BookingValues>({
     resolver: zodResolver(bookingSchema(daily, equipment)),
     defaultValues: bookingValues(undefined, reservation),
   });
@@ -57,6 +57,7 @@ export function ChangeReservationForm({ reservation, resources, change }: Props)
         daily={daily}
         equipment={equipment}
         register={register}
+        control={control}
         errors={formState.errors}
       />
       <Button type="submit" className="self-start" disabled={change.isPending}>

@@ -76,9 +76,7 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
   await test.step('UC23: a auditoria mostra o que foi feito', async () => {
     await open(page, 'Auditoria');
     await page.getByLabel('Área').selectOption('resources');
-    await expect(page.getByRole('list', { name: 'Registros' })).toContainText(
-      'Recurso inativado',
-    );
+    await expect(page.getByRole('list', { name: 'Registros' })).toContainText('Recurso inativado');
     await expect(page).toHaveURL(/area=resources/);
   });
 });

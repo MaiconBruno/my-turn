@@ -31,7 +31,7 @@ export function NewReservationForm({ resource, date, onBehalf }: Props) {
   const command = useRef({ content: '', id: '' });
   const navigate = useNavigate();
   const create = useAction(createReservation, RESERVATION_WRITES);
-  const { register, handleSubmit, formState } = useForm<BookingValues>({
+  const { register, control, handleSubmit, formState } = useForm<BookingValues>({
     resolver: zodResolver(bookingSchema(daily, equipment)),
     defaultValues: bookingValues(date),
   });
@@ -67,6 +67,7 @@ export function NewReservationForm({ resource, date, onBehalf }: Props) {
         daily={daily}
         equipment={equipment}
         register={register}
+        control={control}
         errors={formState.errors}
       />
       {onBehalf && (

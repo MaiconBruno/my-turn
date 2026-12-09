@@ -1,3 +1,4 @@
+import userEvent from '@testing-library/user-event';
 import { screen, waitFor } from '@testing-library/react';
 import { HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
@@ -15,6 +16,37 @@ const reads = {
 const created = () => HttpResponse.json({ id: 'r1', status: 'pending', version: 1 });
 const COMMAND = expect.any(String) as string;
 
+const MONTHS = [
+  'janeiro',
+  'fevereiro',
+  'março',
+  'abril',
+  'maio',
+  'junho',
+  'julho',
+  'agosto',
+  'setembro',
+  'outubro',
+  'novembro',
+  'dezembro',
+];
+
+/** Abre o calendário do campo, anda até o mês do dia e clica nele (R.10). */
+async function pickDay(user: ReturnType<typeof userEvent.setup>, label: string, day: string) {
+  await user.click(screen.getByLabelText(label));
+  const [year, month, date] = day.split('-').map(Number) as [number, number, number];
+  const target = `${MONTHS[month - 1] ?? ''} ${String(year)}`;
+  for (let step = 0; step < 80 && screen.getByRole('status').textContent !== target; step += 1) {
+    await user.click(screen.getByRole('button', { name: /próximo mês|next month/i }));
+  }
+  await user.click(
+    screen.getByRole('button', {
+      // `(^|\\D)` evita que o 8 case com o 28.
+      name: new RegExp(`(^|\\D)${String(date)} de ${MONTHS[month - 1] ?? ''} de ${String(year)}`),
+    }),
+  );
+}
+
 describe('nova reserva', () => {
   it('UC14, UC15: reserva a sala com participantes até a capacidade', async () => {
     const calls = fakeApi(reads, { 'POST /reservations': created }, me);
@@ -23,7 +55,7 @@ describe('nova reserva', () => {
     expect(await screen.findByRole('option', { name: 'Sala Aurora (Sala)' })).toBeInTheDocument();
     expect(screen.queryByRole('option', { name: /Fechada/ })).not.toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText('Recurso'), 's1');
-    expect(screen.getByLabelText('Data')).toHaveValue('2030-01-07');
+    expect(screen.getByLabelText('Data')).toHaveTextContent('07 de janeiro de 2030');
     expect(screen.queryByLabelText(/em nome de/)).not.toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Reservar' }));
@@ -130,14 +162,13 @@ describe('nova reserva', () => {
     await user.click(screen.getByRole('button', { name: 'Reservar' }));
     expect(await screen.findByText('Informe a data.')).toBeInTheDocument();
     expect(screen.getByText('Informe o último dia.')).toBeInTheDocument();
-    await user.type(screen.getByLabelText('Primeiro dia'), '2030-01-08');
-    await user.type(screen.getByLabelText('Último dia'), '2030-01-07');
+    await pickDay(user, 'Primeiro dia', '2030-01-08');
+    await pickDay(user, 'Último dia', '2030-01-07');
     await user.click(screen.getByRole('button', { name: 'Reservar' }));
     expect(
       await screen.findByText('O último dia não pode ser antes do primeiro.'),
     ).toBeInTheDocument();
-    await user.clear(screen.getByLabelText('Último dia'));
-    await user.type(screen.getByLabelText('Último dia'), '2030-01-09');
+    await pickDay(user, 'Último dia', '2030-01-09');
     await user.click(screen.getByRole('button', { name: 'Reservar' }));
 
     await waitFor(() => {
@@ -146,7 +177,7 @@ describe('nova reserva', () => {
         endDate: '2030-01-09',
       });
     });
-  });
+  }, 30_000);
 
   it('RF85: reserva por dia não aceita começar hoje', async () => {
     const calls = fakeApi(reads, {}, me);

@@ -3,6 +3,7 @@ import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
 import { Section } from '@/components/shared/Page';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
+import { AlertText } from '@/components/shared/ErrorAlert';
 import { FieldInput } from '@/components/shared/FieldInput';
 import { messageFor } from '@/lib/errors';
 import { previewHours, saveHours } from '../api';
@@ -80,11 +81,7 @@ export function BusinessHoursForm({ initial }: { initial: Opening[] }) {
             </div>
           );
         })}
-        {invalid && (
-          <p role="alert" className="text-sm text-destructive">
-            {messageFor('INVALID_BUSINESS_HOURS')}
-          </p>
-        )}
+        {invalid && <AlertText>{messageFor('INVALID_BUSINESS_HOURS')}</AlertText>}
         <Button type="submit" className="self-start" disabled={invalid}>
           Salvar horários
         </Button>

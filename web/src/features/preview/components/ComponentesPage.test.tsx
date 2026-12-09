@@ -75,7 +75,7 @@ describe('vitrine de componentes globais (/componentes)', () => {
     const region = await screen.findByRole('region', { name: 'Selo de estado (StatusBadge)' });
 
     for (const label of [
-      'Pendente',
+      'Aguardando aprovação',
       'Confirmada',
       'Recusada',
       'Cancelada',

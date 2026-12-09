@@ -4,10 +4,12 @@ import { StatusBadge } from './StatusBadge';
 
 describe('selo de estado da reserva (StatusBadge)', () => {
   it.each([
-    ['pending', 'Pendente', 'bg-status-pending'],
+    ['pending', 'Aguardando aprovação', 'bg-status-pending'],
     ['confirmed', 'Confirmada', 'bg-status-confirmed'],
     ['refused', 'Recusada', 'bg-status-refused'],
     ['cancelled', 'Cancelada', 'bg-status-cancelled'],
+    // A API escreve `canceled` com um L só.
+    ['canceled', 'Cancelada', 'bg-status-cancelled'],
   ])('RF22: o estado %s aparece como "%s" com a cor do token', (status, label, color) => {
     render(<StatusBadge status={status} />);
 

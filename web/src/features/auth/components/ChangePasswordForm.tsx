@@ -1,7 +1,7 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { errorMessage } from '@/lib/errors';
+import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { useChangeRequiredPassword, useLogout } from '../queries';
 import { newPasswordSchema, type NewPasswordValues } from '../schemas';
 import { AuthCard } from './AuthCard';
@@ -26,11 +26,7 @@ export function ChangePasswordForm() {
           })(event)
         }
       >
-        {change.error && (
-          <p role="alert" className="text-sm text-destructive">
-            {errorMessage(change.error)}
-          </p>
-        )}
+        <ErrorAlert errors={[change.error]} />
         <Field
           id="newPassword"
           label="Nova senha"
