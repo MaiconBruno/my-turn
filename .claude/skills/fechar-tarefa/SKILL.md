@@ -45,7 +45,7 @@ Mexeu em comando de reserva ou em trava? Precisa de teste de integração — ve
 
 ## 4. Roadmap
 
-Em `markdown/roadmap.md`, marque a tarefa como `feito`. Surgiu trabalho novo? Acrescente na fase certa, com o UC/RF de origem — não deixe só no seu raciocínio.
+Em `tasks/<feature>/<CARD>-<nome>/roadmap.md`, marque o status da tarefa como `feito`, e em `markdown/roadmap.md` e `tasks/README.md` atualize a mesma linha. Surgiu trabalho novo? Acrescente na fase certa, com o UC/RF de origem — não deixe só no seu raciocínio.
 
 ## 4.1 Controle de PRs
 
@@ -88,7 +88,7 @@ Na branch `develop`. Nunca direto na `main`.
 - [ ] UC completo tem teste E2E em `e2e/`
 - [ ] `docs/` atualizado se a regra ou a modelagem mudou
 - [ ] ADR nova se houve decisão de arquitetura
-- [ ] `roadmap.md` com a tarefa marcada
+- [ ] `roadmap.md` da tarefa (`tasks/<feature>/<CARD>-<nome>/roadmap.md`) e `markdown/roadmap.md` com a tarefa marcada
 - [ ] `pull-requests.md` com o PR da entrega e o status atual
 - [ ] `history.md` com a entrada nova no topo, inclusive o que ficou pendente
 - [ ] mensagem de commit com cabeçalho de até 100 caracteres

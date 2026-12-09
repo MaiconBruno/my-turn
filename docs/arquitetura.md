@@ -114,7 +114,7 @@ falqon/
 │       ├── 0002-instancia-unica-sem-redis.md
 │       ├── 0003-travas-no-postgres.md
 │       └── …
-├── tasks/                    # board: um card por tarefa
+├── tasks/                    # board por feature: uma pasta por tarefa (card.md e roadmap.md)
 ├── markdown/                 # acompanhamento do trabalho
 │   ├── roadmap.md            # o que falta, por fase, com status e ligação a UC/RF
 │   ├── history.md            # o que já foi feito, uma entrada por alteração ou definição
