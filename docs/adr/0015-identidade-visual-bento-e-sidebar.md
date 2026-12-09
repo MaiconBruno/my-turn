@@ -1,6 +1,6 @@
 # 0015 — Identidade visual: bento grid, sidebar, só modo claro e tema em TypeScript
 
-- **Status:** aceita
+- **Status:** aceita; a parte da borda escura do campo (`input`) foi substituída pela [0017](0017-campos-de-formulario-sem-borda.md)
 - **Data:** 2026-12-09
 - **Contexto:** o projeto não tem designer. O visual inicial era genérico (header horizontal, cartões com borda, cores em CSS solto). O redesenho precisa de um sistema único, com contraste acessível (RNF14) e telas consistentes, sem criar funcionalidade nova. Não há requisito de tema nem de identidade visual; este registro cobre essa lacuna junto com os RNF32 e RNF33.
 - **Decisão:**
@@ -16,7 +16,7 @@
   - *Header horizontal mantido:* com 8 destinos o header vira uma linha longa no celular e não deixa a grade ocupar a largura.
   - *Cartões com borda e cores só em CSS:* sem tipagem, sem teste de contraste e sem ponto único para trocar a paleta.
   - *Radix Select no lugar do `<select>`:* quebraria a interação com `selectOptions` em muitos testes sem ganho funcional.
-  - *Toast `sonner` agora:* a instalação foi bloqueada pelo npm do ambiente (`EALLOWSCRIPTS`); fica para quando isso for resolvido.
+  - *Toast `sonner` agora:* a instalação foi bloqueada pelo npm do ambiente (`EALLOWSCRIPTS`). Resolvido em 2026-12-09: `sonner` instalado e usado só para aviso de sucesso (R.7); o erro de regra segue no `ErrorAlert` do formulário.
 - **Consequências:**
   - Ganhamos um ponto único de tema, contraste verificado por teste e layout consistente entre telas.
   - Aceitamos dois pares abaixo de AA (laranja com texto branco), registrados como exceção. Revisitar quando a cor de marca for decidida.

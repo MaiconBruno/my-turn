@@ -1,6 +1,6 @@
 # R.5 · Wrappers Shadcn nos painéis feitos à mão — roadmap
 
-- **Status:** em revisão (branch `refactor/ui-r5-wrappers-shadcn`)
+- **Status:** feito (PR #42 em `develop`)
 - **Fase:** Redesenho visual (ADR 0015)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item R.5
 - **Card:** [card.md](card.md)

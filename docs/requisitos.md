@@ -167,7 +167,7 @@ Histórico:
 | RNF15 | Interface em português do Brasil. |
 | RNF32 | Contraste: texto sobre superfície com pelo menos 4.5:1 (WCAG AA) e contorno de campo com pelo menos 3:1 (WCAG 1.4.11), com exceções explícitas e registradas no teste de contraste (ADR 0015). |
 | RNF33 | Layout consistente entre as telas da área logada: navegação lateral no desktop e menu em folha no celular; conteúdo em cartões de mesmo respiro interno e mesma sombra (ADR 0015). |
-| RNF34 | **Planejado (ADR 0017).** Campos de formulário no mesmo padrão dos cartões: sem borda, sombra leve e cantos quase retos. O contraste de 3:1 do RNF32 vem do fundo do campo contra o cartão; o contorno aparece só no foco e no erro. |
+| RNF34 | Campos de formulário no mesmo padrão dos cartões: sem borda, sombra leve e cantos quase retos (ADR 0017). O campo tem fundo próprio (`field`), e o anel de foco e o de erro passam de 3:1 (RNF32). O preenchimento contra o cartão fica em cerca de 1,1:1, **abaixo do 3:1 do WCAG 1.4.11 para identificar o campo em repouso**: é uma exceção aceita pela pessoa responsável (ADR 0017), registrada no teste de contraste; o campo se destaca pela sombra e pelo anel de foco. |
 | RNF16 | Mensagens de erro de regra de negócio claras para o usuário, por exemplo "horário não está mais disponível", "limite de reservas ativas atingido", "este gerente já atingiu o limite de equipes", "este e-mail já está cadastrado" e "já existe uma transferência pendente para este colaborador". |
 
 ### 2.5 Operação e implantação

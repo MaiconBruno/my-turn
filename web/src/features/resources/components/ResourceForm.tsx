@@ -2,6 +2,7 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm, useWatch } from 'react-hook-form';
 import { Field } from '@/components/shared/Field';
 import { SelectField } from '@/components/shared/SelectField';
+import { Textarea } from '@/components/shared/Textarea';
 import { Button } from '@/components/ui/button';
 import {
   CATEGORY_FIELDS,
@@ -58,7 +59,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
         {...register('category')}
       />
       <Field id="name" label="Nome" error={formState.errors.name?.message} {...register('name')} />
-      <Field
+      <Textarea
         id="description"
         label="Descrição (opcional)"
         error={formState.errors.description?.message}

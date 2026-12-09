@@ -16,3 +16,4 @@
   - Um ponto único (`Field`, `SelectField`, `Textarea`) muda todos os formulários; os testes de componente que dependem de classe de borda são ajustados.
   - Se o fundo do campo não atingir 3:1 sem ficar pesado, aceitamos o contorno só no foco e registramos como exceção no teste de contraste.
   - Revisitar se a paleta de marca mudar.
+  - **Resultado na implementação (R.9):** o fundo `field` (`#efeff1`) fica em cerca de 1,1:1 contra o cartão, abaixo do 3:1 do WCAG 1.4.11 para o campo em repouso; ficou como exceção aceita e registrada em `contrast.test.ts`. O texto, o apoio e o erro passam de 4.5:1 sobre o campo, e o anel de foco e o de erro, de 3:1. A borda do `ui/checkbox` gerado pela CLI segue como está.
