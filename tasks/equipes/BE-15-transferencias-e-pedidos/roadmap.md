@@ -1,6 +1,6 @@
 # BE-15 · Transferências e passagem de equipe — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 4
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 4.3, 4.4, 4.5
 - **Card:** [card.md](card.md)

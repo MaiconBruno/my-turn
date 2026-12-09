@@ -114,3 +114,7 @@ Nenhum PR ainda.
 | [#11](https://github.com/MaiconBruno/my-turn/pull/11) | `develop` → `main` | fases 0 a 2 e login (#1 a #8 e #10); mergeado | pessoa responsável (pediu a abertura) | 2026-12-08 |
 | [#14](https://github.com/MaiconBruno/my-turn/pull/14) | `develop` → `main` | painel do administrador (#12, #13); mergeado | pessoa responsável | 2026-12-08 |
 | [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-09 |
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| a abrir | `docs/reconcilia-board-e-plano` | `develop` | reconciliação do board e plano das pendências | aberto | só documentação; ver `markdown/plano-pendencias.md` |
