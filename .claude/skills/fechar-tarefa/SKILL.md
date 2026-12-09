@@ -41,6 +41,8 @@ Mexeu em comando de reserva ou em trava? Precisa de teste de integração — ve
 | interpretou uma regra de negócio que o documento não dizia | registre em `docs/casos-de-uso.md` e avise, em vez de deixar a decisão só no código |
 | tomou decisão de arquitetura | escreva uma ADR em `docs/adr/` |
 
+**Sempre, ao fechar:** reveja também `README.md` (status, comandos, endereços), os `CLAUDE.md` e a `docs/arquitetura.md`, e corrija o que ficou velho. A tabela acima lista só os gatilhos mais comuns; a revisão vale mesmo quando nenhum deles se aplica. Na entrada do `history.md`, escreva o que foi atualizado ou que nada precisou mudar.
+
 **ADR não se edita: se substitui.** O arquivo antigo fica, com o status apontando para o novo.
 
 ## 4. Roadmap
@@ -86,7 +88,7 @@ Na branch `develop`. Nunca direto na `main`.
 - [ ] `make check` passou, com cobertura ≥ 95% em `api/` e `web/`
 - [ ] toda feature nova tem teste, e o nome cita o requisito
 - [ ] UC completo tem teste E2E em `e2e/`
-- [ ] `docs/` atualizado se a regra ou a modelagem mudou
+- [ ] documentação revisada e atualizada (`README.md`, `docs/`, `CLAUDE.md`), com o `history.md` dizendo o que mudou ou que nada precisou
 - [ ] ADR nova se houve decisão de arquitetura
 - [ ] `roadmap.md` da tarefa (`tasks/<feature>/<CARD>-<nome>/roadmap.md`) e `markdown/roadmap.md` com a tarefa marcada
 - [ ] `pull-requests.md` com o PR da entrega e o status atual
