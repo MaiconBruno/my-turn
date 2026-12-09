@@ -41,4 +41,49 @@ describe('moldura da área logada (AppShell)', () => {
     expect(screen.getAllByRole('navigation', { name: 'Principal' })).toHaveLength(1);
     expect(screen.getAllByRole('button', { name: 'Sair' })).toHaveLength(1);
   });
+
+  it('RNF14: tocar no nome Falqon dentro da folha fecha o menu', async () => {
+    fakeApi({}, {}, manager);
+    const { user } = await renderRoute('/perfil');
+
+    await user.click(await screen.findByRole('button', { name: 'Abrir menu' }));
+    const dialog = await screen.findByRole('dialog');
+    await user.click(within(dialog).getByRole('link', { name: 'Falqon' }));
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+
+  it('RNF14: o botão Fechar menu e a tecla Escape fecham a folha', async () => {
+    fakeApi({}, {}, manager);
+    const { user } = await renderRoute('/perfil');
+
+    await user.click(await screen.findByRole('button', { name: 'Abrir menu' }));
+    await screen.findByRole('dialog');
+    await user.click(screen.getByRole('button', { name: 'Fechar menu' }));
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole('button', { name: 'Abrir menu' }));
+    await screen.findByRole('dialog');
+    await user.keyboard('{Escape}');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    });
+  });
+
+  it('RNF14: no celular, Sair fica disponível dentro da folha', async () => {
+    const calls = fakeApi({}, {}, manager);
+    const { user } = await renderRoute('/perfil');
+
+    await user.click(await screen.findByRole('button', { name: 'Abrir menu' }));
+    const dialog = await screen.findByRole('dialog');
+    await user.click(within(dialog).getByRole('button', { name: 'Sair' }));
+
+    await waitFor(() => {
+      expect(calls.map((call) => `${call.method} ${call.path}`)).toContain('POST /auth/logout');
+    });
+  });
 });

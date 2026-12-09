@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Correções da revisão do #24 (menu no celular, contorno de campo, contraste)
+
+**O que foi feito** — correções da revisão automática do #24. E2E: `open()` e um novo `signOut()` em `e2e/tests/steps.ts` abrem o menu em folha quando a tela é menor que `lg`, e os testes de saída (`uc01-login`, `collaborator`) usam o helper, para o celular (RNF14). Menu: tocar no nome "Falqon" dentro da folha agora fecha o menu; a folha ganhou botão "Fechar menu" próprio (o do Shadcn trazia "Close" em inglês), e Escape fecha. Campos: voltam a ter contorno visível (`border-input`, `#8f8f8f`, 3:1 sobre branco), no lugar do fundo cinza sem borda, que não identificava o controle (WCAG 1.4.11). Contraste: o teste passa a conferir o texto laranja de link sobre o cartão (`card|primary`, exceção registrada) e os contornos de campo (3:1). Docs: RNF32 reescrito para o que o teste cobre; R.4 aponta para o #24; linha do #21 com a tabela corrigida.
+
+**Decisões e ADRs** — contorno de campo com 3:1 em vez de exceção, por decisão de acessibilidade: o contorno é o que identifica o controle. O texto laranja de link entra como exceção, como consequência da exceção já registrada do laranja. Sem ADR nova.
+
+**Arquivos principais** — `web/src/components/shared/AppShell.tsx`, `web/src/components/shared/AppShell.test.tsx`, `web/src/components/shared/Field.tsx`, `web/src/components/shared/SelectField.tsx`, `web/src/theme/palette.ts`, `web/src/theme/contrast.test.ts`, `e2e/tests/steps.ts`, `e2e/tests/uc01-login.spec.ts`, `e2e/tests/collaborator.spec.ts`, `docs/requisitos.md`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — o E2E completo não foi executado aqui (precisa do ambiente com Docker); `make test-e2e` fica como verificação do PR. Achados menores ainda abertos: testes de `Field`, `SelectField`, `Page`/`Section` e `QueryList` sem arquivo próprio; asserções de classe no `BentoCard`; ordem dos RNF32 e RNF33 na tabela.
+
+---
+
 ## 2026-12-09 — PR #24 junta o redesenho em `develop` (etapas 1 e 2)
 
 **O que foi feito** — o #21 foi mesclado em `develop` antes de a etapa 2 e a documentação entrarem; o #22 foi mesclado na branch `refactor/componentes-globais`, não em `develop`. Para corrigir isso, `refactor/componentes-globais` incorporou `develop` (merge `799f523`, sem conflitos) e foi publicada sem force-push. Aberto o PR #24 para `develop`, com as etapas 1 e 2 e a documentação. Verificação antes da publicação: lint, typecheck e 179 testes passando, com cobertura de 99,49% em linhas e 96,93% em ramos.

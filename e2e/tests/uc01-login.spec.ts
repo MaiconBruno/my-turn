@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { accountFor } from './accounts';
+import { signOut } from './steps';
 
 test('UC01, RF47: entra, troca a senha obrigatória, sai e entra com a nova', async ({
   page,
@@ -21,7 +22,7 @@ test('UC01, RF47: entra, troca a senha obrigatória, sai e entra com a nova', as
   await page.reload();
   await expect(page.getByRole('heading', { name: /Olá/ })).toBeVisible();
 
-  await page.getByRole('button', { name: 'Sair' }).click();
+  await signOut(page);
   await expect(page).toHaveURL(/\/login$/);
 
   await page.getByLabel('E-mail').fill(email);

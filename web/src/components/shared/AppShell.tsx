@@ -9,11 +9,13 @@ import {
   UserRound,
   Users,
   UsersRound,
+  X,
 } from 'lucide-react';
 import { useState, type ComponentType, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetDescription,
   SheetHeader,
@@ -44,9 +46,9 @@ interface Props {
   actions?: ReactNode;
 }
 
-function Brand() {
+function Brand({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <Link to="/" className="text-lg font-semibold tracking-tight">
+    <Link to="/" onClick={onNavigate} className="text-lg font-semibold tracking-tight">
       Falqon
     </Link>
   );
@@ -100,11 +102,24 @@ export function AppShell({ role, onLogout, actions, children }: Props) {
                 <Menu aria-hidden />
               </Button>
             </SheetTrigger>
-            <SheetContent side="left" className="flex w-72 flex-col gap-6 p-4">
-              <SheetHeader className="p-0">
+            <SheetContent
+              side="left"
+              showCloseButton={false}
+              className="flex w-72 flex-col gap-6 p-4"
+            >
+              <SheetHeader className="flex-row items-center justify-between p-0">
                 <SheetTitle>
-                  <Brand />
+                  <Brand
+                    onNavigate={() => {
+                      setOpen(false);
+                    }}
+                  />
                 </SheetTitle>
+                <SheetClose asChild>
+                  <Button variant="ghost" size="icon" aria-label="Fechar menu">
+                    <X aria-hidden />
+                  </Button>
+                </SheetClose>
                 <SheetDescription className="sr-only">Menu de navegação</SheetDescription>
               </SheetHeader>
               <NavLinks
