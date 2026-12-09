@@ -6,6 +6,14 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: #15 aberto e #14 registrado
+
+**O que foi feito** — incluídos o PR #15 (painel do gerente) e o #14 (promoção de `develop` para `main`, ainda aberto).
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — o #14 acompanha a `develop`: se o #15 entrar antes, o painel do gerente vai junto para a `main`.
+
 ## 2026-12-08 — Painel do gerente
 
 **O que foi feito** (UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC31, UC32, RF04, RF11, RF51 a RF58, RF64, RF67, RNF02) — o gerente passa a ter Usuários, Equipes e Pendências: consulta os membros e quem está sem equipe, convida colaboradores, cria e renomeia equipes, adiciona quem está sem equipe, pede e cancela transferências, passa ou integra gerente e decide as pendências das próprias equipes. O escopo é conferido na API (`common/access`), dentro da transação nas escritas. O e-mail de outras pessoas chega mascarado (RF82).
