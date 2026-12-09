@@ -12,6 +12,8 @@
 
 Mesa comprida com os lugares (A1…An): ocupados em cinza com quem reservou (conforme visibilidade), livres clicáveis, limite igual ao total de lugares. O clique não escolhe o lugar: inicia a reserva do recurso (ADR 0016).
 
+Também: **criar** a mesa compartilhada pela tela de recursos (o formulário só edita a que já existe) e mostrar os lugares livres na agenda do recurso (`units` em `ResourceAgendaPage`, hoje só para equipamento).
+
 ## Fora do escopo
 
 Escolha de assento nomeado.

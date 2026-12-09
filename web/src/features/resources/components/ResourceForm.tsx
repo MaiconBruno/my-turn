@@ -5,8 +5,8 @@ import { SelectField } from '@/components/shared/SelectField';
 import { Textarea } from '@/components/shared/Textarea';
 import { Button } from '@/components/ui/button';
 import {
-  CATEGORY_FIELDS,
   CATEGORY_LABELS,
+  fieldsOf,
   resourceSchema,
   toValues,
   type ResourceValues,
@@ -36,6 +36,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
     defaultValues: toValues(resource),
   });
   const category = useWatch({ control, name: 'category' });
+  const sharedSeats = resource?.occupancyMode === 'shared_seats';
 
   return (
     <form
@@ -65,7 +66,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
         error={formState.errors.description?.message}
         {...register('description')}
       />
-      {CATEGORY_FIELDS[category].map((field) =>
+      {fieldsOf(category, sharedSeats).map((field) =>
         field === 'bookingMode' ? (
           <SelectField
             key={field}

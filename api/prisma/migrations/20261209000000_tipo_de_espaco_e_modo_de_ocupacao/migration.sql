@@ -21,10 +21,10 @@ ALTER TABLE "resources"
   ADD CONSTRAINT "resources_shared_table_check"
   CHECK (
     ("layout" = 'shared_table') = ("occupancy_mode" = 'shared_seats')
-    AND ("layout" <> 'shared_table' OR ("category" = 'workstation' AND "capacity" >= 2))
+    AND ("layout" <> 'shared_table' OR ("category" = 'workstation' AND "capacity" IS NOT NULL AND "capacity" >= 2))
   );
 
 -- Sala de reunião é sala coletiva.
 ALTER TABLE "resources"
   ADD CONSTRAINT "resources_meeting_check"
-  CHECK ("layout" <> 'meeting' OR ("category" = 'room' AND "capacity" > 1));
+  CHECK ("layout" <> 'meeting' OR ("category" = 'room' AND "capacity" IS NOT NULL AND "capacity" > 1));

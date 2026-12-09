@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — BE-31: ajustes da revisão do PR #53
+
+**O que foi feito** — as restrições `CHECK` passam a recusar `capacity` nula (RF87); o formulário de recurso mantém e edita os lugares da mesa compartilhada, que antes não podia ser salva pela tela.
+
+**Arquivos principais** — migração do BE-31, `web/src/features/resources/`.
+
+**Documentação** — `docs/modelagem.md` e card do FE-19. **Pendente** — criar mesa pela tela e lugares livres na agenda (FE-19); quem já tinha aplicado a migração localmente precisa recriar o banco.
+
+---
+
 ## 2026-12-09 — BE-31: tipo de espaço e modo de ocupação do recurso (ADR 0016, RF87)
 
 **O que foi feito** — `RESOURCES.layout` e `occupancy_mode`, com migração e duas restrições `CHECK`. A mesa compartilhada (estação com 2 lugares ou mais) soma lugares por período e recusa acima do total com `NO_SEATS_AVAILABLE`; cada pessoa segue com um lugar por vez (RF26). A edição que reduz lugares cancela o excedente (RF69). O `seed-dev` cria as salas coletivas como `meeting`. Testes unitários e de integração, inclusive pedidos simultâneos.

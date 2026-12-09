@@ -273,7 +273,7 @@ PK composta (`reservation_id`, `user_id`). `added_at` e `left_at` registram entr
 | `status` | `pending`, `confirmed`, `refused`, `canceled` |
 | `status_reason` | motivo da recusa ou do cancelamento ("não aprovada a tempo", "recurso inativado") |
 | `occupies_slot` | se o estado atual bloqueia o horário: `true` para `pending` e `confirmed`, `false` para `canceled` e `refused` (RF29) |
-| `is_exclusive` | `true` para sala, estação e veículo; `false` para equipamento. Preenchido pelo comando, alimenta a restrição de exclusão |
+| `is_exclusive` | `true` para sala, estação e veículo; `false` para equipamento e mesa compartilhada. Preenchido pelo comando, alimenta a restrição de exclusão |
 | `command_id` **único** | chave idempotente enviada pelo front: o mesmo pedido repetido devolve o primeiro resultado (RNF07) |
 | `version` | controle otimista: a segunda alteração simultânea é recusada (RNF08) |
 | `updated_at` | data da última mudança de estado |

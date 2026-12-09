@@ -136,6 +136,10 @@ describe('esquema do banco', () => {
     await expect(
       db.prisma.resource.create({ data: { ...table, ...shared, capacity: 1 } }),
     ).rejects.toThrow('resources_shared_table_check');
+    // CHECK com NULL passaria sem o IS NOT NULL.
+    await expect(
+      db.prisma.resource.create({ data: { ...table, ...shared, capacity: null } }),
+    ).rejects.toThrow('resources_shared_table_check');
     await expect(
       db.prisma.resource.create({ data: { ...table, ...shared, category: 'room' } }),
     ).rejects.toThrow('resources_shared_table_check');
@@ -147,6 +151,9 @@ describe('esquema do banco', () => {
         data: { name: 'S', category: 'room', layout: 'meeting', capacity: 4 },
       }),
     ).resolves.toBeDefined();
+    await expect(
+      db.prisma.resource.create({ data: { name: 'S', category: 'room', layout: 'meeting' } }),
+    ).rejects.toThrow('resources_meeting_check');
     await expect(
       db.prisma.resource.create({
         data: { name: 'S', category: 'room', layout: 'meeting', capacity: 1 },

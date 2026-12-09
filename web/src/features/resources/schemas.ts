@@ -18,6 +18,12 @@ export const CATEGORY_FIELDS = {
 
 const NUMERIC = ['capacity', 'quantity'];
 
+/** RF87: a mesa compartilhada é a estação que também pede o total de lugares. */
+export const fieldsOf = (category: Category, sharedSeats: boolean) =>
+  category === 'workstation' && sharedSeats
+    ? (['location', 'capacity'] as const)
+    : CATEGORY_FIELDS[category];
+
 export const resourceSchema = z
   .object({
     category: z.enum(['room', 'workstation', 'vehicle', 'equipment']),
@@ -29,9 +35,10 @@ export const resourceSchema = z
     model: z.string(),
     quantity: z.string(),
     bookingMode: z.enum(['hourly', 'daily']),
+    sharedSeats: z.boolean(),
   })
   .superRefine((values, context) => {
-    for (const field of CATEGORY_FIELDS[values.category]) {
+    for (const field of fieldsOf(values.category, values.sharedSeats)) {
       const value = values[field].trim();
       const valid = NUMERIC.includes(field) ? /^[1-9]\d{0,3}$/.test(value) : value !== '';
       if (!valid) {
@@ -55,12 +62,13 @@ export const toValues = (resource?: Resource): ResourceValues => ({
   model: resource?.model ?? '',
   quantity: String(resource?.quantity ?? ''),
   bookingMode: resource?.bookingMode ?? 'hourly',
+  sharedSeats: resource?.occupancyMode === 'shared_seats',
 });
 
 /** Só os campos da categoria vão para a API, com os números convertidos. */
 export function toPayload(values: ResourceValues) {
   const { name, description, category } = values;
-  const own = CATEGORY_FIELDS[category].map((field) => [
+  const own = fieldsOf(category, values.sharedSeats).map((field) => [
     field,
     NUMERIC.includes(field) ? Number(values[field]) : values[field],
   ]);
