@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Painel de PRs: promoção #28 de develop para main (RNF33)
+
+**O que foi feito** — registrada em `markdown/pull-requests.md` a promoção `develop` → `main` (#28), que leva o redesenho visual e a R.8 (#21 a #27). O PR foi aberto a pedido da pessoa responsável, depois de ela validar a agenda no celular; o merge é dela.
+
+**Decisões e ADRs** — sem ADR; segue a regra de promoção do CLAUDE.md.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — merge do #28; marcar os PRs de #21 a #27 como `em main` depois dele.
+
+---
+
 ## 2026-12-09 — R.8 fechada: #25 e #26 em develop e celular conferido (RF22, RNF14, RNF33)
 
 **O que foi feito** — registro de fechamento da R.8. O #26 (pt2) foi mergeado em `develop` (`5f00da1`) e a pessoa responsável conferiu e aprovou a agenda no celular. Atualizados: `tasks/ui/R8-*/roadmap.md` (status, PRs, conferência e fluxo do PR), `tasks/README.md`, `markdown/roadmap.md` (R.8 como feito) e `markdown/pull-requests.md` (#26 com número e em `develop`).
