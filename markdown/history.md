@@ -6,6 +6,26 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-18: círculo com as iniciais de quem reservou (RF86, RF40)
+
+**O que foi feito** — o lugar reservado mostra um círculo por pessoa com as iniciais; sem permissão para o nome, um ícone genérico. O lugar vazio segue sem círculo.
+
+**Decisões e ADRs** — decisão da pessoa responsável: iniciais, não foto (o sistema não tem foto de usuário; seria requisito novo), e só no lugar reservado.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`.
+
+**Documentação** — card do FE-18; nada mais mudou. **Pendente** — conferência visual.
+
+---
+
+## 2026-12-09 — FE-18: ajustes da revisão do PR #55
+
+**O que foi feito** — o que já passou não conta como horário livre, e dia encerrado aparece como "Encerrado" sem link (RF25); "Sua reserva" diz se ainda há horário; recurso inativo é dito em texto; falha ao atualizar não apaga o mapa; teste da sala de reunião passou a provar a ausência do cartão.
+
+**Documentação** — painel de PRs; nada mais mudou. **Pendente** — conferência visual, em celular e com leitor de tela; E2E (FE-24).
+
+---
+
 ## 2026-12-09 — FE-18: mapa do espaço e sala individual (RF86, RNF14, RNF32)
 
 **O que foi feito** — componente `SpaceMap` e o mapa da sala ou estação individual na tela do recurso, para o dia escolhido: livre, ocupado ou "sua reserva", com ícone e texto, os horários ocupados e quem reservou quando visível. "Abrir reserva" leva à nova reserva. Entrou na vitrine.

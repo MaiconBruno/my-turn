@@ -10,7 +10,7 @@
 
 ## O quê e por quê
 
-Componente `SpaceMap` em `components/shared/agenda/` e o mapa da sala individual: um espaço desenhado em cartão, com o lugar livre clicável ("abrir") que inicia a reserva e o ocupado em cinza com o ícone de quem reservou. Estado livre/ocupado/meu com ícone e texto, nunca só cor.
+Componente `SpaceMap` em `components/shared/agenda/` e o mapa da sala individual: um espaço desenhado em cartão, com o lugar livre clicável ("abrir") que inicia a reserva e o ocupado em cinza com o ícone de quem reservou (círculo com as iniciais; genérico quando o nome não é visível. Foto de usuário não existe no sistema). Estado livre/ocupado/meu com ícone e texto, nunca só cor.
 
 ## Fora do escopo
 

@@ -144,7 +144,13 @@ export function ComponentesPage() {
           label="Exemplo de lugares"
           seats={[
             { id: '1', name: 'Cabine', state: 'free', details: ['Livre o dia todo'] },
-            { id: '2', name: 'Estação', state: 'occupied', details: ['09:00–10:00 · Lia'] },
+            {
+              id: '2',
+              name: 'Estação',
+              state: 'occupied',
+              details: ['09:00–10:00 · Lia'],
+              people: ['Lia'],
+            },
             { id: '3', name: 'Foco', state: 'mine', details: ['14:00–15:00'] },
           ]}
         />

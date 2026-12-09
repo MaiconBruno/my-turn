@@ -110,7 +110,7 @@ Nenhum PR ainda.
 |---|---|---|---|---|---|
 | [#53](https://github.com/MaiconBruno/my-turn/pull/53) | `feat/be31-modo-ocupacao-espaco` | `develop` | BE-31 (ADR 0016, RF87) | em develop | leva também o limite de processos dos testes |
 | [#54](https://github.com/MaiconBruno/my-turn/pull/54) | `feat/be32-ocupacao-do-dia` | `develop` | BE-32 (ADR 0016, RF86, RNF12) | em develop | leitura de ocupação do recurso no dia |
-| a abrir | `feat/fe18-mapa-sala-individual` | `develop` | FE-18 (ADR 0016, RF86) | aberto | `SpaceMap` e mapa da sala individual |
+| [#55](https://github.com/MaiconBruno/my-turn/pull/55) | `feat/fe18-mapa-sala-individual` | `develop` | FE-18 (ADR 0016, RF86) | aberto | `SpaceMap` e mapa da sala individual |
 
 ## Promoções para `main`
 
