@@ -189,12 +189,13 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | a fazer ([card](../tasks/ui/R7-toast-sonner/card.md)) | ADR 0015 |
 | R.8 | Calendário, agenda do recurso e timeline de notificações no bento: cartões, cores de status e respiro padrão | feito (PRs #25 e #26 em `develop`; celular conferido pela pessoa responsável, ver [roadmap da tarefa](../tasks/ui/R8-calendario-agenda-timeline/roadmap.md)) | ADR 0015, RNF14, RNF33 |
 | R.9 | Campos de formulário sem borda, sombra leve e cantos quase retos (`Field`, `SelectField`, `Textarea`); entra antes de R.6 | a fazer ([card](../tasks/ui/R9-campos-padronizados/card.md)) | ADR 0017, RNF34 |
+| R.10 | Aplicar todos os componentes da vitrine `/componentes` nas telas de administrador, gerente e colaborador; varredura depois de R.6 | a fazer ([card](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md)) | ADR 0015, ADR 0017, RNF33, RNF34 |
 
 ---
 
 ## Fase 9 — Mapas de reserva (ADR 0016)
 
-**Objetivo:** reservar por visualização do espaço: mapa da sala individual, da mesa compartilhada e da sala de reunião, caixa de periféricos e lista de veículos, com o fluxo em passos como no Koalendar. Sem assento nomeado. **Depende** do redesenho R.5, R.9, R.7 e R.6 (ADRs 0016 e 0017 já aceitas).
+**Objetivo:** reservar por visualização do espaço: mapa da sala individual, da mesa compartilhada e da sala de reunião, caixa de periféricos e lista de veículos, com o fluxo em passos como no Koalendar. Sem assento nomeado. **Depende** do redesenho R.5, R.9, R.7, R.6 e R.10 (ADRs 0016 e 0017 já aceitas).
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|

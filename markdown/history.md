@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Card R.10: aplicar os componentes da vitrine em todos os fluxos (RNF33, RNF34)
+
+**O que foi feito** — novo card [R.10](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md), a pedido da pessoa responsável: varredura de conformidade para que toda peça da vitrine `/componentes` seja usada nas telas de administrador, gerente, colaborador e sem sessão. Vem depois de R.6 e antes de FE-16 e FE-17. Sem funcionalidade nova.
+
+**Decisões e ADRs** — sem ADR nova. R.6 organiza o layout; R.10 confere a conformidade, com critério por busca de marcação feita à mão.
+
+**Arquivos principais** — `tasks/ui/R10-*`, `tasks/README.md`, `markdown/roadmap.md`, `markdown/plano-pendencias.md`, `tasks/ui/FE-16-responsividade/card.md`.
+
+**Documentação** — ajustados os arquivos acima; `docs/` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — executar R.10 depois de R.5, R.9, R.7 e R.6.
+
+---
+
 ## 2026-12-09 — Painel de PRs: #41 aberto com o planejamento dos mapas (RNF33)
 
 **O que foi feito** — `markdown/pull-requests.md` registra o #41 (`docs/planejamento-mapas-e-redesenho` para `develop`) como `aberto`.

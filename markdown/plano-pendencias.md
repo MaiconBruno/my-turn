@@ -17,7 +17,7 @@ Criado em 2026-12-09. Cobre só o que já está escrito em `tasks/` e no roadmap
 | 9 | INF-06 · publicação no Cloudflare Pages | 8.6 | M | depende de FE-17 e BE-29 |
 | 10 | INF-07 · entregáveis do teste prático | — | manual | gravação de tela e link: só a pessoa responsável |
 
-Redesenho R.5, R.6, R.7 e R.9 têm card em [`tasks/ui/`](../tasks/README.md) desde 2026-12-09; a ordem é R.5, R.9, R.7, R.6, e só então FE-16 e FE-17. A fase 9 (mapas de reserva) vem depois, no [roadmap](roadmap.md).
+Redesenho R.5, R.6, R.7 e R.9 têm card em [`tasks/ui/`](../tasks/README.md) desde 2026-12-09; a ordem é R.5, R.9, R.7, R.6, R.10 (varredura dos componentes em todos os perfis), e só então FE-16 e FE-17. A fase 9 (mapas de reserva) vem depois, no [roadmap](roadmap.md).
 
 ## Regra de cada PR
 
