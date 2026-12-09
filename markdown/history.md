@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.8 fechada: #25 e #26 em develop e celular conferido (RF22, RNF14, RNF33)
+
+**O que foi feito** — registro de fechamento da R.8. O #26 (pt2) foi mergeado em `develop` (`5f00da1`) e a pessoa responsável conferiu e aprovou a agenda no celular. Atualizados: `tasks/ui/R8-*/roadmap.md` (status, PRs, conferência e fluxo do PR), `tasks/README.md`, `markdown/roadmap.md` (R.8 como feito) e `markdown/pull-requests.md` (#26 com número e em `develop`).
+
+**Decisões e ADRs** — sem ADR. A conferência em celular é decisão da pessoa responsável, dada em conversa.
+
+**Arquivos principais** — `tasks/ui/R8-calendario-agenda-timeline/roadmap.md`, `tasks/README.md`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — `make test-cov` da `api/` e a integração, com o Postgres no ar; `calendar.tsx` e o idioma do navegador; timeout do `main.test.tsx`; achados menores do #24.
+
+---
+
 ## 2026-12-09 — Agenda no celular: o período ganha a linha de cima (RNF14)
 
 **O que foi feito** — no celular o título do período era espremido entre as setas pelo botão "Hoje" e pelos filtros Dia, Semana e Mês, e quebrava em duas linhas. Agora o bloco `‹ período ›` ocupa a linha inteira de cima (`w-full`) e "Hoje" e a visão descem para a linha de baixo; a partir de `sm` tudo continua numa linha só. O título do período usa 14px no celular (`text-sm`) e 16px a partir de `sm`. Um teste confere as classes da quebra e da fonte, já que o jsdom não avalia media query.
