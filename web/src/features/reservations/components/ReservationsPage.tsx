@@ -1,7 +1,7 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
-import { Page } from '@/components/shared/Page';
+import { Page, Section } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
@@ -35,34 +35,36 @@ export function ReservationsPage({ team, scope, teamId, onChange }: Props) {
       <Button asChild className="self-start">
         <Link to="/reservas/nova">Nova reserva</Link>
       </Button>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {staff && (
+      <Section title="Filtros">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {staff && (
+            <SelectField
+              id="lista"
+              label="Mostrar"
+              value={showTeam ? 'team' : 'mine'}
+              onChange={(event) => {
+                onChange({ team: event.target.value === 'team', scope });
+              }}
+              options={[
+                { value: 'mine', label: 'Minhas reservas' },
+                { value: 'team', label: 'Reservas da equipe' },
+              ]}
+            />
+          )}
           <SelectField
-            id="lista"
-            label="Mostrar"
-            value={showTeam ? 'team' : 'mine'}
+            id="periodo"
+            label="Período"
+            value={scope}
             onChange={(event) => {
-              onChange({ team: event.target.value === 'team', scope });
+              onChange({ team, scope: event.target.value as Scope, teamId });
             }}
             options={[
-              { value: 'mine', label: 'Minhas reservas' },
-              { value: 'team', label: 'Reservas da equipe' },
+              { value: 'upcoming', label: 'Próximas e em andamento' },
+              { value: 'past', label: 'Anteriores' },
             ]}
           />
-        )}
-        <SelectField
-          id="periodo"
-          label="Período"
-          value={scope}
-          onChange={(event) => {
-            onChange({ team, scope: event.target.value as Scope, teamId });
-          }}
-          options={[
-            { value: 'upcoming', label: 'Próximas e em andamento' },
-            { value: 'past', label: 'Anteriores' },
-          ]}
-        />
-      </div>
+        </div>
+      </Section>
       {showTeam ? (
         <TeamList
           scope={scope}
@@ -90,7 +92,7 @@ function List({
   showOwner: boolean;
 }) {
   return (
-    <>
+    <Section title={label}>
       {items?.length === PAGE_LIMIT && (
         <p role="status" className="text-sm text-muted-foreground">
           Mostrando só as {PAGE_LIMIT} primeiras reservas.
@@ -112,7 +114,7 @@ function List({
           </>
         )}
       </QueryList>
-    </>
+    </Section>
   );
 }
 

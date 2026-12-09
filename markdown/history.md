@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.6, parte 1: Home, recursos e reservas em bento (RNF33, RNF14)
+
+**O que foi feito** — a Home virou grade bento (cartões Reservar, em destaque, e Próximas reservas); o catálogo e a gestão de recursos ganharam cartões "Catálogo" e "Recursos cadastrados"; as reservas, cartões "Filtros" e de lista; a nova reserva, "Escolher recurso" e "Dados da reserva". Só organização e aparência, sem funcionalidade nova. `bento.test.tsx` confere os cartões. O R.6 foi dividido em quatro PRs (esta é a parte 1); as partes 2 a 4 ficam em pendências ppelo roadmap da tarefa.
+
+**Decisões e ADRs** — sem ADR nova. Verificado que #42, #44 e #45 estão na `develop` (R.5, R.9 e R.7 feitos), então a branch saiu da `develop`.
+
+**Arquivos principais** — `web/src/features/auth/components/Home.tsx`, `features/resources/components/{CatalogPage,ResourcesPage}.tsx`, `features/reservations/components/{ReservationsPage,NewReservationPage}.tsx`, `routes/_app/bento.test.tsx`.
+
+**Documentação** — roadmap do R.6, `markdown/roadmap.md`, `tasks/README.md` (R.5, R.7 e R.9 como feitos), painel de PRs; `README.md` e `docs/` não precisaram mudar.
+
+**Pendente** — partes 2 a 4 do R.6; conferência em celular; E2E não rodou aqui.
+
+---
+
 ## 2026-12-09 — R.7: toast de sucesso com sonner (RNF16, RNF33)
 
 **O que foi feito** — `sonner` instalado (o bloqueio `EALLOWSCRIPTS` não se repetiu). `Toaster` em `App` (cartão sem borda, `rounded-sm`, sombra de cartão), `lib/notify.ts` e `useAction` com mensagem de sucesso opcional. Trocadas por toast as mensagens soltas de limites salvos, nome salvo, senha alterada (perfil) e reserva alterada. Vitrine `/componentes` ganhou o aviso. Sem funcionalidade nova.
