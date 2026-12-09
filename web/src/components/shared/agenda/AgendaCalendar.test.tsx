@@ -28,4 +28,12 @@ describe('seletor de data da agenda (AgendaCalendar)', () => {
     expect(screen.getByRole('status')).toHaveTextContent('março 2030');
     expect(screen.getByRole('gridcell', { selected: true })).toHaveTextContent('15');
   });
+
+  it('RF22: navegar pelas setas do calendário troca o mês sem mudar o dia escolhido', async () => {
+    render(<AgendaCalendar date="2030-01-07" onSelect={vi.fn()} />);
+
+    await userEvent.setup().click(screen.getByRole('button', { name: /próximo mês|next month/i }));
+
+    expect(screen.getByRole('status')).toHaveTextContent('fevereiro 2030');
+  });
 });

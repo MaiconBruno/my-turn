@@ -2,6 +2,10 @@ import { useQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { AppShell } from '@/components/shared/AppShell';
 import { Agenda } from '@/components/shared/agenda/Agenda';
+import { AgendaCalendar } from '@/components/shared/agenda/AgendaCalendar';
+import { StatusBadge } from '@/components/shared/StatusBadge';
+import { NotificationItem } from '@/features/notifications/components/NotificationItem';
+import type { Notification } from '@/features/notifications/types';
 import { BentoCard } from '@/components/shared/bento/BentoCard';
 import { BentoGrid } from '@/components/shared/bento/BentoGrid';
 import type { AgendaEntry, AgendaViewMode, Opening } from '@/components/shared/agenda/types';
@@ -118,6 +122,22 @@ export function ComponentesPage() {
 
       <Section title="Agenda (ADR 0011)">
         <AgendaDemo />
+      </Section>
+
+      <Section title="Selo de estado (StatusBadge)">
+        <div className="flex flex-wrap items-center gap-2">
+          {['pending', 'confirmed', 'refused', 'cancelled', 'outro'].map((status) => (
+            <StatusBadge key={status} status={status} />
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Seletor de data (AgendaCalendar)">
+        <CalendarDemo />
+      </Section>
+
+      <Section title="Linha do tempo de avisos">
+        <TimelineDemo />
       </Section>
 
       <Section title="Moldura da área logada (AppShell)">
@@ -298,5 +318,52 @@ function AgendaDemo() {
         entry.reservation ? entry.reservation.ownerName : <span>Ocupado</span>
       }
     />
+  );
+}
+
+function CalendarDemo() {
+  const [date, setDate] = useState(today());
+  return <AgendaCalendar date={date} onSelect={setDate} />;
+}
+
+const NOTICES: Notification[] = [
+  {
+    id: 'n1',
+    type: 'reservation_approved',
+    message: 'Sua reserva da Sala de reuniões A foi aprovada.',
+    payload: null,
+    readAt: null,
+    createdAt: toInstant(today(), '09:30'),
+  },
+  {
+    id: 'n2',
+    type: 'reservation_refused',
+    message: 'Sua reserva do Carro compartilhado 1 foi recusada.',
+    payload: null,
+    readAt: toInstant(today(), '08:10'),
+    createdAt: toInstant(today(), '08:00'),
+  },
+];
+
+/** Mesma anatomia da tela de notificações: um cartão por dia e um ponto por aviso. */
+function TimelineDemo() {
+  return (
+    <BentoCard title="Hoje">
+      <ul className="flex flex-col">
+        {NOTICES.map((notice) => (
+          <li key={notice.id} className="relative border-l-2 border-border pb-4 pl-5 last:pb-0">
+            <span
+              aria-hidden="true"
+              className={
+                notice.readAt
+                  ? 'absolute top-1.5 -left-[7px] size-3 rounded-full bg-border'
+                  : 'absolute top-1.5 -left-[7px] size-3 rounded-full bg-primary'
+              }
+            />
+            <NotificationItem notification={notice} onRead={() => undefined} />
+          </li>
+        ))}
+      </ul>
+    </BentoCard>
   );
 }

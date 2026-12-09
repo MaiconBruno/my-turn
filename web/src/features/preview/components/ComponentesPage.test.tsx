@@ -22,6 +22,9 @@ describe('vitrine de componentes globais (/componentes)', () => {
       'Lista com os quatro estados (QueryList)',
       'Confirmação de impacto (ImpactConfirm)',
       'Agenda (ADR 0011)',
+      'Selo de estado (StatusBadge)',
+      'Seletor de data (AgendaCalendar)',
+      'Linha do tempo de avisos',
       'Moldura da área logada (AppShell)',
     ]) {
       expect(screen.getByRole('region', { name: title })).toBeInTheDocument();
@@ -56,6 +59,42 @@ describe('vitrine de componentes globais (/componentes)', () => {
 
     expect(await screen.findByText('Ana Souza')).toBeInTheDocument();
     expect(screen.getAllByText('Ocupado').length).toBeGreaterThan(0);
+  });
+
+  it('RNF33: mostra os quatro selos de estado e o desconhecido', async () => {
+    await renderRoute('/componentes');
+    const region = await screen.findByRole('region', { name: 'Selo de estado (StatusBadge)' });
+
+    for (const label of [
+      'Pendente',
+      'Confirmada',
+      'Recusada',
+      'Cancelada',
+      'Status desconhecido',
+    ]) {
+      expect(within(region).getByText(label)).toBeInTheDocument();
+    }
+  });
+
+  it('RF22: o seletor de data da vitrine troca o dia escolhido', async () => {
+    const { user } = await renderRoute('/componentes');
+    const region = await screen.findByRole('region', { name: 'Seletor de data (AgendaCalendar)' });
+    const days = within(region).getAllByRole('gridcell');
+    const target = days.find((cell) => cell.getAttribute('aria-selected') !== 'true');
+
+    await user.click(within(target as HTMLElement).getByRole('button'));
+
+    expect(within(region).getByRole('gridcell', { selected: true })).toHaveTextContent(
+      new RegExp(`^${target?.textContent ?? ''}$`),
+    );
+  });
+
+  it('UC22: a linha do tempo mostra o aviso não lido e o lido', async () => {
+    await renderRoute('/componentes');
+    const region = await screen.findByRole('region', { name: 'Linha do tempo de avisos' });
+
+    expect(within(region).getByText(/Não lida:/)).toBeInTheDocument();
+    expect(within(region).getByText(/foi recusada/)).toBeInTheDocument();
   });
 
   it('só responde em desenvolvimento: fora dele, a rota dá página não encontrada', async () => {

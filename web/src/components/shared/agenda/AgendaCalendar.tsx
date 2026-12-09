@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ptBR } from 'react-day-picker/locale';
 import { Calendar } from '@/components/ui/calendar';
 import { dateToDay, dayToDate } from '@/lib/date';
@@ -14,13 +15,19 @@ interface Props {
  */
 export function AgendaCalendar({ date, onSelect }: Props) {
   const selected = dayToDate(date);
+  // Mês controlado: acompanha a data de fora (ex.: "Hoje") sem remontar, e o foco do teclado fica.
+  const [month, setMonth] = useState(selected);
+  const [seen, setSeen] = useState(date.slice(0, 7));
+  if (seen !== date.slice(0, 7)) {
+    setSeen(date.slice(0, 7));
+    setMonth(selected);
+  }
   return (
     <Calendar
-      // Remonta quando o mês muda por fora (ex.: "Hoje" na agenda), para o calendário acompanhar.
-      key={date.slice(0, 7)}
       mode="single"
       selected={selected}
-      defaultMonth={selected}
+      month={month}
+      onMonthChange={setMonth}
       locale={ptBR}
       onSelect={(next) => {
         if (next) onSelect(dateToDay(next));

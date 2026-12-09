@@ -63,7 +63,14 @@ const label = (options: Intl.DateTimeFormatOptions) => {
 
 export const formatDay = label({ weekday: 'short', day: '2-digit', month: '2-digit' });
 export const formatLongDay = label({ day: '2-digit', month: 'long', year: 'numeric' });
-export const formatMonth = label({ month: 'long', year: 'numeric' });
+/** Títulos da agenda, com o mês abreviado ("dez. de 2026"), para caber no celular. */
+export const formatMonth = label({ month: 'short', year: 'numeric' });
+export const formatShortDay = label({
+  weekday: 'short',
+  day: '2-digit',
+  month: 'short',
+  year: 'numeric',
+});
 
 /**
  * Converte o dia `AAAA-MM-DD` no `Date` que o calendário visual usa (meio-dia local). O calendário

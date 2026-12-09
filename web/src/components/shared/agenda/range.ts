@@ -1,4 +1,4 @@
-import { addDays, addMonths, formatDay, formatLongDay, formatMonth, weekdayOf } from '@/lib/date';
+import { addDays, addMonths, formatDay, formatMonth, formatShortDay, weekdayOf } from '@/lib/date';
 import type { AgendaViewMode } from './types';
 
 /** Dias mostrados em cada visão; o mês inclui as semanas das pontas. */
@@ -25,7 +25,7 @@ export function step(view: AgendaViewMode, date: string, direction: 1 | -1): str
 }
 
 export function titleOf(view: AgendaViewMode, date: string): string {
-  if (view === 'day') return `${formatDay(date)} · ${formatLongDay(date)}`;
+  if (view === 'day') return formatShortDay(date);
   if (view === 'month') return formatMonth(date);
   const days = daysOf('week', date);
   return `${formatDay(days[0] ?? date)} a ${formatDay(days.at(-1) ?? date)}`;

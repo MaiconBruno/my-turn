@@ -36,3 +36,60 @@ export function hoursOn(entry: AgendaEntry, day: string): string {
   const end = ends ? '24:00' : toTime(entry.endAt);
   return `${begin}–${end}`;
 }
+
+const toMinutes = (time: string): number => {
+  const [hours = '0', minutes = '0'] = time.split(':');
+  return Number(hours) * 60 + Number(minutes);
+};
+export { toMinutes };
+
+/** Minutos do dia (0 a 1440) que a ocupação cobre; o que atravessa a meia-noite é cortado. */
+export function minutesOn(entry: AgendaEntry, day: string): { from: number; to: number } {
+  const from = startOf(day);
+  const to = startOf(addDays(day, 1));
+  return {
+    from: Date.parse(entry.startAt) <= from ? 0 : toMinutes(toTime(entry.startAt)),
+    to: Date.parse(entry.endAt) >= to ? 1440 : toMinutes(toTime(entry.endAt)),
+  };
+}
+
+export interface Placed {
+  entry: AgendaEntry;
+  from: number;
+  to: number;
+  /** Coluna da ocupação entre as que se sobrepõem, a partir de 0. */
+  lane: number;
+  /** Quantas colunas o grupo de ocupações sobrepostas precisa. */
+  lanes: number;
+}
+
+/**
+ * Estilo Google Agenda: ocupações que se sobrepõem no tempo dividem a largura do dia em colunas,
+ * lado a lado, e nenhuma estica a altura do dia.
+ */
+export function placeOn(entries: AgendaEntry[], day: string): Placed[] {
+  const items = entries
+    .map((entry) => ({ entry, ...minutesOn(entry, day) }))
+    .sort((a, b) => a.from - b.from || b.to - a.to);
+  const placed: Placed[] = [];
+  let group: Placed[] = [];
+  let ends: number[] = [];
+  let groupEnd = 0;
+  const close = () => {
+    for (const item of group) item.lanes = ends.length;
+    group = [];
+    ends = [];
+  };
+  for (const item of items) {
+    if (group.length > 0 && item.from >= groupEnd) close();
+    let lane = ends.findIndex((end) => end <= item.from);
+    if (lane === -1) lane = ends.length;
+    ends[lane] = item.to;
+    groupEnd = group.length === 0 ? item.to : Math.max(groupEnd, item.to);
+    const next = { ...item, lane, lanes: 1 };
+    group.push(next);
+    placed.push(next);
+  }
+  close();
+  return placed;
+}
