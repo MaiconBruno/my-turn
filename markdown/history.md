@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.6 concluído: #47, #48 e #49 mergeados na `develop` (RNF33)
+
+**O que foi feito** — por autorização da pessoa responsável (merge automático em ordem, já que todo PR passa por revisão de subagente), mergeei o #47 e retargetei o #48 e o #49 para `develop` antes de mergear cada um. As três revisões não acharam nada importante. `tsc`, lint e testes do `web` seguem verdes na `develop`. R.6 passa a `feito`; o que resta é a conferência em celular (RNF14) e o E2E, que não rodam aqui.
+
+**Decisões e ADRs** — sem ADR. A correção do build do `web` (`errors.test.ts`) entrou na `develop` pelo #47.
+
+**Arquivos principais** — `tasks/ui/R6-telas-em-bento/roadmap.md`, `markdown/roadmap.md`, `tasks/README.md`, `markdown/pull-requests.md`.
+
+**Documentação** — os arquivos acima; `docs/` não precisou mudar.
+
+**Pendente** — R.10 (varredura dos componentes nos três perfis); depois FE-16 e FE-17; fase 9.
+
+---
+
 ## 2026-12-09 — R.6, parte 4: autenticação em bento (RNF33, RNF14)
 
 **O que foi feito** — as cinco telas sem sessão (login, esqueci a senha, redefinir, aceitar convite e troca de senha) passam todas pelo `AuthCard`, que agora tem fundo `canvas` e põe o formulário num cartão bento (sem borda, `shadow-card`, mesmo respiro). Sem funcionalidade nova. `AuthCard.test.tsx`. Com isso, as quatro partes do R.6 estão entregues em PRs. No painel de PRs, o #48 ganhou o link.
