@@ -13,7 +13,7 @@ export function SelectField({ label, options, error, id, ...props }: Props) {
       <Label htmlFor={id}>{label}</Label>
       <select
         id={id}
-        className="h-9 rounded-md border bg-background px-3 text-sm"
+        className="h-9 rounded-md border border-input bg-background px-3 text-sm focus-visible:outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50 aria-invalid:ring-2 aria-invalid:ring-destructive/40"
         aria-invalid={error ? true : undefined}
         {...props}
       >

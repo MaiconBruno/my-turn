@@ -10,8 +10,26 @@ export async function signIn(page: Page, { email, password }: Account): Promise<
   await expect(page.getByRole('heading', { name: /Olá/ })).toBeVisible();
 }
 
-export const open = (page: Page, name: string) =>
-  page.getByRole('navigation', { name: 'Principal' }).getByRole('link', { name }).click();
+/** Abaixo de `lg` a navegação mora na folha do menu (AppShell), e não na sidebar fixa. */
+const isCompact = (page: Page) => (page.viewportSize()?.width ?? 1280) < 1024;
+
+async function openMenu(page: Page): Promise<void> {
+  if (isCompact(page)) await page.getByRole('button', { name: 'Abrir menu' }).click();
+}
+
+export async function open(page: Page, name: string): Promise<void> {
+  await openMenu(page);
+  const nav = isCompact(page)
+    ? page.getByRole('dialog').getByRole('navigation', { name: 'Principal' })
+    : page.getByRole('navigation', { name: 'Principal' });
+  await nav.getByRole('link', { name }).click();
+}
+
+/** Sair pelo botão da sidebar (desktop) ou da folha do menu (celular). */
+export async function signOut(page: Page): Promise<void> {
+  await openMenu(page);
+  await page.getByRole('button', { name: 'Sair' }).click();
+}
 
 export const invitationLink = (request: APIRequestContext, email: string) =>
   emailLink(request, email, /\/convite\/[\w-]+/);

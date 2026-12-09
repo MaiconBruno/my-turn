@@ -6,6 +6,66 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Correções da revisão do #24 (menu no celular, contorno de campo, contraste)
+
+**O que foi feito** — correções da revisão automática do #24. E2E: `open()` e um novo `signOut()` em `e2e/tests/steps.ts` abrem o menu em folha quando a tela é menor que `lg`, e os testes de saída (`uc01-login`, `collaborator`) usam o helper, para o celular (RNF14). Menu: tocar no nome "Falqon" dentro da folha agora fecha o menu; a folha ganhou botão "Fechar menu" próprio (o do Shadcn trazia "Close" em inglês), e Escape fecha. Campos: voltam a ter contorno visível (`border-input`, `#8f8f8f`, 3:1 sobre branco), no lugar do fundo cinza sem borda, que não identificava o controle (WCAG 1.4.11). Contraste: o teste passa a conferir o texto laranja de link sobre o cartão (`card|primary`, exceção registrada) e os contornos de campo (3:1). Docs: RNF32 reescrito para o que o teste cobre; R.4 aponta para o #24; linha do #21 com a tabela corrigida.
+
+**Decisões e ADRs** — contorno de campo com 3:1 em vez de exceção, por decisão de acessibilidade: o contorno é o que identifica o controle. O texto laranja de link entra como exceção, como consequência da exceção já registrada do laranja. Sem ADR nova.
+
+**Arquivos principais** — `web/src/components/shared/AppShell.tsx`, `web/src/components/shared/AppShell.test.tsx`, `web/src/components/shared/Field.tsx`, `web/src/components/shared/SelectField.tsx`, `web/src/theme/palette.ts`, `web/src/theme/contrast.test.ts`, `e2e/tests/steps.ts`, `e2e/tests/uc01-login.spec.ts`, `e2e/tests/collaborator.spec.ts`, `docs/requisitos.md`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — o E2E completo não foi executado aqui (precisa do ambiente com Docker); `make test-e2e` fica como verificação do PR. Achados menores ainda abertos: testes de `Field`, `SelectField`, `Page`/`Section` e `QueryList` sem arquivo próprio; asserções de classe no `BentoCard`; ordem dos RNF32 e RNF33 na tabela.
+
+---
+
+## 2026-12-09 — PR #24 junta o redesenho em `develop` (etapas 1 e 2)
+
+**O que foi feito** — o #21 foi mesclado em `develop` antes de a etapa 2 e a documentação entrarem; o #22 foi mesclado na branch `refactor/componentes-globais`, não em `develop`. Para corrigir isso, `refactor/componentes-globais` incorporou `develop` (merge `799f523`, sem conflitos) e foi publicada sem force-push. Aberto o PR #24 para `develop`, com as etapas 1 e 2 e a documentação. Verificação antes da publicação: lint, typecheck e 179 testes passando, com cobertura de 99,49% em linhas e 96,93% em ramos.
+
+**Decisões e ADRs** — nenhuma decisão nova; o PR junta o que já foi decidido (ADR 0015, RNF32, RNF33).
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão e merge do #24; a etapa 3 (telas) e os itens R.5 a R.7 do roadmap continuam pendentes.
+
+---
+
+## 2026-12-09 — Documentação do redesenho: ADR 0015, RNF32 e RNF33, arquitetura e roadmap
+
+**O que foi feito** — registrada a decisão de identidade visual (ADR 0015, aceita): tema em TypeScript, Inter self-hosted, só modo claro, laranja como cor de marca com as duas exceções de contraste, layout bento com cartão sem borda e sidebar. Novos requisitos: RNF32 (contraste WCAG AA com exceções registradas no teste) e RNF33 (layout consistente entre telas). `docs/arquitetura.md` ganhou a linha de ícones (lucide-react) e a regra de tema e layout do front. `markdown/roadmap.md` ganhou a seção "Redesenho visual (ADR 0015)" com as tarefas R.1 a R.7 e seus status.
+
+**Decisões e ADRs** — ADR 0015 criada e indexada em `docs/adr/README.md`. Os RNF32 e RNF33 são novos e foram decididos pelo responsável ao aprovar o plano; eles entram em `docs/requisitos.md` na seção de interface. Não há mudança de regra de negócio nem de modelagem.
+
+**Arquivos principais** — `docs/adr/0015-identidade-visual-bento-e-sidebar.md`, `docs/adr/README.md`, `docs/requisitos.md`, `docs/arquitetura.md`, `markdown/roadmap.md`.
+
+**Pendente** — tarefas R.5 a R.7 do roadmap (wrappers Shadcn nos painéis, telas em bento, toast); revisão do PR #21 e do PR #22; decisão do responsável sobre a cor de marca, para revisitar a ADR 0015 se mudar.
+
+---
+
+## 2026-12-09 — PR #22 aberto para a etapa 2 do redesenho
+
+**O que foi feito** — aberto o PR #22 (`refactor/ui-fase-2-estrutura-compartilhada`), empilhado sobre `refactor/componentes-globais` (#21). O painel de PRs passa a apontar para o número. Sem mudança de código nesta entrada.
+
+**Decisões e ADRs** — o PR é empilhado porque a etapa 2 depende do `BentoCard` da etapa 1; ao mergear o #21, a branch é rebaseada em `develop`.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão e merge do #21 e do #22; rebase do #22 em `develop`; etapa 3 (telas) e documentação.
+
+---
+
+## 2026-12-09 — Estrutura compartilhada: sidebar, Page/Section em cartão e campos sem borda (etapa 2 do redesenho)
+
+**O que foi feito** (RNF14, RNF02) — o `AppShell` vira sidebar fixa no desktop (`lg+`) com ícones decorativos e botão "Sair" no rodapé; no celular a navegação abre numa folha (`Sheet`) pelo botão "Abrir menu". A barra superior passa a levar as ações (sininho) uma única vez, em qualquer tamanho. A lista de navegação continua `nav aria-label="Principal"` com a mesma ordem e texto dos links, então os testes de menu por perfil seguem valendo. `Page` ganha largura de 6xl e `Section` vira um `BentoCard`, mantendo o nome da região. `QueryList` perde a borda externa, ganha hover suave e mostra `Skeleton` no carregamento, mantendo o texto "Carregando…". `Field` e `SelectField` passam a ter fundo preenchido, sem borda, com foco em anel.
+
+**Decisões e ADRs** — o `<select>` nativo continua sendo o campo de seleção (troca por Radix quebraria `selectOptions` em muitos testes sem ganho funcional). O menu do celular é o `Sheet` do Shadcn. Sem ADR nesta etapa; a ADR 0015 segue pendente na etapa 0 de documentação.
+
+**Arquivos principais** — `web/src/components/shared/AppShell.tsx`, `web/src/components/shared/AppShell.test.tsx`, `web/src/components/shared/Page.tsx`, `web/src/components/shared/QueryList.tsx`, `web/src/components/shared/Field.tsx`, `web/src/components/shared/SelectField.tsx`.
+
+**Pendente** — ações no cabeçalho de `Page` (não foi necessário nesta etapa); painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) ainda não foram trocados pelos wrappers Shadcn; `PeoplePicker`, `Agenda` e `BusinessHoursForm` ainda têm `<button>`/`<input>` crus; etapa 3 (telas) e documentação.
+
+---
+
 ## 2026-12-09 — Cartão bento sem borda, sombra de camada e título como heading (etapa 1 do redesenho)
 
 **O que foi feito** (RNF14, RNF15) — o cartão `BentoCard` deixa de ter borda: o contraste vem do fundo da página e de uma sombra suave em duas camadas (`--shadow-card`). O título passa a ser `<h2>` real, mantendo o nome acessível da região. Há quatro superfícies (`default`, `muted`, `highlight`, `transparent`); `highlight` é um gradiente suave de cor de marca com texto escuro, para não depender do laranja com texto branco. O respiro interno é um padrão único (`BENTO_PADDING`, `p-5 sm:p-6`), usado pelo cartão. Novo token `canvas` (`#f4f4f5`, fundo da página) com par de contraste testado. Raio de cantos reduzido de `0.625rem` para `0.375rem`, quase quadrado.
