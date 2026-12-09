@@ -187,7 +187,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | R.5 | Wrappers Shadcn nos painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) e troca de `<button>`/`<input>` crus | pendente | ADR 0015 |
 | R.6 | Telas em bento: Home, recursos e agenda, reservas, pendências, equipes, usuários, notificações, perfil, auditoria, configurações e autenticação | pendente | ADR 0015, RNF33 |
 | R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | pendente | ADR 0015 |
-| R.8 | Calendário, agenda do recurso e timeline de notificações no bento: cartões, cores de status e respiro padrão | em andamento (etapas 1 e 2 feitas, PR #25) | ADR 0015, RNF14, RNF33 |
+| R.8 | Calendário, agenda do recurso e timeline de notificações no bento: cartões, cores de status e respiro padrão | em andamento (etapas 1 a 3 feitas, PR #25) | ADR 0015, RNF14, RNF33 |
 
 ---
 

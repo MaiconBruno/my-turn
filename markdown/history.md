@@ -6,21 +6,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
-## 2026-12-09 — Calendário, etapa 3: linha do tempo de avisos em cartões por dia
-
-**O que foi feito** — `NotificationsPage` passou a usar um `BentoCard` por dia, com linha vertical e um ponto por aviso: cheio na cor de marca quando não lido, apagado quando lido; o texto "Não lida" continua no item, então o estado não depende só da cor (UC22, RF43, RNF33). Novo teste em `Notifications.test.tsx` para os dois estados do ponto. Testes, typecheck e lint não foram rodados nesta sessão antes do commit.
-
-**Decisões e ADRs** — sem ADR nova.
-
-**Arquivos principais** — `web/src/features/notifications/components/NotificationsPage.tsx`, `Notifications.test.tsx`, `markdown/history.md`.
-
-**Pendente** — rodar `make check` e os testes do `web`; etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13).
-
----
-
 ## 2026-12-09 — Calendário, etapa 3: timeline de notificações no bento (R.8)
 
-**O que foi feito** — `NotificationsPage` (UC22, RF43, RNF33) passa a mostrar um cartão bento por dia (`BentoCard`, no lugar de `Section`) e cada aviso como um ponto numa linha do tempo vertical: ponto cheio na cor de marca quando não lido, apagado quando lido. O estado não depende só da cor, porque o item mantém o texto "Não lida:" para leitor de tela. `NotificationItem` não mudou, pois o sininho também o usa. Novo teste em `Notifications.test.tsx` para o estado do ponto; os de agrupamento por dia, link da reserva e marcar como lida seguem passando.
+**O que foi feito** — `NotificationsPage` (UC22, RF43, RNF33) passa a mostrar um cartão bento por dia (`BentoCard`, no lugar de `Section`) e cada aviso como um ponto numa linha do tempo vertical: ponto cheio na cor de marca quando não lido, apagado quando lido. O estado não depende só da cor, porque o item mantém o texto "Não lida:" para leitor de tela. `NotificationItem` não mudou, pois o sininho também o usa. Commitada pelo `ae9d81d`, de outra sessão na mesma pasta; esta entrada substitui a dela, que dizia que os testes não rodaram. Typecheck, lint e 198 testes passam (cobertura 99,41% linhas, 96,85% ramos). Novo teste em `Notifications.test.tsx` para o estado do ponto; os de agrupamento por dia, link da reserva e marcar como lida seguem passando.
 
 **Decisões e ADRs** — sem ADR nova; segue a ADR 0015.
 
