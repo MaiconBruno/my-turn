@@ -228,31 +228,24 @@ describe('painel: segurança, concorrência e consistência', () => {
     ).resolves.toMatchObject({ ownerName: 'Usuário removido' });
   });
 
-  it('RNF02: nenhuma rota do painel atende quem não é administrador', async () => {
+  it('RNF02: as rotas só do administrador recusam gerente e colaborador', async () => {
     const id = '00000000-0000-4000-8000-000000000000';
     for (const role of ['manager', 'collaborator'] as const) {
       const client = await app.signIn((await person(role)).email);
       const responses = await Promise.all([
         ...[
-          '/users',
-          '/teams',
-          '/invitations',
           '/resources',
           '/settings',
           '/audit',
-          '/pending',
           `/users/${id}/block-preview`,
           `/users/${id}/anonymize-preview`,
         ].map((path) => client.get(path)),
         ...[
-          '/invitations',
-          '/teams',
           '/resources',
           `/users/${id}/block`,
           `/users/${id}/anonymize`,
           `/resources/${id}/deactivate`,
-          `/teams/${id}/members`,
-          `/reservations/${id}/approve`,
+          `/teams/${id}/members/${id}/remove`,
         ].map((path) => client.post(path, {})),
         client.patch(`/users/${id}/role`, {}),
         client.patch(`/resources/${id}`, {}),
@@ -262,5 +255,26 @@ describe('painel: segurança, concorrência e consistência', () => {
 
       expect(new Set(responses.map((r) => r.status))).toEqual(new Set([403]));
     }
+  });
+
+  it('RNF02: o colaborador não entra nas rotas de gestão de equipe', async () => {
+    const client = await app.signIn((await person('collaborator')).email);
+    const responses = await Promise.all([
+      ...[
+        '/users',
+        '/teams',
+        '/teams/directory',
+        '/invitations',
+        '/pending',
+        '/team-transfers',
+        '/team-transfers/candidates',
+        '/team-manager-requests',
+      ].map((path) => client.get(path)),
+      ...['/invitations', '/teams', '/team-transfers', '/team-manager-requests'].map((path) =>
+        client.post(path, {}),
+      ),
+    ]);
+
+    expect(new Set(responses.map((r) => r.status))).toEqual(new Set([403]));
   });
 });

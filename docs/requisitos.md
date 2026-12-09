@@ -51,7 +51,7 @@ Histórico:
 | RF52 | O gerente adiciona diretamente às próprias equipes somente colaboradores sem equipe. Para trazer colaborador de outra equipe, usa a solicitação de transferência. | UC28, 3.2 |
 | RF09 | O administrador remove um usuário de uma equipe. O usuário passa a ficar sem equipe. | UC06, 3.2 |
 | RF10 | O administrador move um colaborador de equipe diretamente, sem aceite. | UC07, 3.2 |
-| RF11 | O gerente da equipe de origem ou da equipe de destino solicita a transferência de um colaborador. | UC07, 3.2 |
+| RF11 | O gerente da equipe de origem ou da equipe de destino solicita a transferência de um colaborador. Para escolher quem trazer, o gerente vê os colaboradores de outras equipes só com nome e equipe atual, sem e-mail. | UC07, 3.2 |
 | RF12 | A solicitação conta como o aceite da equipe de quem pediu. A transferência é efetivada após o aceite de um gerente da outra equipe, que pode recusar com motivo opcional. | UC08, 3.2, 3.6 |
 | RF67 | Quem solicitou pode cancelar a transferência enquanto ela estiver pendente. | UC32, 3.2 |
 | RF68 | Só existe uma solicitação de transferência pendente por colaborador. Uma segunda é bloqueada com o aviso "já existe uma transferência pendente para este colaborador". | 3.2 |

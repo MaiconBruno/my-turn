@@ -1,18 +1,18 @@
 # BE-13 · Usuários: consulta e níveis
 
-- **Status:** em andamento
+- **Status:** em revisão
 - **Área:** Back-end
 - **Fase:** 4
 - **Roadmap:** 4.1
 - **Origem:** UC04, UC27, RF07, RF50, RF51, RF82
 - **Depende de:** [BE-10](../back-end/BE-10-auth.md)
 
-> No PR do painel administrativo: consulta e níveis pelo admin. Falta a visão do gerente (RF51).
+> Admin no PR do painel administrativo; visão do gerente (RF51) no PR do painel do gerente.
 
 ## Entregas
 
-- [ ] Listar com filtro por equipe e escopo por perfil
-- [ ] Promover e rebaixar
+- [x] Listar com filtro por equipe e escopo por perfil
+- [x] Promover e rebaixar
 
 ## Pronto quando
 

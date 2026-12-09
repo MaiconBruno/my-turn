@@ -1,8 +1,8 @@
 import { http } from '@/lib/http';
 import type { Pending, PendingType } from './types';
 
-export const fetchPending = async (type?: PendingType) =>
-  (await http.get<Pending>('/pending', { params: { type } })).data;
+export const fetchPending = async (type?: PendingType, teamId?: string) =>
+  (await http.get<Pending>('/pending', { params: { type, teamId } })).data;
 
 const ROUTES: Record<PendingType, { base: string; accept: string }> = {
   reservations: { base: '/reservations', accept: 'approve' },

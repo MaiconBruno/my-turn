@@ -23,7 +23,7 @@ function AppLayout() {
   if (user?.mustChangePassword) return <Outlet />;
   return (
     <AppShell
-      isAdmin={user?.role === 'admin'}
+      role={user?.role}
       onLogout={() => {
         logout.mutate();
       }}

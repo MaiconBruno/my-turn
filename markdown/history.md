@@ -6,6 +6,34 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Correções da revisão do painel do gerente (#15)
+
+**O que foi feito** (UC02, UC16, UC26, UC28, UC31, RF11, RF52, RF56, RF58, RF64, RF67, RNF14) — adicionar membro passa a exigir o botão "Adicionar"; reenviar convite mantém quem convidou; trocar os gerentes pelo administrador cancela só os pedidos de integração, não os de passagem; aprovar reserva e renomear equipe passam pela trava de equipes; "Integrar" não oferece quem já gerencia; Pendências ignora equipe da URL que não é mais sua; botões ficam desabilitados durante o envio, erros antigos somem e o gerente sem equipe vê uma explicação. O E2E ganhou a passagem de equipe.
+
+**Decisões e ADRs** — sem ADR nova. O #14 foi mergeado antes do #15: o painel do gerente ainda não está na `main`.
+
+**Arquivos principais** — `api/src/modules/teams/`, `invitations/`, `reservations/`, `web/src/features/teams/`, `pending/`, `users/`, `e2e/tests/manager.spec.ts`, `docs/arquitetura.md`, `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #15 pela pessoa responsável.
+
+## 2026-12-08 — Painel de PRs: #15 aberto e #14 registrado
+
+**O que foi feito** — incluídos o PR #15 (painel do gerente) e o #14 (promoção de `develop` para `main`, ainda aberto).
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — o #14 acompanha a `develop`: se o #15 entrar antes, o painel do gerente vai junto para a `main`.
+
+## 2026-12-08 — Painel do gerente
+
+**O que foi feito** (UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC31, UC32, RF04, RF11, RF51 a RF58, RF64, RF67, RNF02) — o gerente passa a ter Usuários, Equipes e Pendências: consulta os membros e quem está sem equipe, convida colaboradores, cria e renomeia equipes, adiciona quem está sem equipe, pede e cancela transferências, passa ou integra gerente e decide as pendências das próprias equipes. O escopo é conferido na API (`common/access`), dentro da transação nas escritas. O e-mail de outras pessoas chega mascarado (RF82).
+
+**Decisões e ADRs** — definido pela pessoa responsável: na transferência, o gerente vê colaboradores de outras equipes só com nome e equipe atual (RF11). Escolhas desta entrega: o gerente vê o nome de todas as equipes e dos outros gerentes, para indicar o destino; pedir transferência de quem está sem equipe é recusado; não há cancelamento de passagem ou integração (sem requisito); aceitar uma passagem cancela os pedidos pendentes de quem saiu; criar e reenviar convite voltam a pegar a trava de equipes e reconferir quem pede. Sem ADR nova.
+
+**Arquivos principais** — `api/src/common/access/`, `api/src/modules/teams/`, `pending/`, `invitations/`, `users/`, `web/src/routes/_app/_staff/`, `web/src/features/teams/`, `e2e/tests/manager.spec.ts`.
+
+**Pendente** — reservas da equipe e reserva em nome de outro (dependem do núcleo de reservas, BE-18 a BE-23); E2E de UC04, UC06, UC16 e UC31; sininho e popup (FE-13).
+
 ## 2026-12-08 — Seeds com um único administrador e E2E em ambiente próprio
 
 **O que foi feito** (RF07) — o seed do E2E não cria mais administradores: reaproveita o do seed principal e recusa rodar fora do `make test-e2e`. O `make test-e2e` passa a subir um ambiente próprio (`falqon-e2e`), apagado ao final. Os seeds principal e de desenvolvimento já criavam no máximo um.

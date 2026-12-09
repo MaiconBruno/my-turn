@@ -1,4 +1,10 @@
-import { queryOptions, useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
+import {
+  queryOptions,
+  useMutation,
+  useQueryClient,
+  useSuspenseQuery,
+  type QueryClient,
+} from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import {
   acceptInvitation,
@@ -25,6 +31,9 @@ export async function loadSession(queryClient: QueryClient) {
     return { user: queryClient.getQueryData(sessionQuery.queryKey) ?? null, rateLimited: true };
   }
 }
+
+/** Para a tela mostrar só o que a pessoa pode fazer; quem recusa é a API (RNF02). */
+export const useIsManager = () => useSuspenseQuery(sessionQuery).data?.role === 'manager';
 
 export function useLogin() {
   const queryClient = useQueryClient();

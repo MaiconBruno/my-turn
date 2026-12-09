@@ -7,13 +7,13 @@
 - **Origem:** UC06–UC08, UC25, UC26, UC28, UC32, RF58
 - **Depende de:** [FE-05](../front-end/FE-05-tela-usuarios.md), [BE-15](../back-end/BE-15-transferencias-e-pedidos.md)
 
-> No PR do painel administrativo: criar, renomear, gerentes e membros pelo admin. Transferência e passagem são pedidas pelo gerente, cujas telas ficam fora do painel.
+> Admin no PR do painel administrativo; telas do gerente no PR do painel do gerente. Falta só o E2E do UC06.
 
 ## Entregas
 
 - [x] Criar e editar equipe, gerentes e membros
-- [ ] Solicitar e cancelar transferência
-- [ ] Passar ou integrar gerente
+- [x] Solicitar e cancelar transferência
+- [x] Passar ou integrar gerente
 
 ## Pronto quando
 

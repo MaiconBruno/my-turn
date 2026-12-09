@@ -8,14 +8,14 @@ import { RateLimit } from '../../common/rate-limit/rate-limit';
 import { AcceptInvitationDto, CreateInvitationDto } from './dto/invitations.dto';
 import { InvitationsService } from './invitations.service';
 
-@Roles('admin')
+@Roles('admin', 'manager')
 @Controller('invitations')
 export class InvitationsController {
   constructor(private readonly invitations: InvitationsService) {}
 
   @Get()
-  list() {
-    return this.invitations.listPending();
+  list(@CurrentUser() actor: SessionUser) {
+    return this.invitations.listPending(actor);
   }
 
   @RateLimit('invitation')
@@ -34,7 +34,7 @@ export class InvitationsController {
   @Post(':id/cancel')
   @HttpCode(204)
   cancel(@CurrentUser() actor: SessionUser, @IdParam() id: string) {
-    return this.invitations.cancel(actor.id, id);
+    return this.invitations.cancel(actor, id);
   }
 }
 

@@ -1,6 +1,8 @@
+import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Page, Section } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
+import { useTeams } from '@/features/teams/queries';
 import { formatPeriod } from '@/lib/date';
 import { PENDING_LABELS } from '../labels';
 import { usePending } from '../queries';
@@ -9,12 +11,21 @@ import { Decision } from './Decision';
 
 interface Props {
   type?: PendingType;
+  teamId?: string;
   onTypeChange: (type?: PendingType) => void;
+  onTeamChange: (teamId?: string) => void;
 }
 
 /** UC29, RF60–RF62, RF84: tela única de aprovações. */
-export function PendingPage({ type, onTypeChange }: Props) {
-  const pending = usePending(type);
+export function PendingPage({ type, teamId, onTypeChange, onTeamChange }: Props) {
+  // RF58: com mais de uma equipe, dá para filtrar por ela.
+  const teams = useTeams();
+  const options = teams.data ?? [];
+  // Equipe na URL que deixou de ser do gerente é ignorada: senão a tela só mostraria o erro,
+  // sem filtro para limpar.
+  const stale = teamId && teams.data && !teams.data.some((team) => team.id === teamId);
+  const selected = stale || teams.error ? undefined : teamId;
+  const pending = usePending(type, selected);
   const shows = (kind: PendingType) => !type || type === kind;
 
   return (
@@ -31,6 +42,21 @@ export function PendingPage({ type, onTypeChange }: Props) {
           ...Object.entries(PENDING_LABELS).map(([value, label]) => ({ value, label })),
         ]}
       />
+      <ErrorAlert errors={[teams.error]} />
+      {options.length > 1 && (
+        <SelectField
+          id="filtro-equipe"
+          label="Filtrar por equipe"
+          value={selected ?? ''}
+          onChange={(event) => {
+            onTeamChange(event.target.value || undefined);
+          }}
+          options={[
+            { value: '', label: 'Todas' },
+            ...options.map((team) => ({ value: team.id, label: team.name })),
+          ]}
+        />
+      )}
       {shows('reservations') && (
         <Section title={PENDING_LABELS.reservations}>
           <QueryList

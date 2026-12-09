@@ -346,9 +346,9 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `invitations` e `invitation-links` | criar, listar pendentes, reenviar, cancelar; validar token e aceitar (sem sessão, em `invitation-links`) | UC02, UC03, UC31 |
 | `profile` | ver, editar nome, trocar senha | UC33 |
 | `users` | listar (filtro por equipe), mudar nível, bloquear, desbloquear, anonimizar | UC04, UC05, UC27, UC34 |
-| `teams` | criar, editar, gerentes, adicionar/remover membro, mover (admin) | UC06, UC25, UC28 |
-| `team-transfers` | solicitar, aceitar, recusar, cancelar | UC07, UC08, UC32 |
-| `team-manager-requests` | passar ou integrar, aceitar, recusar | UC26 |
+| `teams` | listar, nomes de todas (`directory`), criar, editar, gerentes (admin), adicionar membro, remover (admin), mover (admin) | UC06, UC25, UC28 |
+| `team-transfers` | enviadas, candidatos (`candidates`), solicitar, cancelar; aceitar e recusar em `pending` | UC07, UC08, UC32 |
+| `team-manager-requests` | enviados, candidatos (`candidates`), passar ou integrar; aceitar e recusar em `pending` | UC26 |
 | `resources` | listar (filtro por categoria), detalhar, criar, editar (com prévia de impacto), inativar (com prévia), reativar | UC10, UC11, UC13, UC30 |
 | `resources/:id/agenda` | ocupação do recurso num período | UC13 |
 | `settings` | funcionamento (com prévia de impacto), antecedência, limites | UC12 |
@@ -371,7 +371,7 @@ Três camadas, todas dentro da transação do comando de reserva:
 
 Ordem fixa das travas em qualquer comando: recursos (por id) → pessoas (por id). Os comandos em massa seguem a mesma ordem.
 
-Comandos que mudam papel, bloqueio, gerentes ou membros pegam, antes de tudo, uma trava consultiva única (`lockMembership`). Assim as regras que contam pessoas (limite de 3 equipes, equipe sempre com gerente) valem com pedidos simultâneos. Comando de reserva não usa essa trava.
+Comandos que mudam papel, bloqueio, gerentes ou membros pegam, antes de tudo, uma trava consultiva única (`lockMembership`). Assim as regras que contam pessoas (limite de 3 equipes, equipe sempre com gerente) valem com pedidos simultâneos. A decisão de reserva (UC16) depende de quem gerencia quem, então pega a mesma trava em modo compartilhado, **antes** dos recursos: decisões não esperam umas pelas outras, mas esperam a mudança de equipe em andamento.
 
 As travas ficam no banco, e não na memória da API, porque são elas que garantem a regra mesmo com várias requisições simultâneas na mesma instância.
 

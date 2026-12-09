@@ -8,6 +8,21 @@ import { notify } from '../notifications/notify';
 export const MANAGER_TEAM_LIMIT = 3;
 
 /**
+ * RF55, RNF24: recusa quem já gerencia o máximo de equipes, sem contar `teamId`. Chamar com
+ * `lockMembership` já pega.
+ */
+export async function assertTeamLimit(
+  tx: TransactionClient,
+  userId: string,
+  teamId?: string,
+): Promise<void> {
+  const managed = await tx.teamManager.count({
+    where: { userId, ...(teamId ? { teamId: { not: teamId } } : {}) },
+  });
+  if (managed >= MANAGER_TEAM_LIMIT) throw new BusinessRuleError('MANAGER_TEAM_LIMIT');
+}
+
+/**
  * RF79, regra 3.2 ("equipe sempre com gerente"): recusa tirar quem é a única pessoa gerente de uma
  * equipe, mesmo vazia. Chamar com `lockMembership` já pega.
  */
@@ -63,8 +78,35 @@ export async function cancelRequestsOf(
       tx,
     );
   }
+  await cancelManagerRequests(tx, audit, requests, actorId);
+}
+
+/**
+ * Quem o admin acabou de vincular não precisa mais responder ao pedido de entrada. O pedido para
+ * passar a equipe continua valendo: quem pediu ainda quer sair.
+ */
+export async function cancelJoinRequestsTo(
+  tx: TransactionClient,
+  audit: AuditService,
+  { userIds, teamId, actorId }: { userIds: string[]; teamId: string; actorId: string },
+): Promise<void> {
+  const requests = await tx.teamManagerRequest.findMany({
+    where: { status: 'pending', type: 'join', teamId, toManagerId: { in: userIds } },
+  });
+  await cancelManagerRequests(tx, audit, requests, actorId);
+}
+
+async function cancelManagerRequests(
+  tx: TransactionClient,
+  audit: AuditService,
+  requests: { id: string; fromManagerId: string }[],
+  actorId: string,
+): Promise<void> {
   for (const one of requests) {
-    await tx.teamManagerRequest.update({ where: { id: one.id }, data: canceled });
+    await tx.teamManagerRequest.update({
+      where: { id: one.id },
+      data: { status: 'canceled', decidedAt: new Date() },
+    });
     await notify(
       tx,
       [one.fromManagerId],

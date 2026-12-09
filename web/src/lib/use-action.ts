@@ -13,3 +13,10 @@ export function useAction<Input = void, Output = unknown>(
     },
   });
 }
+
+/** Antes de uma ação nova, some o erro antigo. Quem está em andamento não é tocado. */
+export function clearErrors(...actions: { isError: boolean; reset: () => void }[]) {
+  actions.forEach((action) => {
+    if (action.isError) action.reset();
+  });
+}
