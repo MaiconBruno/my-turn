@@ -357,6 +357,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `team-manager-requests` | enviados, candidatos (`candidates`), passar ou integrar; aceitar e recusar em `pending` | UC26 |
 | `resources` | listar (filtro por categoria), detalhar, criar, editar (com prévia de impacto), inativar (com prévia), reativar | UC10, UC11, UC13, UC30 |
 | `resources/:id/agenda` | ocupação do recurso num período | UC13 |
+| `resources/:id/occupancy` | lugares do recurso num dia, para o mapa (ADR 0016) | UC13, RF86 |
 | `settings` | funcionamento (com prévia de impacto), antecedência, limites | UC12 |
 | `reservations` | criar, alterar, cancelar, participantes (com a versão lida), sair, detalhar, minhas, da equipe, busca de pessoas (`people`); aprovar e recusar ficam no módulo `pending` | UC14 a UC21 |
 | `pending` | lista única com filtro por tipo | UC29 |

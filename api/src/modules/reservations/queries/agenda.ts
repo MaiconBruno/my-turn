@@ -7,18 +7,17 @@ import { canSeeDetails } from '../visibility/visibility';
 /** Uma visão de mês, com as semanas das pontas. */
 const MAX_DAYS = 62;
 
-/** UC13 e RF22: o que está ocupado no recurso, com os detalhes que cada perfil pode ver. */
-export async function resourceAgenda(
+/**
+ * O que ocupa o recurso entre os dias `from` e `to`, lido da agenda (ADR 0004), já com o que o
+ * perfil pode ver (RF39, RF40). Recurso inativo só existe para o admin (RF19).
+ */
+export async function occupiedRows(
   prisma: PrismaService,
   actor: Actor,
   resourceId: string,
   from: string,
   to: string,
 ) {
-  const length = daysBetween(from, to);
-  if (!(length >= 0 && length <= MAX_DAYS)) {
-    throw new BusinessRuleError('VALIDATION_ERROR', { field: 'to' });
-  }
   const resource = await prisma.resource.findUnique({ where: { id: resourceId } });
   if (!resource || (!resource.isActive && actor.role !== 'admin')) {
     throw new BusinessRuleError('RESOURCE_NOT_FOUND');
@@ -42,6 +41,33 @@ export async function resourceAgenda(
     select: { teamId: true },
   });
   const viewer = { ...actor, managedTeamIds: managed.map((item) => item.teamId) };
+  return {
+    resource,
+    rows: rows.map((row) => {
+      const participantIds = row.participantIds as string[];
+      return {
+        ...row,
+        participantIds,
+        quantity: quantityOf.get(row.reservationId) ?? null,
+        visible: canSeeDetails(viewer, { ...row, participantIds }),
+      };
+    }),
+  };
+}
+
+/** UC13 e RF22: o que está ocupado no recurso, com os detalhes que cada perfil pode ver. */
+export async function resourceAgenda(
+  prisma: PrismaService,
+  actor: Actor,
+  resourceId: string,
+  from: string,
+  to: string,
+) {
+  const length = daysBetween(from, to);
+  if (!(length >= 0 && length <= MAX_DAYS)) {
+    throw new BusinessRuleError('VALIDATION_ERROR', { field: 'to' });
+  }
+  const { resource, rows } = await occupiedRows(prisma, actor, resourceId, from, to);
   const days = await prisma.businessHours.findMany({ orderBy: { weekday: 'asc' } });
 
   return {
@@ -51,24 +77,20 @@ export async function resourceAgenda(
       opensAt: fromTimeColumn(day.opensAt),
       closesAt: fromTimeColumn(day.closesAt),
     })),
-    entries: rows.map((row) => {
-      const participantIds = row.participantIds as string[];
-      const visible = canSeeDetails(viewer, { ...row, participantIds });
-      return {
-        startAt: row.startAt,
-        endAt: row.endAt,
-        quantity: quantityOf.get(row.reservationId) ?? null,
-        // RF40: sem permissão, o horário vai só como ocupado.
-        reservation: visible
-          ? {
-              id: row.reservationId,
-              status: row.status,
-              ownerId: row.ownerId,
-              ownerName: row.ownerName,
-              participating: participantIds.includes(actor.id),
-            }
-          : null,
-      };
-    }),
+    entries: rows.map((row) => ({
+      startAt: row.startAt,
+      endAt: row.endAt,
+      quantity: row.quantity,
+      // RF40: sem permissão, o horário vai só como ocupado.
+      reservation: row.visible
+        ? {
+            id: row.reservationId,
+            status: row.status,
+            ownerId: row.ownerId,
+            ownerName: row.ownerName,
+            participating: row.participantIds.includes(actor.id),
+          }
+        : null,
+    })),
   };
 }

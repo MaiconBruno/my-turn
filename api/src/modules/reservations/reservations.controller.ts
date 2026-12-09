@@ -7,6 +7,7 @@ import {
   CancelReservationDto,
   CreateReservationDto,
   ListReservationsDto,
+  OccupancyQueryDto,
   PeopleQueryDto,
   SetParticipantsDto,
   UpdateReservationDto,
@@ -21,6 +22,15 @@ export class ReservationsController {
   @Get('resources/:id/agenda')
   agenda(@CurrentUser() actor: SessionUser, @IdParam() id: string, @Query() query: AgendaQueryDto) {
     return this.reservations.agenda(actor, id, query.from, query.to);
+  }
+
+  @Get('resources/:id/occupancy')
+  occupancy(
+    @CurrentUser() actor: SessionUser,
+    @IdParam() id: string,
+    @Query() query: OccupancyQueryDto,
+  ) {
+    return this.reservations.occupancy(actor, id, query.date);
   }
 
   @Post('reservations')
