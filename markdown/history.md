@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Testes limitados a 4 processos para não estourar a RAM
+
+**O que foi feito** — o `make check` congelava a máquina (12 núcleos, 15 GB). Jest e Vitest abriam um processo por núcleo; agora `maxWorkers: 4`, e o Jest recicla o processo acima de 768 MB. Com o limite, a rotina consumiu no máximo cerca de 4,3 GB. A causa é inferida: o consumo sem limite não foi medido.
+
+**Decisões e ADRs** — nenhuma ADR; cobertura e testes não mudam.
+
+**Arquivos principais** — `api/jest.config.mjs`, `web/vitest.config.ts`.
+
+**Documentação** — nada precisou mudar. **Pendente** — `make test-e2e` não foi medido.
+
+---
+
 ## 2026-12-09 — FE-17: ajustes da revisão do PR #52
 
 **O que foi feito** — o teste de `schemas.ts` só ignora a falta do arquivo (`ENOENT`) e relança qualquer outra falha de leitura; a linha dos 72 caracteres na seção 9 do catálogo diz que o limite é do algoritmo de hash e que a regra de força é o RF78.
