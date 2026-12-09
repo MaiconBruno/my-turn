@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Arquivos irrelevantes fora do contexto do Claude Code
+
+**O que foi feito** — `permissions.deny` do `.claude/settings.json` passa a recusar a leitura de dependências, builds, cobertura, relatórios do Playwright, `package-lock.json`, `*.tsbuildinfo` e `routeTree.gen.ts`.
+
+**Decisões e ADRs** — sem ADR nova. Não foi criado `.claudeignore`: a documentação do Claude Code diz que o arquivo não tem efeito e manda usar regras `Read` em `deny`. Quem precisar ler algo dentro de `node_modules` (tipos de uma biblioteca, por exemplo) retira a regra temporariamente.
+
+**Arquivos principais** — `.claude/settings.json`.
+
+**Pendente** — discutir as outras medidas de economia de tokens, a começar pelo tamanho do `markdown/history.md`.
+
 ## 2026-12-08 — Correções da revisão do painel do gerente (#15)
 
 **O que foi feito** (UC02, UC16, UC26, UC28, UC31, RF11, RF52, RF56, RF58, RF64, RF67, RNF14) — adicionar membro passa a exigir o botão "Adicionar"; reenviar convite mantém quem convidou; trocar os gerentes pelo administrador cancela só os pedidos de integração, não os de passagem; aprovar reserva e renomear equipe passam pela trava de equipes; "Integrar" não oferece quem já gerencia; Pendências ignora equipe da URL que não é mais sua; botões ficam desabilitados durante o envio, erros antigos somem e o gerente sem equipe vê uma explicação. O E2E ganhou a passagem de equipe.
