@@ -1,6 +1,6 @@
 # BE-11 · E-mail e convites — roadmap
 
-- **Status:** em andamento
+- **Status:** feito
 - **Fase:** 3
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 3.9
 - **Card:** [card.md](card.md)

@@ -16,6 +16,8 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 
 ## Infraestrutura (`infra`)
 
+> INF-06 e INF-07 são executadas pela pessoa responsável; a IA só as lista como pendência.
+
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
 | [BE-01](infra/BE-01-esqueleto-api/roadmap.md) | Esqueleto da API e Jest | 1 | feito | — |
@@ -24,7 +26,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [BE-05](infra/BE-05-prisma-service/roadmap.md) | PrismaService e helper de transação | 2 | feito | BE-03 |
 | [BE-06](infra/BE-06-seeds/roadmap.md) | Seeds inicial e de desenvolvimento | 2 | feito | BE-04 |
 | [BE-07](infra/BE-07-base-comum/roadmap.md) | Erros, tempo e privacidade | 3 | feito | BE-02 |
-| [BE-29](infra/BE-29-revisao-final-api/roadmap.md) | Revisão final da API | 8 | a fazer | BE-26, BE-28 |
+| [BE-29](infra/BE-29-revisao-final-api/roadmap.md) | Revisão final da API | 8 | feito | BE-26, BE-28 |
 | [FE-01](infra/FE-01-esqueleto-web/roadmap.md) | Esqueleto do front e testes | 1 | feito | — |
 | [INF-01](infra/INF-01-ambiente-docker/roadmap.md) | Ambiente local com Docker Compose | 1 | feito | — |
 | [INF-02](infra/INF-02-makefile/roadmap.md) | Makefile com os comandos únicos | 1 | feito | INF-01 |
@@ -38,7 +40,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [FE-02](ui/FE-02-base-da-aplicacao/roadmap.md) | Base da aplicação: HTTP, erros, layout | 3 | em andamento | FE-01 |
+| [FE-02](ui/FE-02-base-da-aplicacao/roadmap.md) | Base da aplicação: HTTP, erros, layout | 3 | feito | FE-01 |
 | [FE-16](ui/FE-16-responsividade/roadmap.md) | Revisão de responsividade | 8 | a fazer | FE-10, FE-11, FE-12, FE-13, FE-14, FE-15 |
 | [FE-17](ui/FE-17-revisao-mensagens-privacidade/roadmap.md) | Revisão de mensagens e privacidade | 8 | a fazer | FE-16 |
 | [R.8](ui/R8-calendario-agenda-timeline/roadmap.md) | Calendário, agenda do recurso e timeline de notificações no bento | redesenho | feito | R.4 (PR #24) |
@@ -47,56 +49,56 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [BE-09](acesso/BE-09-autorizacao/roadmap.md) | Sessão, perfil, escopo e limite de requisições | 3 | em revisão | BE-05, BE-07 |
-| [BE-10](acesso/BE-10-auth/roadmap.md) | Autenticação e senhas | 3 | em revisão | BE-08, BE-09, BE-11 |
-| [BE-11](acesso/BE-11-email-e-convites/roadmap.md) | E-mail e convites | 3 | em andamento | BE-08, BE-09 |
-| [BE-30](acesso/BE-30-limite-de-login-por-email/roadmap.md) | Corrigir o limite de tentativas de login | 3 | em revisão | BE-09 |
-| [FE-03](acesso/FE-03-telas-de-acesso/roadmap.md) | Telas de login e senha | 3 | em revisão | FE-02, BE-10 |
-| [FE-04](acesso/FE-04-telas-convite-perfil/roadmap.md) | Telas de convite e perfil | 3 | em andamento | FE-02, BE-11, BE-12 |
+| [BE-09](acesso/BE-09-autorizacao/roadmap.md) | Sessão, perfil, escopo e limite de requisições | 3 | feito | BE-05, BE-07 |
+| [BE-10](acesso/BE-10-auth/roadmap.md) | Autenticação e senhas | 3 | feito | BE-08, BE-09, BE-11 |
+| [BE-11](acesso/BE-11-email-e-convites/roadmap.md) | E-mail e convites | 3 | feito | BE-08, BE-09 |
+| [BE-30](acesso/BE-30-limite-de-login-por-email/roadmap.md) | Corrigir o limite de tentativas de login | 3 | feito | BE-09 |
+| [FE-03](acesso/FE-03-telas-de-acesso/roadmap.md) | Telas de login e senha | 3 | feito | FE-02, BE-10 |
+| [FE-04](acesso/FE-04-telas-convite-perfil/roadmap.md) | Telas de convite e perfil | 3 | feito | FE-02, BE-11, BE-12 |
 
 ## Usuários e perfil (`usuarios`)
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [BE-12](usuarios/BE-12-perfil/roadmap.md) | Perfil do próprio usuário | 3 | em revisão | BE-10 |
-| [BE-13](usuarios/BE-13-usuarios/roadmap.md) | Usuários: consulta e níveis | 4 | em andamento | BE-10 |
+| [BE-12](usuarios/BE-12-perfil/roadmap.md) | Perfil do próprio usuário | 3 | feito | BE-10 |
+| [BE-13](usuarios/BE-13-usuarios/roadmap.md) | Usuários: consulta e níveis | 4 | feito | BE-10 |
 | [BE-26](usuarios/BE-26-bloqueio-anonimizacao/roadmap.md) | Bloqueio, anonimização e mudança de equipe | 6 | feito | BE-15, BE-25 |
-| [FE-05](usuarios/FE-05-tela-usuarios/roadmap.md) | Tela de usuários | 4 | em andamento | FE-02, BE-13 |
+| [FE-05](usuarios/FE-05-tela-usuarios/roadmap.md) | Tela de usuários | 4 | feito | FE-02, BE-13 |
 
 ## Equipes (`equipes`)
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [BE-14](equipes/BE-14-equipes/roadmap.md) | Equipes e membros | 4 | em andamento | BE-13, BE-27 |
-| [BE-15](equipes/BE-15-transferencias-e-pedidos/roadmap.md) | Transferências e passagem de equipe | 4 | em revisão | BE-14 |
-| [FE-06](equipes/FE-06-telas-equipes/roadmap.md) | Telas de equipes | 4 | em andamento | FE-05, BE-15 |
+| [BE-14](equipes/BE-14-equipes/roadmap.md) | Equipes e membros | 4 | feito | BE-13, BE-27 |
+| [BE-15](equipes/BE-15-transferencias-e-pedidos/roadmap.md) | Transferências e passagem de equipe | 4 | feito | BE-14 |
+| [FE-06](equipes/FE-06-telas-equipes/roadmap.md) | Telas de equipes | 4 | feito | FE-05, BE-15 |
 
 ## Recursos (`recursos`)
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [BE-16](recursos/BE-16-recursos/roadmap.md) | Cadastro e consulta de recursos | 5 | em revisão | BE-08, BE-09 |
-| [FE-07](recursos/FE-07-tela-recursos/roadmap.md) | Telas de recursos | 5 | em revisão | FE-02, BE-16 |
+| [BE-16](recursos/BE-16-recursos/roadmap.md) | Cadastro e consulta de recursos | 5 | feito | BE-08, BE-09 |
+| [FE-07](recursos/FE-07-tela-recursos/roadmap.md) | Telas de recursos | 5 | feito | FE-02, BE-16 |
 
 ## Reservas e pendências (`reservas`)
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
 | [BE-04](reservas/BE-04-travas-e-indices/roadmap.md) | Migrações de travas e índices | 2 | feito | BE-03 |
-| [BE-18](reservas/BE-18-nucleo-de-reservas/roadmap.md) | Núcleo de reservas: regras, travas, projeção, visibilidade | 5 | em revisão | BE-16, BE-17 |
-| [BE-19](reservas/BE-19-criar-reserva/roadmap.md) | Criar reserva | 5 | em revisão | BE-18, BE-27 |
-| [BE-20](reservas/BE-20-alterar-e-cancelar/roadmap.md) | Alterar e cancelar reserva | 5 | em revisão | BE-19 |
-| [BE-21](reservas/BE-21-aprovacao-e-job/roadmap.md) | Aprovação e cancelamento automático | 5 | em revisão | BE-19 |
-| [BE-22](reservas/BE-22-participantes/roadmap.md) | Participantes de sala coletiva | 5 | em revisão | BE-19 |
-| [BE-23](reservas/BE-23-consultas-de-reservas/roadmap.md) | Consultas de reservas | 5 | em revisão | BE-18, BE-19 |
-| [BE-24](reservas/BE-24-testes-de-concorrencia/roadmap.md) | Testes de integração de concorrência | 5 | em revisão | BE-20, BE-21, BE-22 |
+| [BE-18](reservas/BE-18-nucleo-de-reservas/roadmap.md) | Núcleo de reservas: regras, travas, projeção, visibilidade | 5 | feito | BE-16, BE-17 |
+| [BE-19](reservas/BE-19-criar-reserva/roadmap.md) | Criar reserva | 5 | feito | BE-18, BE-27 |
+| [BE-20](reservas/BE-20-alterar-e-cancelar/roadmap.md) | Alterar e cancelar reserva | 5 | feito | BE-19 |
+| [BE-21](reservas/BE-21-aprovacao-e-job/roadmap.md) | Aprovação e cancelamento automático | 5 | feito | BE-19 |
+| [BE-22](reservas/BE-22-participantes/roadmap.md) | Participantes de sala coletiva | 5 | feito | BE-19 |
+| [BE-23](reservas/BE-23-consultas-de-reservas/roadmap.md) | Consultas de reservas | 5 | feito | BE-18, BE-19 |
+| [BE-24](reservas/BE-24-testes-de-concorrencia/roadmap.md) | Testes de integração de concorrência | 5 | feito | BE-20, BE-21, BE-22 |
 | [BE-25](reservas/BE-25-impacto-em-reservas/roadmap.md) | Impacto em reservas | 6 | feito | BE-20, BE-21, BE-22 |
-| [BE-28](reservas/BE-28-pendencias-auditoria-docs/roadmap.md) | Pendências, consulta de auditoria e contrato da API | 7 | em andamento | BE-15, BE-21, BE-08 |
-| [FE-09](reservas/FE-09-calendario/roadmap.md) | Calendário próprio | 5 | em revisão | FE-02 |
-| [FE-10](reservas/FE-10-agenda-e-reserva/roadmap.md) | Agenda do recurso e criar/alterar reserva | 5 | em revisão | FE-07, FE-09, BE-20, BE-22, BE-23 |
-| [FE-11](reservas/FE-11-minhas-reservas/roadmap.md) | Minhas reservas e reservas da equipe | 5 | em revisão | FE-02, BE-20, BE-22, BE-23 |
+| [BE-28](reservas/BE-28-pendencias-auditoria-docs/roadmap.md) | Pendências, consulta de auditoria e contrato da API | 7 | feito | BE-15, BE-21, BE-08 |
+| [FE-09](reservas/FE-09-calendario/roadmap.md) | Calendário próprio | 5 | feito | FE-02 |
+| [FE-10](reservas/FE-10-agenda-e-reserva/roadmap.md) | Agenda do recurso e criar/alterar reserva | 5 | feito | FE-07, FE-09, BE-20, BE-22, BE-23 |
+| [FE-11](reservas/FE-11-minhas-reservas/roadmap.md) | Minhas reservas e reservas da equipe | 5 | feito | FE-02, BE-20, BE-22, BE-23 |
 | [FE-12](reservas/FE-12-telas-de-impacto/roadmap.md) | Confirmação de impacto | 6 | feito | FE-05, FE-07, FE-08, BE-26 |
-| [FE-14](reservas/FE-14-pendencias/roadmap.md) | Tela de pendências | 7 | em revisão | FE-02, BE-28 |
+| [FE-14](reservas/FE-14-pendencias/roadmap.md) | Tela de pendências | 7 | feito | FE-02, BE-28 |
 
 ## Configurações (`configuracoes`)
 
@@ -109,12 +111,12 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
-| [BE-27](notificacoes/BE-27-notificacoes/roadmap.md) | Notificações | 7 | em revisão | BE-05, BE-09 |
-| [FE-13](notificacoes/FE-13-notificacoes/roadmap.md) | Sininho, timeline e popup | 7 | em revisão | FE-02, BE-27 |
+| [BE-27](notificacoes/BE-27-notificacoes/roadmap.md) | Notificações | 7 | feito | BE-05, BE-09 |
+| [FE-13](notificacoes/FE-13-notificacoes/roadmap.md) | Sininho, timeline e popup | 7 | feito | FE-02, BE-27 |
 
 ## Auditoria (`auditoria`)
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
 | [BE-08](auditoria/BE-08-auditoria-gravacao/roadmap.md) | Gravação da auditoria | 3 | feito | BE-05, BE-07 |
-| [FE-15](auditoria/FE-15-auditoria/roadmap.md) | Tela de auditoria | 7 | em andamento | FE-02, BE-28 |
+| [FE-15](auditoria/FE-15-auditoria/roadmap.md) | Tela de auditoria | 7 | feito | FE-02, BE-28 |

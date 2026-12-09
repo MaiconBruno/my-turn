@@ -6,6 +6,122 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Painel de PRs: #37 e #38 em develop e situação do plano (RNF33)
+
+**O que foi feito** — `markdown/pull-requests.md` ganhou o #37 e o #38 como `em develop`; `markdown/plano-pendencias.md` ganhou a situação atual. Todos os PRs do plano, de #30 a #38, estão em `develop`.
+
+**Também** — o #39 entrou no painel; INF-06 e INF-07 ganharam a nota "executada pela pessoa responsável" nos roadmaps das tarefas, em `markdown/roadmap.md` (8.6) e em `tasks/README.md`.
+
+**Documentação** — revisada: nada além disso precisou mudar.
+
+**Pendente** — FE-16 e FE-17 (aguardam o redesenho R.5 e R.6), INF-06 e INF-07 (pessoa responsável) e a promoção para `main`.
+
+---
+
+## 2026-12-09 — Painel de PRs: #33 a #36 em develop (RNF33)
+
+**O que foi feito** — `markdown/pull-requests.md`: os PRs #34, #35 e #36 estavam como "a abrir", sem número, e o #33 como "aberto"; os quatro passaram a `em develop`, com número e link.
+
+**Documentação** — nada além do painel precisou mudar.
+
+**Pendente** — promoção de `develop` para `main` quando a pessoa responsável validar.
+
+---
+
+## 2026-12-09 — Regra: ao terminar qualquer rotina, atualizar a documentação
+
+**O que foi feito** — nova regra no `CLAUDE.md` da raiz (em "Regras de trabalho" e no item 4 da definição de pronto) e na skill `fechar-tarefa` (seção 3 e checklist final): toda rotina termina com revisão do `README.md`, de `docs/`, dos `CLAUDE.md` e das ADRs, e o `history.md` diz o que foi atualizado ou que nada precisou mudar. Pedido da pessoa responsável, depois de o README e a arquitetura terem ficado defasados na BE-29.
+
+**Decisões e ADRs** — sem ADR; é regra de processo.
+
+**Arquivos principais** — `CLAUDE.md`, `.claude/skills/fechar-tarefa/SKILL.md`.
+
+**Documentação** — os próprios arquivos acima.
+
+**Pendente** — nada.
+
+---
+
+## 2026-12-09 — BE-29: revisão final da API (RNF12, RNF13, RNF16, RNF30)
+
+**O que foi feito** — três verificações automáticas, sem mudar regra de negócio.
+- **Mensagens x catálogo (RNF16):** `api/src/common/errors/catalog.spec.ts` e um teste em `web/src/lib/errors.test.ts` leem `docs/codigos-de-erro.md` e exigem o mesmo código, status e mensagem na API e no front, nos dois sentidos. Nenhuma divergência existia.
+- **Desempenho (RNF12, RNF13):** `api/test/integration/performance.spec.ts` monta 500 usuários, 200 recursos e 10 dias de 1.000 reservas (10 mil) e exige menos de 1 s na lista de recursos, na agenda da semana, em minhas reservas e nas reservas da equipe. Todas passaram, sem índice novo.
+- **Máscara de e-mail (RNF30):** a auditoria e o filtro de erro já mascaravam. O `JsonLogger` agora passa toda linha por `maskEmailsIn` como rede de segurança, com teste.
+
+**Decisões e ADRs** — sem ADR. A máscara no logger é defesa extra e não substitui mascarar na origem. **Fecha** roadmap 8.2 (lado da API), 8.3 e 8.4 (lado da API); a parte de telas segue na FE-17.
+
+**Arquivos principais** — `api/src/common/errors/catalog.spec.ts`, `api/src/common/logging/json-logger.ts` e o spec, `api/test/integration/performance.spec.ts`, `web/src/lib/errors.test.ts`.
+
+**Documentação** — `README.md` (aviso de status e endereço do `/api/docs`), `docs/arquitetura.md` 5.6 (máscara no logger), `docs/adr/0009` (verificações transversais) e `api/CLAUDE.md`.
+
+**Pendente** — telas: mensagens e e-mail mascarado (FE-17). Verificações: `make test-cov` (api 99,7%, web 99,3%) e integração 139 de 139.
+
+---
+
+## 2026-12-09 — FE-02: aviso de conta bloqueada vira componente compartilhado (RF80)
+
+**O que foi feito** — `components/shared/BlockedNotice.tsx` (com teste) substitui o parágrafo repetido em `Home`, `NewReservationPage` e `ReservationPage`. Os três continuam cobertos pelos testes das telas. Também formatado o `AuditPage.tsx`, que escapou do Prettier no #31. Web: 218 testes, 99,3% de linhas.
+
+**Decisões e ADRs** — sem ADR. Do card: filtro e confirmação já existem (`SelectField`, `ImpactConfirm`); **tabela não foi criada**, porque nenhuma tela nem requisito a usa (regra de não criar feature fora dos requisitos). **Fecha** a FE-02.
+
+**Arquivos principais** — `web/src/components/shared/BlockedNotice.tsx` e o teste, as três telas acima.
+
+**Pendente** — nada.
+
+---
+
+## 2026-12-09 — Contrato da API em /api/docs com Scalar, só em desenvolvimento (ADR 0012)
+
+**O que foi feito** — `api/src/app.docs.ts` (`setupApiDocs`) serve o Scalar em `/api/docs` e o OpenAPI em `/api/docs/openapi.json` só quando `NODE_ENV=development`; em produção e em teste nenhuma rota existe. Dependências `@nestjs/swagger` e `@scalar/nestjs-api-reference`; o plugin do Swagger no `nest-cli.json` deriva os schemas dos DTOs. Conferido com a API compilada: `/api/docs` 200 e JSON com as rotas. `make test-integration` 134 de 134; cobertura da `api/` 99,7% de linhas.
+
+**Decisões e ADRs** — segue a ADR 0012. O `@scarf/scarf` (dependência transitiva do Scalar) tem script de instalação com telemetria; o npm não o executou (`install-scripts` não aprovado) e fica assim. **Fecha** roadmap 8.5.
+
+**Arquivos principais** — `api/src/app.docs.ts` e o spec, `api/src/main.ts`, `api/nest-cli.json`, `api/package.json`.
+
+**Pendente** — `@ApiTags`/`@ApiResponse` nos controllers (a ADR pede) ainda não existem; sem eles as rotas aparecem sem agrupamento.
+## 2026-12-09 — E2E dos UC31, UC04 e UC06 (UC31, UC04, UC06, UC28)
+
+**O que foi feito** — `e2e/tests/users-teams.spec.ts`: o admin reenvia e cancela convite (UC31), convida um gerente e cria a equipe, promove e rebaixa um colaborador (UC04) e o coloca e remove da equipe (UC28, UC06). `acceptInvitation` foi para `steps.ts`. O teste do gerente ganhou 60 s de limite, pois estourava 30 s no celular com a carga paralela. `make test-e2e`: 18 de 18.
+
+**Decisões e ADRs** — sem ADR. **Fecha** os E2E que faltavam em 3.9, 4.1 e 4.2 (BE-11, BE-13, BE-14, FE-04, FE-05, FE-06).
+
+**Arquivos principais** — `e2e/tests/users-teams.spec.ts`, `steps.ts`, `manager.spec.ts`.
+## 2026-12-09 — Auditoria: ação em português e timeout do main.test (UC23, RF45)
+
+**O que foi feito** — a tela de auditoria mostra a ação em português (`ACTION_LABELS` e `actionLabel` em `labels.ts`; código desconhecido aparece como veio). Teste novo. O `main.test.tsx` ganhou timeout maior, pois estourava 5 s de forma intermitente.
+
+**Decisões e ADRs** — sem ADR. **Fecha** roadmap 7.5 e FE-15.
+
+**Arquivos principais** — `web/src/features/audit/labels.ts`, `AuditPage.tsx` e o teste, `web/src/main.test.tsx`.
+
+**Também** — o E2E de auditoria (`admin.spec.ts`) passou a esperar "Recurso inativado".
+
+**Pendente** — nada.
+## 2026-12-09 — Definições: INF-06 e INF-07 manuais, BE-29 depois dos merges, FE-02 em PR à parte
+
+**O que foi feito** — registradas em `markdown/plano-pendencias.md` as definições da pessoa responsável: INF-06 e INF-07 ela executa, e a IA só as lista como pendência; BE-29 abre PR novo depois do merge dos PRs #30 a #33; FE-02 é a próxima tarefa, em PR próprio, depois da confirmação do merge.
+
+**Decisões e ADRs** — sem ADR.
+
+**Arquivos principais** — `markdown/plano-pendencias.md`.
+
+**Pendente** — merge dos PRs #30 a #33; depois FE-02, e em seguida BE-29.
+
+---
+
+## 2026-12-09 — Board reconciliado e plano das pendências documentadas
+
+**O que foi feito** — os 21 cards em `em revisão` já estavam em `develop` (PRs #12, #15, #17 e seguintes) e passaram a `feito` nos `roadmap.md` e em `tasks/README.md`. Criado `markdown/plano-pendencias.md` com a ordem dos PRs das tarefas ainda abertas (7.5, E2E de UC04/UC06/UC31, FE-02, 8.1 a 8.6, INF-07).
+
+**Decisões e ADRs** — sem ADR. Um PR por tarefa, a pedido da pessoa responsável; tarefas novas (R.5 a R.7) serão estruturadas em outra sessão.
+
+**Arquivos principais** — `markdown/plano-pendencias.md`, `tasks/README.md`, `tasks/**/roadmap.md`.
+
+**Pendente** — executar os PRs do plano.
+
+---
+
 ## 2026-12-09 — Painel de PRs: promoção #28 de develop para main (RNF33)
 
 **O que foi feito** — registrada em `markdown/pull-requests.md` a promoção `develop` → `main` (#28), que leva o redesenho visual e a R.8 (#21 a #27). O PR foi aberto a pedido da pessoa responsável, depois de ela validar a agenda no celular; o merge é dela.

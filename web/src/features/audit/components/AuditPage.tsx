@@ -4,7 +4,7 @@ import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
 import { formatDateTime } from '@/lib/date';
 import { messageFor } from '@/lib/errors';
-import { AREA_LABELS, TYPE_LABELS } from '../labels';
+import { AREA_LABELS, TYPE_LABELS, actionLabel } from '../labels';
 import { useAudit } from '../queries';
 import type { AuditFilters } from '../types';
 
@@ -55,8 +55,10 @@ export function AuditPage({ filters, onChange }: Props) {
         {(log) => (
           <span className="flex w-full flex-col gap-1 text-sm">
             <span>
-              <strong>{log.type === 'refusal' ? messageFor(log.action) : log.action}</strong> ·{' '}
-              {AREA_LABELS[log.area]} · {TYPE_LABELS[log.type]}
+              <strong>
+                {log.type === 'refusal' ? messageFor(log.action) : actionLabel(log.action)}
+              </strong>{' '}
+              · {AREA_LABELS[log.area]} · {TYPE_LABELS[log.type]}
             </span>
             <span className="text-muted-foreground">
               {formatDateTime(log.createdAt)} · {log.actorName ?? 'Sistema'}

@@ -1,6 +1,6 @@
 # BE-21 · Aprovação e cancelamento automático — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 5
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 5.9, 5.13
 - **Card:** [card.md](card.md)

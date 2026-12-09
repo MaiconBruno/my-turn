@@ -7,6 +7,7 @@ test('UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC32: o gerente cuida das 
   browser,
   request,
 }, testInfo) => {
+  test.setTimeout(60_000);
   const run = `${testInfo.project.name}.${String(process.env.E2E_RUN_ID)}`;
   const suffix = `${testInfo.project.name} ${String(process.env.E2E_RUN_ID)}`;
   const { password } = adminAccount();

@@ -1,6 +1,6 @@
 # BE-24 · Testes de integração de concorrência — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 5
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 5.14
 - **Card:** [card.md](card.md)

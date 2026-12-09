@@ -46,7 +46,7 @@ modules/reservations/
 - **Erro só via `BusinessRuleError`** com `code` do catálogo (`docs/codigos-de-erro.md`). Nunca `throw new BadRequestException('texto')`.
 - **Escopo sempre conferido no service** com `common/access`, além do guard de perfil. O guard diz o nível; o service diz se é a equipe dele.
 - **Datas sempre por `common/time`.** Nunca `new Date()` numa regra de calendário.
-- **E-mail mascarado** antes de gravar em `details` da auditoria ou no log técnico.
+- **E-mail mascarado** antes de gravar em `details` da auditoria ou no log técnico. O `JsonLogger` mascara de novo a linha final, mas isso é só rede de segurança.
 - **URL com token passa por `redactPath`** antes de qualquer log ou auditoria (RNF31); nunca registre corpo, cookie ou cabeçalho de autorização.
 - **Aviso que cita alguém pelo nome leva `named(pessoa)` no payload**, para a anonimização apagar o nome (RF81).
 - **Ações com impacto têm duas rotas:** uma de prévia (só lista o que será afetado) e uma de execução, que **reconfere a lista dentro da transação** (RNF28).

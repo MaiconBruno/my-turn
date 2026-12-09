@@ -1,6 +1,6 @@
 # BE-09 · Sessão, perfil, escopo e limite de requisições — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 3
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 3.4, 3.5, 3.6
 - **Card:** [card.md](card.md)
