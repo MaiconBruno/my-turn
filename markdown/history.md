@@ -14,6 +14,8 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Arquivos principais** — `web/src/features/audit/labels.ts`, `AuditPage.tsx` e o teste, `web/src/main.test.tsx`.
 
+**Também** — o E2E de auditoria (`admin.spec.ts`) passou a esperar "Recurso inativado".
+
 **Pendente** — nada.
 
 ---
