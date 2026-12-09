@@ -1,7 +1,8 @@
 import { screen, waitFor, within } from '@testing-library/react';
-import { HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { admin, fakeApi, impact, manager, refuse, writesOf } from '@/test/admin';
+import { server } from '@/test/msw/server';
 import { renderRoute } from '@/test/render';
 
 const user = (id: string, name: string, extra: object = {}) => ({
@@ -183,6 +184,29 @@ describe('tela de usuários', () => {
         '/invitations/i2/cancel',
       ]);
     });
+  });
+
+  it('UC31, RF64: não repete o reenvio nem o cancelamento em andamento', async () => {
+    fakeApi(reads);
+    const hang = async () => {
+      await delay('infinite');
+    };
+    const { user: person } = await renderRoute('/usuarios');
+    server.use(
+      http.post('/api/invitations/i1/resend', hang),
+      http.post('/api/invitations/i2/cancel', hang),
+    );
+    const list = within(await screen.findByRole('list', { name: 'Convites pendentes' }));
+    const resend = list.getAllByRole('button', { name: 'Reenviar' })[0] as HTMLElement;
+    const cancel = list.getAllByRole('button', { name: 'Cancelar convite' })[1] as HTMLElement;
+
+    await person.click(resend);
+    await person.click(cancel);
+
+    await waitFor(() => {
+      expect(resend).toBeDisabled();
+    });
+    expect(cancel).toBeDisabled();
   });
 
   it('mostra o erro de carregamento e a lista vazia', async () => {

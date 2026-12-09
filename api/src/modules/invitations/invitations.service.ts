@@ -96,6 +96,8 @@ export class InvitationsService {
         'invitation_resent',
         { email: old.email, role: old.role, teamId: old.teamId ?? undefined },
         token,
+        // RF64: o convite continua de quem convidou, mesmo quando é o admin que reenvia.
+        old.invitedById,
       );
     });
     return this.deliver(actorId, invitation, token);
@@ -195,11 +197,12 @@ export class InvitationsService {
     action: string,
     data: { email: string; role: UserRole; teamId?: string },
     token: string,
+    invitedById = actorId,
   ): Promise<Invitation> {
     const invitation = await tx.invitation.create({
       data: {
         ...data,
-        invitedById: actorId,
+        invitedById,
         tokenHash: hashToken(token),
         expiresAt: new Date(Date.now() + VALIDITY_MS),
       },

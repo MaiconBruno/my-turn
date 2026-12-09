@@ -26,7 +26,10 @@ test('UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC32: o gerente cuida das 
     if (role) await from.getByLabel('Nível', { exact: true }).selectOption(role);
     if (team) await from.getByLabel('Equipe do convidado').selectOption({ label: team });
     await from.getByRole('button', { name: 'Enviar convite' }).click();
-    await expect(from.getByRole('listitem').filter({ hasText: '@falqon.test' })).not.toHaveCount(0);
+    // RF82: o administrador vê o e-mail inteiro; o gerente, mascarado.
+    const shown = from === admin ? email : `${email.slice(0, 2)}***@falqon.test`;
+    const pending = from.getByRole('list', { name: 'Convites pendentes' });
+    await expect(pending.getByRole('listitem').filter({ hasText: shown })).toHaveCount(1);
     return join(browser, await invitationLink(request, email), names[key], password);
   };
 
@@ -62,6 +65,10 @@ test('UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC32: o gerente cuida das 
     await otavio
       .getByLabel(`Adicionar colaborador sem equipe a ${teamB}`)
       .selectOption({ label: names.solta });
+    await otavio
+      .getByRole('region', { name: teamB })
+      .getByRole('button', { name: 'Adicionar', exact: true })
+      .click();
     await expect(otavio.getByRole('list', { name: `Colaboradores de ${teamB}` })).toContainText(
       names.solta,
     );
@@ -110,6 +117,27 @@ test('UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC32: o gerente cuida das 
     await expect(marina.getByRole('region', { name: teamB })).toBeVisible();
     await open(marina, 'Pendências');
     await expect(marina.getByLabel('Filtrar por equipe')).toBeVisible();
+  });
+
+  await test.step('UC26: passa a equipe a outro gerente, que aceita', async () => {
+    await open(marina, 'Equipes');
+    const card = marina.getByRole('region', { name: teamA });
+    await card.getByLabel(`O que fazer com ${teamA}`).selectOption('handover');
+    await card
+      .getByLabel(`Gerente que recebe o pedido de ${teamA}`)
+      .selectOption({ label: names.otavio });
+    await card.getByRole('button', { name: 'Enviar pedido' }).click();
+    await expect(
+      marina.getByRole('list', { name: 'Pedidos de passagem e integração enviados' }),
+    ).toContainText(names.otavio);
+
+    await open(otavio, 'Pendências');
+    await otavio.getByRole('button', { name: `Aceitar pedido da equipe ${teamA}` }).click();
+    await open(otavio, 'Equipes');
+    await expect(otavio.getByRole('region', { name: teamA })).toBeVisible();
+    await marina.reload();
+    await expect(marina.getByRole('region', { name: teamB })).toBeVisible();
+    await expect(marina.getByRole('region', { name: teamA })).toHaveCount(0);
   });
 });
 

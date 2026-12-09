@@ -28,7 +28,7 @@ export class TeamsController {
   @Patch(':id')
   @HttpCode(204)
   rename(@CurrentUser() actor: SessionUser, @IdParam() id: string, @Body() body: TeamNameDto) {
-    return this.teams.rename(actor, id, body.name);
+    return this.teams.rename(actor.id, id, body.name);
   }
 
   @Roles('admin')

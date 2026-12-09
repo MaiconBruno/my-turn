@@ -100,6 +100,7 @@ export function Invitations({ teams }: { teams: Named[] }) {
               <Button
                 variant="outline"
                 size="sm"
+                disabled={resend.isPending}
                 onClick={() => {
                   send.reset();
                   resend.mutate(one.id);
@@ -110,6 +111,7 @@ export function Invitations({ teams }: { teams: Named[] }) {
               <Button
                 variant="ghost"
                 size="sm"
+                disabled={cancel.isPending}
                 onClick={() => {
                   cancel.mutate(one.id);
                 }}

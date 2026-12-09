@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Correções da revisão do painel do gerente (#15)
+
+**O que foi feito** (UC02, UC16, UC26, UC28, UC31, RF11, RF52, RF56, RF58, RF64, RF67, RNF14) — adicionar membro passa a exigir o botão "Adicionar"; reenviar convite mantém quem convidou; trocar os gerentes pelo administrador cancela só os pedidos de integração, não os de passagem; aprovar reserva e renomear equipe passam pela trava de equipes; "Integrar" não oferece quem já gerencia; Pendências ignora equipe da URL que não é mais sua; botões ficam desabilitados durante o envio, erros antigos somem e o gerente sem equipe vê uma explicação. O E2E ganhou a passagem de equipe.
+
+**Decisões e ADRs** — sem ADR nova. O #14 foi mergeado antes do #15: o painel do gerente ainda não está na `main`.
+
+**Arquivos principais** — `api/src/modules/teams/`, `invitations/`, `reservations/`, `web/src/features/teams/`, `pending/`, `users/`, `e2e/tests/manager.spec.ts`, `docs/arquitetura.md`, `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #15 pela pessoa responsável.
+
 ## 2026-12-08 — Painel de PRs: #15 aberto e #14 registrado
 
 **O que foi feito** — incluídos o PR #15 (painel do gerente) e o #14 (promoção de `develop` para `main`, ainda aberto).

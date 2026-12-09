@@ -4,7 +4,7 @@ import type { PrismaService } from '../../../common/prisma/prisma.service';
 import { describeInstant } from '../../../common/time/time';
 import type { AuditService } from '../../audit/audit.service';
 import { notify } from '../../notifications/notify';
-import { lockPeople, lockResources } from '../locking/locks';
+import { lockMembershipShared, lockPeople, lockResources } from '../locking/locks';
 
 /** RF73: aprovação só até 1 hora antes do início. */
 const APPROVAL_DEADLINE_MS = 60 * 60 * 1000;
@@ -23,6 +23,8 @@ export async function decideReservation(
   { actor, reservationId, approve, reason }: Decision,
 ): Promise<void> {
   await prisma.transaction(async (tx) => {
+    // O escopo do gerente não pode mudar no meio da decisão.
+    await lockMembershipShared(tx);
     const target = await tx.reservation.findUnique({ where: { id: reservationId } });
     if (!target) throw new BusinessRuleError('RESERVATION_NOT_FOUND');
     await lockResources(tx, [target.resourceId]);

@@ -1,16 +1,20 @@
+import { zodResolver } from '@hookform/resolvers/zod';
 import { useState } from 'react';
+import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
 import { Section } from '@/components/shared/Page';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
 import { userKeys } from '@/features/users/queries';
-import { useAction } from '@/lib/use-action';
+import { clearErrors, useAction } from '@/lib/use-action';
 import { addMember, renameTeam, sendManagerRequest } from '../api';
 import { teamKeys } from '../queries';
+import { teamSchema } from '../schemas';
 import type { Named, Team } from '../types';
 
 const CHANGED = [teamKeys.all, userKeys.all];
+const nameSchema = teamSchema.pick({ name: true });
 
 interface Props {
   team: Team;
@@ -20,31 +24,43 @@ interface Props {
 }
 
 export function ManagerTeamCard({ team, teamless, managers }: Props) {
-  const [name, setName] = useState(team.name);
+  const { register, handleSubmit, formState } = useForm<{ name: string }>({
+    resolver: zodResolver(nameSchema),
+    defaultValues: { name: team.name },
+  });
+  const [memberId, setMemberId] = useState('');
   const [toManagerId, setToManagerId] = useState('');
   const [type, setType] = useState<'join' | 'handover'>('join');
   const rename = useAction((value: string) => renameTeam(team.id, value), CHANGED);
   const add = useAction((userId: string) => addMember(team.id, userId), CHANGED);
   const send = useAction(sendManagerRequest, [teamKeys.managerRequests]);
+  const clear = () => {
+    clearErrors(rename, add, send);
+  };
+  // Quem já gerencia a equipe não pode ser integrado de novo; passar a equipe para ele, pode.
+  const current = new Set(team.managers.map((manager) => manager.id));
+  const recipients = managers.filter((manager) => type === 'handover' || !current.has(manager.id));
+  const recipient = recipients.some((manager) => manager.id === toManagerId) ? toManagerId : '';
 
   return (
     <Section title={team.name}>
       <form
+        noValidate
         className="flex items-end gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          rename.mutate(name);
-        }}
+        onSubmit={(event) =>
+          void handleSubmit((values) => {
+            clear();
+            rename.mutate(values.name);
+          })(event)
+        }
       >
         <Field
           id={`nome-${team.id}`}
           label={`Nome de ${team.name}`}
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value);
-          }}
+          error={formState.errors.name?.message}
+          {...register('name')}
         />
-        <Button type="submit" variant="outline" disabled={!name.trim() || name === team.name}>
+        <Button type="submit" variant="outline" disabled={!formState.isDirty || rename.isPending}>
           Renomear
         </Button>
       </form>
@@ -63,29 +79,45 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
           </li>
         ))}
       </ul>
-      <SelectField
-        id={`membro-${team.id}`}
-        label={`Adicionar colaborador sem equipe a ${team.name}`}
-        value=""
-        disabled={add.isPending}
-        options={[
-          { value: '', label: 'Escolha…' },
-          ...teamless
-            .filter((user) => !user.isBlocked)
-            .map((user) => ({ value: user.id, label: user.name })),
-        ]}
-        onChange={(event) => {
-          add.mutate(event.target.value);
+      <form
+        className="flex items-end gap-2"
+        onSubmit={(event) => {
+          event.preventDefault();
+          clear();
+          add.mutate(memberId, {
+            onSuccess: () => {
+              setMemberId('');
+            },
+          });
         }}
-      />
+      >
+        <SelectField
+          id={`membro-${team.id}`}
+          label={`Adicionar colaborador sem equipe a ${team.name}`}
+          value={memberId}
+          options={[
+            { value: '', label: 'Escolha…' },
+            ...teamless
+              .filter((user) => !user.isBlocked)
+              .map((user) => ({ value: user.id, label: user.name })),
+          ]}
+          onChange={(event) => {
+            setMemberId(event.target.value);
+          }}
+        />
+        <Button type="submit" variant="outline" disabled={!memberId || add.isPending}>
+          Adicionar
+        </Button>
+      </form>
 
       <h3 className="text-sm font-medium">Passar ou integrar gerente</h3>
       <form
         className="grid items-end gap-3 sm:grid-cols-3"
         onSubmit={(event) => {
           event.preventDefault();
+          clear();
           send.mutate(
-            { teamId: team.id, toManagerId, type },
+            { teamId: team.id, toManagerId: recipient, type },
             {
               onSuccess: () => {
                 setToManagerId('');
@@ -109,16 +141,16 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
         <SelectField
           id={`destino-${team.id}`}
           label={`Gerente que recebe o pedido de ${team.name}`}
-          value={toManagerId}
+          value={recipient}
           options={[
             { value: '', label: 'Escolha…' },
-            ...managers.map((manager) => ({ value: manager.id, label: manager.name })),
+            ...recipients.map((manager) => ({ value: manager.id, label: manager.name })),
           ]}
           onChange={(event) => {
             setToManagerId(event.target.value);
           }}
         />
-        <Button type="submit" variant="outline" disabled={!toManagerId || send.isPending}>
+        <Button type="submit" variant="outline" disabled={!recipient || send.isPending}>
           Enviar pedido
         </Button>
       </form>

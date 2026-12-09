@@ -67,7 +67,7 @@ export function ManagerTeamsPage() {
           managers={managers.data ?? []}
         />
       ))}
-      <Transfers teams={teams.data ?? []} />
+      <Transfers teams={teams.data} />
       <Section title="Pedidos de passagem e integração enviados">
         <QueryList
           label="Pedidos de passagem e integração enviados"

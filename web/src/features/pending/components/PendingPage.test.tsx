@@ -108,10 +108,41 @@ describe('pendências do gerente', () => {
   });
 
   it('RF58: com uma equipe só, não há o filtro', async () => {
-    fakeApi({ '/pending': pending, '/teams': teams.slice(0, 1) }, {}, manager);
-    await renderRoute('/pendencias');
+    const calls = fakeApi({ '/pending': pending, '/teams': teams.slice(0, 1) }, {}, manager);
+    const { queryClient } = await renderRoute('/pendencias');
 
     expect(await screen.findByText(/Produto → Dados/)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(calls.map((call) => call.path)).toContain('/teams');
+      expect(queryClient.isFetching()).toBe(0);
+    });
     expect(screen.queryByLabelText('Filtrar por equipe')).not.toBeInTheDocument();
+  });
+
+  it('RF58: equipe da URL que já não é sua é ignorada', async () => {
+    const calls = fakeApi({ '/pending': pending, '/teams': teams.slice(0, 1) }, {}, manager);
+    const { queryClient } = await renderRoute('/pendencias?equipe=zzz');
+
+    await waitFor(() => {
+      expect(calls.map((call) => call.path)).toContain('/pending');
+      expect(queryClient.isFetching()).toBe(0);
+    });
+    expect(await screen.findByText(/Produto → Dados/)).toBeInTheDocument();
+    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+  });
+
+  it('RF58: sem a lista de equipes, mostra o erro e todas as pendências', async () => {
+    const calls = fakeApi(
+      { '/pending': pending, '/teams': refuse('INTERNAL_ERROR', 500) },
+      {},
+      manager,
+    );
+    await renderRoute('/pendencias?equipe=t1');
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível');
+    await waitFor(() => {
+      expect(calls.map((call) => call.path)).toContain('/pending');
+    });
+    expect(await screen.findByText(/Produto → Dados/)).toBeInTheDocument();
   });
 });

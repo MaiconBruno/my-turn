@@ -4,6 +4,7 @@ import { reserve, startApp, statusOf, workday, type TestApp } from '../helpers/a
 type Client = Awaited<ReturnType<TestApp['signIn']>>;
 type Body = Record<string, unknown>;
 type Named = { id: string; name: string; email?: string };
+type Tx = Parameters<Parameters<TestApp['db']['prisma']['$transaction']>[0]>[0];
 
 const code = (response: { body: unknown }) => (response.body as Body).code;
 const idOf = (response: { body: unknown }) => (response.body as { id: string }).id;
@@ -283,5 +284,209 @@ describe('painel do gerente', () => {
     ]);
 
     expect(results.map((one) => one.status).sort()).toEqual([201, 422]);
+  });
+
+  /** Segura a trava de membros, faz a mudança e só então deixa o pedido que chegou terminar. */
+  const duringMembershipChange = async (
+    change: (tx: Tx) => Promise<unknown>,
+    request: () => PromiseLike<{ status: number; body: unknown }>,
+  ) => {
+    let response!: Promise<{ status: number; body: unknown }>;
+    await app.db.prisma.$transaction(async (tx) => {
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended('membership', 0))`;
+      await change(tx);
+      response = Promise.resolve(request().then((one) => one));
+      await new Promise((resolve) => setTimeout(resolve, 500));
+    });
+    return response;
+  };
+
+  const freshTeam = async (name: string) => {
+    const manager = await app.user(`Gerente ${name}`, 'manager');
+    const client = await app.signIn(`gerente.${name.toLowerCase()}@falqon.test`);
+    const teamId = idOf(await client.post('/teams', { name }).expect(201));
+    return { client, teamId, managerId: manager.id };
+  };
+
+  it('UC16, RF61: a aprovação espera a mudança de equipe em andamento', async () => {
+    const origin = await freshTeam('Origem');
+    const owner = await app.user('Viajante', 'collaborator', origin.teamId);
+    const room = await app.db.prisma.resource.create({
+      data: { name: 'Sala D', category: 'room', location: '1', capacity: 4, bookingMode: 'hourly' },
+    });
+    const booking = await reserve(app, {
+      resourceId: room.id,
+      ownerId: owner.id,
+      status: 'pending',
+      startAt: workday(3, '14:00'),
+      endAt: workday(3, '15:00'),
+    });
+
+    const response = await duringMembershipChange(
+      (tx) => tx.user.update({ where: { id: owner.id }, data: { teamId: ids.operacoes } }),
+      () => origin.client.post(`/reservations/${booking.id}/approve`),
+    );
+
+    expect(code(response)).toBe('FORBIDDEN_SCOPE');
+    await expect(statusOf(app, booking.id)).resolves.toBe('pending');
+  });
+
+  it('RNF02: quem acabou de sair da gerência não renomeia a equipe', async () => {
+    const left = await freshTeam('Saida');
+
+    const response = await duringMembershipChange(
+      (tx) => tx.teamManager.deleteMany({ where: { teamId: left.teamId } }),
+      () => left.client.patch(`/teams/${left.teamId}`, { name: 'Tarde demais' }),
+    );
+
+    expect(code(response)).toBe('FORBIDDEN_SCOPE');
+  });
+
+  it('UC31, RF64: o convite reenviado pelo admin continua de quem convidou', async () => {
+    const own = await freshTeam('Convites');
+    const invite = { email: 'reenvio@falqon.test', role: 'collaborator', teamId: own.teamId };
+    const sent = idOf(await own.client.post('/invitations', invite).expect(201));
+
+    const again = idOf(await admin.post(`/invitations/${sent}/resend`).expect(200));
+
+    expect((await own.client.get('/invitations').expect(200)).body).toEqual([
+      expect.objectContaining({ id: again }),
+    ]);
+    await own.client.post(`/invitations/${again}/cancel`).expect(204);
+  });
+
+  it('UC26, RF53: o admin definir gerentes cancela o pedido de entrada, não o de passagem', async () => {
+    const one = await freshTeam('Dupla');
+    const partner = await app.user('Parceria', 'manager');
+    const guest = await app.user('Convidada', 'manager');
+    const managers = (list: string[]) =>
+      admin.put(`/teams/${one.teamId}/managers`, { managerIds: list }).expect(204);
+    await managers([one.managerId, partner.id]);
+    const ask = async (toManagerId: string, type: string) =>
+      idOf(
+        await one.client
+          .post('/team-manager-requests', { teamId: one.teamId, toManagerId, type })
+          .expect(201),
+      );
+    const handover = await ask(partner.id, 'handover');
+    const join = await ask(guest.id, 'join');
+
+    await managers([one.managerId, partner.id, guest.id]);
+
+    const statusOfRequest = async (id: string) =>
+      (await app.db.prisma.teamManagerRequest.findUniqueOrThrow({ where: { id } })).status;
+    await expect(statusOfRequest(handover)).resolves.toBe('pending');
+    await expect(statusOfRequest(join)).resolves.toBe('canceled');
+    await expect(
+      app.db.prisma.notification.count({
+        where: { userId: one.managerId, type: 'manager_request_decided' },
+      }),
+    ).resolves.toBe(1);
+    await expect(
+      app.db.prisma.auditLog.count({
+        where: { action: 'manager_request_canceled', entityId: join },
+      }),
+    ).resolves.toBe(1);
+  });
+
+  it('UC08, UC26, RF12: recusar não muda equipe nem gerência', async () => {
+    const one = await freshTeam('Recusa');
+    const temp = await app.user('Fica', 'collaborator', one.teamId);
+    const transfer = idOf(
+      await one.client
+        .post('/team-transfers', { userId: temp.id, toTeamId: ids.operacoes })
+        .expect(201),
+    );
+    const invitee = await app.user('Recusante', 'manager');
+    const request = idOf(
+      await one.client
+        .post('/team-manager-requests', {
+          teamId: one.teamId,
+          toManagerId: invitee.id,
+          type: 'handover',
+        })
+        .expect(201),
+    );
+
+    await otavio.post(`/team-transfers/${transfer}/refuse`).expect(204);
+    const refuser = await app.signIn('recusante@falqon.test');
+    await refuser.post(`/team-manager-requests/${request}/refuse`).expect(204);
+
+    await expect(teamOf(temp.id)).resolves.toBe(one.teamId);
+    await expect(
+      app.db.prisma.teamManager.findMany({ where: { teamId: one.teamId } }),
+    ).resolves.toEqual([expect.objectContaining({ userId: one.managerId })]);
+  });
+
+  it('UC08, UC26: duas respostas simultâneas ao mesmo pedido, só uma vale', async () => {
+    const one = await freshTeam('Corrida');
+    const temp = await app.user('Alvo', 'collaborator', one.teamId);
+    const transfer = idOf(
+      await one.client
+        .post('/team-transfers', { userId: temp.id, toTeamId: ids.operacoes })
+        .expect(201),
+    );
+    const invitee = await app.user('Indecisa', 'manager');
+    const request = idOf(
+      await one.client
+        .post('/team-manager-requests', {
+          teamId: one.teamId,
+          toManagerId: invitee.id,
+          type: 'join',
+        })
+        .expect(201),
+    );
+    const answerer = await app.signIn('indecisa@falqon.test');
+
+    const transfers = await Promise.all([
+      otavio.post(`/team-transfers/${transfer}/accept`),
+      otavio.post(`/team-transfers/${transfer}/refuse`),
+    ]);
+    const requests = await Promise.all([
+      answerer.post(`/team-manager-requests/${request}/accept`),
+      answerer.post(`/team-manager-requests/${request}/refuse`),
+    ]);
+
+    expect(transfers.map((result) => result.status).sort()).toEqual([204, 409]);
+    expect(requests.map((result) => result.status).sort()).toEqual([204, 409]);
+  });
+
+  it('RF55, RNF24: aceites simultâneos não passam do limite de 3 equipes', async () => {
+    const receiver = await app.user('Lotada', 'manager');
+    const client = await app.signIn('lotada@falqon.test');
+    await client.post('/teams', { name: 'L1' }).expect(201);
+    await client.post('/teams', { name: 'L2' }).expect(201);
+    const requests: string[] = [];
+    for (const name of ['Alfa', 'Beta']) {
+      const one = await freshTeam(name);
+      const body = { teamId: one.teamId, toManagerId: receiver.id, type: 'join' };
+      requests.push(idOf(await one.client.post('/team-manager-requests', body).expect(201)));
+    }
+
+    const results = await Promise.all(
+      requests.map((id) => client.post(`/team-manager-requests/${id}/accept`)),
+    );
+
+    expect(results.map((result) => result.status).sort()).toEqual([204, 422]);
+    await expect(app.db.prisma.teamManager.count({ where: { userId: receiver.id } })).resolves.toBe(
+      3,
+    );
+  });
+
+  it('RNF02: o colaborador não usa as rotas do gerente', async () => {
+    await app.user('Curiosa');
+    const client = await app.signIn('curiosa@falqon.test');
+    for (const path of [
+      '/teams',
+      '/teams/directory',
+      '/team-transfers',
+      '/team-transfers/candidates',
+      '/team-manager-requests',
+      '/team-manager-requests/candidates',
+      '/pending',
+      '/invitations',
+    ]) {
+      expect(code(await client.get(path).expect(403))).toBe('FORBIDDEN_ROLE');
+    }
   });
 });

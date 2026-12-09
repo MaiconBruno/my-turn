@@ -371,7 +371,7 @@ Três camadas, todas dentro da transação do comando de reserva:
 
 Ordem fixa das travas em qualquer comando: recursos (por id) → pessoas (por id). Os comandos em massa seguem a mesma ordem.
 
-Comandos que mudam papel, bloqueio, gerentes ou membros pegam, antes de tudo, uma trava consultiva única (`lockMembership`). Assim as regras que contam pessoas (limite de 3 equipes, equipe sempre com gerente) valem com pedidos simultâneos. Comando de reserva não usa essa trava.
+Comandos que mudam papel, bloqueio, gerentes ou membros pegam, antes de tudo, uma trava consultiva única (`lockMembership`). Assim as regras que contam pessoas (limite de 3 equipes, equipe sempre com gerente) valem com pedidos simultâneos. A decisão de reserva (UC16) depende de quem gerencia quem, então pega a mesma trava em modo compartilhado, **antes** dos recursos: decisões não esperam umas pelas outras, mas esperam a mudança de equipe em andamento.
 
 As travas ficam no banco, e não na memória da API, porque são elas que garantem a regra mesmo com várias requisições simultâneas na mesma instância.
 

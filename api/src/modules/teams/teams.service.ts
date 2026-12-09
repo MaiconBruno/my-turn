@@ -5,7 +5,12 @@ import { PrismaService, type TransactionClient } from '../../common/prisma/prism
 import { emailFor } from '../../common/privacy/mask-email';
 import { AuditService } from '../audit/audit.service';
 import { lockMembership } from '../reservations/locking/locks';
-import { assertTeamLimit, cancelRequestsOf, moveCollaborator } from './membership';
+import {
+  assertTeamLimit,
+  cancelJoinRequestsTo,
+  cancelRequestsOf,
+  moveCollaborator,
+} from './membership';
 
 const person = { select: { id: true, name: true, email: true } };
 
@@ -75,12 +80,14 @@ export class TeamsService {
     });
   }
 
-  async rename(actor: Actor, teamId: string, name: string): Promise<void> {
+  async rename(actorId: string, teamId: string, name: string): Promise<void> {
     await this.prisma.transaction(async (tx) => {
+      await lockMembership(tx);
+      const actor = await currentActor(tx, actorId);
       const team = await this.find(tx, teamId);
       await assertTeamScope(tx, actor, teamId);
       await tx.team.update({ where: { id: teamId }, data: { name } });
-      await this.record(tx, actor.id, 'team_renamed', teamId, { before: team.name, after: name });
+      await this.record(tx, actorId, 'team_renamed', teamId, { before: team.name, after: name });
     });
   }
 
@@ -99,11 +106,7 @@ export class TeamsService {
       });
       const removed = before.filter((id) => !managerIds.includes(id));
       await cancelRequestsOf(tx, this.audit, { userIds: removed, teamId, actorId });
-      // Quem o admin acabou de vincular não precisa mais responder ao pedido de entrada.
-      await tx.teamManagerRequest.updateMany({
-        where: { teamId, status: 'pending', toManagerId: { in: managerIds } },
-        data: { status: 'canceled', decidedAt: new Date() },
-      });
+      await cancelJoinRequestsTo(tx, this.audit, { userIds: managerIds, teamId, actorId });
       await this.record(tx, actorId, 'team_managers_changed', teamId, {
         before,
         after: managerIds,
