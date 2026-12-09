@@ -1,61 +1,129 @@
 import { Link } from '@tanstack/react-router';
-import type { ReactNode } from 'react';
+import {
+  CalendarCheck,
+  Inbox,
+  Menu,
+  Package,
+  ScrollText,
+  Settings,
+  UserRound,
+  Users,
+  UsersRound,
+} from 'lucide-react';
+import { useState, type ComponentType, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/ui/sheet';
 
 const EVERYONE = ['admin', 'manager', 'collaborator'];
 
-const LINKS = [
-  { to: '/recursos', label: 'Recursos', roles: EVERYONE },
-  { to: '/reservas', label: 'Reservas', roles: EVERYONE },
-  { to: '/usuarios', label: 'Usuários', roles: ['admin', 'manager'] },
-  { to: '/equipes', label: 'Equipes', roles: ['admin', 'manager'] },
-  { to: '/pendencias', label: 'Pendências', roles: ['admin', 'manager'] },
-  { to: '/configuracoes', label: 'Configurações', roles: ['admin'] },
-  { to: '/auditoria', label: 'Auditoria', roles: ['admin'] },
-  { to: '/perfil', label: 'Perfil', roles: EVERYONE },
-] as const;
+type Icon = ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
+
+const LINKS: ReadonlyArray<{ to: string; label: string; roles: readonly string[]; icon: Icon }> = [
+  { to: '/recursos', label: 'Recursos', roles: EVERYONE, icon: Package },
+  { to: '/reservas', label: 'Reservas', roles: EVERYONE, icon: CalendarCheck },
+  { to: '/usuarios', label: 'Usuários', roles: ['admin', 'manager'], icon: Users },
+  { to: '/equipes', label: 'Equipes', roles: ['admin', 'manager'], icon: UsersRound },
+  { to: '/pendencias', label: 'Pendências', roles: ['admin', 'manager'], icon: Inbox },
+  { to: '/configuracoes', label: 'Configurações', roles: ['admin'], icon: Settings },
+  { to: '/auditoria', label: 'Auditoria', roles: ['admin'], icon: ScrollText },
+  { to: '/perfil', label: 'Perfil', roles: EVERYONE, icon: UserRound },
+];
 
 interface Props {
   role?: string;
   onLogout: () => void;
   children: ReactNode;
-  /** Ações do cabeçalho, como o sininho. */
+  /** Ações da barra superior, como o sininho. Aparecem uma única vez, em qualquer tamanho de tela. */
   actions?: ReactNode;
 }
 
-/** Moldura da área logada. O menu por perfil é conforto: quem decide é a API (RNF02). */
-export function AppShell({ role, onLogout, actions, children }: Props) {
+function Brand() {
   return (
-    <>
-      <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b p-4">
-        <Link to="/" className="font-semibold">
-          Falqon
-        </Link>
-        <nav
-          aria-label="Principal"
-          className="order-last flex w-full gap-4 overflow-x-auto text-sm sm:order-none sm:w-auto"
+    <Link to="/" className="text-lg font-semibold tracking-tight">
+      Falqon
+    </Link>
+  );
+}
+
+/** Lista de navegação. Ícones são decorativos (aria-hidden), então o nome do link é só o texto. */
+function NavLinks({ role, onNavigate }: { role?: string; onNavigate?: () => void }) {
+  const visible = LINKS.filter((link) => link.roles.includes(role ?? ''));
+  return (
+    <nav aria-label="Principal" className="flex flex-col gap-1">
+      {visible.map(({ to, label, icon: Icon }) => (
+        <Link
+          key={to}
+          to={to}
+          onClick={onNavigate}
+          className="flex items-center gap-3 rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-muted hover:text-foreground"
+          activeProps={{ className: 'bg-muted font-medium text-foreground' }}
         >
-          {LINKS.filter((link) => (link.roles as readonly string[]).includes(role ?? '')).map(
-            (link) => (
-              <Link
-                key={link.to}
-                to={link.to}
-                className="whitespace-nowrap text-muted-foreground"
-                activeProps={{ className: 'font-medium text-foreground' }}
-              >
-                {link.label}
-              </Link>
-            ),
-          )}
-        </nav>
-        <div className="ml-auto flex items-center gap-2">
-          {actions}
-          <Button variant="outline" size="sm" onClick={onLogout}>
+          <Icon className="size-4 shrink-0" aria-hidden />
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+/**
+ * Moldura da área logada: sidebar fixa no desktop e menu em folha (Sheet) no celular.
+ * O menu por perfil é conforto: quem decide o que pode é a API (RNF02).
+ */
+export function AppShell({ role, onLogout, actions, children }: Props) {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <div className="flex min-h-screen flex-col bg-canvas lg:flex-row">
+      <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col gap-6 bg-card p-4 shadow-card lg:flex">
+        <Brand />
+        <NavLinks role={role} />
+        <div className="mt-auto">
+          <Button variant="outline" size="sm" className="w-full" onClick={onLogout}>
             Sair
           </Button>
         </div>
-      </header>
-      {children}
-    </>
+      </aside>
+
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="flex items-center gap-3 p-3 sm:p-4">
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" size="icon" className="lg:hidden" aria-label="Abrir menu">
+                <Menu aria-hidden />
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="left" className="flex w-72 flex-col gap-6 p-4">
+              <SheetHeader className="p-0">
+                <SheetTitle>
+                  <Brand />
+                </SheetTitle>
+                <SheetDescription className="sr-only">Menu de navegação</SheetDescription>
+              </SheetHeader>
+              <NavLinks
+                role={role}
+                onNavigate={() => {
+                  setOpen(false);
+                }}
+              />
+              <div className="mt-auto">
+                <Button variant="outline" size="sm" className="w-full" onClick={onLogout}>
+                  Sair
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
+          <div className="ml-auto flex items-center gap-2">{actions}</div>
+        </header>
+        {children}
+      </div>
+    </div>
   );
 }

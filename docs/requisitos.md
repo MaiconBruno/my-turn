@@ -161,6 +161,8 @@ Histórico:
 |---|---|
 | RNF14 | Sistema web responsivo, usável em celular. Sem aplicativo nativo. |
 | RNF15 | Interface em português do Brasil. |
+| RNF32 | Contraste de texto sobre fundo de pelo menos 4.5:1 (WCAG AA) em todos os pares da paleta, com exceções explícitas e registradas no teste de contraste (ADR 0015). |
+| RNF33 | Layout consistente entre as telas da área logada: navegação lateral no desktop e menu em folha no celular; conteúdo em cartões de mesmo respiro interno e mesma sombra (ADR 0015). |
 | RNF16 | Mensagens de erro de regra de negócio claras para o usuário, por exemplo "horário não está mais disponível", "limite de reservas ativas atingido", "este gerente já atingiu o limite de equipes", "este e-mail já está cadastrado" e "já existe uma transferência pendente para este colaborador". |
 
 ### 2.5 Operação e implantação
