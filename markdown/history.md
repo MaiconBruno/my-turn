@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Definição: um único administrador, que não pode ser bloqueado
+
+**O que foi feito** (RF07, UC04, UC05, UC34) — a pessoa responsável definiu que há um só administrador e que ele não pode ser bloqueado. A API não promove mais ninguém a administrador e recusa rebaixar, bloquear ou anonimizar a conta (`ADMIN_PROTECTED`); a tela não oferece essas ações.
+
+**Decisões e ADRs** — rebaixar e anonimizar entram na proteção porque deixariam o sistema sem administrador. Removida a trava de convite da entrada anterior: sem anonimizar o admin, a corrida não acontece; volta com o convite pelo gerente (BE-11). A pergunta 3.15 fica respondida.
+
+**Arquivos principais** — `users.service.ts`, `users.dto.ts`, `UsersPage.tsx`, `docs/requisitos.md`.
+
+**Pendente** — a unicidade é garantida pela aplicação, não pelo banco: o seed do E2E cria contas extras de administrador para os testes.
+
 ## 2026-12-08 — Painel de PRs: revisão do #13 publicada
 
 **O que foi feito** — link da revisão no painel e a pergunta do admin bloqueado no roadmap (3.15).

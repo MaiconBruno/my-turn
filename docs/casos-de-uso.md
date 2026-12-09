@@ -15,7 +15,7 @@ Histórico:
 | Gerente | Gerencia as próprias equipes (até 3): cria equipes, adiciona colaboradores sem equipe, reserva em nome dos colaboradores, altera reservas, aprova reservas e vê quem reservou o quê nas equipes dele. |
 | Colaborador | Gerencia as próprias reservas e consulta a disponibilidade dos recursos (só "ocupado", sem o nome de quem reservou). |
 
-Hierarquia com promoção e rebaixamento de usuários (administrador, gerente, colaborador). Não há autocadastro: o acesso é por convite. O primeiro administrador é criado por seed na instalação.
+Hierarquia com promoção e rebaixamento de usuários (administrador, gerente, colaborador). Não há autocadastro: o acesso é por convite. Há um único administrador, criado por seed na instalação: ninguém é promovido a esse nível, e a conta dele não pode ser rebaixada, bloqueada nem anonimizada.
 
 ## 2. Casos de uso
 
@@ -70,7 +70,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 ### 3.1 Acesso
 - Não existe autocadastro. O usuário recebe um e-mail com link para criar a senha.
 - Só o admin convida gerentes. Admin e gerente convidam colaboradores.
-- **Primeiro administrador:** criado por seed na primeira subida do sistema, com e-mail e senha vindos de variáveis de ambiente (`.env`). A troca de senha é obrigatória no primeiro acesso.
+- **Administrador (um só):** criado por seed na primeira subida do sistema, com e-mail e senha vindos de variáveis de ambiente (`.env`). A troca de senha é obrigatória no primeiro acesso.
 - **Convite:** o link vale **7 dias** e é de uso único. O admin e quem convidou podem reenviar (o link anterior deixa de valer) ou cancelar o convite antes do aceite. O link vencido mostra uma mensagem pedindo um novo convite. Um e-mail já cadastrado não pode ser convidado: o sistema avisa "este e-mail já está cadastrado".
 - **Recuperação de senha:** o usuário informa o e-mail em "Esqueci minha senha" e recebe um link de uso único, válido por 1 hora. A tela mostra sempre a mesma mensagem ("se o e-mail existir, você receberá um link"), para não revelar quais e-mails estão cadastrados.
 - **Regras de senha:** no mínimo 8 caracteres, com pelo menos uma letra e um número. A senha nova não pode ser igual à atual.

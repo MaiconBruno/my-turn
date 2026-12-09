@@ -28,7 +28,7 @@ Histórico:
 | RF49 | A resposta de "Esqueci minha senha" é sempre a mesma, exista o e-mail ou não. | UC24, 3.1 |
 | RF78 | Toda senha (convite, recuperação, perfil, troca obrigatória) tem no mínimo 8 caracteres, com pelo menos uma letra e um número, e não pode ser igual à atual. A validação acontece no front-end e na API. | 3.1 |
 | RF66 | O usuário altera o próprio nome e a própria senha numa tela de perfil. Para trocar a senha, informa a senha atual. E-mail e nível só o administrador altera. | UC33, 3.1 |
-| RF07 | O administrador promove e rebaixa usuários entre os níveis administrador, gerente e colaborador. | UC04 |
+| RF07 | O administrador promove e rebaixa usuários entre os níveis gerente e colaborador. O sistema tem um único administrador, o do seed: ninguém é promovido a administrador, e a conta dele não pode ser rebaixada, bloqueada nem anonimizada. | UC04 |
 | RF79 | O último gerente de uma equipe não pode ser rebaixado nem removido sem que o administrador indique outro gerente ou transfira os colaboradores. | UC04, UC06, 3.2 |
 | RF08 | O administrador bloqueia e desbloqueia usuários. O bloqueio impede novas reservas e dispara as regras da seção 3.9 (cancelamento de reservas futuras, remoção de participações, cancelamento de sala coletiva organizada pelo bloqueado, aviso aos envolvidos). A reserva em andamento segue até o término. | UC05, 3.9 |
 | RF80 | O usuário bloqueado continua acessando o sistema para consulta, vê um aviso de conta bloqueada para reservas e é barrado em qualquer ação de reserva, mesmo com a sessão já aberta. | UC05, 3.9 |

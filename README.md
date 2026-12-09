@@ -12,7 +12,7 @@ O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *q
 | Área | Resumo |
 |---|---|
 | **Acesso** | Sem autocadastro. Entra-se por convite por e-mail (link de 7 dias, uso único). O primeiro administrador é criado por seed. |
-| **Perfis** | Administrador, gerente (até 3 equipes) e colaborador, com promoção e rebaixamento. |
+| **Perfis** | Administrador (um só), gerente (até 3 equipes) e colaborador, com promoção e rebaixamento. |
 | **Equipes** | Um colaborador em no máximo uma equipe. Transferência entre equipes com aceite das duas pontas, passagem e integração de gerentes. |
 | **Recursos** | Quatro categorias: sala, estação de trabalho e veículo (individuais) e equipamento (por quantidade de unidades). Inativação em vez de exclusão. |
 | **Reservas** | Sala por intervalo (até 3 h), estação por intervalo (até 8 h), veículo por dia, equipamento por horário ou por dia. Sem sobreposição e sem conflito de pessoa. |

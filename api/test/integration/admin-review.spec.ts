@@ -10,12 +10,11 @@ const code = (response: { body: unknown }) => (response.body as Body).code;
 describe('painel: segurança, concorrência e consistência', () => {
   let app: TestApp;
   let admin: Client;
-  let adminId: string;
   let seq = 0;
 
   beforeAll(async () => {
     app = await startApp();
-    adminId = (await app.user('Ada Admin', 'admin')).id;
+    await app.user('Ada Admin', 'admin');
     admin = await app.signIn('ada.admin@falqon.test');
   });
 
@@ -78,18 +77,23 @@ describe('painel: segurança, concorrência e consistência', () => {
     );
   });
 
-  it('UC04: dois administradores não conseguem se rebaixar ao mesmo tempo', async () => {
+  it('RF07: ninguém vira administrador, e a conta de administrador é intocável', async () => {
+    const collaborator = await person('collaborator');
+    await admin.patch(`/users/${collaborator.id}/role`, { role: 'admin' }).expect(422);
+    // Mesmo que exista outra conta de administrador no banco, ela é protegida.
     const other = await app.user('Bia Admin', 'admin');
-    const second = await app.signIn('bia.admin@falqon.test');
 
-    const responses = await Promise.all([
-      admin.patch(`/users/${other.id}/role`, { role: 'collaborator' }),
-      second.patch(`/users/${adminId}/role`, { role: 'collaborator' }),
-    ]);
-
-    expect(responses.map((r) => r.status).sort()).toEqual([204, 403]);
-    await expect(app.db.prisma.user.count({ where: { role: 'admin' } })).resolves.toBe(1);
-    await app.db.prisma.user.update({ where: { id: adminId }, data: { role: 'admin' } });
+    for (const response of [
+      await admin.patch(`/users/${other.id}/role`, { role: 'collaborator' }),
+      await admin.post(`/users/${other.id}/block`),
+      await admin.get(`/users/${other.id}/block-preview`),
+      await admin.post(`/users/${other.id}/anonymize`),
+    ]) {
+      expect((response.body as { code: string }).code).toBe('ADMIN_PROTECTED');
+    }
+    await expect(
+      app.db.prisma.user.findUniqueOrThrow({ where: { id: other.id } }),
+    ).resolves.toMatchObject({ role: 'admin', isBlocked: false, anonymizedAt: null });
     await app.db.prisma.user.update({ where: { id: other.id }, data: { role: 'collaborator' } });
   });
 

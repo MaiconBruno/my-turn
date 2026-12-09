@@ -27,6 +27,7 @@ const MESSAGES: Record<string, string> = {
   LAST_TEAM_MANAGER:
     'Esta equipe ficaria sem gerente. Indique outro gerente ou transfira os colaboradores antes.',
   CANNOT_ACT_ON_SELF: 'Você não pode fazer isso na sua própria conta.',
+  ADMIN_PROTECTED: 'A conta do administrador não pode ser rebaixada, bloqueada nem anonimizada.',
   USER_ALREADY_ANONYMIZED: 'Este usuário já foi anonimizado.',
   USER_ALREADY_BLOCKED: 'Este usuário já está bloqueado.',
   TEAM_NOT_FOUND: 'Equipe não encontrada.',

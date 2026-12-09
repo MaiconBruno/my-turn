@@ -86,7 +86,7 @@ Regra: uma fase não começa antes de a anterior estar fechada. Exceção regist
 | 3.12 | Telas: login, esqueci senha, redefinir, convite, troca obrigatória, perfil | em andamento | UC01, UC03, UC24, UC33 |
 | 3.13 | Correção: o limite de login precisa valer para o mesmo e-mail vindo de IPs diferentes e para vários e-mails do mesmo IP | a fazer | arquitetura 6.1 |
 | 3.14 | Anonimizar cancela os convites que a pessoa enviou e ninguém aceitou | feito | UC34, RF81, BE-11 |
-| 3.15 | Definir: um admin bloqueado pode convidar? Hoje convida gerente e colaborador, mas não muda papel nem bloqueia | a fazer | RF08, RF80, BE-11 |
+| 3.15 | Definido: há um único administrador, que não pode ser bloqueado, rebaixado nem anonimizado | feito | RF07, BE-11 |
 
 ---
 

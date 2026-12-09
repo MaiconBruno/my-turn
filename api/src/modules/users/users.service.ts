@@ -183,10 +183,7 @@ export class UsersService {
     }
   }
 
-  /**
-   * Trava antes de ler e confere de novo quem pede: dois admins que se rebaixam ao mesmo tempo não
-   * deixam o sistema sem nenhum.
-   */
+  /** Trava antes de ler e confere de novo quem pede. */
   private async lockTarget(tx: TransactionClient, actorId: string, userId: string): Promise<User> {
     await lockMembership(tx);
     const actor = await tx.user.findUnique({ where: { id: actorId } });
@@ -199,6 +196,8 @@ export class UsersService {
     const user = await db.user.findUnique({ where: { id: userId } });
     if (!user) throw new BusinessRuleError('USER_NOT_FOUND');
     if (user.anonymizedAt) throw new BusinessRuleError('USER_ALREADY_ANONYMIZED');
+    // RF07: nenhuma ação sobre contas vale para o administrador.
+    if (user.role === 'admin') throw new BusinessRuleError('ADMIN_PROTECTED');
     return user;
   }
 
