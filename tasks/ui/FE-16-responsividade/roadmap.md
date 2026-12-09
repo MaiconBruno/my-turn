@@ -8,5 +8,5 @@
 ## Entregas
 
 - [x] Varredura de código de todas as telas por largura fixa, grade sem quebra e rolagem horizontal: formulários já usam `sm:grid-cols-*`, a agenda semanal rola na horizontal, sino e diálogos têm largura máxima, `pre` da auditoria rola
-- [x] Correção: a linha de horários de funcionamento (`BusinessHoursForm`, ~408 px) estourava a tela de 320 px; agora o rótulo ocupa a linha inteira no celular e os dois horários ficam abaixo
+- [x] Correção: a linha de horários de funcionamento (`BusinessHoursForm`, ~392 px (mais que os 248 px úteis em 320 px)) estourava a tela de 320 px; agora o rótulo ocupa a linha inteira no celular e cada horário cai na sua linha
 - [ ] **Conferência visual em celular real (320 a 414 px), feita pela pessoa responsável:** não foi feita aqui, não há navegador neste ambiente; a revisão acima é só de código

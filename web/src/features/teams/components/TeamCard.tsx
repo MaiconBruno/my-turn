@@ -60,7 +60,7 @@ export function TeamCard({ team, users }: { team: Team; users: User[] }) {
       <ul aria-label={`Gerentes de ${team.name}`} className="flex flex-col gap-1 text-sm">
         {team.managers.map((manager) => (
           <li key={manager.id} className="flex items-center justify-between gap-2">
-            {manager.name}
+            <span className="min-w-0 break-words">{manager.name}</span>
             <Button
               variant="ghost"
               size="sm"
@@ -96,7 +96,7 @@ export function TeamCard({ team, users }: { team: Team; users: User[] }) {
       <ul aria-label={`Colaboradores de ${team.name}`} className="flex flex-col gap-1 text-sm">
         {team.members.map((member) => (
           <li key={member.id} className="flex items-center justify-between gap-2">
-            {member.name}
+            <span className="min-w-0 break-words">{member.name}</span>
             <Button
               variant="ghost"
               size="sm"

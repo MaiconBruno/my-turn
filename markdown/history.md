@@ -8,7 +8,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ## 2026-12-09 — FE-16: revisão de responsividade (RNF14)
 
-**O que foi feito** — varredura de código em todas as telas atrás de largura fixa, grade sem quebra e overflow. Só um problema real: a linha de horários de funcionamento (`BusinessHoursForm`) somava ~408 px e estourava um celular de 320 px; agora quebra linha (`flex-wrap`, rótulo `w-full sm:w-28`). O resto já era responsivo (formulários `sm:grid-cols-*`, agenda com rolagem horizontal, sino e diálogos com largura máxima).
+**O que foi feito** — varredura de código em todas as telas atrás de largura fixa, grade sem quebra e overflow. Também: nomes longos nas listas de gerentes e colaboradores da equipe (`TeamCard`) passam a quebrar (`min-w-0 break-words`) em vez de empurrar o botão "Remover". Só um problema real: a linha de horários de funcionamento (`BusinessHoursForm`) somava ~392 px (mais que os 248 px úteis em 320 px) e estourava um celular de 320 px; agora quebra linha (`flex-wrap`, rótulo `w-full sm:w-28`). O resto já era responsivo (formulários `sm:grid-cols-*`, agenda com rolagem horizontal, sino e diálogos com largura máxima).
 
 **Decisões e ADRs** — nenhuma. **Limite honesto:** conferência por leitura de código, não por tela aberta; o E2E em viewport de celular e a conferência visual ficam com a pessoa responsável.
 
