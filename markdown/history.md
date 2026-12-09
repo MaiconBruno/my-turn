@@ -12,7 +12,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Decisões e ADRs** — sem ADR nova. Não foi criado `.claudeignore`: a documentação do Claude Code diz que o arquivo não tem efeito e manda usar regras `Read` em `deny`. Quem precisar ler algo dentro de `node_modules` (tipos de uma biblioteca, por exemplo) retira a regra temporariamente.
 
-**Arquivos principais** — `.claude/settings.json`.
+**Arquivos principais** — `.claude/settings.json`, `markdown/pull-requests.md` (#16 aberto; #15 em `develop`).
 
 **Pendente** — discutir as outras medidas de economia de tokens, a começar pelo tamanho do `markdown/history.md`.
 
