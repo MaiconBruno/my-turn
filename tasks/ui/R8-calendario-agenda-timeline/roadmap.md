@@ -1,10 +1,10 @@
 # R.8 · Calendário, agenda do recurso e timeline de notificações — roadmap
 
-- **Status:** em revisão (etapas 1 a 4 feitas; falta só a conferência visual da pessoa responsável)
+- **Status:** feito (etapas 1 a 4, pt2 e conferência em celular)
 - **Fase:** Redesenho visual (ADR 0015)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item R.8
 - **Card:** [card.md](card.md)
-- **PR:** [#25](https://github.com/MaiconBruno/my-turn/pull/25), `refactor/ui-calendario-timeline`, empilhado no #24
+- **PRs:** [#25](https://github.com/MaiconBruno/my-turn/pull/25) (`refactor/ui-calendario-timeline`) e [#26](https://github.com/MaiconBruno/my-turn/pull/26) (`refactor/ui-agenda-pt2`), ambos em `develop`
 
 ## Entregas
 
@@ -21,8 +21,8 @@
   - [x] Cobertura do `web`: 99,3% de linhas e 96,7% de ramos, com `--testTimeout=30000` (ver `main.test.tsx` abaixo)
   - [x] `make test-e2e`: 16 de 16, incluindo UC13 e UC22 em desktop e celular. Uma rodada teve 1 timeout de 30 s no UC26 do celular (equipes, fora da agenda); a repetição passou
   - [x] `contrast.test.ts`: pares novos do chip e do dia (`card` com `muted-foreground`, `muted` com `foreground`); o dia de hoje não usa mais `bg-primary/15`
-  - [ ] **Conferência visual em celular (RNF14)**: o E2E do celular passa, mas a aparência (semana rolando na horizontal, chips do mês, calendário no cartão) precisa do olhar da pessoa responsável
-  - [ ] `make test-cov` da `api/` e a integração precisam do Postgres no ar (`docker compose up -d db`); não rodaram aqui e esta tarefa não toca a `api/`
+  - [x] **Conferência visual em celular (RNF14)**: conferida e aprovada pela pessoa responsável, com o título do período corrigido (`‹ período ›` na linha de cima)
+  - [ ] `make test-cov` da `api/` e a integração precisam do Postgres no ar (`docker compose up -d db`); não rodaram nesta tarefa, que não toca a `api/` (fica para o próximo `make check` completo)
 
 ## Pendências conhecidas
 
@@ -33,7 +33,6 @@
 
 ## Fluxo do PR
 
-- [ ] Push de `refactor/ui-calendario-timeline` para o #25 receber as etapas 2 e 3 (hoje só existem localmente)
-- [ ] Atualizar a linha do #25 em [`markdown/pull-requests.md`](../../../markdown/pull-requests.md) com o que entrou
-- [ ] Quando o #24 for mergeado em `develop`, rebasear esta branch em `develop` e retargetar o #25
-- [ ] Revisão do #25 pela pessoa responsável
+- [x] #25 (etapas 1 a 3) mergeado em `develop`, depois do #24, sem conflito
+- [x] #26 (pt2, etapa 4 e verificações) mergeado em `develop`
+- [x] Painel [`markdown/pull-requests.md`](../../../markdown/pull-requests.md) atualizado com o #25 e o #26
