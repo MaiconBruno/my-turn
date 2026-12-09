@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — PR #25 retargetado para `develop`; o restante da R.8 vai no pt2
+
+**O que foi feito** — o #24 foi mergeado em `develop` (`aa5aec0`), então o #25 passou de `refactor/componentes-globais` para `develop`; o diff contra `develop` traz só o trabalho da R.8, sem conflito. A branch foi publicada com as etapas 2 e 3. Decidido: o #25 fecha as etapas 1 a 3, e a etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13) e as verificações de E2E, contraste e celular seguem num segundo PR (pt2) da mesma feature. Painel de PRs atualizado.
+
+**Decisões e ADRs** — dividir a R.8 em dois PRs para o #25 ser revisado e mergeado sem esperar a vitrine. Sem ADR.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão do #25 e merge pela pessoa responsável; abrir a branch do pt2 a partir de `develop` depois do merge.
+
+---
+
 ## 2026-12-09 — Documentado o que falta da R.8 (card e roadmap da tarefa)
 
 **O que foi feito** — criada a pasta `tasks/ui/R8-calendario-agenda-timeline/` com `card.md` (o quê, por quê, fora do escopo e critério de pronto) e `roadmap.md` (etapas 1 a 3 feitas; etapa 4, verificações que ainda não rodaram, pendências conhecidas e fluxo do PR). A R.8 entrou no índice de `tasks/README.md` e a linha dela em `markdown/roadmap.md` aponta para o roadmap da tarefa. Sem mudança de código.
