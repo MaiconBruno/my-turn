@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — PR #22 aberto para a etapa 2 do redesenho
+
+**O que foi feito** — aberto o PR #22 (`refactor/ui-fase-2-estrutura-compartilhada`), empilhado sobre `refactor/componentes-globais` (#21). O painel de PRs passa a apontar para o número. Sem mudança de código nesta entrada.
+
+**Decisões e ADRs** — o PR é empilhado porque a etapa 2 depende do `BentoCard` da etapa 1; ao mergear o #21, a branch é rebaseada em `develop`.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — revisão e merge do #21 e do #22; rebase do #22 em `develop`; etapa 3 (telas) e documentação.
+
+---
+
 ## 2026-12-09 — Estrutura compartilhada: sidebar, Page/Section em cartão e campos sem borda (etapa 2 do redesenho)
 
 **O que foi feito** (RNF14, RNF02) — o `AppShell` vira sidebar fixa no desktop (`lg+`) com ícones decorativos e botão "Sair" no rodapé; no celular a navegação abre numa folha (`Sheet`) pelo botão "Abrir menu". A barra superior passa a levar as ações (sininho) uma única vez, em qualquer tamanho. A lista de navegação continua `nav aria-label="Principal"` com a mesma ordem e texto dos links, então os testes de menu por perfil seguem valendo. `Page` ganha largura de 6xl e `Section` vira um `BentoCard`, mantendo o nome da região. `QueryList` perde a borda externa, ganha hover suave e mostra `Skeleton` no carregamento, mantendo o texto "Carregando…". `Field` e `SelectField` passam a ter fundo preenchido, sem borda, com foco em anel.
