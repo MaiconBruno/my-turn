@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: #12 em develop e #13 aberto
+
+**O que foi feito** — o #12 foi mergeado em `develop`; aberto o #13 com as duas regras.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão do #13 pela pessoa responsável.
+
 ## 2026-12-08 — Capacidade da sala conta o dono; anonimizar cancela convites
 
 **O que foi feito** — duas regras que estavam em aberto desde a revisão do #12, definidas a partir da sugestão feita à pessoa responsável. O #12 foi mergeado antes do registro das pendências, que segue neste PR.
