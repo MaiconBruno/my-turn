@@ -424,7 +424,7 @@ Não é necessário um cabeçalho de idempotência genérico além do `command_i
 
 - Cada requisição recebe um identificador (`request_id`) que vai no log técnico e no `details` da auditoria, ligando os dois.
 - Log técnico: logger do Nest em JSON na saída padrão, lido com `docker compose logs`. Sem ferramenta extra.
-- A máscara de e-mail é aplicada antes de gravar `details`.
+- A máscara de e-mail é aplicada antes de gravar `details`. O `JsonLogger` ainda passa toda linha por `maskEmailsIn`, como rede de segurança contra quem esquecer (RNF30).
 - Tokens que vão na URL (convite e redefinição de senha) são trocados por `:token` na API (`common/privacy`) e no Nginx antes de qualquer registro (RNF31). Um teste falha se uma rota com `:token` ficar sem máscara.
 - O excesso de requisições não vai para a auditoria do admin: não é recusa por regra de negócio, e um ataque encheria o log.
 - A recusa de origem também não: é proteção contra CSRF, não tentativa de uma pessoa sem permissão, e pode ser repetida sem sessão.
