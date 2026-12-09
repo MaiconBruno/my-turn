@@ -31,8 +31,11 @@ export async function getTestAccount(
     throw new Error('As contas de teste não existem em produção (NODE_ENV=production).');
   }
   if (role === 'admin') {
-    const admin = await prisma.user.findFirst({ where: { role: 'admin' } });
-    if (!admin) {
+    // O admin do seed principal, pelo e-mail do ambiente: a senha exibida é a dele.
+    const admin = await prisma.user.findUnique({
+      where: { email: requireEnv(env, 'SEED_ADMIN_EMAIL') },
+    });
+    if (!admin || admin.role !== 'admin') {
       throw new Error('Não há administrador cadastrado. Rode make seed antes.');
     }
     return {

@@ -170,6 +170,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | a fazer | RNF20, RNF30 |
 | 8.5 | Contrato da API em `/api/docs` com Scalar (só em desenvolvimento) | a fazer | arquitetura 3.4.4, ADR 0012 |
 | 8.6 | Publicação no Cloudflare Pages | a fazer | ADR 0008 |
+| 8.7 | `make get-account` (contas de teste do `seed-dev`) e log técnico do limite de requisições excedido | feito | RF46, RNF29, RNF30 |
 
 ---
 

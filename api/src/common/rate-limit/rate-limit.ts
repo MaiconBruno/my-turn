@@ -17,6 +17,8 @@ import { maskEmail } from '../privacy/mask-email';
 
 export const RATE_LIMIT = 'rate-limit:profile';
 
+const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
 /** Rotas com limite próprio. As demais usam o de usuário logado ou o de IP. */
 export type RateLimitProfile = 'login' | 'forgot-password' | 'token' | 'invitation';
 
@@ -80,8 +82,11 @@ export class RateLimitGuard extends ThrottlerGuard {
     rule: Rule,
   ): void {
     const body = request.body as { email?: unknown } | undefined;
+    // Só o que tem formato de e-mail é mascarado e gravado; outro texto no campo vira `***`,
+    // para uma senha digitada no lugar errado não aparecer no log.
+    const typed = typeof body?.email === 'string' ? body.email.trim().toLowerCase() : undefined;
     const email =
-      typeof body?.email === 'string' ? maskEmail(body.email.trim().toLowerCase()) : undefined;
+      typed === undefined ? undefined : EMAIL_SHAPE.test(typed) ? maskEmail(typed) : '***';
     this.techLog.warn(
       {
         message: 'rate limit exceeded',

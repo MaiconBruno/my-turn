@@ -68,14 +68,14 @@ describe('ErrorFilter', () => {
     },
   );
 
-  it('arquitetura 6.1: limite excedido responde 429 e fica só no log', async () => {
+  it('arquitetura 6.1: limite excedido responde 429, sem auditoria e sem log duplicado', async () => {
     const { filter, host, audit, logger, response } = setup();
 
     await filter.catch(new ThrottlerException(), host);
 
     expect(response.status).toHaveBeenCalledWith(429);
     expect(response.json).toHaveBeenCalledWith(expect.objectContaining({ code: 'RATE_LIMITED' }));
-    expect(logger.warn).toHaveBeenCalled();
+    expect(logger.warn).not.toHaveBeenCalled();
     expect(audit.record).not.toHaveBeenCalled();
   });
 

@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Correções da revisão do PR #19 (versão piloto)
+
+**O que foi feito** (RF46, RNF29, RNF30, RNF31) — corrigidos os pontos da revisão por subagente. `get-account` do admin passa a usar o admin do seed (`SEED_ADMIN_EMAIL`), e não o primeiro admin que aparecer. O log do limite excedido só mascara valor com formato de e-mail; outro texto no campo vira `***`, para uma senha digitada no lugar errado não aparecer. O `ErrorFilter` deixa de registrar o 429, que passa a ter uma linha só, a do `RateLimitGuard`. Testes novos: cada escopo do limite de login, perfil sem escopo, e-mail inválido, erro que não é de limite, e `get-account` (papéis, produção, conta ausente, papel mudado, variável ausente, sem escrita). O teste do `seed-dev` esperava `[7, 2, 2, 6]` e já falhava com os dados novos do PR; agora espera `[8, 2, 2, 11]`.
+
+**Decisões e ADRs** — o IP continua no log, porque é a chave do contador e sem ele o registro não diz de onde veio o bloqueio. A lista de negações do `.claude/settings.json` ganhou `.env.bak`, `.env.backup`, `.env.staging` e `.env.*.bak`; o padrão genérico `.env.*` não volta, porque a negação vence a permissão e bloquearia o `.env.example`. Nova tarefa 8.7 no roadmap, `feito`. Sem ADR.
+
+**Arquivos principais** — `api/src/common/rate-limit/`, `api/src/common/errors/error.filter.ts`, `api/prisma/get-account.ts`, `api/test/integration/seed.spec.ts`, `.claude/settings.json`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — o contador de login ainda conta logins bem-sucedidos. O aviso "a senha já foi trocada" do `get-account` olha só `mustChangePassword` e erra para as contas de teste. Dois pontos pré-existentes, fora do PR: a chave `email:undefined` quando o pedido não traz e-mail, e o `console.error(error)` completo no fim do `seed-dev.ts`.
+
+---
+
 ## 2026-12-09 — Log técnico do limite de requisições excedido
 
 **O que foi feito** (RNF29, RNF30, arquitetura 6.1) — quando um limite de requisições estoura, o `RateLimitGuard` grava uma linha `rate limit exceeded` no log técnico, com o perfil da rota, o escopo do contador que estourou (`ip+email`, `ip`, `email` ou `default`), o limite, a janela, o IP e o e-mail mascarado. Senha, token e corpo do pedido não entram. A recusa continua igual para o cliente (429, `RATE_LIMITED`). Diagnóstico feito no caso do colaborador: o contador de login é por IP + e-mail e conta também logins bem-sucedidos.
