@@ -1,6 +1,6 @@
 # BE-10 · Autenticação e senhas — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 3
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 3.7, 3.8
 - **Card:** [card.md](card.md)
