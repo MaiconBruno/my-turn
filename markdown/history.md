@@ -6,6 +6,54 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Agenda no celular: o período ganha a linha de cima (RNF14)
+
+**O que foi feito** — no celular o título do período era espremido entre as setas pelo botão "Hoje" e pelos filtros Dia, Semana e Mês, e quebrava em duas linhas. Agora o bloco `‹ período ›` ocupa a linha inteira de cima (`w-full`) e "Hoje" e a visão descem para a linha de baixo; a partir de `sm` tudo continua numa linha só. O título do período usa 14px no celular (`text-sm`) e 16px a partir de `sm`. Um teste confere as classes da quebra e da fonte, já que o jsdom não avalia media query.
+
+**Também** — o título abrevia o mês: "jan. de 2027" no mês e "seg., 04 de jan. de 2027" no dia (`formatMonth` e `formatShortDay` em `lib/date.ts`); `formatLongDay` segue por extenso nas outras telas.
+
+**Decisões e ADRs** — sem ADR. **Pendente** — conferir a aparência em celular real.
+
+**Arquivos principais** — `web/src/components/shared/agenda/Agenda.tsx` e `Agenda.test.tsx`.
+
+---
+
+## 2026-12-09 — R.8 pt2 fechada: vitrine, contraste, roadmaps e verificações (RF22, RNF14, RNF32, RNF33)
+
+**O que foi feito** — etapa 4: `/componentes` ganhou `StatusBadge` (quatro estados e o desconhecido), `AgendaCalendar` e a linha do tempo de avisos, com três testes; `contrast.test.ts` ganhou os pares do chip da agenda; botão "Hoje" em contorno (`outline`); registro nos roadmaps de FE-09, FE-10, FE-13, da R.8, geral e do índice. Verificações: lint e tipos passam; cobertura do `web` 99,3% de linhas e 96,7% de ramos; `make test-e2e` 16 de 16 (UC13 e UC22 em desktop e celular), depois de uma rodada com 1 timeout intermitente no UC26 do celular.
+
+**Decisões e ADRs** — sem ADR. A conferência visual em celular fica com a pessoa responsável. `make test-cov` completo falhou só porque a integração da `api/` precisa do Postgres do `docker compose up -d db`, que não estava no ar; esta tarefa não toca a `api/`.
+
+**Arquivos principais** — `web/src/features/preview/components/ComponentesPage.tsx` e o teste, `web/src/theme/contrast.test.ts`, `web/src/components/shared/agenda/Agenda.tsx`, roadmaps em `tasks/` e `markdown/`.
+
+**Pendente** — conferência visual em celular; `main.test.tsx` (timeout conhecido, tarefa própria); atualizar a linha do PR no painel quando o pt2 abrir PR.
+
+---
+
+## 2026-12-09 — Agenda no estilo Google Agenda: grade de horas, chips no mês e mês controlado (RF22, RNF14)
+
+**O que foi feito** — a `Agenda` deixa de empilhar cartões no dia (que esticavam a altura com várias reservas). Semana e dia viram grade de horas (3 rem por hora, faixa visível = funcionamento da semana, ampliada se a ocupação pedir), com as ocupações posicionadas pelo horário e as sobrepostas lado a lado em colunas (`placeOn`, `minutesOn` em `occupation.ts`); horas fora do funcionamento apagadas; semana rola na horizontal no celular. O mês mostra até 2 chips neutros (selo de horário + nome) e "+N mais" que abre o dia. O cartão da reserva é neutro (substitui o laranja primário). `AgendaCalendar` passou a mês controlado (`month`/`onMonthChange`), sem remontar, o que preserva o foco do teclado.
+
+**Decisões e ADRs** — decisão do responsável em conversa; sem ADR. Reservas de dia inteiro não ampliam a faixa de horas. `make check` e E2E não rodaram; só `main.test.tsx` falhou (timeout já conhecido).
+
+**Arquivos principais** — `web/src/components/shared/agenda/Agenda.tsx`, `occupation.ts`, `AgendaCalendar.tsx` e os testes ao lado.
+
+**Pendente** — conferência visual em celular, E2E (UC13/UC22), vitrine (etapa 4), roadmaps FE-09/FE-10/FE-13, atualizar `tasks/ui/R8-*/roadmap.md`.
+
+---
+
+## 2026-12-09 — Agenda pt2: hoje com anel, reserva em laranja primário e "Hoje" sempre visível (RF22, RNF14)
+
+**O que foi feito** — na `Agenda`: o dia de hoje deixa o fundo laranja translúcido e ganha fundo de cartão com anel `ring-primary`; o cartão interno de cada reserva (hora e nome) passa a `bg-primary` com `text-primary-foreground` (antes branco com texto preto); a barra fica `‹ período ›` agrupada, com o botão "Hoje" sempre visível, desligado quando o período exibido já inclui hoje; no celular o título ocupa a linha entre as setas e a visão vai para a linha de baixo. Três testes novos.
+
+**Decisões e ADRs** — decisão do responsável em conversa. Texto branco sobre `#FB7B52` já é exceção de contraste declarada em `contrast.test.ts` (2026-12-09). Sem ADR.
+
+**Arquivos principais** — `web/src/components/shared/agenda/Agenda.tsx`, `Agenda.test.tsx`, `markdown/history.md`.
+
+**Pendente** — conferência visual em celular, E2E de UC13/UC22, `make check`, foco do teclado no `AgendaCalendar`, vitrine (etapa 4).
+
+---
+
 ## 2026-12-09 — Testes da `Agenda` e do `StatusBadge` após a revisão do #25 (RF22, RNF14)
 
 **O que foi feito** — dos achados da revisão automática do #25, dois foram tratados. (1) `Agenda.test.tsx` ganhou testes do que a etapa 2 acrescentou sem cobertura própria: o mês lista todo dia aberto sem reserva como "Livre" (cinco segundas-feiras na grade de jan/2027, nenhuma em dia fechado nem em dia com reserva) e só o dia de hoje recebe `aria-current="date"` (relógio fixado com `vi.useFakeTimers` só para `Date`). (2) `StatusBadge.test.tsx` ganhou o caso de textos que existem em `Object.prototype` (`constructor`, `toString`, `__proto__`).

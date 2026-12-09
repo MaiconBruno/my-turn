@@ -23,6 +23,9 @@ const PAIRS: Array<[bg: keyof typeof PALETTE.colors, fg: keyof typeof PALETTE.co
   ['status-cancelled', 'status-cancelled-foreground'],
   // Texto de superfície: o link do Button `link` usa `text-primary` sobre o cartão branco.
   ['card', 'primary'],
+  // Agenda: chip de reserva (selo de horário e nome) e dia por superfície.
+  ['card', 'muted-foreground'],
+  ['muted', 'foreground'],
 ];
 
 /** Contornos de controles (campos e botões de contorno): WCAG 1.4.11 pede 3:1 sobre a superfície. */
