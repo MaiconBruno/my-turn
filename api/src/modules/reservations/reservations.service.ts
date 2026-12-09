@@ -16,6 +16,7 @@ import {
   searchPeople,
   teamReservations,
 } from './queries/listings';
+import { resourceOccupancy } from './queries/occupancy';
 
 @Injectable()
 export class ReservationsService {
@@ -62,5 +63,9 @@ export class ReservationsService {
 
   agenda(actor: SessionUser, resourceId: string, from: string, to: string) {
     return resourceAgenda(this.prisma, actor, resourceId, from, to);
+  }
+
+  occupancy(actor: SessionUser, resourceId: string, date: string) {
+    return resourceOccupancy(this.prisma, actor, resourceId, date);
   }
 }

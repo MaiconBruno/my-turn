@@ -109,6 +109,12 @@ export class AgendaQueryDto {
   to!: string;
 }
 
+export class OccupancyQueryDto {
+  @Matches(DATE)
+  @IsISO8601({ strict: true })
+  date!: string;
+}
+
 export class ListReservationsDto {
   @IsOptional()
   @IsIn(['upcoming', 'past'])

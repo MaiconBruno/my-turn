@@ -476,6 +476,33 @@ describe('reservas', () => {
     ).toBe('RESOURCE_NOT_FOUND');
   });
 
+  it('RF86 e RF40: a ocupação do dia conta os lugares e esconde o nome de quem não pode ver', async () => {
+    await book(who.caio, rooms.table, slot(2, '09:00', '10:00')).expect(201);
+    await book(who.lia, rooms.table, slot(2, '09:00', '10:00')).expect(201);
+    const url = `/resources/${rooms.table}/occupancy`;
+
+    const seen = (await who.rui.get(`${url}?date=${dayOf(2)}`).expect(200)).body as object;
+    expect(seen).toMatchObject({
+      layout: 'shared_table',
+      occupancyMode: 'shared_seats',
+      total: 3,
+      entries: [
+        { seats: 1, mine: false, ownerName: null },
+        { seats: 1, mine: false, ownerName: null },
+      ],
+    });
+    expect((await who.caio.get(`${url}?date=${dayOf(2)}`)).body).toMatchObject({
+      entries: expect.arrayContaining([
+        expect.objectContaining({ mine: true, ownerName: 'Caio' }),
+      ]) as unknown,
+    });
+    expect((await who.rui.get(`${url}?date=${dayOf(3)}`)).body).toMatchObject({ entries: [] });
+    expect(code(await who.rui.get(`${url}?date=amanha`))).toBe('VALIDATION_ERROR');
+    expect(code(await who.rui.get(`/resources/${rooms.off}/occupancy?date=${dayOf(2)}`))).toBe(
+      'RESOURCE_NOT_FOUND',
+    );
+  });
+
   it('UC20 e UC21: minhas reservas, as da equipe e o detalhe', async () => {
     await app.db.prisma.reservationParticipant.deleteMany();
     await app.db.prisma.reservationStatusControl.deleteMany();

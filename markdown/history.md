@@ -6,6 +6,28 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — BE-32: ajustes da revisão do PR #54
+
+**O que foi feito** — teste da visibilidade do nome para o gerente (RF39). A revisão não achou bug.
+
+**Documentação** — painel de PRs; nada mais mudou. **Pendente** — para o FE-18 em diante: a ocupação vem sem agregação por horário (o mapa calcula o pico do período escolhido), sem status nem id da reserva, e `seats` pode passar de `total` em reserva em andamento após redução de lugares; o Scalar mostra a rota sem o formato da resposta.
+
+---
+
+## 2026-12-09 — BE-32: leitura de ocupação do recurso no dia (RF86, RNF12)
+
+**O que foi feito** — `GET /resources/:id/occupancy?date=AAAA-MM-DD` devolve o total de lugares e cada ocupação do dia (período, lugares tomados, "meu" e o nome de quem reservou só para quem pode ver, RF40). Lê da `RESERVATION_AGENDA_VIEW` (ADR 0004), compartilhando a consulta com a agenda. Testes unitários, de integração e de volume.
+
+**Decisões e ADRs** — ADR 0016; nenhuma nova.
+
+**Arquivos principais** — `reservations/queries/occupancy.ts` e `agenda.ts`.
+
+**Documentação** — arquitetura (rota) e glossário; o contrato no Scalar é gerado da rota. `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — o teste "UC16, UC29" de `admin-resources.spec.ts` falhou uma vez e passou ao repetir; hipótese: o job de cancelamento automático rodou no meio dele.
+
+---
+
 ## 2026-12-09 — BE-31: ajustes da revisão do PR #53
 
 **O que foi feito** — as restrições `CHECK` passam a recusar `capacity` nula (RF87); o formulário de recurso mantém e edita os lugares da mesa compartilhada, que antes não podia ser salva pela tela.
