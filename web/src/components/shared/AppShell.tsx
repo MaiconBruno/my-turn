@@ -2,23 +2,29 @@ import { Link } from '@tanstack/react-router';
 import type { ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 
+const EVERYONE = ['admin', 'manager', 'collaborator'];
+
 const LINKS = [
+  { to: '/recursos', label: 'Recursos', roles: EVERYONE },
+  { to: '/reservas', label: 'Reservas', roles: EVERYONE },
   { to: '/usuarios', label: 'Usuários', roles: ['admin', 'manager'] },
   { to: '/equipes', label: 'Equipes', roles: ['admin', 'manager'] },
-  { to: '/recursos', label: 'Recursos', roles: ['admin'] },
   { to: '/pendencias', label: 'Pendências', roles: ['admin', 'manager'] },
   { to: '/configuracoes', label: 'Configurações', roles: ['admin'] },
   { to: '/auditoria', label: 'Auditoria', roles: ['admin'] },
+  { to: '/perfil', label: 'Perfil', roles: EVERYONE },
 ] as const;
 
 interface Props {
   role?: string;
   onLogout: () => void;
   children: ReactNode;
+  /** Ações do cabeçalho, como o sininho. */
+  actions?: ReactNode;
 }
 
 /** Moldura da área logada. O menu por perfil é conforto: quem decide é a API (RNF02). */
-export function AppShell({ role, onLogout, children }: Props) {
+export function AppShell({ role, onLogout, actions, children }: Props) {
   return (
     <>
       <header className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b p-4">
@@ -42,9 +48,12 @@ export function AppShell({ role, onLogout, children }: Props) {
             ),
           )}
         </nav>
-        <Button variant="outline" size="sm" className="ml-auto" onClick={onLogout}>
-          Sair
-        </Button>
+        <div className="ml-auto flex items-center gap-2">
+          {actions}
+          <Button variant="outline" size="sm" onClick={onLogout}>
+            Sair
+          </Button>
+        </div>
       </header>
       {children}
     </>

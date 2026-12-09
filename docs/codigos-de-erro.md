@@ -107,6 +107,8 @@ Formato da resposta, sempre:
 | `PARTICIPANT_OUT_OF_SCOPE` | 403 | Você só pode incluir participantes da sua equipe. | RF59 |
 | `PARTICIPANT_NOT_ALLOWED` | 422 | Esta categoria de recurso não aceita participantes. | RF16 |
 | `NOT_A_PARTICIPANT` | 422 | Você não é participante desta reserva. | RF34 |
+| `PARTICIPANT_UNAVAILABLE` | 422 | Esta pessoa não pode ser incluída em reservas. | RF80, RF81 |
+| `DAILY_STARTS_TOMORROW` | 422 | Reserva por dia precisa começar a partir de amanhã. | RF85 |
 
 ## 7. Técnicos
 

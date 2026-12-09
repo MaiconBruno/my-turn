@@ -1,6 +1,7 @@
 import {
   queryOptions,
   useMutation,
+  useQuery,
   useQueryClient,
   useSuspenseQuery,
   type QueryClient,
@@ -9,6 +10,7 @@ import { useNavigate } from '@tanstack/react-router';
 import {
   acceptInvitation,
   changeRequiredPassword,
+  checkResetToken,
   fetchSession,
   isRateLimited,
   login,
@@ -85,3 +87,12 @@ export function useLogout() {
     },
   });
 }
+
+export const useResetLink = (token: string) =>
+  useQuery({
+    queryKey: ['reset-link', token],
+    queryFn: () => checkResetToken(token),
+    retry: false,
+    // Cada consulta conta no limite por IP, que a empresa inteira divide.
+    staleTime: Infinity,
+  });

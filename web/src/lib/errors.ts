@@ -69,6 +69,8 @@ const MESSAGES: Record<string, string> = {
     'Reservas que exigem aprovação só podem ser alteradas por um gerente ou pelo administrador.',
   PARTICIPANT_OUT_OF_SCOPE: 'Você só pode incluir participantes da sua equipe.',
   PARTICIPANT_NOT_ALLOWED: 'Esta categoria de recurso não aceita participantes.',
+  PARTICIPANT_UNAVAILABLE: 'Esta pessoa não pode ser incluída em reservas.',
+  DAILY_STARTS_TOMORROW: 'Reserva por dia precisa começar a partir de amanhã.',
   NOT_A_PARTICIPANT: 'Você não é participante desta reserva.',
   VALIDATION_ERROR: 'Verifique os campos destacados.',
   INTERNAL_ERROR: 'Não foi possível concluir a operação. Tente novamente.',
@@ -81,6 +83,10 @@ export function messageFor(code: string): string {
 /** Mensagem para mostrar na tela, a partir do `code` que a API devolveu. */
 export function errorMessage(error: unknown): string {
   const data: unknown = isAxiosError(error) ? error.response?.data : undefined;
-  const code = (data as { code?: unknown } | null | undefined)?.code;
-  return messageFor(typeof code === 'string' ? code : 'INTERNAL_ERROR');
+  const { code, details } = (data ?? {}) as { code?: unknown; details?: Record<string, unknown> };
+  // Marcadores como `{dias}` vêm preenchidos pelos detalhes da recusa.
+  return messageFor(typeof code === 'string' ? code : 'INTERNAL_ERROR').replace(
+    /\{(\w+)\}/g,
+    (marker, key: string) => String((details?.[key] as number | undefined) ?? marker),
+  );
 }

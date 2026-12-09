@@ -114,9 +114,13 @@ falqon/
 │       ├── 0002-instancia-unica-sem-redis.md
 │       ├── 0003-travas-no-postgres.md
 │       └── …
+├── tasks/                    # board: um card por tarefa
 ├── markdown/                 # acompanhamento do trabalho
 │   ├── roadmap.md            # o que falta, por fase, com status e ligação a UC/RF
-│   └── history.md            # o que já foi feito, uma entrada por sessão de trabalho
+│   ├── history.md            # o que já foi feito, uma entrada por alteração ou definição
+│   └── pull-requests.md      # PRs abertos, em develop e em main
+├── docker/                   # apoio ao compose, inclusive o ambiente do E2E (ADR 0014)
+├── e2e/                      # testes de ponta a ponta (ADR 0009)
 ├── api/
 └── web/
 ```
@@ -204,8 +208,9 @@ web/
     │   ├── __root.tsx       # layout raiz, providers
     │   ├── login.tsx, convite.$token.tsx, redefinir-senha.$token.tsx, esqueci-senha.tsx
     │   └── _app/            # área logada: guarda de sessão, troca obrigatória e menu por perfil
-    │       ├── recursos/, reservas/, pendencias/, equipes/, usuarios/
-    │       ├── notificacoes.tsx, perfil.tsx, auditoria.tsx, configuracoes.tsx
+    │       ├── recursos/, reservas/, notificacoes.tsx, perfil.tsx   # todos os perfis
+    │       ├── _staff/      # gerente e admin: usuários, equipes, pendências
+    │       └── _admin/      # só admin: auditoria, configurações
     ├── lib/
     │   ├── http.ts          # instância do Axios (withCredentials, tratamento de 401, 429 e erro de regra)
     │   ├── query.ts         # QueryClient do TanStack Query
@@ -213,14 +218,14 @@ web/
     │   └── date.ts          # formatação em America/Sao_Paulo
     ├── components/
     │   ├── ui/              # componentes gerados pelo Shadcn (não editar à mão, só via CLI)
-    │   └── shared/          # tabela, filtro, confirmação com lista afetada, máscara, aviso de bloqueio
+    │   └── shared/          # lista, filtro, campos, confirmação com lista afetada e agenda/ (ADR 0011)
     └── features/
         ├── auth/            # cada feature: api.ts, queries.ts (chaves e hooks), schemas.ts, types.ts, components/
         ├── profile/
         ├── users/
         ├── teams/
-        ├── resources/       # lista com filtro e agenda do recurso
-        ├── reservations/    # criar/alterar, participantes, minhas reservas, reservas da equipe
+        ├── resources/       # lista com filtro por categoria e cadastro
+        ├── reservations/    # agenda do recurso, criar/alterar, participantes, minhas e da equipe
         ├── pending/
         ├── notifications/   # sininho, popup, timeline, popup de mudança de equipe
         ├── audit/
@@ -300,7 +305,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 
 **`roadmap.md`:** fases com tarefas, status (`a fazer`, `em andamento`, `feito`) e os UC/RF de cada tarefa. A IA pega a próxima tarefa daqui. O conteúdo das fases será definido numa etapa própria, depois do `schema.prisma`.
 
-**`history.md`:** uma entrada por sessão de trabalho, a mais recente no topo:
+**`history.md`:** uma entrada por alteração ou definição, a mais recente no topo:
 - data;
 - o que foi feito (com UC/RF);
 - decisões tomadas e ADRs criados;
@@ -352,7 +357,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `resources` | listar (filtro por categoria), detalhar, criar, editar (com prévia de impacto), inativar (com prévia), reativar | UC10, UC11, UC13, UC30 |
 | `resources/:id/agenda` | ocupação do recurso num período | UC13 |
 | `settings` | funcionamento (com prévia de impacto), antecedência, limites | UC12 |
-| `reservations` | criar, alterar, cancelar, aprovar, recusar, participantes, sair, minhas, da equipe | UC14 a UC21 |
+| `reservations` | criar, alterar, cancelar, participantes (com a versão lida), sair, detalhar, minhas, da equipe, busca de pessoas (`people`); aprovar e recusar ficam no módulo `pending` | UC14 a UC21 |
 | `pending` | lista única com filtro por tipo | UC29 |
 | `notifications` | listar (timeline), contador de não lidas, marcar uma, marcar todas, confirmar mudança de equipe | UC09, UC22 |
 | `audit` | listar com filtro por tipo e área | UC23 |
@@ -419,6 +424,7 @@ Não é necessário um cabeçalho de idempotência genérico além do `command_i
 - Cada requisição recebe um identificador (`request_id`) que vai no log técnico e no `details` da auditoria, ligando os dois.
 - Log técnico: logger do Nest em JSON na saída padrão, lido com `docker compose logs`. Sem ferramenta extra.
 - A máscara de e-mail é aplicada antes de gravar `details`.
+- Tokens que vão na URL (convite e redefinição de senha) são trocados por `:token` na API (`common/privacy`) e no Nginx antes de qualquer registro (RNF31). Um teste falha se uma rota com `:token` ficar sem máscara.
 - O excesso de requisições não vai para a auditoria do admin: não é recusa por regra de negócio, e um ataque encheria o log.
 - A recusa de origem também não: é proteção contra CSRF, não tentativa de uma pessoa sem permissão, e pode ser repetida sem sessão.
 
@@ -435,13 +441,15 @@ Mailpit no Docker (seção 1.1). A API envia por SMTP; em produção bastaria tr
 | Rota | Chave do limite | Limite |
 |---|---|---|
 | Login | IP + e-mail informado | 5 tentativas a cada 15 min |
+| Login | IP | 100 tentativas a cada 15 min |
+| Login | e-mail informado | 20 tentativas a cada 15 min |
 | Esqueci minha senha | IP + e-mail informado | 3 pedidos por hora |
 | Validar token e criar senha (convite e recuperação) | IP | 10 a cada 15 min |
 | Criar convite e reenviar convite | usuário logado | 20 por hora |
 | Demais rotas com login | usuário logado | 120 por minuto |
 | Demais rotas sem login | IP | 30 por minuto |
 
-- **Login e e-mails mais restritos:** são os pontos de força bruta e de envio de e-mails em massa. O e-mail na chave do login impede que alguém tente várias senhas da mesma conta trocando de IP.
+- **Login e e-mails mais restritos:** são os pontos de força bruta e de envio de e-mails em massa. O login conta três chaves ao mesmo tempo, e o pedido só passa se nenhuma estourou: IP + e-mail barra a insistência numa conta; IP barra quem troca de e-mail (alto, porque a empresa inteira sai pelo mesmo endereço); e-mail barra a mesma conta atacada de vários IPs (acima do primeiro, para que um terceiro não deixe alguém de fora com poucas tentativas).
 - **Rotas logadas por usuário, não por IP:** numa empresa, muita gente sai pelo mesmo IP.
 - **Recusas contam:** o limite é aplicado antes de a API recusar o pedido por falta de sessão, troca de senha pendente, nível ou origem. Pedido sem sessão válida conta por IP, como rota sem login.
 - **Resposta:** HTTP 429, código `RATE_LIMITED`, mensagem "muitas tentativas, tente novamente em alguns minutos" e cabeçalho `Retry-After`. O front mostra a mensagem.
@@ -470,7 +478,7 @@ Mailpit no Docker (seção 1.1). A API envia por SMTP; em produção bastaria tr
 
 - Gravadas na mesma transação do evento que as gera, uma cópia por destinatário (herdada).
 - **Validada:** o front consulta o contador de não lidas a cada 30 segundos (polling do TanStack Query) e ao voltar para a aba. Sem WebSocket no MVP.
-- O popup de mudança de equipe é uma notificação de tipo próprio que só sai da tela com a confirmação explícita (RF76).
+- O popup de mudança de equipe é uma notificação de tipo próprio que só sai da tela com a confirmação explícita (RF76). Gerentes e colegas recebem o mesmo tipo como aviso comum: o popup abre só quando o `userId` do `payload` é o do destinatário (RF13).
 - Aviso com até 5 itens e o restante na timeline (RF43): o `payload` traz a lista completa, e o front mostra os 5 primeiros.
 
 ## 9. Fluxos principais

@@ -140,6 +140,14 @@ export const ERROR_CATALOG = {
     status: 422,
     message: 'Esta categoria de recurso não aceita participantes.',
   },
+  PARTICIPANT_UNAVAILABLE: {
+    status: 422,
+    message: 'Esta pessoa não pode ser incluída em reservas.',
+  },
+  DAILY_STARTS_TOMORROW: {
+    status: 422,
+    message: 'Reserva por dia precisa começar a partir de amanhã.',
+  },
   NOT_A_PARTICIPANT: { status: 422, message: 'Você não é participante desta reserva.' },
   VALIDATION_ERROR: { status: 422, message: 'Verifique os campos destacados.' },
   INTERNAL_ERROR: {

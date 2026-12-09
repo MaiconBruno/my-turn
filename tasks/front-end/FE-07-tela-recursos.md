@@ -7,7 +7,7 @@
 - **Origem:** UC10, UC13, RF15–RF17, RF21
 - **Depende de:** [FE-02](../front-end/FE-02-base-da-aplicacao.md), [BE-16](../back-end/BE-16-recursos.md)
 
-> No PR do painel administrativo, para o admin.
+> Cadastro em `develop` (PR #12); lista para todos os perfis na `feat/colaborador`.
 
 ## Entregas
 

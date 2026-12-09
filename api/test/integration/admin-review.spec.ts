@@ -234,7 +234,6 @@ describe('painel: segurança, concorrência e consistência', () => {
       const client = await app.signIn((await person(role)).email);
       const responses = await Promise.all([
         ...[
-          '/resources',
           '/settings',
           '/audit',
           `/users/${id}/block-preview`,

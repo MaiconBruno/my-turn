@@ -18,6 +18,8 @@ describe('validateEnv', () => {
     expect(env.API_PORT).toBe(47300);
     expect(env.LOG_LEVEL).toBe(LogLevel.Log);
     expect(env.THROTTLE_LOGIN_LIMIT).toBe(5);
+    expect(env.THROTTLE_LOGIN_IP_LIMIT).toBe(100);
+    expect(env.THROTTLE_LOGIN_EMAIL_LIMIT).toBe(20);
     expect(env.THROTTLE_LOGIN_TTL_SECONDS).toBe(900);
   });
 

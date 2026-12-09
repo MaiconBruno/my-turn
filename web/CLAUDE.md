@@ -38,6 +38,9 @@ features/<nome>/
 - **Visibilidade e permissão vêm da API.** O front não decide quem vê o nome de quem reservou nem quem pode aprovar: ele exibe o que a API devolveu. Esconder menu e rota por perfil é só conforto de navegação (RNF02, RNF03).
 - **Filtros ficam na URL**, em parâmetros tipados do TanStack Router (categoria, equipe, período, tipo de pendência, tipo e área da auditoria), para a tela filtrada poder ser recarregada e compartilhada.
 - **Textos em português do Brasil**, telas responsivas e usáveis em celular (RNF14, RNF15).
+- Siga fielmente o solicitado e em caso de dúvida faça questionamento sobre a implementação, mas nunca suponha ou implemente algo que não foi solicitado. 
+- Se algo que for realizado comprometer as medida de segurança você deve avisar mesmo em ambiente de development.
+- Sempre atualize as documentação após uma implementação nova ou alteração. 
 
 ## Tratamento de resposta da API
 
@@ -61,7 +64,8 @@ URL em português, arquivo em inglês quando for código de apoio:
 /login  /esqueci-senha  /redefinir-senha/$token  /convite/$token
 _app/
   /recursos  /recursos/$id            lista com filtro e agenda do recurso
-  /reservas  /reservas/nova           criar, alterar, minhas, da equipe
+  /reservas  /reservas/nova           criar, minhas, da equipe
+  /reservas/$id                       detalhe: alterar, participantes, cancelar, sair
   /pendencias                         tela única de aprovações
   /equipes   /usuarios
   /notificacoes  /perfil  /auditoria  /configuracoes

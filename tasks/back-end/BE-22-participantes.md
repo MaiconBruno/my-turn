@@ -1,16 +1,18 @@
 # BE-22 · Participantes de sala coletiva
 
-- **Status:** a fazer
+- **Status:** em revisão
 - **Área:** Back-end
 - **Fase:** 5
 - **Roadmap:** 5.11
 - **Origem:** UC15, UC19, RF31–RF34, RF59, RF74
 - **Depende de:** [BE-19](../back-end/BE-19-criar-reserva.md)
 
+> Na `feat/colaborador`.
+
 ## Entregas
 
-- [ ] Busca de participantes (só nome e equipe)
-- [ ] Adicionar, remover e sair
+- [x] Busca de participantes (só nome e equipe)
+- [x] Adicionar, remover e sair
 
 ## Pronto quando
 

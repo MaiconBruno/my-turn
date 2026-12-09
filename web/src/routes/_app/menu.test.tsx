@@ -13,7 +13,14 @@ describe('menu e guardas por perfil', () => {
     fakeApi({}, {}, manager);
     await renderRoute('/');
 
-    expect(await menu()).toEqual(['Usuários', 'Equipes', 'Pendências']);
+    expect(await menu()).toEqual([
+      'Recursos',
+      'Reservas',
+      'Usuários',
+      'Equipes',
+      'Pendências',
+      'Perfil',
+    ]);
   });
 
   it('RNF02: o colaborador não tem telas de gestão e volta ao início', async () => {
@@ -21,7 +28,7 @@ describe('menu e guardas por perfil', () => {
     await renderRoute('/equipes');
 
     expect(await screen.findByText('Olá, Ada')).toBeInTheDocument();
-    expect(await menu()).toEqual([]);
+    expect(await menu()).toEqual(['Recursos', 'Reservas', 'Perfil']);
   });
 
   it('RNF02: o gerente não abre as telas só do administrador', async () => {

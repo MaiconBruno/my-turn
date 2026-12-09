@@ -1,13 +1,13 @@
 # BE-13 · Usuários: consulta e níveis
 
-- **Status:** em revisão
+- **Status:** em andamento
 - **Área:** Back-end
 - **Fase:** 4
 - **Roadmap:** 4.1
 - **Origem:** UC04, UC27, RF07, RF50, RF51, RF82
 - **Depende de:** [BE-10](../back-end/BE-10-auth.md)
 
-> Admin no PR do painel administrativo; visão do gerente (RF51) no PR do painel do gerente.
+> Em `develop` pelos PRs #12 e #15. Falta o E2E do UC04.
 
 ## Entregas
 

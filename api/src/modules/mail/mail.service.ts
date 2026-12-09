@@ -28,4 +28,13 @@ export class MailService {
       text: `Você foi convidado para o Falqon.\n\nCrie sua senha em ${this.appUrl}/convite/${token}\n\nO link vale 7 dias e só pode ser usado uma vez.`,
     });
   }
+
+  async sendPasswordReset(to: string, token: string): Promise<void> {
+    await this.transport.sendMail({
+      from: this.from,
+      to,
+      subject: 'Redefinição de senha do Falqon',
+      text: `Recebemos um pedido para redefinir a sua senha.\n\nCrie a senha nova em ${this.appUrl}/redefinir-senha/${token}\n\nO link vale 1 hora e só pode ser usado uma vez. Se não foi você, ignore este e-mail.`,
+    });
+  }
 }

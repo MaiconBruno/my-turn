@@ -128,16 +128,16 @@ async function cancelManagerRequests(
   }
 }
 
-/** RF83: as pendentes passam para a fila de aprovação da equipe nova (ou do admin). */
-export async function movePendingReservations(
+/**
+ * A agenda guarda a equipe atual do dono, que decide quem vê o nome (RF40) e para qual fila vão
+ * as pendentes (RF83). Vale para todas as reservas dele, e não só para as pendentes.
+ */
+export async function moveReservationsInAgenda(
   tx: TransactionClient,
   userId: string,
   teamId: string | null,
 ): Promise<void> {
-  await tx.reservationAgendaView.updateMany({
-    where: { ownerId: userId, status: 'pending' },
-    data: { teamId },
-  });
+  await tx.reservationAgendaView.updateMany({ where: { ownerId: userId }, data: { teamId } });
 }
 
 interface Move {
@@ -159,7 +159,7 @@ export async function moveCollaborator(
     where: { userId: user.id, status: 'pending' },
     data: { status: 'canceled', decidedAt: new Date() },
   });
-  await movePendingReservations(tx, user.id, toTeamId);
+  await moveReservationsInAgenda(tx, user.id, toTeamId);
 
   const payload: Prisma.InputJsonObject = { userId: user.id, fromTeamId: user.teamId, toTeamId };
   await notify(tx, [user.id], 'team_changed', 'Sua equipe mudou. Confirme a leitura.', payload);

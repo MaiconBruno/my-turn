@@ -1,13 +1,13 @@
 # BE-17 · Configurações do sistema
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Back-end
 - **Fase:** 5
 - **Roadmap:** 5.2
 - **Origem:** UC12, RF20
 - **Depende de:** [BE-08](../back-end/BE-08-auditoria-gravacao.md), [BE-09](../back-end/BE-09-autorizacao.md)
 
-> No PR do painel administrativo.
+> Em `develop` pelo PR #12.
 
 ## Entregas
 

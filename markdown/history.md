@@ -6,6 +6,47 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Correções da revisão do #17 e regra sobre segredos em registro
+
+**O que foi feito** (UC14, UC15, UC17, UC19, UC22, UC24, UC33, RF40, RF80, RF81, RF85, RNF02, RNF07, RNF08, RNF26, RNF31) — corrigidos os 18 achados da revisão feita por subagente. Os principais: o token de redefinição de senha ia para o log e a auditoria; a tela da reserva duplicava o bloco de participantes; bloqueado ou anonimizado entrava como participante; a agenda mantinha a equipe antiga nas reservas confirmadas; "Reservar" falhava em HTTP fora de `localhost`; a anonimização deixava o nome nos avisos; participantes sem controle de versão.
+
+**Decisões e ADRs** — definido pela pessoa responsável: reserva por dia começa a partir de amanhã (RF85) e participante bloqueado é recusado com `PARTICIPANT_UNAVAILABLE`. Novas regras: nenhum segredo em log ou auditoria (RNF31) e nada além do que os requisitos pedem. Pedido de aprovação não é aceito a menos de 1 hora do início. Sem ADR nova.
+
+**Arquivos principais** — `e2e/tests/collaborator.spec.ts` (espera a saída terminar antes de pedir o link), `docker/compose.e2e.yml`, `api/src/common/privacy/`, `web/nginx.conf`, `api/src/modules/reservations/`, `web/src/features/reservations/`, `CLAUDE.md`, `docs/`.
+
+**Pendente** — revisão e merge do #17. Avisos gravados antes desta correção não têm a marca que permite apagar o nome na anonimização (só em bancos locais).
+
+## 2026-12-09 — Painel de PRs: #17 aberto
+
+**O que foi feito** — commit, push e abertura do PR do painel do colaborador para `develop`.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão e merge do #17 pela pessoa responsável.
+
+## 2026-12-09 — Documentação e board alinhados ao estado do projeto
+
+**O que foi feito** — o `README.md` deixa de dizer que o projeto está na fase 1. Arquitetura, modelagem e glossário passam a descrever as rotas e telas de reserva e o popup só de quem mudou de equipe (RF13). No board, cards já mergeados e completos viram `feito`; os que têm pendência voltam para `em andamento`, com o que falta; os desta entrega ficam `em revisão`, e as notas antigas foram reescritas.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `docs/arquitetura.md`, `docs/modelagem.md`, `docs/glossario.md`, `tasks/`.
+
+**Pendente** — commit e PR da `feat/colaborador`.
+
+## 2026-12-09 — Painel do colaborador: telas, API e reservas
+
+**O que foi feito** (UC09, UC13 a UC22, UC24, UC33, RF13, RF22 a RF44, RF48, RF49, RF66, RF73 a RF76, RNF06 a RNF08, RNF14) — todos passam a consultar recursos e agenda num calendário próprio (dia, semana e mês; lista no celular), reservar, alterar, cancelar, escolher participantes, sair de reunião, ver "minhas reservas", usar o sininho, a linha do tempo e o popup de mudança de equipe, editar o próprio perfil e recuperar a senha. Gerente e administrador também reservam em nome de outro e veem as reservas da equipe. A API ganhou o núcleo e os comandos de reserva, consultas, notificações, perfil, redefinição de senha e o cancelamento automático.
+
+- Correção (RF13): gerentes e colegas avisados de uma mudança de equipe recebiam o popup de confirmação, que é só de quem mudou.
+- Correção (arquitetura 6.1): o login passa a contar também por IP e por e-mail (BE-30).
+
+**Decisões e ADRs** — sem ADR nova; `@nestjs/schedule` entrou para o job. A página inicial lista as próximas reservas. O ambiente descartável do E2E afrouxa os limites de requisições, porque a suíte sai de um IP e entra várias vezes com o único administrador.
+
+**Arquivos principais** — `api/src/modules/reservations/`, `notifications/`, `profile/`, `jobs/`, `auth/`, `web/src/features/reservations/`, `notifications/`, `profile/`, `web/src/components/shared/agenda/`, `e2e/tests/collaborator.spec.ts`, `docker/compose.e2e.yml`.
+
+**Pendente** — commit e PR para `develop`; incluir `THROTTLE_LOGIN_IP_LIMIT` e `THROTTLE_LOGIN_EMAIL_LIMIT` no `.env.example` (a API usa 100 e 20 por padrão); revisão visual das telas; E2E de UC04, UC06 e UC31.
+
 ## 2026-12-08 — Arquivos irrelevantes fora do contexto do Claude Code
 
 **O que foi feito** — `permissions.deny` do `.claude/settings.json` passa a recusar a leitura de dependências, builds, cobertura, relatórios do Playwright, `package-lock.json`, `*.tsbuildinfo` e `routeTree.gen.ts`.

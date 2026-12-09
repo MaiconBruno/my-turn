@@ -1,13 +1,13 @@
 # BE-14 · Equipes e membros
 
-- **Status:** em revisão
+- **Status:** em andamento
 - **Área:** Back-end
 - **Fase:** 4
 - **Roadmap:** 4.2, 4.5
 - **Origem:** UC06, UC07, UC25, UC28, RF09, RF10, RF14, RF52–RF55, RF79
 - **Depende de:** [BE-13](../back-end/BE-13-usuarios.md), [BE-27](../back-end/BE-27-notificacoes.md)
 
-> Admin no PR do painel administrativo; ações do gerente (RF52, RF54) no PR do painel do gerente.
+> Em `develop` pelos PRs #12 e #15. Falta o E2E do UC06.
 
 ## Entregas
 
