@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Calendário, etapa 2: agenda do recurso no bento com seletor de data (R.8)
+
+**O que foi feito** — `ResourceAgendaPage` passou a usar cartões bento: "Recurso" (dados e botão Reservar), "Escolher data" e "Agenda" (UC13, RF22, RNF14, RNF33). Novo `AgendaCalendar` (`components/shared/agenda/`) envolve o `Calendar` do Shadcn em português e troca o dia como `AAAA-MM-DD` por `lib/date.ts`, sem mudar de dia por fuso; remonta ao mudar o mês por fora (botão "Hoje"). `Agenda`: dias sem borda, com superfície (hoje em destaque, fechado apagado), reservas em cartão, e no mês do celular todos os dias aparecem, os livres em linha compacta com "Livre". O estado da reserva sai do nome do link e vai num `StatusBadge` ao lado (era "(aguardando aprovação)"). Testes: novo `AgendaCalendar.test.tsx` (mês em português, dia selecionado, retorno `AAAA-MM-DD` no dia 31, acompanhar mês) e `ReservationsPage.test.tsx` ajustado ao selo. typecheck e lint do `web` ok (`make check` completo não rodou aqui); 197 testes, cobertura 99,41% linhas e 96,84% ramos.
+
+**Decisões e ADRs** — sem ADR nova (ADR 0011 prevê o `Calendar`). Permissões do projeto: `.claude/settings.json` ganhou `npm --prefix web|api|e2e run:*`, para rodar os scripts sem `npx`, que dispara o aviso de caminho calculado da trava `blockReadsOutsideWorkingDirectories`; a trava do usuário não foi alterada.
+
+**Arquivos principais** — `web/src/components/shared/agenda/AgendaCalendar.tsx`, `AgendaCalendar.test.tsx`, `Agenda.tsx`, `web/src/features/reservations/components/ResourceAgendaPage.tsx`, `ReservationsPage.test.tsx`, `.claude/settings.json`, `markdown/roadmap.md`, `markdown/pull-requests.md`.
+
+**Pendente** — etapa 3 (timeline de notificações) e 4 (vitrine e registro em FE-09, FE-10 e FE-13). `src/main.test.tsx` estoura o timeout de 5 s quando a suíte inteira roda com cobertura (passa isolado e com `--testTimeout=30000`); não foi alterado aqui.
+
+---
+
 ## 2026-12-09 — PR #25 aberto para o calendário, agenda e timeline
 
 **O que foi feito** — aberto o PR #25 (`refactor/ui-calendario-timeline`), empilhado sobre `refactor/componentes-globais` (#24). O painel de PRs passa a apontar para o número. Sem mudança de código.

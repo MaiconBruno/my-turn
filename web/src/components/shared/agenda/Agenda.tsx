@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { cn } from 'cn';
 import { Button } from '@/components/ui/button';
 import { formatDay, today, weekdayOf } from '@/lib/date';
 import { entriesOn, freeUnits, hoursOn } from './occupation';
@@ -20,7 +21,8 @@ interface Props {
 
 /**
  * Calendário próprio (ADR 0011): sete colunas na tela grande e lista por dia no celular. No mês,
- * o celular lista só os dias com reserva.
+ * o celular mostra todos os dias, os livres em linha compacta (RF22), sem esconder nenhum.
+ * Não decide visibilidade: quem decide o que aparece em cada ocupação é a API (RF40, RNF03).
  */
 export function Agenda(props: Props) {
   const { view, date, entries, onChange } = props;
@@ -57,7 +59,7 @@ export function Agenda(props: Props) {
         >
           ›
         </Button>
-        <h2 className="font-medium">{titleOf(view, date)}</h2>
+        <h2 className="text-base font-semibold">{titleOf(view, date)}</h2>
         <div role="group" aria-label="Visão" className="ml-auto flex gap-1">
           {Object.entries(VIEWS).map(([value, label]) => (
             <Button
@@ -74,7 +76,7 @@ export function Agenda(props: Props) {
           ))}
         </div>
       </div>
-      <ol className={view === 'day' ? 'grid gap-2' : 'grid gap-2 sm:grid-cols-7'}>
+      <ol className={cn('grid gap-3', view !== 'day' && 'sm:grid-cols-7')}>
         {daysOf(view, date).map((day) => (
           <Day key={day} {...props} day={day} entries={entriesOn(entries, day)} />
         ))}
@@ -86,24 +88,36 @@ export function Agenda(props: Props) {
 function Day(props: Props & { day: string }) {
   const { day, entries, view, date, units } = props;
   const opening = props.businessHours.find((item) => item.weekday === weekdayOf(day));
+  const isToday = day === today();
   const outside = view === 'month' && day.slice(0, 7) !== date.slice(0, 7);
-  const classes = ['flex min-w-0 flex-col gap-1 rounded-md border p-2 text-sm'];
-  if (outside) classes.push('opacity-50');
-  if (view === 'month' && entries.length === 0) classes.push('hidden sm:flex');
 
   return (
-    <li aria-label={formatDay(day)} className={classes.join(' ')}>
+    <li
+      aria-label={formatDay(day)}
+      aria-current={isToday ? 'date' : undefined}
+      className={cn(
+        'flex min-w-0 flex-col gap-2 rounded-md p-3 text-sm',
+        // Sem borda: o dia se destaca pela superfície. Fechado fica apagado; hoje ganha cor.
+        opening
+          ? isToday
+            ? 'bg-primary/15'
+            : 'bg-muted/60'
+          : 'bg-transparent text-muted-foreground',
+        outside && 'opacity-50',
+      )}
+    >
       {view === 'day' ? null : (
-        <button
-          type="button"
-          className={day === today() ? 'text-left font-bold' : 'text-left font-medium'}
+        <Button
+          variant="ghost"
+          size="sm"
+          className="-mx-2 h-auto min-h-9 justify-start px-2 font-medium"
           aria-label={`Ver o dia ${formatDay(day)}`}
           onClick={() => {
             props.onChange('day', day);
           }}
         >
           {formatDay(day)}
-        </button>
+        </Button>
       )}
       <span className="text-xs text-muted-foreground">
         {opening ? `${opening.opensAt}–${opening.closesAt}` : 'Fechado'}
@@ -111,13 +125,16 @@ function Day(props: Props & { day: string }) {
       {units ? (
         <span className="text-xs">{`${String(freeUnits(entries, units))} de ${String(units)} livres`}</span>
       ) : null}
+      {view === 'month' && opening && entries.length === 0 ? (
+        <span className="text-xs text-muted-foreground">Livre</span>
+      ) : null}
       {entries.length === 0 && view === 'day' && <p>Nenhuma reserva neste dia.</p>}
-      <ul className="flex flex-col gap-1">
+      <ul className="flex flex-col gap-1.5">
         {entries.map((entry, index) => (
           <li
             // Duas ocupações anônimas podem ter o mesmo horário.
             key={entry.reservation?.id ?? `${entry.startAt}-${String(index)}`}
-            className="rounded bg-muted p-1 text-xs break-words"
+            className="rounded-md bg-card p-2 text-xs break-words shadow-card"
           >
             <strong>{hoursOn(entry, day)}</strong> {props.renderEntry(entry)}
           </li>
