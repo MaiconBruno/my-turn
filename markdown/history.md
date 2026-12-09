@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Painel de PRs: revisão do #12 publicada e #11 mergeado
+
+**O que foi feito** — link da revisão do #12 no painel; o #11 (`develop` → `main`) consta como mergeado no GitHub.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão do #12 pela pessoa responsável; passar a `em main` os PRs que o #11 levou.
+
 ## 2026-12-08 — Painel administrativo: correções da revisão do PR #12
 
 **O que foi feito** — cada correção com um teste que falhava antes.
