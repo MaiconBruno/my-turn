@@ -62,6 +62,7 @@ make lint | typecheck | test | test-cov | test-integration | test-e2e | check
 - **Não criar feature que não está nos requisitos.** Se parecer necessária, proponha e registre antes de codar.
 - **Toda feature nova nasce com teste, na mesma tarefa.** Sem teste, a feature não existe. Veja "Testes" abaixo.
 - **Toda mudança no projeto é registrada, sem exceção.** Código, documento, regra, ADR, configuração, dependência ou decisão tomada em conversa: entrada nova no topo de `markdown/history.md`, no mesmo commit. O hook `pre-commit` recusa commit sem ela.
+- **Ao terminar qualquer rotina, atualize a documentação, sempre.** Passe por `README.md`, `docs/`, os `CLAUDE.md` e as ADRs que a mudança toca e corrija o que ficou velho (aviso de status, comando, rota, regra, exemplo). Se nada precisa mudar, diga isso na entrada do `history.md`. Registro em `history.md` e roadmap não substitui isso.
 - **Mudou uma tarefa, atualize o roadmap dela no mesmo commit:** `tasks/<feature>/<CARD>-<nome>/roadmap.md` (status e entregas), a linha dela em `markdown/roadmap.md` (fase) e no índice `tasks/README.md`. Mudou só a definição, atualize o `card.md`.
 - **Board em `tasks/` por feature.** Cada tarefa tem uma pasta própria, `tasks/<feature>/<CARD>-<nome>/`, com `card.md` e `roadmap.md`. Não crie card solto na raiz de `tasks/` nem junte tarefas numa pasta de área.
 - **Não mudar decisão registrada em `docs/adr/`** sem propor uma nova ADR que substitua a anterior.
@@ -134,7 +135,7 @@ Uma tarefa só está pronta quando:
 1. `make check` passa, com cobertura ≥ 95% em `api/` e `web/`;
 2. existe teste de toda feature nova da tarefa, citando o UC/RF/RNF — unitário, componente, integração ou E2E, conforme a tabela de "Testes";
 3. `markdown/history.md` tem a entrada nova no topo, `markdown/roadmap.md` está atualizado e `markdown/pull-requests.md` registra o PR da entrega;
-4. `docs/` está atualizado se a regra ou a modelagem mudou;
+4. a documentação foi revisada e atualizada (`README.md`, `docs/`, `CLAUDE.md`, ADR), e a entrada do `history.md` diz o que foi atualizado ou que nada precisou mudar;
 5. existe ADR nova se houve decisão de arquitetura.
 
 A skill `fechar-tarefa` executa essa lista.

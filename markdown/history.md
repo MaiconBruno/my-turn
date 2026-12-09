@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Regra: ao terminar qualquer rotina, atualizar a documentação
+
+**O que foi feito** — nova regra no `CLAUDE.md` da raiz (em "Regras de trabalho" e no item 4 da definição de pronto) e na skill `fechar-tarefa` (seção 3 e checklist final): toda rotina termina com revisão do `README.md`, de `docs/`, dos `CLAUDE.md` e das ADRs, e o `history.md` diz o que foi atualizado ou que nada precisou mudar. Pedido da pessoa responsável, depois de o README e a arquitetura terem ficado defasados na BE-29.
+
+**Decisões e ADRs** — sem ADR; é regra de processo.
+
+**Arquivos principais** — `CLAUDE.md`, `.claude/skills/fechar-tarefa/SKILL.md`.
+
+**Documentação** — os próprios arquivos acima.
+
+**Pendente** — nada.
+
+---
+
 ## 2026-12-09 — BE-29: revisão final da API (RNF12, RNF13, RNF16, RNF30)
 
 **O que foi feito** — três verificações automáticas, sem mudar regra de negócio.
