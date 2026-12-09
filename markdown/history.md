@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Branch do calendário, agenda e timeline (R.8), empilhada no #24
+
+**O que foi feito** — criada a branch `refactor/ui-calendario-timeline` a partir de `refactor/componentes-globais`, para ajustar calendário, agenda do recurso e timeline de notificações no bento sem esperar a revisão do #24. A tarefa R.8 entrou no roadmap do redesenho. Nenhum código foi alterado ainda.
+
+**Decisões e ADRs** — empilhada no #24 e não em `develop`, para não ficar atrasada em relação ao redesenho; ao mergear o #24, a branch é rebaseada em `develop`. Sem ADR nova: o escopo segue a ADR 0015.
+
+**Arquivos principais** — `markdown/roadmap.md`, `markdown/pull-requests.md`, `markdown/history.md`.
+
+**Pendente** — implementar R.8 (calendário em `components/shared/agenda/`, `ResourceAgendaPage`, timeline em `NotificationsPage`); aguardar a revisão e o merge do #24.
+
+---
+
 ## 2026-12-09 — PR #24 junta o redesenho em `develop` (etapas 1 e 2)
 
 **O que foi feito** — o #21 foi mesclado em `develop` antes de a etapa 2 e a documentação entrarem; o #22 foi mesclado na branch `refactor/componentes-globais`, não em `develop`. Para corrigir isso, `refactor/componentes-globais` incorporou `develop` (merge `799f523`, sem conflitos) e foi publicada sem force-push. Aberto o PR #24 para `develop`, com as etapas 1 e 2 e a documentação. Verificação antes da publicação: lint, typecheck e 179 testes passando, com cobertura de 99,49% em linhas e 96,93% em ramos.
