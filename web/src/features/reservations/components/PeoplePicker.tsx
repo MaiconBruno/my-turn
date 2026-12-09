@@ -27,16 +27,17 @@ export function PeoplePicker({ id, label, chosen, max, onChange }: Props) {
         {chosen.map((person) => (
           <li key={person.id} className="flex items-center gap-1 rounded-md border px-2 text-sm">
             {person.name}
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-xs"
               aria-label={`Remover ${person.name}`}
-              className="px-1"
               onClick={() => {
                 onChange(chosen.filter((item) => item.id !== person.id));
               }}
             >
               ×
-            </button>
+            </Button>
           </li>
         ))}
       </ul>

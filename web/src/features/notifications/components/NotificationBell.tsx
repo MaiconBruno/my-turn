@@ -1,8 +1,8 @@
 import { Link } from '@tanstack/react-router';
-import { Popover } from 'radix-ui';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Button } from '@/components/ui/button';
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { useAction } from '@/lib/use-action';
 import { markAllRead, markRead } from '../api';
 import { notificationKeys, useNotifications, useSummary } from '../queries';
@@ -14,8 +14,8 @@ export function NotificationBell() {
   const unread = useSummary().data?.unread ?? 0;
 
   return (
-    <Popover.Root open={open} onOpenChange={setOpen}>
-      <Popover.Trigger asChild>
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
         <Button
           variant="outline"
           size="sm"
@@ -24,23 +24,21 @@ export function NotificationBell() {
           <span aria-hidden>🔔</span>
           {unread > 0 && <span aria-hidden>{unread}</span>}
         </Button>
-      </Popover.Trigger>
-      <Popover.Portal>
-        <Popover.Content
+      </PopoverTrigger>
+      <PopoverContent
           align="end"
           sideOffset={4}
           collisionPadding={8}
           aria-label="Últimos avisos"
-          className="z-50 flex w-80 max-w-[calc(100vw-1rem)] flex-col gap-3 rounded-lg border bg-background p-3 shadow-md"
+          className="flex w-80 max-w-[calc(100vw-1rem)] flex-col gap-3 rounded-lg border-0 bg-background p-3 shadow-card"
         >
           <Latest
             onNavigate={() => {
               setOpen(false);
             }}
           />
-        </Popover.Content>
-      </Popover.Portal>
-    </Popover.Root>
+      </PopoverContent>
+    </Popover>
   );
 }
 
@@ -71,15 +69,17 @@ function Latest({ onNavigate }: { onNavigate: () => void }) {
         <Link to="/notificacoes" className="underline" onClick={onNavigate}>
           Ver todas
         </Link>
-        <button
+        <Button
           type="button"
-          className="underline"
+          variant="link"
+          size="xs"
+          className="h-auto p-0 underline"
           onClick={() => {
             readAll.mutate();
           }}
         >
           Marcar todas como lidas
-        </button>
+        </Button>
       </div>
     </>
   );

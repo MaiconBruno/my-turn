@@ -40,7 +40,7 @@ export function ImpactConfirm(props: Props) {
     <div
       role="alertdialog"
       aria-labelledby={titleId}
-      className="flex flex-col gap-3 rounded-lg border border-destructive p-4"
+      className="flex flex-col gap-3 rounded-lg bg-destructive/5 p-4 shadow-card ring-1 ring-destructive/40"
     >
       <h2 id={titleId} className="font-medium">
         {props.title}
