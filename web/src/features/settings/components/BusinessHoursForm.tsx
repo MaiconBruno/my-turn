@@ -48,8 +48,8 @@ export function BusinessHoursForm({ initial }: { initial: Opening[] }) {
         {days.map((day) => {
           const name = WEEKDAYS[day.weekday] ?? '';
           return (
-            <div key={day.weekday} className="flex items-center gap-3">
-              <label className="flex w-28 items-center gap-2 text-sm">
+            <div key={day.weekday} className="flex flex-wrap items-center gap-3">
+              <label className="flex w-full items-center gap-2 text-sm sm:w-28">
                 <Checkbox
                   checked={day.open}
                   onCheckedChange={(checked) => {
