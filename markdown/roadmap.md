@@ -183,14 +183,33 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | R.1 | Tema em TypeScript, Inter self-hosted, tokens de estado e status de reserva, teste de contraste WCAG AA | feito (PR #21) | ADR 0015, RNF32 |
 | R.2 | Componentes Shadcn, `BentoGrid` e `BentoCard`, favicon e vitrine `/componentes` | feito (PR #21) | ADR 0015, RNF14 |
 | R.3 | Cartão sem borda, sombra de camada, título como heading, respiro padrão | feito (PR #21) | ADR 0015, RNF33 |
-| R.4 | Sidebar fixa e folha no celular; `Page`/`Section` em cartão; `QueryList` e campos sem borda | em revisão (PR #24) | ADR 0015, RNF14, RNF33 |
-| R.5 | Wrappers Shadcn nos painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) e troca de `<button>`/`<input>` crus | pendente | ADR 0015 |
-| R.6 | Telas em bento: Home, recursos e agenda, reservas, pendências, equipes, usuários, notificações, perfil, auditoria, configurações e autenticação | pendente | ADR 0015, RNF33 |
-| R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | pendente | ADR 0015 |
+| R.4 | Sidebar fixa e folha no celular; `Page`/`Section` em cartão; `QueryList` e campos sem borda | feito (PR #24 em `develop`) | ADR 0015, RNF14, RNF33 |
+| R.5 | Wrappers Shadcn nos painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) e troca de `<button>`/`<input>` crus | a fazer ([card](../tasks/ui/R5-wrappers-shadcn/card.md)) | ADR 0015 |
+| R.6 | Telas em bento: Home, recursos e agenda, reservas, pendências, equipes, usuários, notificações, perfil, auditoria, configurações e autenticação | a fazer ([card](../tasks/ui/R6-telas-em-bento/card.md); depois de R.5, R.9 e R.7) | ADR 0015, RNF33 |
+| R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | a fazer ([card](../tasks/ui/R7-toast-sonner/card.md)) | ADR 0015 |
 | R.8 | Calendário, agenda do recurso e timeline de notificações no bento: cartões, cores de status e respiro padrão | feito (PRs #25 e #26 em `develop`; celular conferido pela pessoa responsável, ver [roadmap da tarefa](../tasks/ui/R8-calendario-agenda-timeline/roadmap.md)) | ADR 0015, RNF14, RNF33 |
+| R.9 | Campos de formulário sem borda, sombra leve e cantos quase retos (`Field`, `SelectField`, `Textarea`); entra antes de R.6 | a fazer ([card](../tasks/ui/R9-campos-padronizados/card.md)) | ADR 0017, RNF34 |
+
+---
+
+## Fase 9 — Mapas de reserva (ADR 0016)
+
+**Objetivo:** reservar por visualização do espaço: mapa da sala individual, da mesa compartilhada e da sala de reunião, caixa de periféricos e lista de veículos, com o fluxo em passos como no Koalendar. Sem assento nomeado. **Depende** do redesenho R.5, R.9, R.7 e R.6 (ADRs 0016 e 0017 já aceitas).
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 9.1 | Tipo de espaço e modo de ocupação do recurso ([BE-31](../tasks/recursos/BE-31-modo-ocupacao-espaco/card.md)) | a fazer | ADR 0016, RF87 |
+| 9.2 | Leitura de ocupação do recurso no dia ([BE-32](../tasks/recursos/BE-32-ocupacao-do-dia/card.md)) | a fazer | ADR 0016, RF86, RNF12 |
+| 9.3 | `SpaceMap` e mapa da sala individual ([FE-18](../tasks/recursos/FE-18-mapa-sala-individual/card.md)) | a fazer | RF86 |
+| 9.4 | Mapa da mesa compartilhada ([FE-19](../tasks/recursos/FE-19-mapa-mesa-compartilhada/card.md)) | a fazer | RF86, RF87 |
+| 9.5 | Mapa da sala de reunião ([FE-20](../tasks/recursos/FE-20-mapa-sala-reuniao/card.md)) | a fazer | RF32, RF86 |
+| 9.6 | Caixa de periféricos ([FE-21](../tasks/recursos/FE-21-caixa-perifericos/card.md)) | a fazer | RF88 |
+| 9.7 | Lista de veículos ([FE-22](../tasks/recursos/FE-22-lista-veiculos/card.md)) | a fazer | RF72, RF89 |
+| 9.8 | Fluxo de reserva em passos ([FE-23](../tasks/reservas/FE-23-fluxo-reserva-passos/card.md)) | a fazer | RF23, RNF33 |
+| 9.9 | E2E dos mapas ([FE-24](../tasks/recursos/FE-24-e2e-mapas/card.md)) | a fazer | ADR 0009 |
 
 ---
 
 ## Fora do MVP
 
-Não entram no roadmap: notificação por e-mail, calendários externos, app nativo, check-in, relatórios, cobrança, recriação de reservas na reativação, exportação de dados pelo usuário, fuso configurável, múltiplas instâncias, balanceador, Redis, filas e WebSocket.
+Não entram no roadmap: notificação por e-mail, calendários externos, app nativo, check-in, relatórios, cobrança, recriação de reservas na reativação, assento nomeado e reserva de vários itens numa só reserva, exportação de dados pelo usuário, fuso configurável, múltiplas instâncias, balanceador, Redis, filas e WebSocket.

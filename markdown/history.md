@@ -6,6 +6,34 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — ADRs 0016 e 0017 aceitas e numeração confirmada (RF86 a RF89, RNF34)
+
+**O que foi feito** — decisão da pessoa responsável em conversa: as ADRs 0016 (mapa de espaço e ocupação compartilhada) e 0017 (campos sem borda) passam a `aceita`; a numeração proposta (BE-31, BE-32, FE-18 a FE-24, R.9, RF86 a RF89, RNF34) fica confirmada; a pesquisa de referências e a imagem do Koalendar são dispensadas.
+
+**Decisões e ADRs** — ADR 0016 e ADR 0017 aceitas. A 0017 substitui a parte da 0015 sobre a borda escura do campo. Os itens "ADR aceita" saíram das entregas de BE-31 e R.9.
+
+**Arquivos principais** — `docs/adr/0016-*`, `docs/adr/0017-*`, `docs/adr/README.md`, `markdown/roadmap.md`, `markdown/pull-requests.md`, `docs/requisitos.md`, roadmaps de BE-31 e R.9.
+
+**Documentação** — ajustados os arquivos acima; os demais não precisaram mudar.
+
+**Pendente** — abrir o PR e registrar o número no painel; conferir o 3:1 do campo sem borda no R.9 (RNF32).
+
+---
+
+## 2026-12-09 — Planejamento: cards R.5, R.6, R.7, R.9 e fase 9 de mapas de reserva (RF86 a RF89, RNF34)
+
+**O que foi feito** — estruturação, sem código, de duas frentes. (1) Redesenho: cards de R.5, R.6 e R.7, que não tinham pasta em `tasks/`, e de **R.9** (campos sem borda, sombra leve, cantos quase retos), com ordem R.5, R.9, R.7, R.6, antes de FE-16 e FE-17. (2) **Fase 9, mapas de reserva** (referência de UX: Koalendar): BE-31 (tipo de espaço e modo de ocupação), BE-32 (leitura de ocupação), FE-18 (`SpaceMap` e sala individual), FE-19 (mesa compartilhada), FE-20 (sala de reunião), FE-21 (caixa de periféricos), FE-22 (lista de veículos), FE-23 (fluxo em passos) e FE-24 (E2E). Requisitos novos como **planejados**: RF86 a RF89 e RNF34.
+
+**Decisões e ADRs** — decisão da pessoa responsável: sem assento nomeado, o mapa é só visual. **ADR 0016** (mapa e ocupação compartilhada; mesa reaproveita a soma do equipamento, RF27) e **ADR 0017** (campos sem borda; substitui a parte da 0015 sobre a borda escura do campo), ambas `proposta`. R.4 passou a `feito`, porque o #24 já está em `develop`.
+
+**Arquivos principais** — `docs/adr/0016-*`, `docs/adr/0017-*`, `tasks/ui/R5-*`, `R6-*`, `R7-*`, `R9-*`, `tasks/recursos/BE-31-*` a `FE-24-*`, `tasks/reservas/FE-23-*`, `markdown/roadmap.md`, `tasks/README.md`.
+
+**Documentação** — atualizados `docs/requisitos.md` (RF86 a RF89, RNF34), `docs/casos-de-uso.md` (UC13, 3.4), `docs/modelagem.md` (2.6, como planejado), `docs/glossario.md`, `docs/adr/README.md`, `markdown/plano-pendencias.md`, `markdown/pull-requests.md`. Não precisaram mudar: `README.md`, `arquitetura.md`, `fluxos.md`, `matriz-permissoes.md` e os `CLAUDE.md`, porque nada foi implementado.
+
+**Pendente** — a pessoa responsável aceitar as ADRs 0016 e 0017; pesquisar referências (Koalendar e ferramentas de mapa de piso) ao aceitar a 0016, porque a imagem enviada não foi aberta; confirmar a numeração BE-31, FE-18 a FE-24 e RF86 a RF89; conferir o RNF32 (3:1 do campo) sem borda; abrir o PR e registrar o número no painel.
+
+---
+
 ## 2026-12-09 — Painel de PRs: #37 e #38 em develop e situação do plano (RNF33)
 
 **O que foi feito** — `markdown/pull-requests.md` ganhou o #37 e o #38 como `em develop`; `markdown/plano-pendencias.md` ganhou a situação atual. Todos os PRs do plano, de #30 a #38, estão em `develop`.

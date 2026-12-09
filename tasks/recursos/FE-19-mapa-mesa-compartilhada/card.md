@@ -1,0 +1,23 @@
+# FE-19 · Mapa da mesa compartilhada
+
+- **Feature:** recursos
+- **Área:** Front-end
+- **Fase:** 9 (Mapas de reserva)
+- **Roadmap:** 9.4
+- **Origem:** ADR 0016, RF86, RF87, RNF14
+- **Depende de:** [FE-18](../../recursos/FE-18-mapa-sala-individual/card.md), [BE-31](../../recursos/BE-31-modo-ocupacao-espaco/card.md)
+- **Progresso:** [roadmap.md](roadmap.md)
+
+## O quê e por quê
+
+Mesa comprida com os lugares (A1…An): ocupados em cinza com quem reservou (conforme visibilidade), livres clicáveis, limite igual ao total de lugares. O clique não escolhe o lugar: inicia a reserva do recurso (ADR 0016).
+
+## Fora do escopo
+
+Escolha de assento nomeado.
+
+## Pronto quando
+
+Teste de componente com 0, alguns e todos os lugares ocupados, E2E do UC14 numa mesa compartilhada, e a definição de pronto do CLAUDE.md.
+
+E a definição de pronto do [CLAUDE.md](../../../CLAUDE.md).

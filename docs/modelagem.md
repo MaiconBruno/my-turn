@@ -231,6 +231,8 @@ Tabela única para as quatro categorias. Campos específicos ficam nulos nas cat
 
 `is_active = false` é a inativação (RF18, RF19). Nada é excluído.
 
+> **Planejado (ADR 0016, ainda não migrado):** `layout` (`single`, `shared_table`, `meeting`) e modo de ocupação (`exclusive`, `shared_seats`). Na mesa compartilhada (`shared_seats`) a reserva não entra na restrição de exclusão da seção 4.2: o comando soma as ocupações do período com o recurso travado, como no equipamento (RF27), e `capacity` é o total de lugares. Não há tabela de assento.
+
 ### 2.7 `RESERVATIONS`
 
 Os dados da reserva, **sem status**: o estado vive só em `RESERVATION_STATUS_CONTROL`, para não haver duas fontes de verdade (RNF09).
