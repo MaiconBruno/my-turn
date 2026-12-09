@@ -29,3 +29,7 @@ Redesenho R.5, R.6 e R.7 não têm card em `tasks/`; ficam para a sessão de est
 - **BE-29 abre PR novo** só depois que os PRs já abertos (#30 a #33) forem mergeados em `develop`.
 - **FE-02 vira PR à parte e é a próxima tarefa**, a começar depois da confirmação do merge dos PRs acima.
 - Ordem de merge sugerida: #30, #31, #32, #33. Cada um edita o topo de `markdown/history.md` e o fim de `markdown/pull-requests.md`, então os seguintes pedem um rebase simples depois de cada merge.
+
+## Situação em 2026-12-09
+
+Executadas e em `develop`: itens 1 a 6 (#30 a #35), mais a regra de documentação (#36) e as correções do painel (#37, #38). Falta: FE-16 e FE-17 (dependem do redesenho R.5 e R.6, ainda sem card), INF-06 e INF-07 (da pessoa responsável) e a promoção de `develop` para `main`, quando ela validar.
