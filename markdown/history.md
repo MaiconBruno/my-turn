@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Auditoria: ação em português e timeout do main.test (UC23, RF45)
+
+**O que foi feito** — a tela de auditoria mostra a ação em português (`ACTION_LABELS` e `actionLabel` em `labels.ts`; código desconhecido aparece como veio). Teste novo. O `main.test.tsx` ganhou timeout maior, pois estourava 5 s de forma intermitente.
+
+**Decisões e ADRs** — sem ADR. **Fecha** roadmap 7.5 e FE-15.
+
+**Arquivos principais** — `web/src/features/audit/labels.ts`, `AuditPage.tsx` e o teste, `web/src/main.test.tsx`.
+
+**Pendente** — nada.
+
+---
+
 ## 2026-12-09 — Painel de PRs: promoção #28 de develop para main (RNF33)
 
 **O que foi feito** — registrada em `markdown/pull-requests.md` a promoção `develop` → `main` (#28), que leva o redesenho visual e a R.8 (#21 a #27). O PR foi aberto a pedido da pessoa responsável, depois de ela validar a agenda no celular; o merge é dela.

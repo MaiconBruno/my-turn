@@ -156,7 +156,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 7.2 | `modules/pending`: leitura agregada das três pendências | feito | UC29, RF60 |
 | 7.3 | Consulta da auditoria, com filtro por tipo e área | feito | UC23, RF45 |
 | 7.4 | Telas: pendências, sininho, timeline, popup de mudança de equipe, auditoria | feito | UC29, UC22, UC09, UC23 |
-| 7.5 | Tela de auditoria: mostrar a ação em português, e não o código (`resource_deactivated`) | a fazer | UC23, RF45, FE-15 |
+| 7.5 | Tela de auditoria: mostrar a ação em português, e não o código (`resource_deactivated`) | feito | UC23, RF45, FE-15 |
 
 ---
 
