@@ -119,7 +119,7 @@ Nenhum PR ainda.
 | [#30](https://github.com/MaiconBruno/my-turn/pull/30) | `docs/reconcilia-board-e-plano` | `develop` | reconciliação do board, plano e definições | em develop | só documentação |
 | [#31](https://github.com/MaiconBruno/my-turn/pull/31) | `feat/ui-auditoria-acao-em-portugues` | `develop` | 7.5, FE-15 | em develop | ação da auditoria em português |
 | [#32](https://github.com/MaiconBruno/my-turn/pull/32) | `test/e2e-uc04-uc06-uc31` | `develop` | E2E de UC31, UC04, UC06 | em develop | fecha BE-11, BE-13, BE-14, FE-04, FE-05, FE-06 |
-| [#33](https://github.com/MaiconBruno/my-turn/pull/33) | `feat/infra-scalar-api-docs` | `develop` | 8.5, BE-28 | aberto | Scalar em `/api/docs`, só em desenvolvimento |
-| a abrir | `feat/ui-fe-02-componentes-compartilhados` | `develop` | FE-02 | aberto | `BlockedNotice` compartilhado (RF80) |
-| a abrir | `feat/infra-be-29-revisao-final-api` | `develop` | BE-29, 8.2 a 8.4 (API) | aberto | catálogo x docs, desempenho no volume de referência, máscara no logger |
-| a abrir | `docs/regra-atualizar-documentacao` | `develop` | regra de processo | aberto | atualizar a documentação ao fechar toda rotina |
+| [#33](https://github.com/MaiconBruno/my-turn/pull/33) | `feat/infra-scalar-api-docs` | `develop` | 8.5, BE-28 | em develop | Scalar em `/api/docs`, só em desenvolvimento |
+| [#34](https://github.com/MaiconBruno/my-turn/pull/34) | `feat/ui-fe-02-componentes-compartilhados` | `develop` | FE-02 | em develop | `BlockedNotice` compartilhado (RF80) |
+| [#35](https://github.com/MaiconBruno/my-turn/pull/35) | `feat/infra-be-29-revisao-final-api` | `develop` | BE-29, 8.2 a 8.4 (API) | em develop | catálogo x docs, desempenho no volume de referência, máscara no logger |
+| [#36](https://github.com/MaiconBruno/my-turn/pull/36) | `docs/regra-atualizar-documentacao` | `develop` | regra de processo | em develop | atualizar a documentação ao fechar toda rotina |

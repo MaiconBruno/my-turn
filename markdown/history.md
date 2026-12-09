@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Painel de PRs: #33 a #36 em develop (RNF33)
+
+**O que foi feito** — `markdown/pull-requests.md`: os PRs #34, #35 e #36 estavam como "a abrir", sem número, e o #33 como "aberto"; os quatro passaram a `em develop`, com número e link.
+
+**Documentação** — nada além do painel precisou mudar.
+
+**Pendente** — promoção de `develop` para `main` quando a pessoa responsável validar.
+
+---
+
 ## 2026-12-09 — Regra: ao terminar qualquer rotina, atualizar a documentação
 
 **O que foi feito** — nova regra no `CLAUDE.md` da raiz (em "Regras de trabalho" e no item 4 da definição de pronto) e na skill `fechar-tarefa` (seção 3 e checklist final): toda rotina termina com revisão do `README.md`, de `docs/`, dos `CLAUDE.md` e das ADRs, e o `history.md` diz o que foi atualizado ou que nada precisou mudar. Pedido da pessoa responsável, depois de o README e a arquitetura terem ficado defasados na BE-29.
