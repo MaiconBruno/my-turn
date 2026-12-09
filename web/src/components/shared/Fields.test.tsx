@@ -15,7 +15,9 @@ describe('campos de formulário (ADR 0017, RNF34)', () => {
   it('RNF34: o campo não tem borda e usa o fundo do campo', () => {
     render(<Field id="nome" label="Nome" />);
     const input = screen.getByLabelText('Nome');
-    expect(input).toHaveClass('border-0', 'bg-field', 'rounded-sm');
+    expect(input).toHaveClass('border-0', 'bg-field', 'rounded-sm', 'shadow-(--shadow-card)');
+    // A sombra do Shadcn (`shadow-xs`) não pode sobrar: ela venceria a de cartão no CSS.
+    expect(input).not.toHaveClass('shadow-xs');
     expect(input).not.toHaveAttribute('aria-invalid');
   });
 
@@ -53,6 +55,7 @@ describe('campos de formulário (ADR 0017, RNF34)', () => {
     expect(select).toHaveValue('b');
     rerender(<SelectField id="eq" label="Equipe" options={OPTIONS} error="Escolha uma equipe." />);
     expect(screen.getByLabelText('Equipe')).toHaveAttribute('aria-invalid', 'true');
+    expect(screen.getByLabelText('Equipe')).toHaveAccessibleDescription('Escolha uma equipe.');
     expect(screen.getByText('Escolha uma equipe.')).toBeInTheDocument();
   });
 

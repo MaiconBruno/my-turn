@@ -128,3 +128,4 @@ Nenhum PR ainda.
 | [#39](https://github.com/MaiconBruno/my-turn/pull/39) | `docs/painel-pr-38` | `develop` | painel de PRs e situação do plano | em develop | registra o #37 e o #38 |
 | [#41](https://github.com/MaiconBruno/my-turn/pull/41) | `docs/planejamento-mapas-e-redesenho` | `develop` | cards R.5, R.6, R.7, R.9 e fase 9 (BE-31, BE-32, FE-18 a FE-24), ADR 0016 e 0017 | em develop | só documentação; ADRs 0016 e 0017 aceitas pela pessoa responsável |
 | [#42](https://github.com/MaiconBruno/my-turn/pull/42) | `refactor/ui-r5-wrappers-shadcn` | `develop` | R.5 | aberto | wrappers Shadcn nos painéis feitos à mão |
+| [#43](https://github.com/MaiconBruno/my-turn/pull/43) | `refactor/ui-r9-campos-padronizados` | `refactor/ui-r5-wrappers-shadcn` (empilhado; retargetar para `develop` quando o #42 for mergeado) | R.9 | aberto | campos sem borda e `Textarea` (ADR 0017) |

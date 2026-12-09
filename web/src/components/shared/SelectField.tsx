@@ -17,6 +17,7 @@ export function SelectField({ label, options, error, id, ...props }: Props) {
         id={id}
         className={cn('h-9 px-3 text-sm outline-none', FIELD_CLASS)}
         aria-invalid={error ? true : undefined}
+        aria-describedby={error ? `${id}-erro` : undefined}
         {...props}
       >
         {options.map((option) => (
@@ -25,7 +26,11 @@ export function SelectField({ label, options, error, id, ...props }: Props) {
           </option>
         ))}
       </select>
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p id={`${id}-erro`} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

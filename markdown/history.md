@@ -8,7 +8,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ## 2026-12-09 — R.9: campos de formulário sem borda (RNF34, RNF32)
 
-**O que foi feito** — `Field`, `SelectField` e o novo `Textarea` passam a usar o padrão dos cartões (`field-style.ts`): sem borda, sombra de cartão, `rounded-sm`, fundo `field`, anel de foco e de erro. `FieldInput` cobre os campos sem rótulo próprio (horários da configuração, motivo da recusa). A descrição do recurso virou `Textarea`. Token `field` na paleta e no `@theme`; vitrine e testes (`Fields.test.tsx`) atualizados.
+**O que foi feito** — `Field`, `SelectField` e o novo `Textarea` passam a usar o padrão dos cartões (`field-style.ts`): sem borda, sombra de cartão (`shadow-(--shadow-card)`, que o tailwind-merge resolve sobre o `shadow-xs` do Shadcn), `rounded-sm`, fundo `field`, anel de foco e de erro. `FieldInput` cobre os campos sem rótulo próprio (horários da configuração, motivo da recusa). A descrição do recurso virou `Textarea`. Token `field` na paleta e no `@theme`; vitrine e testes (`Fields.test.tsx`) atualizados.
 
 **Decisões e ADRs** — ADR 0017: o fundo do campo não chega a 3:1 contra o cartão, então ficou como exceção registrada em `contrast.test.ts`; texto sobre o campo passa de 4.5:1 e o anel, de 3:1. Status da ADR 0015 aponta para a 0017. RNF34 deixou de ser "planejado". Branch empilhada sobre a do R.5 (PR #42).
 
@@ -16,7 +16,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — `docs/requisitos.md` (RNF34), ADRs 0015 e 0017, roadmap da tarefa, `markdown/roadmap.md`, `tasks/README.md`; `README.md` e `CLAUDE.md` não precisaram mudar.
 
-**Pendente** — borda do `ui/checkbox`; conferência em celular; merge do #42 e do PR do R.9.
+**Revisão do #43 (subagente)** — corrigidos: sombra que não valia nos campos com `Input`; `SelectField` sem `aria-describedby`; texto da exceção de contraste, agora explícito (campo em repouso ~1,1:1, abaixo do 3:1 do WCAG 1.4.11). PR registrado no painel.
+
+**Pendente** — borda do `ui/checkbox`; conferência em celular; merge do #42 e do #43.
 
 ---
 

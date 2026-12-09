@@ -32,7 +32,7 @@ const PAIRS: Array<[bg: keyof typeof PALETTE.colors, fg: keyof typeof PALETTE.co
   ['field', 'destructive'],
 ];
 
-/** Contornos de controles (campos e botões de contorno): WCAG 1.4.11 pede 3:1 sobre a superfície. */
+/** Contornos de controles (botões de contorno e o `ui/checkbox`, que ainda têm borda `input`): WCAG 1.4.11 pede 3:1 sobre a superfície. */
 const NON_TEXT: Array<[bg: keyof typeof PALETTE.colors, edge: keyof typeof PALETTE.colors]> = [
   ['card', 'input'],
   ['background', 'input'],
@@ -42,9 +42,9 @@ const NON_TEXT: Array<[bg: keyof typeof PALETTE.colors, edge: keyof typeof PALET
 ];
 
 /**
- * ADR 0017: o preenchimento do campo contra o cartão fica abaixo de 3:1 de propósito (um campo
- * com 3:1 de fundo ficaria pesado e sem leitura do texto). Quem sinaliza o campo é o anel de foco
- * e o de erro, que passam de 3:1 acima.
+ * ADR 0017: o preenchimento do campo contra o cartão fica em cerca de 1,1:1, abaixo do 3:1 do
+ * WCAG 1.4.11 (exceção aceita pela pessoa responsável). O campo é sinalizado pela sombra e pelo
+ * anel de foco e de erro, que passam de 3:1 acima.
  */
 const FIELD_FILL_BELOW_3 = ['card|field', 'background|field'];
 
