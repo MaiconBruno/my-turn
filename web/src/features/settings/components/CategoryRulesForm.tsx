@@ -13,7 +13,7 @@ import type { CategoryRule } from '../types';
 /** Valem só para reservas novas (RF71). */
 export function CategoryRulesForm({ initial }: { initial: CategoryRule[] }) {
   const [rules, setRules] = useState(initial);
-  const save = useAction(saveRules, [settingsKeys.all]);
+  const save = useAction(saveRules, [settingsKeys.all], 'Limites salvos.');
   const valid = rules.every((rule) => rule.maxAdvanceDays >= 1 && rule.maxActiveReservations >= 1);
 
   const change = (category: CategoryRule['category'], patch: Partial<CategoryRule>) => {
@@ -78,11 +78,6 @@ export function CategoryRulesForm({ initial }: { initial: CategoryRule[] }) {
         </Button>
       </form>
       <ErrorAlert errors={[save.error]} />
-      {save.isSuccess && (
-        <p role="status" className="text-sm">
-          Limites salvos.
-        </p>
-      )}
     </Section>
   );
 }

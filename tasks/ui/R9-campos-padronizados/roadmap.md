@@ -1,6 +1,6 @@
 # R.9 · Campos de formulário padronizados (sem borda) — roadmap
 
-- **Status:** em revisão (branch `refactor/ui-r9-campos-padronizados`, empilhada sobre a do R.5)
+- **Status:** feito (#43 mergeado na branch do R.5; entrega na `develop` pelo #44)
 - **Fase:** Redesenho visual (ADR 0015)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item R.9
 - **Card:** [card.md](card.md)

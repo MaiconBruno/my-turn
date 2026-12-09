@@ -6,6 +6,22 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — R.7: toast de sucesso com sonner (RNF16, RNF33)
+
+**O que foi feito** — `sonner` instalado (o bloqueio `EALLOWSCRIPTS` não se repetiu). `Toaster` em `App` (cartão sem borda, `rounded-sm`, sombra de cartão), `lib/notify.ts` e `useAction` com mensagem de sucesso opcional. Trocadas por toast as mensagens soltas de limites salvos, nome salvo, senha alterada (perfil) e reserva alterada. Vitrine `/componentes` ganhou o aviso. Sem funcionalidade nova.
+
+**Decisões e ADRs** — erro de regra fica no `ErrorAlert` junto do campo (sem duplicar em toast); o aviso de convite com e-mail que não saiu e as mensagens de recuperação de senha ficam inline. ADR 0015 anota que o sonner foi resolvido. `toast.dismiss()` no `afterEach` do Vitest, porque o estado do sonner é global. Branch derivada da do R.5, que contém o R.9, porque o #43 foi mergeado nela e não na `develop`; o #44 leva o R.9 à `develop`.
+
+**Arquivos principais** — `web/src/components/shared/Toaster.tsx`, `lib/notify.ts`, `lib/use-action.ts`, `app.tsx`, `test/setup.ts`, `e2e/tests/admin.spec.ts`, `web/package.json`.
+
+**Documentação** — ADR 0015, `web/CLAUDE.md` (tratamento de 409/422), roadmaps de R.5, R.7 e R.9, `markdown/roadmap.md`, `tasks/README.md`, painel de PRs; `README.md` e `docs/` não precisaram mudar.
+
+**Revisão do #45 (subagente)** — corrigido: as asserções de UC24 no E2E do colaborador usavam `getByRole('status')` e podiam achar o toast "Senha alterada." junto do aviso inline (modo estrito do Playwright); agora leem o texto. Registrado que o toast não tem ícone nem cor de sucesso e que o de senha no perfil some em 4 s.
+
+**Pendente** — E2E não rodou aqui; decidir se a pessoa responsável quer erro de regra em toast; merge do #44 e do #45; depois R.6.
+
+---
+
 ## 2026-12-09 — R.9: campos de formulário sem borda (RNF34, RNF32)
 
 **O que foi feito** — `Field`, `SelectField` e o novo `Textarea` passam a usar o padrão dos cartões (`field-style.ts`): sem borda, sombra de cartão (`shadow-(--shadow-card)`, que o tailwind-merge resolve sobre o `shadow-xs` do Shadcn), `rounded-sm`, fundo `field`, anel de foco e de erro. `FieldInput` cobre os campos sem rótulo próprio (horários da configuração, motivo da recusa). A descrição do recurso virou `Textarea`. Token `field` na paleta e no `@theme`; vitrine e testes (`Fields.test.tsx`) atualizados.

@@ -168,12 +168,13 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await expect(caio.getByRole('button', { name: 'Enviar link' })).toBeVisible();
     await caio.getByLabel('E-mail').fill(email('caio'));
     await caio.getByRole('button', { name: 'Enviar link' }).click();
-    await expect(caio.getByRole('status')).toContainText('Se o e-mail estiver cadastrado');
+    await expect(caio.getByText('Se o e-mail estiver cadastrado')).toBeVisible();
     await caio.goto(await emailLink(request, email('caio'), /\/redefinir-senha\/[\w-]+/));
     await caio.getByLabel('Nova senha', { exact: true }).fill(`${password}b`);
     await caio.getByLabel('Repita a nova senha').fill(`${password}b`);
     await caio.getByRole('button', { name: 'Salvar senha' }).click();
-    await expect(caio.getByRole('status')).toContainText('Senha alterada');
+    // O texto inteiro, para não casar com o toast "Senha alterada." do passo anterior.
+    await expect(caio.getByText('Senha alterada. Entre com a senha nova.')).toBeVisible();
     await signIn(caio, { email: email('caio'), password: `${password}b` });
   });
 });

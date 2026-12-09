@@ -1,5 +1,6 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
+import { toast } from 'sonner';
 import { afterAll, afterEach, beforeAll } from 'vitest';
 import { server } from './msw/server';
 
@@ -26,6 +27,8 @@ beforeAll(() => {
 
 afterEach(() => {
   cleanup();
+  // Os toasts vivem num estado global do sonner; sem isto, o de um teste aparece no seguinte.
+  toast.dismiss();
   server.resetHandlers();
 });
 

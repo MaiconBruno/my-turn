@@ -68,7 +68,7 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
   await test.step('UC12, UC29: abre configurações e pendências', async () => {
     await open(page, 'Configurações');
     await page.getByRole('button', { name: 'Salvar limites' }).click();
-    await expect(page.getByRole('status')).toHaveText('Limites salvos.');
+    await expect(page.getByText('Limites salvos.')).toBeVisible();
     await open(page, 'Pendências');
     await expect(page.getByRole('heading', { name: 'Reservas para aprovar' })).toBeVisible();
   });

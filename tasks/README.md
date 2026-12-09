@@ -44,9 +44,9 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [FE-16](ui/FE-16-responsividade/roadmap.md) | Revisão de responsividade | 8 | a fazer | FE-10, FE-11, FE-12, FE-13, FE-14, FE-15, R.6, R.10 |
 | [FE-17](ui/FE-17-revisao-mensagens-privacidade/roadmap.md) | Revisão de mensagens e privacidade | 8 | a fazer | FE-16, R.6, R.10 |
 | [R.8](ui/R8-calendario-agenda-timeline/roadmap.md) | Calendário, agenda do recurso e timeline de notificações no bento | redesenho | feito | R.4 (PR #24) |
-| [R.5](ui/R5-wrappers-shadcn/roadmap.md) | Wrappers Shadcn nos painéis feitos à mão | redesenho | em revisão | R.4 |
-| [R.9](ui/R9-campos-padronizados/roadmap.md) | Campos de formulário padronizados (sem borda) | redesenho | em revisão | R.5 |
-| [R.7](ui/R7-toast-sonner/roadmap.md) | Toast de sucesso e erro com sonner | redesenho | a fazer | R.5 |
+| [R.5](ui/R5-wrappers-shadcn/roadmap.md) | Wrappers Shadcn nos painéis feitos à mão | redesenho | feito | R.4 |
+| [R.9](ui/R9-campos-padronizados/roadmap.md) | Campos de formulário padronizados (sem borda) | redesenho | feito | R.5 |
+| [R.7](ui/R7-toast-sonner/roadmap.md) | Toast de sucesso e erro com sonner | redesenho | em revisão | R.5 |
 | [R.6](ui/R6-telas-em-bento/roadmap.md) | Telas em bento | redesenho | a fazer | R.5, R.9, R.7 |
 | [R.10](ui/R10-aplicar-componentes-da-vitrine/roadmap.md) | Aplicar os componentes da vitrine em todos os fluxos | redesenho | a fazer | R.5, R.9, R.7, R.6 |
 

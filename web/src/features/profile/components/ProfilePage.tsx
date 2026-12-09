@@ -39,7 +39,7 @@ export function ProfilePage() {
 }
 
 function NameForm({ profile }: { profile: Profile }) {
-  const rename = useAction(renameProfile, [profileKeys.me, authKeys.session]);
+  const rename = useAction(renameProfile, [profileKeys.me, authKeys.session], 'Nome salvo.');
   const { register, handleSubmit, formState } = useForm<NameValues>({
     resolver: zodResolver(nameSchema),
     defaultValues: { name: profile.name },
@@ -64,7 +64,6 @@ function NameForm({ profile }: { profile: Profile }) {
           {...register('name')}
         />
         <ErrorAlert errors={[rename.error]} />
-        {rename.isSuccess && <p role="status">Nome salvo.</p>}
         <Button type="submit" className="self-start" disabled={rename.isPending}>
           Salvar nome
         </Button>
@@ -74,7 +73,7 @@ function NameForm({ profile }: { profile: Profile }) {
 }
 
 function PasswordForm() {
-  const change = useAction(changeOwnPassword, []);
+  const change = useAction(changeOwnPassword, [], 'Senha alterada.');
   const { register, handleSubmit, formState, reset } = useForm<OwnPasswordValues>({
     resolver: zodResolver(ownPasswordSchema),
     defaultValues: { currentPassword: '', newPassword: '', confirmation: '' },
@@ -123,7 +122,6 @@ function PasswordForm() {
           {...register('confirmation')}
         />
         <ErrorAlert errors={[change.error]} />
-        {change.isSuccess && <p role="status">Senha alterada.</p>}
         <Button type="submit" className="self-start" disabled={change.isPending}>
           Alterar senha
         </Button>
