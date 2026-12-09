@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Injectable, type NestMiddleware } from '@nestjs/common';
 import type { NextFunction, Request, Response } from 'express';
+import { redactPath } from '../privacy/redact-path';
 import { JsonLogger } from './json-logger';
 import { requestContext } from './request-context';
 
@@ -33,7 +34,7 @@ export class RequestIdMiddleware implements NestMiddleware {
             // O evento `finish` roda fora do contexto da requisição: o id vai explícito.
             request_id: requestId,
             method: req.method,
-            path: req.originalUrl.split('?')[0],
+            path: redactPath(String(req.originalUrl.split('?')[0])),
             status: res.statusCode,
             duration_ms: Math.round(performance.now() - startedAt),
           },

@@ -1,13 +1,13 @@
 # BE-05 · PrismaService e helper de transação
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Back-end
 - **Fase:** 2
 - **Roadmap:** 2.8
 - **Origem:** arquitetura 3.2
 - **Depende de:** [BE-03](../back-end/BE-03-schema-prisma.md)
 
-> Feito na branch `feat/fase-2-banco`, em revisão no [PR #7](https://github.com/MaiconBruno/my-turn/pull/7).
+> Em `develop` pelo PR #7.
 
 ## Entregas
 

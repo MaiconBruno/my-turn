@@ -15,7 +15,7 @@ import type { AuthenticatedRequest } from '../auth/types';
 export const RATE_LIMIT = 'rate-limit:profile';
 
 /** Rotas com limite próprio. As demais usam o de usuário logado ou o de IP. */
-export type RateLimitProfile = 'login';
+export type RateLimitProfile = 'login' | 'token' | 'invitation';
 
 export const RateLimit = (profile: RateLimitProfile) => SetMetadata(RATE_LIMIT, profile);
 
@@ -58,6 +58,21 @@ export class RateLimitGuard extends ThrottlerGuard {
         limit: config.get('THROTTLE_LOGIN_LIMIT', { infer: true }),
         seconds: config.get('THROTTLE_LOGIN_TTL_SECONDS', { infer: true }),
         tracker: `${request.ip}:${String(email).trim().toLowerCase()}`,
+      };
+    }
+    // Link de convite: por IP. Envio de convite: por quem envia (arquitetura 6.1).
+    if (profile === 'token') {
+      return {
+        limit: config.get('THROTTLE_TOKEN_LIMIT', { infer: true }),
+        seconds: config.get('THROTTLE_TOKEN_TTL_SECONDS', { infer: true }),
+        tracker: String(request.ip),
+      };
+    }
+    if (profile === 'invitation') {
+      return {
+        limit: config.get('THROTTLE_INVITATION_LIMIT', { infer: true }),
+        seconds: config.get('THROTTLE_INVITATION_TTL_SECONDS', { infer: true }),
+        tracker: request.user?.id ?? String(request.ip),
       };
     }
     if (request.user) {

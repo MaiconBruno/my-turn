@@ -12,6 +12,7 @@ import { AuditService } from '../../modules/audit/audit.service';
 import type { AuthenticatedRequest } from '../auth/types';
 import { JsonLogger } from '../logging/json-logger';
 import { maskEmailsIn } from '../privacy/mask-email';
+import { redactPath } from '../privacy/redact-path';
 import { BusinessRuleError, ForeignOriginError } from './business-rule.error';
 import { ERROR_CATALOG } from './catalog';
 
@@ -49,14 +50,14 @@ export class ErrorFilter implements ExceptionFilter {
 
     // Excesso de requisições fica só no log técnico, para um ataque não encher a auditoria.
     if (exception instanceof ThrottlerException) {
-      this.logger.warn({ message: 'rate limited', path: request.path }, 'ErrorFilter');
+      this.logger.warn({ message: 'rate limited', path: redactPath(request.path) }, 'ErrorFilter');
       this.send(response, new BusinessRuleError('RATE_LIMITED'));
       return;
     }
 
     if (exception instanceof ForeignOriginError) {
       const origin = maskEmailsIn(String(request.headers.origin));
-      const path = maskEmailsIn(request.path);
+      const path = maskEmailsIn(redactPath(request.path));
       this.logger.warn({ message: 'foreign origin refused', path, origin }, 'ErrorFilter');
       this.send(response, exception);
       return;
@@ -103,7 +104,7 @@ export class ErrorFilter implements ExceptionFilter {
         actorId: request.user?.id,
         action: code,
         entity: 'request',
-        details: { method: request.method, path: request.path, summary },
+        details: { method: request.method, path: redactPath(request.path), summary },
       });
     } catch (failure) {
       // A auditoria fora do ar não pode trocar a resposta que o usuário recebe.

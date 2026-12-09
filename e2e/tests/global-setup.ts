@@ -9,7 +9,11 @@ export default function globalSetup(config: FullConfig): void {
   process.env.E2E_RUN_ID = randomUUID().slice(0, 8);
   process.env.E2E_PASSWORD = `E2e-${randomUUID().slice(0, 12)}-1`;
 
-  const emails = config.projects.map((project) => accountFor(project.name).email);
+  // `e2e-alvo` é a conta que o admin bloqueia e anonimiza no teste do painel.
+  const emails = config.projects.flatMap((project) =>
+    (['e2e', 'e2e-alvo'] as const).map((kind) => accountFor(project.name, kind).email),
+  );
+  const admins = config.projects.map((project) => accountFor(project.name, 'e2e-admin').email);
   const [command = 'docker', ...args] = (process.env.COMPOSE ?? 'docker compose').split(' ');
 
   execFileSync(
@@ -20,6 +24,8 @@ export default function globalSetup(config: FullConfig): void {
       '-T',
       '-e',
       `E2E_EMAILS=${emails.join(',')}`,
+      '-e',
+      `E2E_ADMIN_EMAILS=${admins.join(',')}`,
       '-e',
       'E2E_PASSWORD',
       'api',

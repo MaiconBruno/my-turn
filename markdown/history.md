@@ -6,6 +6,101 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-08 — Configurações: títulos claros e ajuda nos limites de reserva
+
+**O que foi feito** (UC12, RF20, RF71) — "Antecedência e limites" virou "Regras de reserva por tipo de recurso", com os campos agrupados por categoria, rótulos mais claros e um botão "?" que explica cada um (mouse, teclado e toque, RNF14).
+
+**Decisões e ADRs** — nenhuma dependência nova: o tooltip usa o `radix-ui` que o projeto já tem.
+
+**Arquivos principais** — `web/src/components/shared/InfoTip.tsx`, `Field.tsx`, `web/src/features/settings/components/CategoryRulesForm.tsx` e o teste.
+
+**Pendente** — revisão do PR #12 pela pessoa responsável.
+
+## 2026-12-08 — Painel de PRs: revisão do #12 publicada e #11 mergeado
+
+**O que foi feito** — link da revisão do #12 no painel; o #11 (`develop` → `main`) consta como mergeado no GitHub.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão do #12 pela pessoa responsável; passar a `em main` os PRs que o #11 levou.
+
+## 2026-12-08 — Painel administrativo: correções da revisão do PR #12
+
+**O que foi feito** — cada correção com um teste que falhava antes.
+
+- RNF04: o token do convite era gravado no log da API, na auditoria e no log do Nginx; agora sai como `:token`.
+- RF55, RF79, UC04: pedidos simultâneos podiam passar um gerente de 3 equipes, deixar o sistema sem administrador ou dar deadlock. Os comandos de pessoas e equipes passam por uma trava única.
+- RF79: o último gerente não sai nem de equipe vazia, como já valia na lista de gerentes ("equipe sempre com gerente").
+- RF69: a reserva em andamento passa a ocupar unidades na redução de equipamento.
+- RF13: quem sai da equipe por mudança de nível é avisado. Pedidos pendentes só são cancelados quando perdem a validade, com aviso e auditoria.
+- Telas: equipes não envia duas mudanças ao mesmo tempo; a confirmação de recurso fecha se o formulário muda; configurações parte do que está salvo; o convite não é consultado de novo ao voltar à aba.
+- Testes: `workday()` podia dar a mesma data para dias diferentes perto do fim de semana; E2E de UC05, UC30 e UC34, que estavam `feito` sem ele.
+- `make check` e `make test-e2e` passaram.
+
+**Decisões e ADRs** — `docs/arquitetura.md` registra a trava `lockMembership`, que não muda a ordem da ADR 0003 para reservas.
+
+**Arquivos principais** — `api/src/modules/{users,teams,pending,resources}`, `api/src/common/privacy/redact-path.ts`, `web/nginx.conf`.
+
+**Pendente** — duas regras a definir pela pessoa responsável: o dono da reserva ocupa um lugar na capacidade da sala? Convites enviados por um admin que foi anonimizado devem ser cancelados?
+
+## 2026-12-08 — Painel de PRs: #12 aberto
+
+**O que foi feito** — aberto o PR #12 (painel administrativo) para `develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Pendente** — revisão por subagente, a pedido da pessoa responsável, e depois a revisão dela.
+
+## 2026-12-08 — Painel administrativo: ponta a ponta, cards e roadmap
+
+**O que foi feito**
+
+- E2E do painel (UC02, UC03, UC10, UC11, UC12, UC23, UC25), no desktop e no celular; o seed do E2E passou a criar também um admin.
+- Correção achada pelo E2E: as listas que mudam por ação de outras pessoas são buscadas de novo ao entrar na tela.
+- `make check` e `make test-e2e` passaram. Cards, quadro e roadmap atualizados; cards dos PRs #7 e #8 passaram a `feito`; o #10 passou a `em develop` no painel de PRs.
+
+**Decisões e ADRs** — `docs/arquitetura.md` 4.2 registra o grupo `invitation-links`.
+
+**Arquivos principais** — `e2e/tests/admin.spec.ts`, `tasks/`, `markdown/`.
+
+**Pendente**
+
+- Telas e ações do gerente, perfil (UC33), "esqueci minha senha" (UC24), notificações (UC22) e as reservas.
+- Limite de login por IP (BE-30).
+- Auditoria mostra o código da ação em inglês (`resource_deactivated`); falta um texto em português.
+
+## 2026-12-08 — Telas do painel administrativo
+
+**O que foi feito** — telas do admin: usuários e convites (UC02, UC04, UC05, UC27, UC31, UC34), equipes (UC06, UC25, UC28), recursos (UC10, UC11, UC30), pendências (UC08, UC16, UC26, UC29), configurações (UC12) e auditoria (UC23); criação de conta pelo link do convite (UC03); menu por perfil e um componente único de confirmação com a lista afetada (RNF28).
+
+**Decisões e ADRs** — listas suspensas nativas do navegador, sem dependência nova no front. Filtros ficam na URL; valor inválido é ignorado.
+
+**Arquivos principais** — `web/src/features/`, `web/src/components/shared/`, `web/src/routes/_app/_admin/`.
+
+**Pendente** — testes de ponta a ponta, cards e PR.
+
+## 2026-12-08 — API do painel administrativo
+
+**O que foi feito** — a pessoa responsável pediu todas as telas do painel administrativo na v1. Primeira parte, a API, só para o perfil admin:
+
+- convites (UC02, UC03, UC31) com envio por SMTP, usuários (UC04, UC05, UC27, UC34), equipes (UC06, UC25, UC28), recursos (UC10, UC11, UC30), configurações (UC12), pendências (UC08, UC16, UC26, UC29) e consulta da auditoria (UC23);
+- `reservation-impact` com prévia e execução reconferida na transação (RNF28), travas na ordem fixa e `common/time`.
+
+**Decisões e ADRs**
+
+- A ordem de fases do roadmap foi adiantada a pedido da pessoa responsável.
+- O `test:cov` da API passa a rodar unitários **e** integração, como a ADR 0009 já define; por isso precisa do Postgres.
+- Escolhas não escritas nos documentos, a confirmar na revisão: na redução de unidades de um equipamento, fica quem reservou primeiro; a capacidade da sala conta os registros de participantes; gerente e admin deixam de ser membros de equipe ao mudar de nível; o convite pede o nome na hora do aceite.
+- Código novo no catálogo: `MANAGER_REQUEST_NOT_FOUND`. Dependência nova: `nodemailer`.
+
+**Arquivos principais** — `api/src/modules/`, `api/test/integration/admin-*.spec.ts`.
+
+**Pendente** — telas do painel. Reservas (criar, alterar, agenda) ficam fora: as ações de impacto e a aprovação são testadas com reservas gravadas direto no banco.
+
 ## 2026-12-08 — Painel de PRs: #10 em develop e promoção #11 aberta
 
 **O que foi feito** — registrado o merge do PR #10 em `develop` e a abertura do PR #11 (`develop` → `main`), a pedido da pessoa responsável.

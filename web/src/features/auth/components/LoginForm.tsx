@@ -5,7 +5,7 @@ import { errorMessage, messageFor } from '@/lib/errors';
 import { useLogin } from '../queries';
 import { loginSchema, type LoginValues } from '../schemas';
 import { AuthCard } from './AuthCard';
-import { Field } from './Field';
+import { Field } from '@/components/shared/Field';
 
 export function LoginForm({ rateLimited }: { rateLimited: boolean }) {
   const login = useLogin();

@@ -5,7 +5,7 @@ import { errorMessage } from '@/lib/errors';
 import { useChangeRequiredPassword, useLogout } from '../queries';
 import { newPasswordSchema, type NewPasswordValues } from '../schemas';
 import { AuthCard } from './AuthCard';
-import { Field } from './Field';
+import { Field } from '@/components/shared/Field';
 
 export function ChangePasswordForm() {
   const change = useChangeRequiredPassword();

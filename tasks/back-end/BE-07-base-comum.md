@@ -1,18 +1,18 @@
 # BE-07 · Erros, tempo e privacidade
 
-- **Status:** em andamento
+- **Status:** em revisão
 - **Área:** Back-end
 - **Fase:** 3
 - **Roadmap:** 3.1, 3.2, 3.3
 - **Origem:** RNF16, RNF19, RF82, RNF30
 - **Depende de:** [BE-02](../back-end/BE-02-config-e-logger.md)
 
-> Erros e máscara de e-mail em revisão no PR #8. Falta `common/time` (3.2).
+> Erros e máscara em `develop` (PR #8); `common/time` no PR do painel administrativo.
 
 ## Entregas
 
 - [x] `common/errors`: `BusinessRuleError`, catálogo e filtro global
-- [ ] `common/time`: UTC ↔ `America/Sao_Paulo`
+- [x] `common/time`: UTC ↔ `America/Sao_Paulo`
 - [x] `common/privacy`: máscara de e-mail
 
 ## Pronto quando

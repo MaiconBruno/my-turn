@@ -57,6 +57,7 @@ export const ERROR_CATALOG = {
     status: 422,
     message: 'Já existe um pedido pendente para este gerente nesta equipe.',
   },
+  MANAGER_REQUEST_NOT_FOUND: { status: 404, message: 'Pedido de equipe não encontrado.' },
   MANAGER_REQUEST_ALREADY_DECIDED: { status: 409, message: 'Este pedido já foi decidido.' },
   NOT_A_MANAGER: { status: 422, message: 'O destinatário precisa ser um gerente.' },
   RESOURCE_NOT_FOUND: { status: 404, message: 'Recurso não encontrado.' },

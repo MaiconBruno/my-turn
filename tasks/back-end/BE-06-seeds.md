@@ -1,13 +1,13 @@
 # BE-06 · Seeds inicial e de desenvolvimento
 
-- **Status:** em revisão
+- **Status:** feito
 - **Área:** Back-end
 - **Fase:** 2
 - **Roadmap:** 2.6, 2.7
 - **Origem:** RF46, RF20
 - **Depende de:** [BE-04](../back-end/BE-04-travas-e-indices.md)
 
-> Feito na branch `feat/fase-2-banco`, em revisão no [PR #7](https://github.com/MaiconBruno/my-turn/pull/7). Horário de funcionamento padrão (seg–sex, 08:00–18:00) **a validar**. `make seed-dev` exige `SEED_DEV_PASSWORD` no `.env`.
+> Em `develop` pelo PR #7.
 
 ## Entregas
 

@@ -69,8 +69,8 @@ typecheck: install ## verificação de tipos em api/, web/ e e2e/
 test: install ## testes unitários e de componente de api/ e web/
 	@set -e; for p in $(PROJECTS); do echo "== test: $$p"; npm --prefix $$p run test; done
 
-test-cov: install ## testes com cobertura; falha abaixo de 95% em api/ ou em web/
-	@set -e; for p in $(PROJECTS); do echo "== test:cov: $$p"; npm --prefix $$p run test:cov; done
+test-cov: install ## testes com cobertura (a API precisa do Postgres); falha abaixo de 95%
+	@set -e; for p in $(PROJECTS); do echo "== test:cov: $$p"; DATABASE_URL="$(DATABASE_URL)" npm --prefix $$p run test:cov; done
 
 test-integration: install ## testes de integração; precisam do Postgres (`docker compose up -d db`)
 	DATABASE_URL="$(DATABASE_URL)" npm --prefix api run test:integration
