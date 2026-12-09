@@ -13,6 +13,7 @@
 
 export const COLOR_TOKENS = [
   'background',
+  'canvas',
   'foreground',
   'card',
   'card-foreground',
@@ -56,9 +57,10 @@ export interface Palette {
 }
 
 export const PALETTE: Palette = {
-  radius: '0.625rem',
+  radius: '0.375rem',
   colors: {
     background: '#ffffff',
+    canvas: '#f4f4f5',
     foreground: '#0a0a0a',
     card: '#ffffff',
     'card-foreground': '#0a0a0a',

@@ -5,6 +5,8 @@ import { PALETTE } from './palette';
 /** Pares fundo/texto que aparecem juntos na interface. Cada um precisa de no mínimo 4.5:1 (WCAG AA). */
 const PAIRS: Array<[bg: keyof typeof PALETTE.colors, fg: keyof typeof PALETTE.colors]> = [
   ['background', 'foreground'],
+  ['canvas', 'foreground'],
+  ['canvas', 'muted-foreground'],
   ['card', 'card-foreground'],
   ['popover', 'popover-foreground'],
   ['primary', 'primary-foreground'],

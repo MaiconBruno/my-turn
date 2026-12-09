@@ -15,7 +15,7 @@ describe('paleta de cores (src/theme/palette.ts)', () => {
 
     expect(css).toMatch(
       new RegExp(
-        `^:root \\{\\n {2}--radius: 0\\.625rem;\\n {2}--background: ${escape(PALETTE.colors.background)};`,
+        `^:root \\{\\n {2}--radius: 0\\.375rem;\\n {2}--background: ${escape(PALETTE.colors.background)};`,
       ),
     );
     for (const token of COLOR_TOKENS) {

@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — Cartão bento sem borda, sombra de camada e título como heading (etapa 1 do redesenho)
+
+**O que foi feito** (RNF14, RNF15) — o cartão `BentoCard` deixa de ter borda: o contraste vem do fundo da página e de uma sombra suave em duas camadas (`--shadow-card`). O título passa a ser `<h2>` real, mantendo o nome acessível da região. Há quatro superfícies (`default`, `muted`, `highlight`, `transparent`); `highlight` é um gradiente suave de cor de marca com texto escuro, para não depender do laranja com texto branco. O respiro interno é um padrão único (`BENTO_PADDING`, `p-5 sm:p-6`), usado pelo cartão. Novo token `canvas` (`#f4f4f5`, fundo da página) com par de contraste testado. Raio de cantos reduzido de `0.625rem` para `0.375rem`, quase quadrado.
+
+**Decisões e ADRs** — decisões do responsável em 2026-12-09 para o visual: cartão sem borda, superfícies sólidas, em gradiente ou transparentes, sombra de camada, cantos quase quadrados e respiro padrão. A ADR 0015 e o requisito de layout ficam para a etapa 0 de documentação. Sem ADR nesta etapa.
+
+**Arquivos principais** — `web/src/components/shared/bento/BentoCard.tsx`, `web/src/components/shared/bento/BentoCard.test.tsx`, `web/src/theme/palette.ts`, `web/src/theme/palette.test.ts`, `web/src/theme/contrast.test.ts`, `web/src/index.css`.
+
+**Pendente** — etapa 2 (estrutura compartilhada: `Page`, `Section`, `QueryList`, sidebar no `AppShell`, campos sem borda) e etapa 3 (telas por área). Documentação (ADR 0015, requisitos, roadmap) ainda não atualizada.
+
+---
+
 ## 2026-12-09 — Componentes Shadcn, grade bento, favicon e vitrine (fase 1 do redesenho)
 
 **O que foi feito** (RNF14, RNF15) — instalados pela CLI do Shadcn os componentes que faltavam: `card`, `badge`, `dialog`, `alert-dialog`, `select`, `table`, `tabs`, `skeleton`, `dropdown-menu`, `sheet`, `tooltip`, `popover`, `separator`. Criados os primitivos da grade bento em `components/shared/bento/`: `BentoGrid` (1 coluna no celular, 2 a partir de `sm`, 4 a partir de `lg`) e `BentoCard` (tamanhos `sm`, `wide`, `tall` e `lg`, com título acessível, ação opcional no cabeçalho e região nomeada). Adicionado `web/public/favicon.svg` (quadrado laranja com "F") e `theme-color` no `index.html`. A vitrine `/componentes` ganhou a seção "Grade bento".
