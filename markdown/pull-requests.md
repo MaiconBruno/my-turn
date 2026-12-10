@@ -132,7 +132,9 @@ Nenhum PR ainda.
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
-| [#81](https://github.com/MaiconBruno/my-turn/pull/81) | `chore/deploy-vercel` | `develop` | publicação (RNF17, ADR 0022) | aberto | `web/vercel.json` e ADR 0022 |
+| [#81](https://github.com/MaiconBruno/my-turn/pull/81) | `chore/deploy-vercel` | `develop` | publicação (RNF17, ADR 0022) | em main | `web/vercel.json` e ADR 0022; mergeado em 2026-12-10 e promovido pelo #82 |
+| [#82](https://github.com/MaiconBruno/my-turn/pull/82) | `develop` | `main` | promoção da publicação | em main | mergeado em 2026-12-10 |
+| [#83](https://github.com/MaiconBruno/my-turn/pull/83) | `chore/manter-api-acordada` | `develop` | publicação (ADR 0022) | aberto | workflow que chama `/api/health` a cada 10 minutos |
 
 ## Plano das pendências (`markdown/plano-pendencias.md`)
 
