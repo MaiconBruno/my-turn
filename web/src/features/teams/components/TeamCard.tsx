@@ -56,11 +56,12 @@ export function TeamCard({ team, users }: { team: TeamSummary; users: UserOption
         </form>
         <ErrorAlert errors={[rename.error, managers.error, add.error, remove.error]} />
 
-        <div className="grid gap-7.5 md:grid-cols-2 [&_label]:font-normal">
+        <div className="grid gap-7.5 md:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-3">
             <h3 className="text-sm font-medium">Gerentes ({team.managerIds.length})</h3>
             <SelectField
               id={`gerente-${team.id}`}
+              labelClassName="font-light"
               label={`Adicionar gerente a ${team.name}`}
               value=""
               disabled={busy}
@@ -100,6 +101,7 @@ export function TeamCard({ team, users }: { team: TeamSummary; users: UserOption
             <h3 className="text-sm font-medium">Colaboradores ({team.memberCount})</h3>
             <SelectField
               id={`membro-${team.id}`}
+              labelClassName="font-light"
               label={`Adicionar ou mover colaborador para ${team.name}`}
               value=""
               disabled={busy}

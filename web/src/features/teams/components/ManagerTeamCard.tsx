@@ -98,7 +98,7 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
         </div>
 
         <form
-          className="flex items-end gap-2 [&_label]:font-normal"
+          className="flex items-end gap-2"
           onSubmit={(event) => {
             event.preventDefault();
             clear();
@@ -111,6 +111,7 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
         >
           <SelectField
             id={`membro-${team.id}`}
+            labelClassName="font-light"
             label={`Adicionar colaborador sem equipe a ${team.name}`}
             value={memberId}
             options={[
