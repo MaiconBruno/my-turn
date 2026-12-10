@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — API da Render sempre acordada (ADR 0022)
+
+**O que foi feito** — workflow `manter-api-acordada` no GitHub Actions chama `/api/health` a cada 10 minutos, para a API no plano gratuito da Render não dormir e o primeiro acesso não levar cerca de 1 minuto. Também roda manualmente (`workflow_dispatch`).
+
+**Decisões e ADRs** — complementa a ADR 0022, sem mudar decisão. Um `curl` agendado, não um agente de IA: não consome tokens. O uso contínuo (cerca de 744 h/mês) cabe nas 750 h gratuitas da Render.
+
+**Arquivos principais** — `.github/workflows/manter-api-acordada.yml`.
+
+**Documentação** — ADR 0022 (consequência nova). Nada mais precisou mudar.
+
+**Pendente** — o agendamento só vale depois da promoção para `main`; o GitHub desliga agendamentos de repositório sem atividade por 60 dias.
+
+---
+
 ## 2026-12-10 — Publicação em Vercel, Render e Aiven (ADR 0022)
 
 **O que foi feito** — sistema publicado: banco `falqon` criado no PostgreSQL da Aiven, API na Render (`falqon-api`, Docker da pasta `api/`, migrações e seed aplicados na subida) e `web/vercel.json` para publicar o front na Vercel, repassando `/api/*` para a Render no mesmo domínio (RNF17).
