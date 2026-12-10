@@ -33,5 +33,6 @@ Os status "feito" gravados nos roadmaps valem depois desses merges. A promoção
 ## 4. Anotado, sem ação
 
 - Os testes de integração emitem o aviso do `pg` "Calling client.query() when the client is already executing a query", que vira erro no `pg` 9. Vale tratar antes de atualizar essa dependência.
-- A anonimização apaga o nome completo e o e-mail dos motivos. Apelido ou só o primeiro nome digitado num motivo não é reconhecido.
+- A anonimização apaga o nome completo e o e-mail dos motivos. Escapam apelido, só o primeiro nome e grafia sem acento. Em sentido contrário, um nome igual dentro de um nome maior ("Maria Silva" em "Maria Silva Santos") ou um nome de uma palavra usado como palavra comum, com a mesma caixa, também é trocado, sem volta.
+- Com um nome presente em milhares de textos, a anonimização pode passar do tempo da transação e falhar sem alterar nada. Fora do volume previsto.
 - O preview do README ainda não tem as telas do administrador.

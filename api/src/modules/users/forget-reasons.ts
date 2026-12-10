@@ -1,18 +1,8 @@
 import type { Prisma } from '@prisma/client';
 import type { TransactionClient } from '../../common/prisma/prisma.service';
+import { redactor } from '../../common/privacy/redact-name';
 
 const MARK = 'Motivo:';
-
-const escape = (text: string): string => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-/** Troca o nome e o e-mail, sem diferenciar maiúsculas e sem cortar outra palavra no meio. */
-export function redactor(person: { name: string; email: string }, placeholder: string) {
-  const pattern = new RegExp(
-    `(?<![\\p{L}\\p{N}])(?:${escape(person.email)}|${escape(person.name)})(?![\\p{L}\\p{N}])`,
-    'giu',
-  );
-  return (text: string): string => text.replace(pattern, placeholder);
-}
 
 /**
  * RF81 (ADR 0007): o motivo é texto livre e pode citar quem saiu. Apaga o nome e o e-mail dos
@@ -25,7 +15,8 @@ export async function forgetInReasons(
   placeholder: string,
 ): Promise<void> {
   const redact = redactor(person, placeholder);
-  const terms = [person.name, person.email];
+  // O banco só pré-filtra pela primeira palavra; quem decide o que trocar é o `redactor`.
+  const terms = [person.name.trim().split(/\s+/)[0] ?? person.name, person.email];
   const like = (term: string) => ({ contains: term, mode: 'insensitive' as const });
 
   const reservations = await tx.reservationStatusControl.findMany({

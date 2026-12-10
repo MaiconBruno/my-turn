@@ -314,7 +314,7 @@ function SharedTable({ plan, seats, shadow }: { plan: Plan; seats: Seat[]; shado
         if (seat?.state !== 'occupied' && seat?.state !== 'mine') return null;
         // O notebook fica na beira do tampo, de frente para a cadeira.
         const [x, y, turn] = plan.vertical
-          ? [place.rotate === 90 ? 125 : 165, place.y, place.rotate === 90 ? 270 : 90]
+          ? [place.rotate === 90 ? 131.5 : 158.5, place.y, place.rotate === 90 ? 90 : 270]
           : [place.x, place.rotate === 180 ? 131.5 : 158.5, place.rotate === 180 ? 180 : 0];
         return (
           <g

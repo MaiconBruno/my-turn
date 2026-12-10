@@ -16,7 +16,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — RF81, RF86, casos de uso 3.9, cards e roadmaps da FE-18 e FE-21, `tasks/README.md`, `README.md`, `plano-pendencias.md`.
 
-**Pendente** — revisão e merge do PR #70, empilhado sobre o #69.
+**Revisão do PR #70** — corrigidos o notebook espelhado e fora do tampo na planta em pé, a troca de nome que cortava outra palavra ou o e-mail de outra pessoa (inclusive nos avisos já existentes, `common/privacy/redact-name.ts`) e o roadmap da FE-18. Limites restantes em `pendencias.md`.
+
+**Pendente** — merge do PR #70, empilhado sobre o #69.
 
 ---
 

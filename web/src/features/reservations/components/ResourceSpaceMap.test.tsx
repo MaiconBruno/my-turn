@@ -249,6 +249,14 @@ describe('mapa do espaço com reserva no período', () => {
     );
   });
 
+  it('RNF14: na mesa em pé o notebook fica virado para a cadeira, sobre o tampo', async () => {
+    open([entry('10:00', '11:00', { mine: true })], { extra: { ...TABLE, capacity: 9 }, total: 9 });
+
+    const notebook = (await drawing()).querySelector('g[transform*="rotate"] rect')?.parentElement;
+    expect(notebook).toHaveAttribute('transform', expect.stringContaining('131.5'));
+    expect(notebook).toHaveAttribute('transform', expect.stringContaining('rotate(90)'));
+  });
+
   it('RNF14: sala de reunião grande também fica em pé', async () => {
     open([], { extra: { ...MEETING, capacity: 12 }, total: 12 });
 

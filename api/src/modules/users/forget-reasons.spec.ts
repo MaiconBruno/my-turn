@@ -1,5 +1,5 @@
 import type { TransactionClient } from '../../common/prisma/prisma.service';
-import { forgetInReasons, redactor } from './forget-reasons';
+import { forgetInReasons } from './forget-reasons';
 
 const person = { name: 'Eva Souza', email: 'eva@falqon.test' };
 const GONE = 'Usuário removido';
@@ -10,13 +10,6 @@ const table = (rows: object[]) => ({
 });
 
 describe('forgetInReasons', () => {
-  it('RF81: troca nome e e-mail sem diferenciar maiúsculas e sem cortar outra palavra', () => {
-    const redact = redactor(person, GONE);
-
-    expect(redact('Pedido de eva souza (EVA@falqon.test).')).toBe(`Pedido de ${GONE} (${GONE}).`);
-    expect(redact('Eva Souzaneto não é a mesma pessoa')).toBe('Eva Souzaneto não é a mesma pessoa');
-  });
-
   it('RF81: limpa os motivos de reserva, pedidos, avisos e auditoria', async () => {
     const tx = {
       reservationStatusControl: table([{ reservationId: 'r', statusReason: 'Eva Souza faltou' }]),

@@ -33,4 +33,4 @@ Redesenho R.5, R.6, R.7 e R.9 têm card em [`tasks/ui/`](../tasks/README.md) des
 
 ## Situação em 2026-12-09
 
-Executadas e em `develop`: itens 1 a 6 (#30 a #35), mais a regra de documentação (#36) e as correções do painel (#37, #38). Falta: FE-16 e FE-17 (dependem do redesenho R.5 e R.6, ainda sem card), INF-06 e INF-07 (da pessoa responsável) e a promoção de `develop` para `main`, quando ela validar.
+Executadas e em `develop`: itens 1 a 6 (#30 a #35), mais a regra de documentação (#36) e as correções do painel (#37, #38). Falta: FE-16 e FE-17 (dependem do redesenho R.5 e R.6, ainda sem card), INF-06 (da pessoa responsável) e a promoção de `develop` para `main`, quando ela validar.
