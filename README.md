@@ -14,7 +14,7 @@ Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horár
 | **Próximas reservas** | **Minhas reservas** | **Alterar reserva** |
 | ![Início com as próximas reservas](docs/preview/03-inicio-colaborador.png) | ![Reservas confirmadas e canceladas](docs/preview/07-minhas-reservas.png) | ![Alteração e cancelamento de reserva](docs/preview/08-detalhe-reserva.png) |
 
-<sub>Capturas do ambiente de desenvolvimento, com dados de teste, anteriores aos últimos ajustes visuais (desenhos 3D, equipes em cartões, saudação no menu). Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
+<sub>Capturas do ambiente de desenvolvimento, com dados fictícios, feitas sobre a versão atual da interface. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 
 > **Estado atual: fases 1 a 10 do [roadmap](markdown/roadmap.md) implementadas, em `develop`.**
 > Faltam a publicação no Cloudflare Pages e as conferências em celular real (8.1) e com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs/`](docs/).
