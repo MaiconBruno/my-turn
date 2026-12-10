@@ -8,7 +8,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ## 2026-12-10 — Saudação e marca no menu, desenhos 3D maiores (RF16, RNF14)
 
-**O que foi feito** — a pedido da pessoa responsável: o menu lateral mostra "Olá, {nome}" e a marca (o ícone da aba) ao lado de "Falqon"; os desenhos 3D das categorias ficaram maiores e centralizados.
+**O que foi feito** — a pedido da pessoa responsável: o menu lateral mostra "Olá, {nome}" e a marca (o ícone da aba) ao lado de "Falqon"; os desenhos 3D das categorias ficaram maiores e centralizados. Dentro dos botões eles saíam com 16 px, pelo estilo do Shadcn; corrigido.
 
 **Decisões e ADRs** — nenhuma.
 

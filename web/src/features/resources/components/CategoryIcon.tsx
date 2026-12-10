@@ -10,9 +10,9 @@ export function CategoryIcon({ category, large }: { category: Category; large?: 
   return (
     <span
       aria-hidden="true"
-      className={cn('flex shrink-0 items-center justify-center', large ? 'w-40' : 'w-20')}
+      className={cn('block aspect-[11/10] shrink-0', large ? 'w-40' : 'w-20')}
     >
-      <CategoryArt category={category} />
+      <CategoryArt category={category} className="size-full" />
     </span>
   );
 }

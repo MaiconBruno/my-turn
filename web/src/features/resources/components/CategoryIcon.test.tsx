@@ -13,6 +13,8 @@ describe('ícone da categoria', () => {
       expect(tile).toHaveAttribute('aria-hidden', 'true');
       expect(tile).toHaveClass('w-20');
       expect(tile?.querySelector('svg')).toHaveAttribute('data-category', category);
+      // Sem classe `size-`, o botão do Shadcn encolheria o desenho para 16 px.
+      expect(tile?.querySelector('svg')).toHaveClass('size-full');
     },
   );
 

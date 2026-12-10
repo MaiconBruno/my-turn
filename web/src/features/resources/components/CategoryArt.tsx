@@ -151,15 +151,17 @@ const ART: Record<Category, { Scene: () => React.JSX.Element; viewBox: string }>
 };
 
 /** RF16: ilustração em 3D da categoria no cadastro; é só reforço visual. */
-export function CategoryArt({ category }: { category: Category }) {
+export function CategoryArt({
+  category,
+  className = 'mx-auto w-full max-w-96',
+}: {
+  category: Category;
+  /** Dentro de botão, precisa de uma classe `size-`: sem ela o Shadcn encolhe o SVG para 16 px. */
+  className?: string;
+}) {
   const { Scene, viewBox } = ART[category];
   return (
-    <svg
-      data-category={category}
-      viewBox={viewBox}
-      aria-hidden="true"
-      className="mx-auto w-full max-w-96"
-    >
+    <svg data-category={category} viewBox={viewBox} aria-hidden="true" className={className}>
       <Scene />
     </svg>
   );
