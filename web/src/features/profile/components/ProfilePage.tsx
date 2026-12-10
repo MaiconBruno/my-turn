@@ -56,17 +56,17 @@ function Identity({ profile }: { profile: Profile }) {
         </span>
         <div className="flex min-w-0 flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2">
-            <strong className="text-xl break-words">{profile.name}</strong>
+            <strong className="min-w-0 text-xl wrap-anywhere">{profile.name}</strong>
             <Badge variant="secondary">{ROLE_LABELS[profile.role]}</Badge>
           </div>
           <dl className="flex flex-col gap-1 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
             {facts.map(({ icon: Icon, label, value }) => (
-              <div key={label} className="flex items-center gap-2">
+              <div key={label} className="flex min-w-0 items-center gap-2">
                 <dt>
                   <Icon aria-hidden="true" className="size-4 text-muted-foreground" />
                   <span className="sr-only">{label}</span>
                 </dt>
-                <dd className="break-all">{value}</dd>
+                <dd className="min-w-0 wrap-anywhere">{value}</dd>
               </div>
             ))}
           </dl>

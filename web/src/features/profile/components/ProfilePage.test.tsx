@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { admin, fakeApi, refuse, writesOf } from '@/test/admin';
 import { renderRoute } from '@/test/render';
@@ -14,6 +14,11 @@ describe('tela de perfil', () => {
 
     expect(screen.getByText('Sem equipe')).toBeInTheDocument();
     expect(screen.getByText('ada@falqon.test')).toBeInTheDocument();
+    const account = screen.getByRole('region', { name: 'Conta' });
+    expect(within(account).getByText(profile.name)).toBeInTheDocument();
+    expect(within(account).getByText('Colaborador')).toBeInTheDocument();
+    expect(within(account).getByText('E-mail')).toBeInTheDocument();
+    expect(within(account).getByText('Equipe')).toBeInTheDocument();
 
     await user.clear(name);
     await user.click(screen.getByRole('button', { name: 'Salvar nome' }));

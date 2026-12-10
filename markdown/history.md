@@ -16,7 +16,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — histórico e `pull-requests.md`; nada mais precisou mudar.
 
-**Pendente** — revisão do PR #60 (registrado em `pull-requests.md`).
+**Revisão do PR #60** — por subagente, sem bloqueios; corrigidos o nome sem espaços que estourava a tela, a quebra no meio da palavra, os testes do cartão e o roadmap da R.6.
+
+**Pendente** — a equipe aparece só com o ícone, sem rótulo visível; o selo de nível usa a exceção de contraste do tema.
 
 ---
 

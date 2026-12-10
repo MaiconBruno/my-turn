@@ -14,3 +14,4 @@ Divididas em quatro PRs, cada um derivado do anterior (ou da `develop`, se o ant
 - [x] **Parte 3 · Notificações, perfil, auditoria e configurações** (#48; branch `refactor/ui-r6-3-notificacoes-perfil-auditoria-config`, empilhada sobre a parte 2): cartão "Avisos" (ação, erro e estados) nas notificações; "Filtros" e "Registros da auditoria" na auditoria; cartão de carregamento nas configurações. O perfil já tinha seus cartões (`Section`), então não mudou
 - [x] **Parte 4 · Autenticação** (#49; branch `refactor/ui-r6-4-autenticacao`, empilhada sobre a parte 3): as cinco telas passam pelo `AuthCard`, que ganhou fundo `canvas` e o formulário num cartão bento (`shadow-card`, mesmo respiro dos cartões); `AuthCard.test.tsx`
 - [ ] Conferência em celular pela pessoa responsável (RNF14)
+- [x] Perfil redesenhado depois: cartão "Conta" e formulários lado a lado (#60, 2026-12-10)
