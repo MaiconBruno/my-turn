@@ -117,6 +117,9 @@ export function NewReservationPage({
         {category && (
           <>
             <CategoryHeader category={category} />
+            {active.length > 0 && inCategory.length === 0 && (
+              <p className="text-muted-foreground">Nenhum recurso nesta categoria.</p>
+            )}
             <ResourcePicker
               resources={inCategory}
               onChange={(recurso) => {

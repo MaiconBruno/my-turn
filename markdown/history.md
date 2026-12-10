@@ -6,6 +6,22 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — FE-21 e FE-22: periféricos e veículos na nova reserva (UC13, UC14, RF88, RF89)
+
+**O que foi feito** — a lista de veículos mostra modelo e placa; a de equipamentos já mostrava as unidades. Escolhido o período, a tela diz quantas unidades estão livres ou se o veículo já está reservado (leitura da agenda; a API segue decidindo e o pedido não é bloqueado). Categoria sem recurso avisa que está vazia.
+
+**Decisões e ADRs** — sem ADR. A "caixa" é o cartão da categoria "Equipamentos"; a disponibilidade aparece por período, e não na lista, porque sem período não há número certo. A conferir pela pessoa responsável.
+
+**Arquivos principais** — `PeriodAvailability.tsx`, `NewReservationForm.tsx`, `NewReservationPage.tsx`, `features/resources/details.ts`.
+
+**Documentação** — RF88, RF89, UC13 e roadmaps das FE-21 e FE-22.
+
+**Revisão do PR #67** — por subagente, sem bloqueios; a leitura de livres passa a ser refeita após recusa, some em dia passado e durante o envio, e é anunciada ao leitor de tela.
+
+**Pendente** — E2E de equipamento e veículo (FE-24). O PR #66 ficou sem merge (recusado pelo modo automático); este é empilhado sobre ele.
+
+---
+
 ## 2026-12-10 — FE-20: cadeiras da sala de reunião acompanham os participantes (UC14, UC15, RF32, RF86)
 
 **O que foi feito** — na sala de reunião livre, o mapa mostra o dono (a própria pessoa ou o "em nome de") e os participantes escolhidos ocupando as cadeiras, com o estado "Nesta reserva, a confirmar" em texto e na legenda. O total de cadeiras segue sendo a capacidade. Só tela; nenhuma regra nem chamada nova.

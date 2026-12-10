@@ -1,8 +1,9 @@
 import { cn } from 'cn';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { useState } from 'react';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Section } from '@/components/shared/Page';
 import { BentoCard, BENTO_GRID_GAP } from '@/components/shared/bento/BentoCard';
@@ -10,14 +11,16 @@ import { ResourceSummary } from '@/features/resources/components/ResourceSummary
 import { Steps } from '@/components/shared/Steps';
 import { Button } from '@/components/ui/button';
 import type { Resource } from '@/features/resources/types';
-import { formatLongDay } from '@/lib/date';
+import { addDays, formatLongDay, today, toInstant } from '@/lib/date';
 import { useAction } from '@/lib/use-action';
 import { createReservation } from '../api';
 import { useCommandId } from '../command';
-import { RESERVATION_WRITES } from '../queries';
+import { periodOf } from '../period';
+import { RESERVATION_WRITES, reservationKeys } from '../queries';
 import { bookingSchema, bookingValues, toPeriod, type BookingValues } from '../schemas';
 import type { Named, NewReservation } from '../types';
 import { PeoplePicker } from './PeoplePicker';
+import { PeriodAvailability } from './PeriodAvailability';
 import { PeriodFields } from './PeriodFields';
 
 interface Props {
@@ -40,11 +43,28 @@ export function NewReservationForm({ resource, date, onBehalf, onChangeResource 
   const [owner, setOwner] = useState<Named[]>([]);
   const commandId = useCommandId();
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const create = useAction(createReservation, RESERVATION_WRITES);
   const { register, control, handleSubmit, formState, getValues } = useForm<BookingValues>({
     resolver: zodResolver(bookingSchema(daily, equipment)),
     defaultValues: bookingValues(date),
   });
+
+  // O período já preenchido, para mostrar o que está livre nele (RF88, RF89).
+  const [startDate, lastDate, startTime, endTime] = useWatch({
+    control,
+    name: ['startDate', 'endDate', 'startTime', 'endTime'],
+  });
+  const endDate = daily ? lastDate : startDate;
+  // Dia passado (ou hoje, na reserva por dia) a API recusa: não há o que mostrar.
+  const period =
+    daily && startDate > today() && endDate >= startDate
+      ? { startAt: toInstant(startDate, '00:00'), endAt: toInstant(addDays(endDate, 1), '00:00') }
+      : !daily && startDate >= today()
+        ? periodOf(startDate, startTime, endTime)
+        : undefined;
+  // Depois de reservar, a própria reserva não vira "já reservado" antes de sair da tela.
+  const showFree = !create.isPending && !create.isSuccess;
 
   const submit = (values: BookingValues) => {
     const body: Omit<NewReservation, 'commandId'> = {
@@ -57,6 +77,8 @@ export function NewReservationForm({ resource, date, onBehalf, onChangeResource 
       { ...body, commandId: commandId(body) },
       {
         onSuccess: ({ id }) => void navigate({ to: '/reservas/$id', params: { id } }),
+        // Recusada, a leitura de livres pode estar velha.
+        onError: () => void queryClient.invalidateQueries({ queryKey: reservationKeys.all }),
       },
     );
   };
@@ -91,6 +113,18 @@ export function NewReservationForm({ resource, date, onBehalf, onChangeResource 
           <ResourceSummary resource={resource} />
         </BentoCard>
         <Section title={step === 3 ? 'Data e horário' : 'Confirmar'}>
+          {/* A região viva existe antes do texto, para o leitor de tela anunciar. */}
+          <div aria-live="polite">
+            {period && showFree && (
+              <PeriodAvailability
+                resource={resource}
+                from={startDate}
+                to={endDate}
+                startAt={period.startAt}
+                endAt={period.endAt}
+              />
+            )}
+          </div>
           <form
             noValidate
             className="flex flex-col gap-4"

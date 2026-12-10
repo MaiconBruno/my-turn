@@ -156,3 +156,4 @@ Nenhum PR ainda.
 | #52 | `refactor/ui-fe17-mensagens-privacidade` | `develop` | FE-17 (RNF15, RNF16, RNF20, RNF30) | mergeado | seção 9 do catálogo e teste que a cobra |
 | [#65](https://github.com/MaiconBruno/my-turn/pull/65) | `feat/fe19-mesa-compartilhada` | `develop` | FE-19 (9.4) | em develop | criar mesa compartilhada pela tela e lugares livres na agenda |
 | [#66](https://github.com/MaiconBruno/my-turn/pull/66) | `feat/fe20-sala-reuniao` | `develop` | FE-20 (9.5) | aberto | cadeiras acompanham dono e participantes |
+| [#67](https://github.com/MaiconBruno/my-turn/pull/67) | `feat/fe21-fe22-perifericos-veiculos` | `feat/fe20-sala-reuniao` (empilhado sobre o #66) | FE-21, FE-22 (9.6, 9.7) | aberto | modelo e placa na lista, disponibilidade no período |
