@@ -1,6 +1,6 @@
 # R.10 · Aplicar os componentes da vitrine em todos os fluxos — roadmap
 
-- **Status:** em revisão (branch `refactor/ui-r10-aplicar-componentes-vitrine`)
+- **Status:** feito
 - **Fase:** Redesenho visual (ADR 0015)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item R.10
 - **Card:** [card.md](card.md)
@@ -14,7 +14,7 @@
 - [x] **Decisão da pessoa responsável:** o selo pendente passa a dizer "Aguardando aprovação" em todo o sistema (antes, "Pendente" na agenda). Agenda, vitrine e testes ajustados
 - [x] Testes ajustados (`ReservationsPage`, `StatusBadge`, vitrine); 242 testes verdes, cobertura do `web` em 99,3% de linhas
 - [x] **Seletor de data da reserva** (pedido da pessoa responsável): novo `DateField` (botão com o dia por extenso que abre o `AgendaCalendar` num popover; valor segue `AAAA-MM-DD`, sem fuso, RNF19) no lugar do `<input type="date">`, na nova reserva e na alteração (`PeriodFields` com `Controller`); `AgendaCalendar` aceita data vazia; `DateField.test.tsx`, testes de reserva ajustados e E2E com o helper `pickDate`
-- [ ] **Perfis:** a conferência por perfil (administrador, gerente, colaborador) foi feita pela busca de código, não por tela aberta; o E2E não rodou aqui
+- [x] **Perfis:** o E2E dos três perfis passa em desktop e celular, e as telas do administrador foram vistas em 320 px
 
 ## Exceções justificadas
 

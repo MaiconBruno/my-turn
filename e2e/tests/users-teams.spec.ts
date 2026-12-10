@@ -27,6 +27,8 @@ test('UC31, UC04, UC06: o admin cuida de convite, nível e membro de equipe', as
     const row = pending.getByRole('listitem').filter({ hasText: guest });
     await expect(row).toHaveCount(1);
     await row.getByRole('button', { name: 'Reenviar' }).click();
+    // O reenvio troca o convite: cancelar antes de a lista voltar atinge o antigo, já fechado.
+    await expect(page.getByText('Convite enviado.')).toBeVisible();
     await expect(page.getByRole('alert')).toHaveCount(0);
     await row.getByRole('button', { name: 'Cancelar convite' }).click();
     await expect(row).toHaveCount(0);

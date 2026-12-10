@@ -16,8 +16,8 @@ Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horár
 
 <sub>Capturas do ambiente de desenvolvimento, com dados de teste. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 
-> **Estado atual: painéis do administrador, do gerente e do colaborador prontos (fases 1 a 7).**
-> Os painéis do administrador, do gerente e do colaborador estão em `develop`. Falta a publicação no Cloudflare Pages, a revisão de responsividade e de mensagens das telas e o restante do redesenho visual; veja o [roadmap](markdown/roadmap.md). As regras que valem estão em [`docs/`](docs/).
+> **Estado atual: fases 1 a 9 do [roadmap](markdown/roadmap.md) implementadas.**
+> Faltam a publicação no Cloudflare Pages e as conferências em celular real e com leitor de tela; veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs/`](docs/).
 
 ## O que o sistema faz
 

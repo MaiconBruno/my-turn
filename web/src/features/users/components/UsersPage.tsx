@@ -83,7 +83,7 @@ export function UsersPage({ teamId, onTeamChange }: Props) {
         >
           {(user) => (
             <>
-              <span className="flex flex-col text-sm">
+              <span className="flex min-w-0 flex-col text-sm wrap-anywhere">
                 <strong>{user.name}</strong>
                 {!user.isAnonymized && <span>{user.email}</span>}
                 <span className="text-muted-foreground">

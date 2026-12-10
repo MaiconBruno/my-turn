@@ -165,9 +165,9 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
 | 8.1 | Revisão de responsividade em celular | em revisão | RNF14 |
-| 8.2 | Revisão das mensagens de erro contra o catálogo | em revisão (API feita; telas na FE-17, PR #52) | RNF16 |
+| 8.2 | Revisão das mensagens de erro contra o catálogo | feito | RNF16 |
 | 8.3 | Conferência de desempenho das consultas principais | feito | RNF12 |
-| 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | em revisão (API feita; telas na FE-17, PR #52) | RNF20, RNF30 |
+| 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | feito | RNF20, RNF30 |
 | 8.5 | Contrato da API em `/api/docs` com Scalar (só em desenvolvimento) | feito | arquitetura 3.4.4, ADR 0012 |
 | 8.6 | Publicação no Cloudflare Pages | a fazer (pessoa responsável executa; a IA não) | ADR 0008 |
 | 8.7 | `make get-account` (contas de teste do `seed-dev`) e log técnico do limite de requisições excedido | feito | RF46, RNF29, RNF30 |
@@ -189,7 +189,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | feito (#45, entregue na `develop` pelo #44) | ADR 0015 |
 | R.8 | Calendário, agenda do recurso e timeline de notificações no bento: cartões, cores de status e respiro padrão | feito (PRs #25 e #26 em `develop`; celular conferido pela pessoa responsável, ver [roadmap da tarefa](../tasks/ui/R8-calendario-agenda-timeline/roadmap.md)) | ADR 0015, RNF14, RNF33 |
 | R.9 | Campos de formulário sem borda, sombra leve e cantos quase retos (`Field`, `SelectField`, `Textarea`); entra antes de R.6 | feito (#43; entrega na `develop` pelo #44) | ADR 0017, RNF34 |
-| R.10 | Aplicar todos os componentes da vitrine `/componentes` nas telas de administrador, gerente e colaborador; varredura depois de R.6 | em revisão ([card](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md)) | ADR 0015, ADR 0017, RNF33, RNF34 |
+| R.10 | Aplicar todos os componentes da vitrine `/componentes` nas telas de administrador, gerente e colaborador; varredura depois de R.6 | feito ([card](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md)) | ADR 0015, ADR 0017, RNF33, RNF34 |
 
 ---
 
@@ -204,10 +204,10 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 9.3 | `SpaceMap` em SVG: cabine, mesa e sala de reunião ([FE-18](../tasks/recursos/FE-18-mapa-sala-individual/card.md)) | em revisão | RF86 |
 | 9.4 | Mapa da mesa compartilhada ([FE-19](../tasks/recursos/FE-19-mapa-mesa-compartilhada/card.md)) | feito | RF86, RF87 |
 | 9.5 | Mapa da sala de reunião ([FE-20](../tasks/recursos/FE-20-mapa-sala-reuniao/card.md)) | feito | RF32, RF86 |
-| 9.6 | Caixa de periféricos ([FE-21](../tasks/recursos/FE-21-caixa-perifericos/card.md)) | em revisão | RF88 |
-| 9.7 | Lista de veículos ([FE-22](../tasks/recursos/FE-22-lista-veiculos/card.md)) | em revisão | RF72, RF89 |
-| 9.8 | Fluxo de reserva em passos ([FE-23](../tasks/reservas/FE-23-fluxo-reserva-passos/card.md)) | em revisão | RF23, RNF33 |
-| 9.9 | E2E dos mapas ([FE-24](../tasks/recursos/FE-24-e2e-mapas/card.md)) | em revisão | ADR 0009 |
+| 9.6 | Caixa de periféricos ([FE-21](../tasks/recursos/FE-21-caixa-perifericos/card.md)) | feito | RF88 |
+| 9.7 | Lista de veículos ([FE-22](../tasks/recursos/FE-22-lista-veiculos/card.md)) | feito | RF72, RF89 |
+| 9.8 | Fluxo de reserva em passos ([FE-23](../tasks/reservas/FE-23-fluxo-reserva-passos/card.md)) | feito | RF23, RNF33 |
+| 9.9 | E2E dos mapas ([FE-24](../tasks/recursos/FE-24-e2e-mapas/card.md)) | feito | ADR 0009 |
 
 ---
 

@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Fechamento das fases 8 e 9, telas em 320 px e pendências (RNF14, RNF16, RNF20)
+
+**O que foi feito** — E2E novo que confere a largura de 320 px; ele achou e foram corrigidos o e-mail longo que alargava Usuários, convites e equipe, e o calendário da nova reserva que passava do cartão. Corrigida uma corrida no E2E do reenvio de convite (UC31). Textos de notificação conferidos (FE-17). FE-17, FE-23, R.10 e FE-21, FE-22, FE-24 marcadas como feitas; painel de PRs antigo atualizado.
+
+**Decisões e ADRs** — nenhuma. As que dependem da pessoa responsável estão em `markdown/pendencias.md`.
+
+**Arquivos principais** — `markdown/pendencias.md`, `e2e/tests/responsive.spec.ts`, `UsersPage.tsx`, `Invitations.tsx`, `ManagerTeamCard.tsx`, `MapBooking.tsx`.
+
+**Documentação** — `README.md` (estado atual), roadmaps, `tasks/README.md` e `pull-requests.md`. `docs/` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — merge dos PRs #66 a #69, em ordem; FE-16 (celular real) e FE-18 (leitor de tela).
+
+---
+
 ## 2026-12-10 — FE-24: E2E dos mapas e listas de reserva (UC10, UC13, UC14, ADR 0009)
 
 **O que foi feito** — um percurso de ponta a ponta, em desktop e celular: o admin cadastra mesa compartilhada, sala individual, sala de reunião, equipamento e veículo, e uma pessoa reserva cada um. `pickDate` passa a esperar o calendário fechar, o que falhava no celular com dois campos de data seguidos.
