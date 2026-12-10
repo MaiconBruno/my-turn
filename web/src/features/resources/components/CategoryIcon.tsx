@@ -1,15 +1,17 @@
-import { Car, DoorOpen, Monitor, Package, type LucideIcon } from 'lucide-react';
+import { Car, DoorOpen, Monitor, type LucideIcon } from 'lucide-react';
 import type { Category } from '../types';
+import { ToyBoxIcon } from './ToyBoxIcon';
 
-const ICONS: Record<Category, LucideIcon> = {
+const ICONS: Record<Exclude<Category, 'equipment'>, LucideIcon> = {
   room: DoorOpen,
   workstation: Monitor,
   vehicle: Car,
-  equipment: Package,
 };
 
 /** Ícone da categoria; é só reforço visual, o nome da categoria aparece em texto. */
 export function CategoryIcon({ category }: { category: Category }) {
+  // A caixa tem cor própria: sem o fundo dos ícones de linha.
+  if (category === 'equipment') return <ToyBoxIcon className="size-12 shrink-0 -m-1" />;
   const Icon = ICONS[category];
   return (
     <span

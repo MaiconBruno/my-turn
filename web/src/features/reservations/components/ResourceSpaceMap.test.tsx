@@ -230,6 +230,39 @@ describe('mapa do espaço com reserva no período', () => {
     expect(await reserve()).toBeEnabled();
   });
 
+  it.each([
+    [8, false],
+    [9, true],
+  ])('RNF14: com %i lugares a mesa em pé é %s', async (total, vertical) => {
+    open([entry('10:00', '11:00', { mine: true })], {
+      extra: { ...TABLE, capacity: total },
+      total,
+    });
+
+    const [, , width, height] = ((await drawing()).getAttribute('viewBox') ?? '')
+      .split(' ')
+      .map(Number) as [number, number, number, number];
+    expect(height > width).toBe(vertical);
+    // Todos os lugares continuam no desenho, com o rótulo.
+    expect(await seat(`Lugar A${String(total)}`)).toHaveAccessibleName(
+      `Lugar A${String(total)}. Livre`,
+    );
+  });
+
+  it('RNF14: na mesa em pé o notebook fica virado para a cadeira, sobre o tampo', async () => {
+    open([entry('10:00', '11:00', { mine: true })], { extra: { ...TABLE, capacity: 9 }, total: 9 });
+
+    const notebook = (await drawing()).querySelector('g[transform*="rotate"] rect')?.parentElement;
+    expect(notebook).toHaveAttribute('transform', expect.stringContaining('131.5'));
+    expect(notebook).toHaveAttribute('transform', expect.stringContaining('rotate(90)'));
+  });
+
+  it('RNF14: sala de reunião grande também fica em pé', async () => {
+    open([], { extra: { ...MEETING, capacity: 12 }, total: 12 });
+
+    expect(await drawing()).toHaveAttribute('viewBox', '0 0 290 590');
+  });
+
   it('RF87: mesa cheia no período não aceita reserva', async () => {
     open([entry('09:00', '12:00'), entry('10:00', '11:00'), entry('10:30', '11:30')], {
       extra: TABLE,

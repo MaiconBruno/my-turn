@@ -17,7 +17,7 @@ Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horár
 <sub>Capturas do ambiente de desenvolvimento, com dados de teste. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 
 > **Estado atual: fases 1 a 9 do [roadmap](markdown/roadmap.md) implementadas.**
-> Faltam a publicação no Cloudflare Pages, a gravação do teste prático, as conferências em celular real (8.1) e com leitor de tela (9.3) e duas decisões sobre os periféricos (9.6); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs/`](docs/).
+> Faltam a publicação no Cloudflare Pages e as conferências em celular real (8.1) e com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs/`](docs/).
 
 ## O que o sistema faz
 

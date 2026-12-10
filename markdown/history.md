@@ -6,6 +6,34 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — PRs #66 a #70 em `develop`
+
+**O que foi feito** — a pedido da pessoa responsável, os PRs empilhados entraram em `develop`, em ordem: #66, #67, #68, #69 e #70. Antes, o E2E passou no topo da pilha (22/22). O ambiente local foi zerado e reconstruído para teste, com os dados de exemplo.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/pendencias.md`.
+
+**Documentação** — só o controle de PRs e as pendências; nada mais mudou.
+
+**Pendente** — validação da pessoa responsável para promover `develop` para `main`; itens de `pendencias.md`.
+
+## 2026-12-10 — Decisões sobre as pendências: mesa em pé, caixa de equipamentos e nome nos motivos (RF81, RF86, RF88, RNF14)
+
+**O que foi feito** — decisões da pessoa responsável: com mais de 8 lugares, a mesa compartilhada e a sala de reunião são desenhadas na vertical; as unidades livres seguem aparecendo depois do período; a categoria "Equipamentos" ganhou uma caixa de brinquedos em SVG; a anonimização passa a apagar nome e e-mail também dos motivos, avisos e auditoria. A INF-07 (gravação de tela e link do repositório) saiu do projeto: não é instrução dele.
+
+**Decisões e ADRs** — nenhuma ADR nova; o motivo segue a ADR 0007. Só o trecho com o dado pessoal muda, nenhum registro é removido. A vertical vale para qualquer tela.
+
+**Arquivos principais** — `users/forget-reasons.ts`, `SpaceMap.tsx`, `ToyBoxIcon.tsx`, `CategoryIcon.tsx`, `markdown/pendencias.md`.
+
+**Documentação** — RF81, RF86, casos de uso 3.9, cards e roadmaps da FE-18 e FE-21, `tasks/README.md`, `README.md`, `plano-pendencias.md`.
+
+**Revisão do PR #70** — corrigidos o notebook espelhado e fora do tampo na planta em pé, a troca de nome que cortava outra palavra ou o e-mail de outra pessoa (inclusive nos avisos já existentes, `common/privacy/redact-name.ts`) e o roadmap da FE-18. Limites restantes em `pendencias.md`.
+
+**Pendente** — merge do PR #70, empilhado sobre o #69.
+
+---
+
 ## 2026-12-10 — Fechamento das fases 8 e 9, telas em 320 px e pendências (RNF14, RNF16, RNF20)
 
 **O que foi feito** — E2E novo que confere a largura de 320 px; ele achou e foram corrigidos o e-mail longo que alargava Usuários, convites e equipe, e o calendário da nova reserva que passava do cartão. Corrigida uma corrida no E2E do reenvio de convite (UC31). Textos de notificação conferidos (FE-17). FE-17, FE-23, R.10, FE-22 e FE-24 marcadas como feitas (a FE-21 aguarda decisão); painel de PRs antigo atualizado.

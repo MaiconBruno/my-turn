@@ -10,7 +10,7 @@
 
 ## O quê e por quê
 
-Ícone genérico de equipamento (uma caixa com vários periféricos) e, ao abrir, a lista dos equipamentos com quantidade disponível. Escolher um item abre o formulário de reserva (quantidade, horário ou dia conforme RF17). Uma reserva por item.
+Ícone genérico de equipamento (uma caixa com vários periféricos) desenhado como uma caixa de brinquedos, e, ao abrir, a lista dos equipamentos com o total de unidades. As unidades livres aparecem depois de escolhido o período (definido pela pessoa responsável, 2026-12-10). Escolher um item abre o formulário de reserva (quantidade, horário ou dia conforme RF17). Uma reserva por item.
 
 ## Fora do escopo
 

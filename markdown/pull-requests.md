@@ -155,7 +155,8 @@ Nenhum PR ainda.
 | #51 | `refactor/ui-fe16-responsividade` | `develop` | FE-16 (RNF14) | mergeado | horários de funcionamento e nomes longos de equipe quebram linha no celular |
 | #52 | `refactor/ui-fe17-mensagens-privacidade` | `develop` | FE-17 (RNF15, RNF16, RNF20, RNF30) | mergeado | seção 9 do catálogo e teste que a cobra |
 | [#65](https://github.com/MaiconBruno/my-turn/pull/65) | `feat/fe19-mesa-compartilhada` | `develop` | FE-19 (9.4) | em develop | criar mesa compartilhada pela tela e lugares livres na agenda |
-| [#66](https://github.com/MaiconBruno/my-turn/pull/66) | `feat/fe20-sala-reuniao` | `develop` | FE-20 (9.5) | aberto | cadeiras acompanham dono e participantes |
-| [#67](https://github.com/MaiconBruno/my-turn/pull/67) | `feat/fe21-fe22-perifericos-veiculos` | `feat/fe20-sala-reuniao` (empilhado sobre o #66) | FE-21, FE-22 (9.6, 9.7) | aberto | modelo e placa na lista, disponibilidade no período |
-| [#68](https://github.com/MaiconBruno/my-turn/pull/68) | `test/fe24-e2e-mapas` | `feat/fe21-fe22-perifericos-veiculos` (empilhado sobre o #67) | FE-24 (9.9) | aberto | E2E das cinco visualizações |
-| [#69](https://github.com/MaiconBruno/my-turn/pull/69) | `docs/fechamento-fases-8-9` | `test/fe24-e2e-mapas` (empilhado sobre o #68) | 8.1, 8.2, 8.4, R.10, FE-23; pendências | aberto | E2E em 320 px, ajustes de celular e documento de pendências |
+| [#66](https://github.com/MaiconBruno/my-turn/pull/66) | `feat/fe20-sala-reuniao` | `develop` | FE-20 (9.5) | em develop | cadeiras acompanham dono e participantes; mergeado em 2026-12-10 |
+| [#67](https://github.com/MaiconBruno/my-turn/pull/67) | `feat/fe21-fe22-perifericos-veiculos` | `develop` | FE-21, FE-22 (9.6, 9.7) | em develop | modelo e placa na lista, disponibilidade no período; mergeado em 2026-12-10 |
+| [#68](https://github.com/MaiconBruno/my-turn/pull/68) | `test/fe24-e2e-mapas` | `develop` | FE-24 (9.9) | em develop | E2E das cinco visualizações; mergeado em 2026-12-10 |
+| [#69](https://github.com/MaiconBruno/my-turn/pull/69) | `docs/fechamento-fases-8-9` | `develop` | 8.1, 8.2, 8.4, R.10, FE-23; pendências | em develop | E2E em 320 px, ajustes de celular e documento de pendências; mergeado em 2026-12-10 |
+| [#70](https://github.com/MaiconBruno/my-turn/pull/70) | `feat/decisoes-pendencias` | `develop` | FE-18, FE-21, RF81 | em develop | mesa em pé, caixa de equipamentos, nome nos motivos; mergeado em 2026-12-10 |

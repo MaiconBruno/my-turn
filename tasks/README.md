@@ -16,7 +16,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 
 ## Infraestrutura (`infra`)
 
-> INF-06 e INF-07 são executadas pela pessoa responsável; a IA só as lista como pendência.
+> A INF-06 é executada pela pessoa responsável; a IA só a lista como pendência.
 
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
@@ -34,7 +34,6 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [INF-04](infra/INF-04-e2e-playwright/roadmap.md) | Playwright em `e2e/` | 1 | feito | INF-01, INF-02 |
 | [INF-05](infra/INF-05-seed-e2e/roadmap.md) | Seed próprio do E2E | 2 | feito | INF-04, BE-06 |
 | [INF-06](infra/INF-06-publicacao-cloudflare/roadmap.md) | Publicação no Cloudflare Pages | 8 | a fazer | FE-17, BE-29 |
-| [INF-07](infra/INF-07-entregaveis-teste-pratico/roadmap.md) | Entregáveis do teste prático | 8 | a fazer | — |
 
 ## Interface (design) (`ui`)
 
@@ -89,7 +88,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [FE-18](recursos/FE-18-mapa-sala-individual/roadmap.md) | Mapa do espaço (`SpaceMap`) em SVG: cabine, mesa e sala de reunião | 9 | em revisão | BE-32, R.6 |
 | [FE-19](recursos/FE-19-mapa-mesa-compartilhada/roadmap.md) | Mapa da mesa compartilhada | 9 | feito | FE-18, BE-31 |
 | [FE-20](recursos/FE-20-mapa-sala-reuniao/roadmap.md) | Mapa da sala de reunião | 9 | feito | FE-18 |
-| [FE-21](recursos/FE-21-caixa-perifericos/roadmap.md) | Caixa de periféricos | 9 | em revisão | R.9 |
+| [FE-21](recursos/FE-21-caixa-perifericos/roadmap.md) | Caixa de periféricos | 9 | feito | R.9 |
 | [FE-22](recursos/FE-22-lista-veiculos/roadmap.md) | Lista de veículos | 9 | feito | R.9 |
 | [FE-24](recursos/FE-24-e2e-mapas/roadmap.md) | E2E dos mapas e listas de reserva | 9 | feito | FE-18, FE-19, FE-20, FE-21, FE-22, FE-23 |
 
