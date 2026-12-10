@@ -1,9 +1,10 @@
-import { CircleDashed, CircleSlash, User, UserCheck } from 'lucide-react';
+import { CircleDashed, CircleSlash, User, UserCheck, UserPlus } from 'lucide-react';
 import { initials } from '@/lib/initials';
 import { useId, type ReactNode } from 'react';
 import { cn } from 'cn';
 
-export type SeatState = 'free' | 'occupied' | 'mine' | 'closed';
+/** `chosen`: o lugar de quem já foi escolhido para a reserva que ainda não foi feita. */
+export type SeatState = 'free' | 'chosen' | 'occupied' | 'mine' | 'closed';
 
 /** Tipo de espaço (ADR 0016): define o desenho. */
 export type SpaceLayout = 'single' | 'shared_table' | 'meeting';
@@ -24,6 +25,7 @@ export interface Seat {
 // RNF14 e RNF32: o estado tem ícone e texto (legenda e nome acessível), nunca só a cor.
 const STATE_TEXT: Record<SeatState, string> = {
   free: 'Livre',
+  chosen: 'Nesta reserva, a confirmar',
   occupied: 'Ocupado',
   mine: 'Sua reserva',
   closed: 'Encerrado',
@@ -31,6 +33,7 @@ const STATE_TEXT: Record<SeatState, string> = {
 
 const LEGEND: { state: SeatState; icon: typeof User; color: string }[] = [
   { state: 'free', icon: CircleDashed, color: 'text-primary' },
+  { state: 'chosen', icon: UserPlus, color: 'text-primary' },
   { state: 'occupied', icon: User, color: 'text-zinc-500' },
   { state: 'mine', icon: UserCheck, color: 'text-primary' },
   { state: 'closed', icon: CircleSlash, color: 'text-zinc-400' },
@@ -47,6 +50,7 @@ const WALL_INSET = 10;
 
 const CHAIR: Record<SeatState, { seat: string; back: string }> = {
   free: { seat: 'fill-card stroke-primary', back: 'fill-primary/20' },
+  chosen: { seat: 'fill-primary/15 stroke-primary', back: 'fill-primary/60' },
   occupied: { seat: 'fill-zinc-200 stroke-zinc-400', back: 'fill-zinc-400' },
   mine: { seat: 'fill-primary/15 stroke-primary', back: 'fill-primary' },
   closed: { seat: 'fill-zinc-100 stroke-zinc-300', back: 'fill-zinc-300' },
@@ -116,7 +120,7 @@ function Chair({ state, rotate }: { state: SeatState; rotate: number }) {
         height={32}
         rx={11}
         strokeWidth={2}
-        strokeDasharray={state === 'free' ? '4 3' : undefined}
+        strokeDasharray={state === 'free' || state === 'chosen' ? '4 3' : undefined}
         className={style.seat}
       />
     </g>
@@ -143,7 +147,12 @@ function Glyph({ seat }: { seat: Seat }) {
   }
   return (
     <>
-      <circle r={12.5} className={seat.state === 'mine' ? 'fill-primary' : 'fill-zinc-600'} />
+      <circle
+        r={12.5}
+        className={
+          seat.state === 'mine' || seat.state === 'chosen' ? 'fill-primary' : 'fill-zinc-600'
+        }
+      />
       {person ? (
         <text
           textAnchor="middle"
@@ -411,24 +420,27 @@ interface Props {
  * mouse), e a linha abaixo do desenho resume o espaço. A ação de reservar fica no `footer`.
  */
 export function SpaceMap({ label, layout, seats, footer }: Props) {
-  const closed = seats.some((seat) => seat.state === 'closed');
+  // "Encerrado" e "a confirmar" só entram na legenda quando aparecem no desenho.
+  const present = new Set(seats.map((seat) => seat.state));
 
   return (
     <div className="flex flex-col gap-3">
       <Drawing label={label} layout={layout} seats={seats} />
-      <p className="text-center text-sm">{summary(seats)}</p>
+      <p aria-live="polite" className="text-center text-sm">
+        {summary(seats)}
+      </p>
       <ul
         aria-label="Legenda"
         className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground"
       >
-        {LEGEND.filter((item) => item.state !== 'closed' || closed).map(
-          ({ state, icon: Icon, color }) => (
-            <li key={state} className="flex items-center gap-1.5">
-              <Icon aria-hidden className={cn('size-4', color)} />
-              {STATE_TEXT[state]}
-            </li>
-          ),
-        )}
+        {LEGEND.filter(
+          (item) => (item.state !== 'closed' && item.state !== 'chosen') || present.has(item.state),
+        ).map(({ state, icon: Icon, color }) => (
+          <li key={state} className="flex items-center gap-1.5">
+            <Icon aria-hidden className={cn('size-4', color)} />
+            {STATE_TEXT[state]}
+          </li>
+        ))}
       </ul>
       {footer}
     </div>

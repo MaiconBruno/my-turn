@@ -133,13 +133,25 @@ function PeriodMap({
   const places = resource.category === 'room' ? (resource.capacity ?? 1) - 1 : 0;
   const onBehalf = user?.role !== 'collaborator';
 
+  // RF32: na sala de reunião livre, as cadeiras acompanham quem entra na reserva: o dono primeiro.
+  const holder = owner[0] ?? user;
+  // O dono nunca é participante: a mesma pessoa não ocupa duas cadeiras.
+  const guests = participants.filter((person) => person.id !== holder?.id);
+  const joining =
+    meeting && bookable && free && holder ? [holder, ...guests].map((one) => one.name) : [];
+  const drawn = seats.map((seat, index): Seat => {
+    const name = joining[index];
+    if (name === undefined) return seat;
+    return { ...seat, state: 'chosen', details: [name], people: [name] };
+  });
+
   const reserve = () => {
     const body = {
       resourceId: resource.id,
       startAt: period.startAt,
       endAt: period.endAt,
       ownerId: owner[0]?.id,
-      participantIds: places > 0 ? participants.map((person) => person.id) : undefined,
+      participantIds: places > 0 ? guests.map((person) => person.id) : undefined,
     };
     create.mutate(
       { ...body, commandId: commandId(body) },
@@ -186,7 +198,8 @@ function PeriodMap({
             <PeoplePicker
               id="map-participants"
               label="Participantes"
-              chosen={participants}
+              chosen={guests}
+              exclude={holder?.id}
               max={places}
               onChange={setParticipants}
             />
@@ -208,7 +221,7 @@ function PeriodMap({
                 {resource.name}, {formatLongDay(date)}, das {period.start} às {period.end}.
               </AlertDialogDescription>
             </AlertDialogHeader>
-            {(owner.length > 0 || participants.length > 0) && (
+            {(owner.length > 0 || guests.length > 0) && (
               <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
                 {owner[0] && (
                   <>
@@ -216,10 +229,10 @@ function PeriodMap({
                     <dd>{owner[0].name}</dd>
                   </>
                 )}
-                {participants.length > 0 && (
+                {guests.length > 0 && (
                   <>
                     <dt className="text-muted-foreground">Participantes</dt>
-                    <dd>{participants.map((person) => person.name).join(', ')}</dd>
+                    <dd>{guests.map((person) => person.name).join(', ')}</dd>
                   </>
                 )}
               </dl>
@@ -234,7 +247,7 @@ function PeriodMap({
     </div>
   );
 
-  return <SpaceMap label="Mapa do espaço" layout={layout} seats={seats} footer={footer} />;
+  return <SpaceMap label="Mapa do espaço" layout={layout} seats={drawn} footer={footer} />;
 }
 
 interface FieldsProps {

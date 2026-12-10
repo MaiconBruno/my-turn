@@ -88,7 +88,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [BE-32](recursos/BE-32-ocupacao-do-dia/roadmap.md) | Leitura de ocupação do recurso no dia | 9 | feito | BE-31 |
 | [FE-18](recursos/FE-18-mapa-sala-individual/roadmap.md) | Mapa do espaço (`SpaceMap`) em SVG: cabine, mesa e sala de reunião | 9 | em revisão | BE-32, R.6 |
 | [FE-19](recursos/FE-19-mapa-mesa-compartilhada/roadmap.md) | Mapa da mesa compartilhada | 9 | feito | FE-18, BE-31 |
-| [FE-20](recursos/FE-20-mapa-sala-reuniao/roadmap.md) | Mapa da sala de reunião | 9 | a fazer | FE-18 |
+| [FE-20](recursos/FE-20-mapa-sala-reuniao/roadmap.md) | Mapa da sala de reunião | 9 | feito | FE-18 |
 | [FE-21](recursos/FE-21-caixa-perifericos/roadmap.md) | Caixa de periféricos | 9 | a fazer | R.9 |
 | [FE-22](recursos/FE-22-lista-veiculos/roadmap.md) | Lista de veículos | 9 | a fazer | R.9 |
 | [FE-24](recursos/FE-24-e2e-mapas/roadmap.md) | E2E dos mapas e listas de reserva | 9 | a fazer | FE-18, FE-19, FE-20, FE-21, FE-22, FE-23 |
