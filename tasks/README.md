@@ -112,7 +112,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [FE-11](reservas/FE-11-minhas-reservas/roadmap.md) | Minhas reservas e reservas da equipe | 5 | feito | FE-02, BE-20, BE-22, BE-23 |
 | [FE-12](reservas/FE-12-telas-de-impacto/roadmap.md) | Confirmação de impacto | 6 | feito | FE-05, FE-07, FE-08, BE-26 |
 | [FE-14](reservas/FE-14-pendencias/roadmap.md) | Tela de pendências | 7 | feito | FE-02, BE-28 |
-| [FE-23](reservas/FE-23-fluxo-reserva-passos/roadmap.md) | Fluxo de reserva em passos (referência Koalendar) | 9 | a fazer | FE-18, FE-19, FE-20, FE-21, FE-22 |
+| [FE-23](reservas/FE-23-fluxo-reserva-passos/roadmap.md) | Fluxo de reserva em passos (referência Koalendar) | 9 | em revisão | FE-18, FE-19, FE-20, FE-21, FE-22 |
 
 ## Configurações (`configuracoes`)
 

@@ -22,6 +22,7 @@ Uma decisão por arquivo, com o que foi **descartado** e por quê. Serve para n�
 | [0016](0016-mapa-de-espaco-e-ocupacao-compartilhada.md) | Mapa de espaço e ocupação compartilhada (mesa com lugares, sem assento nomeado) | aceita; parte substituída pela 0018 |
 | [0017](0017-campos-de-formulario-sem-borda.md) | Campos de formulário sem borda, com contraste por fundo (substitui parte da 0015) | aceita |
 | [0018](0018-reserva-no-mapa-pelo-periodo.md) | Reserva no mapa pelo período escolhido, sem lugar clicável (substitui parte da 0016) | aceita |
+| [0019](0019-nova-reserva-no-mapa-e-catalogo-sem-passos.md) | Reserva no mapa em "Nova reserva"; tela do recurso só com a agenda (substitui parte da 0018) | aceita |
 
 ## Como escrever uma ADR
 

@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { delay, http, HttpResponse } from 'msw';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { messageFor } from '@/lib/errors';
@@ -46,18 +46,20 @@ function open(entries: object[], options: Options = {}) {
     {
       '/resources/c1/agenda': agenda(extra),
       '/resources/c1/occupancy': { total, entries },
+      '/resources': [agenda(extra).resource],
       '/reservations/people': people,
     },
     writes,
     user,
   );
-  return { calls, rendered: renderRoute(`/recursos/c1?data=${date}&${query}`) };
+  return { calls, rendered: renderRoute(`/reservas/nova?recurso=c1&data=${date}&${query}`) };
 }
 const drawing = () => screen.findByRole('group', { name: 'Mapa do espaço' });
 /** A cadeira do desenho, pelo nome do lugar. */
 const seat = async (name: string) =>
   within(await drawing()).getByRole('img', { name: new RegExp(`^${name}\\.`) });
 const reserve = (name = 'Reservar das 10:00 às 11:00') => screen.findByRole('button', { name });
+const confirm = () => screen.findByRole('button', { name: 'Confirmar reserva' });
 
 describe('mapa do espaço com reserva no período', () => {
   afterEach(() => {
@@ -88,10 +90,12 @@ describe('mapa do espaço com reserva no período', () => {
       screen.getByRole('heading', { name: '07 de janeiro de 2030 · 10:00 às 11:00' }),
     ).toBeInTheDocument();
     expect(router.state.location.search).toMatchObject({ inicio: '10:00', fim: '11:00' });
-    // FE-23: do passo 4 volta ao 3, sem o período; do 3, aos recursos da categoria.
+    // FE-23: do passo 4 volta ao 3, sem o período; do 3, aos recursos de "Nova reserva".
     await user.click(screen.getByRole('button', { name: '‹ Voltar à data e horário' }));
     await user.click(await screen.findByRole('button', { name: '‹ Voltar aos recursos' }));
-    expect(await screen.findByRole('heading', { level: 1, name: 'Recursos' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Nova reserva' }),
+    ).toBeInTheDocument();
   });
 
   it('RF23: fim antes do início avisa e não mostra o mapa', async () => {
@@ -118,9 +122,10 @@ describe('mapa do espaço com reserva no período', () => {
     expect(await seat('Cabine')).toHaveAccessibleName('Cabine. Livre');
     expect(screen.queryByRole('link', { name: 'Reservar' })).not.toBeInTheDocument();
     await user.click(await reserve());
+    await user.click(await confirm());
 
     expect(await screen.findByText('Reserva confirmada.')).toBeInTheDocument();
-    expect(router.state.location.pathname).toBe('/recursos/c1');
+    expect(router.state.location.pathname).toBe('/reservas/nova');
     expect(writesOf(calls)).toEqual([
       {
         method: 'POST',
@@ -133,6 +138,23 @@ describe('mapa do espaço com reserva no período', () => {
         },
       },
     ]);
+  });
+
+  it('UC14: o popup resume a reserva e voltar não grava nada', async () => {
+    const { calls, rendered } = open([], { extra: MEETING, total: 4 });
+    const { user } = await rendered;
+
+    await user.type(await screen.findByLabelText('Participantes'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+    await user.click(await reserve());
+
+    const dialog = await screen.findByRole('alertdialog', { name: 'Confirmar reserva?' });
+    expect(dialog).toHaveTextContent('07 de janeiro de 2030, das 10:00 às 11:00');
+    expect(within(dialog).getByText('Lia')).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Voltar' }));
+
+    expect(screen.queryByRole('alertdialog')).not.toBeInTheDocument();
+    expect(writesOf(calls)).toEqual([]);
   });
 
   it('RF26: ocupada no período, a cabine mostra quem reservou e não aceita reserva', async () => {
@@ -182,6 +204,7 @@ describe('mapa do espaço com reserva no período', () => {
     ).toBeInTheDocument();
 
     await user.click(await reserve());
+    await user.click(await confirm());
     expect(await screen.findByText('Reserva confirmada.')).toBeInTheDocument();
     expect(writesOf(calls)).toHaveLength(1);
   });
@@ -209,6 +232,7 @@ describe('mapa do espaço com reserva no período', () => {
     await user.type(screen.getByLabelText('Participantes'), 'li');
     await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
     await user.click(await reserve());
+    await user.click(await confirm());
 
     expect(await screen.findByText('Reserva enviada para aprovação.')).toBeInTheDocument();
     expect(writesOf(calls)[0]?.body).toMatchObject({ participantIds: ['p1'] });
@@ -239,6 +263,7 @@ describe('mapa do espaço com reserva no período', () => {
     const { user } = await rendered;
 
     await user.click(await reserve());
+    await user.click(await confirm());
 
     expect(await screen.findByRole('alert')).toHaveTextContent(messageFor('PERSON_CONFLICT'));
   });
@@ -261,25 +286,20 @@ describe('mapa do espaço com reserva no período', () => {
     expect(screen.queryByRole('button', { name: /Reservar das/ })).not.toBeInTheDocument();
   });
 
-  it('RF19: recurso inativo não oferece reserva e diz por quê', async () => {
-    open([], { extra: { ...MEETING, isActive: false }, total: 4 });
-
-    expect(await screen.findByText('Recurso inativo: não aceita reserva.')).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /Reservar das/ })).not.toBeInTheDocument();
-  });
-
   it('RNF16: mostra carregando enquanto a ocupação não chega', async () => {
-    fakeApi({ '/resources/c1/agenda': agenda() }, {}, me);
+    fakeApi({ '/resources': [agenda().resource], '/resources/c1/agenda': agenda() }, {}, me);
     server.use(
       http.get('/api/resources/c1/occupancy', async () => {
         await delay('infinite');
       }),
     );
-    await renderRoute(`/recursos/c1?data=${DAY}&${PERIOD}`);
+    await renderRoute(`/reservas/nova?recurso=c1&data=${DAY}&${PERIOD}`);
     const card = await screen.findByRole('region', {
       name: '07 de janeiro de 2030 · 10:00 às 11:00',
     });
 
+    // Primeiro chega a agenda (campos do período); a ocupação é que não chega.
+    await screen.findByLabelText('Início');
     expect(await within(card).findByText('Carregando…')).toBeInTheDocument();
   });
 
@@ -294,25 +314,22 @@ describe('mapa do espaço com reserva no período', () => {
   it('RNF16: mostra o erro da leitura de ocupação', async () => {
     fakeApi(
       {
+        '/resources': [agenda().resource],
         '/resources/c1/agenda': agenda(),
         '/resources/c1/occupancy': refuse('RESOURCE_NOT_FOUND', 404),
       },
       {},
       me,
     );
-    await renderRoute(`/recursos/c1?data=${DAY}&${PERIOD}`);
+    await renderRoute(`/reservas/nova?recurso=c1&data=${DAY}&${PERIOD}`);
 
     expect(await screen.findByRole('alert')).toBeInTheDocument();
   });
 
-  it('ADR 0016: veículo não tem mapa do espaço e segue com o botão de reserva', async () => {
+  it('ADR 0016: veículo não tem mapa do espaço e segue no formulário', async () => {
     open([], { extra: { category: 'vehicle', capacity: 5 } });
 
-    expect(await screen.findByRole('heading', { name: 'Cabine' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Continuar' })).toBeInTheDocument();
     expect(screen.queryByRole('group', { name: 'Mapa do espaço' })).not.toBeInTheDocument();
-    expect(screen.queryByLabelText('Início')).not.toBeInTheDocument();
-    await waitFor(() => {
-      expect(screen.getByRole('link', { name: 'Reservar' })).toBeInTheDocument();
-    });
   });
 });

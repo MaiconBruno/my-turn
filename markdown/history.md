@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Reserva no mapa em "Nova reserva", agenda só consulta e lista em cartões (ADR 0019)
+
+**O que foi feito** — a pedido da pessoa responsável: "minhas reservas" e "reservas da equipe" em cartões compactos, clicáveis por inteiro (UC20, UC21); a reserva de sala e estação no mapa passou para `/reservas/nova`, sem a agenda (UC14, RF86); `/recursos/$id` mostra só a agenda (UC13, RF22) e o catálogo não tem passos; popup de confirmação antes de reservar pelo mapa. `make check` e `make test-e2e` (desktop e celular) passaram.
+
+**Decisões e ADRs** — **ADR 0019** (aceita pela pessoa responsável): substitui da 0018 o lugar da reserva no mapa.
+
+**Arquivos principais** — `MapBooking.tsx`, `ResourceAgendaPage.tsx`, `NewReservationPage.tsx`, `ResourceSpaceMap.tsx`, `ReservationsPage.tsx`, `QueryList.tsx`, `CatalogPage.tsx`, `collaborator.spec.ts`.
+
+**Documentação** — ADR 0019, 0018 e índice; requisitos (RF86); casos de uso (UC13); roadmaps de FE-11, FE-18 e FE-23; `tasks/README.md`. `README.md` e os `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — revisão do PR; leitor de tela no popup e nos cartões.
+
+---
+
 ## 2026-12-09 — FE-23: passos centralizados com voltar e "Reservar" no cabeçalho (RNF14)
 
 **O que foi feito** — a pedido da pessoa responsável: a linha de passos ficou centralizada e todo passo depois do primeiro tem um botão para voltar um ("Voltar às categorias", "Voltar aos recursos", "Voltar à data e horário"; na sala e na estação, voltar do passo 4 limpa o horário). Os botões "Trocar recurso" e "Voltar" da nova reserva saíram, substituídos por esse. Na tela de veículo e equipamento, "Reservar" foi para o cabeçalho do cartão "Escolher data", à direita do título. PR #58 aberto e registrado em `pull-requests.md`.

@@ -10,4 +10,5 @@
 - [x] Esqueleto de passos: Categoria, Recurso, Data e horário, Confirmar (2026-12-09)
 - [x] Cartões de categoria, recursos da categoria e passo da data
 - [x] Confirmação e erros do catálogo
-- [ ] E2E de UC14 no celular (o de desktop já passa pelos passos)
+- [x] Passos só em "Nova reserva", com o mapa de sala e estação ali mesmo; tela do recurso só com a agenda (ADR 0019, 2026-12-10)
+- [x] E2E de UC14 no celular e no desktop (2026-12-10)

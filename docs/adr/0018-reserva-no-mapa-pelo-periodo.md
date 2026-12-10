@@ -1,6 +1,6 @@
 # 0018 — Reserva no mapa pelo período escolhido
 
-- **Status:** aceita (2026-12-09, pela pessoa responsável)
+- **Status:** aceita (2026-12-09, pela pessoa responsável); o lugar da reserva no mapa (a tela do recurso) foi substituído pela [0019](0019-nova-reserva-no-mapa-e-catalogo-sem-passos.md)
 - **Data:** 2026-12-09
 - **Contexto:** pela ADR 0016, o mapa do espaço mostrava o dia inteiro e clicar num lugar livre levava à tela de nova reserva, onde a pessoa ainda escolhia data e horário. A pessoa responsável apontou que a ordem estava invertida: só com data e horário dá para saber o que está ocupado, e não faz sentido ir para outra tela quando o período já foi escolhido. Ao testar a escolha de lugar na mesa, o lugar clicado (A3) não era o que aparecia depois (A1), porque a mesa não grava assento (ADR 0016).
 - **Decisão:**

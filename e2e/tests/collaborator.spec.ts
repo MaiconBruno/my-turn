@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { adminAccount } from './accounts';
-import { emailLink, invitationLink, open, pickDate, pickDay, signIn, signOut } from './steps';
+import { emailLink, invitationLink, open, pickDay, signIn, signOut } from './steps';
 
 /** Próximo dia útil a partir de depois de amanhã, no formato `AAAA-MM-DD`. */
 function workday(): string {
@@ -81,9 +81,10 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
   });
 
   await test.step('UC13, UC14, UC15: reserva a sala no mapa, com data, horário e participante', async () => {
-    await open(caio, 'Recursos');
+    await open(caio, 'Reservas');
+    await caio.getByRole('link', { name: 'Nova reserva' }).click();
     await caio.getByRole('button', { name: /^Salas:/ }).click();
-    await caio.getByRole('link', { name: `Ver agenda de ${room}` }).click();
+    await caio.getByRole('button', { name: `${room} (Sala)` }).click();
     // ADR 0018: primeiro a data e o horário; o mapa aparece e a reserva sai dali mesmo.
     await pickDay(caio, date);
     await caio.getByLabel('Início').fill('10:00');
@@ -92,7 +93,9 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await caio.getByRole('searchbox', { name: 'Participantes' }).fill(names.lia);
     await caio.getByRole('button', { name: `Adicionar ${names.lia} (${team})` }).click();
     await caio.getByRole('button', { name: 'Reservar das 10:00 às 11:00' }).click();
+    await caio.getByRole('button', { name: 'Confirmar reserva' }).click();
     await expect(caio.getByText('Reserva enviada para aprovação.')).toBeVisible();
+    await open(caio, 'Reservas');
     await expect(caio.getByText('Aguardando aprovação')).toBeVisible();
   });
 
@@ -137,11 +140,14 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await caio.getByRole('link', { name: 'Nova reserva' }).click();
     await caio.getByRole('button', { name: /^Estações de trabalho:/ }).click();
     await caio.getByRole('button', { name: `${desk} (Estação de trabalho)` }).click();
-    await pickDate(caio, 'Data', date);
+    await pickDay(caio, date);
     await caio.getByLabel('Início').fill('14:00');
     await caio.getByLabel('Fim').fill('15:00');
-    await caio.getByRole('button', { name: 'Continuar' }).click();
-    await caio.getByRole('button', { name: 'Reservar' }).click();
+    await caio.getByRole('button', { name: 'Reservar das 14:00 às 15:00' }).click();
+    await caio.getByRole('button', { name: 'Confirmar reserva' }).click();
+    await expect(caio.getByText('Reserva confirmada.')).toBeVisible();
+    await open(caio, 'Reservas');
+    await caio.getByRole('link', { name: `Abrir ${desk}` }).click();
     await expect(caio.getByText('Confirmada')).toBeVisible();
 
     await caio.getByLabel('Fim').fill('16:00');
