@@ -6,6 +6,42 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Saudação e marca no menu, desenhos 3D maiores (RF16, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável: o menu lateral mostra "Olá, {nome}" e a marca (o ícone da aba) ao lado de "Falqon"; os desenhos 3D das categorias ficaram maiores e centralizados.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `AppShell.tsx`, `CategoryArt.tsx`, `CategoryIcon.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Lápis no nome da equipe, ícone nos cartões e miniaturas 3D (UC25, RF16)
+
+**O que foi feito** — a pedido da pessoa responsável: na tela do gerente, "Nova equipe" vem primeiro; o nome da equipe é editado por um lápis ao lado do título, e o cartão "Dados da equipe" saiu; os cartões de equipe têm ícone de grupo; os desenhos 3D das categorias substituem os ícones de linha no catálogo, na nova reserva, nas listas de reservas e na alteração.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ManagerTeamDetail.tsx`, `ManagerTeamsPage.tsx`, `CategoryIcon.tsx`, `CategoryCards.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Equipes do gerente: lista em cartões e detalhe por equipe (UC25, UC26, UC28)
+
+**O que foi feito** — a pedido da pessoa responsável, a tela de equipes do gerente lista as equipes como cartões; ao clicar, abre o detalhe, com os blocos "Colaboradores", "Gerentes" (com passar ou integrar) e "Dados da equipe", e rótulos curtos. A equipe aberta fica na URL. A tela do admin não mudou.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ManagerTeamsPage.tsx`, `ManagerTeamDetail.tsx` (substitui `ManagerTeamCard.tsx`), rota `equipes`, testes de componente e E2E.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
 ## 2026-12-10 — Cursor de mão no que é clicável (RNF14)
 
 **O que foi feito** — a pedido da pessoa responsável, links, botões e caixas de seleção habilitados mostram o cursor `pointer`. Desabilitados ficam com o cursor padrão. Só lint.

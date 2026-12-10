@@ -81,7 +81,7 @@ describe('R.6: telas em bento (RNF33)', () => {
       manager,
     );
     await renderRoute('/equipes');
-    const card = await screen.findByRole('region', { name: 'Equipes' });
+    const card = await screen.findByRole('region', { name: 'Minhas equipes' });
     expect(
       await within(card).findByText('Você ainda não gerencia nenhuma equipe.'),
     ).toBeInTheDocument();

@@ -61,13 +61,12 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
   await open(gestor, 'Equipes');
   await gestor.getByLabel('Nome da equipe').fill(team);
   await gestor.getByRole('button', { name: 'Criar equipe' }).click();
-  await expect(gestor.getByRole('region', { name: team })).toBeVisible();
+  await expect(gestor.getByRole('button', { name: new RegExp(team) })).toBeVisible();
   await open(gestor, 'Usuários');
   const caio = await invite(gestor, 'caio', undefined, team);
   await open(gestor, 'Equipes');
-  await gestor
-    .getByLabel(`Adicionar colaborador sem equipe a ${team}`)
-    .selectOption({ label: names.lia });
+  await gestor.getByRole('button', { name: new RegExp(team) }).click();
+  await gestor.getByLabel('Adicionar colaborador sem equipe').selectOption({ label: names.lia });
   await gestor
     .getByRole('region', { name: team })
     .getByRole('button', { name: 'Adicionar', exact: true })

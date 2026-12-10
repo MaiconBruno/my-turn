@@ -50,6 +50,10 @@ function TeamsRoute() {
   }
   return (
     <ManagerTeamsPage
+      teamId={equipe}
+      onTeamSelect={(value) => {
+        change({ equipe: value });
+      }}
       page={pagina ?? 1}
       onPageChange={onPageChange}
       transfersPage={transferencias ?? 1}

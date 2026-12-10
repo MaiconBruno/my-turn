@@ -144,17 +144,22 @@ function Equipment() {
 // Todos os quadros têm a mesma proporção, para a altura não mudar ao trocar de categoria. A sala é
 // um desenho maior, por isso o quadro dela é mais folgado e ela aparece do tamanho das outras.
 const ART: Record<Category, { Scene: () => React.JSX.Element; viewBox: string }> = {
-  room: { Scene: Room, viewBox: '-125 -90 250 228' },
-  workstation: { Scene: Workstation, viewBox: '-79 -86 200 182.4' },
-  vehicle: { Scene: Vehicle, viewBox: '-69 -80 200 182.4' },
-  equipment: { Scene: Equipment, viewBox: '-100 -71 200 182.4' },
+  room: { Scene: Room, viewBox: '-108 -74.5 216 197' },
+  workstation: { Scene: Workstation, viewBox: '-69 -77 180 164' },
+  vehicle: { Scene: Vehicle, viewBox: '-59 -71 180 164' },
+  equipment: { Scene: Equipment, viewBox: '-90 -61.5 180 164' },
 };
 
 /** RF16: ilustração em 3D da categoria no cadastro; é só reforço visual. */
 export function CategoryArt({ category }: { category: Category }) {
   const { Scene, viewBox } = ART[category];
   return (
-    <svg data-category={category} viewBox={viewBox} aria-hidden="true" className="w-full max-w-80">
+    <svg
+      data-category={category}
+      viewBox={viewBox}
+      aria-hidden="true"
+      className="mx-auto w-full max-w-96"
+    >
       <Scene />
     </svg>
   );

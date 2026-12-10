@@ -25,7 +25,7 @@ export function CategoryCards({ resources, onSelect }: Props) {
                 onSelect(group.category);
               }}
             >
-              <CategoryIcon category={group.category} />
+              <CategoryIcon category={group.category} large />
               <strong>{group.label}</strong>
               <span className="text-xs font-normal text-muted-foreground">{count}</span>
             </Button>

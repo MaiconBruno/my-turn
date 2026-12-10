@@ -63,7 +63,7 @@ test('RNF14: as telas cabem em 320 px, sem rolagem horizontal', async ({
   await open(manager, 'Equipes');
   await manager.getByLabel('Nome da equipe').fill(team);
   await manager.getByRole('button', { name: 'Criar equipe' }).click();
-  await expect(manager.getByRole('region', { name: team })).toBeVisible();
+  await expect(manager.getByRole('button', { name: new RegExp(team) })).toBeVisible();
   await open(manager, 'Usuários');
   await manager.getByLabel('Equipe do convidado').selectOption({ label: team });
   await invite(manager, email('membro'), team);
@@ -77,6 +77,8 @@ test('RNF14: as telas cabem em 320 px, sem rolagem horizontal', async ({
   await member.context().close();
   await open(manager, 'Equipes');
   await manager.reload();
+  await expectFits(manager, 'Gerente: lista de equipes');
+  await manager.getByRole('button', { name: new RegExp(team) }).click();
   await expect(manager.getByText(email('membro'), { exact: false })).toHaveCount(0);
   await expect(
     manager.getByRole('list', { name: `Colaboradores de ${team}`, exact: true }),

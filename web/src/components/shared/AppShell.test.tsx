@@ -42,6 +42,15 @@ describe('moldura da área logada (AppShell)', () => {
     expect(screen.getAllByRole('button', { name: 'Sair' })).toHaveLength(1);
   });
 
+  it('RNF14: o menu saúda quem está logado, com a marca ao lado do nome', async () => {
+    fakeApi({}, {}, manager);
+    await renderRoute('/perfil');
+
+    expect(await screen.findByText('Olá, Marina')).toBeInTheDocument();
+    const brand = screen.getByRole('link', { name: 'Falqon' });
+    expect(brand.querySelector('img')).toHaveAttribute('src', '/favicon.svg');
+  });
+
   it('RNF14: tocar no nome Falqon dentro da folha fecha o menu', async () => {
     fakeApi({}, {}, manager);
     const { user } = await renderRoute('/perfil');
