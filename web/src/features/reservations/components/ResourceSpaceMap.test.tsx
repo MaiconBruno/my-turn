@@ -295,6 +295,31 @@ describe('mapa do espaço com reserva no período', () => {
     expect(await seat('Lugar 1')).toHaveAccessibleName('Lugar 1. Nesta reserva, a confirmar. Lia');
   });
 
+  it('RF32: quem vira o dono sai dos participantes e ocupa uma cadeira só', async () => {
+    const { calls, rendered } = open([], {
+      extra: MEETING,
+      total: 4,
+      user: manager,
+      writes: { 'POST /reservations': created('pending') },
+    });
+    const { user } = await rendered;
+
+    await user.type(await screen.findByLabelText('Participantes'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+    await user.type(screen.getByLabelText('Reservar em nome de (opcional)'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+
+    expect(await seat('Lugar 2')).toHaveAccessibleName('Lugar 2. Livre');
+    await user.type(screen.getByLabelText('Participantes'), 'li');
+    await screen.findByRole('button', { name: 'Adicionar Bia (sem equipe)' });
+    expect(screen.queryByRole('button', { name: 'Adicionar Lia (Dados)' })).not.toBeInTheDocument();
+    await user.click(await reserve());
+    await user.click(await confirm());
+
+    await screen.findByText('Reserva enviada para aprovação.');
+    expect(writesOf(calls)[0]?.body).toMatchObject({ ownerId: 'p1', participantIds: [] });
+  });
+
   it('RF32: com reserva no período, a sala de reunião fica toda ocupada', async () => {
     open([entry('10:00', '11:00', { seats: 2, ownerName: 'Lia Souza' })], {
       extra: MEETING,

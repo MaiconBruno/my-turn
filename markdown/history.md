@@ -16,7 +16,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — RF86 e roadmaps da FE-20.
 
-**Pendente** — revisão do PR #66.
+**Revisão do PR #66** — por subagente; corrigido o caso em que a mesma pessoa, escolhida como dona e participante, ocupava duas cadeiras; a linha de lugares livres passa a ser anunciada.
+
+**Pendente** — nada.
 
 ---
 

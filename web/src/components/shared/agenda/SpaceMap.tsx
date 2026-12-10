@@ -426,7 +426,9 @@ export function SpaceMap({ label, layout, seats, footer }: Props) {
   return (
     <div className="flex flex-col gap-3">
       <Drawing label={label} layout={layout} seats={seats} />
-      <p className="text-center text-sm">{summary(seats)}</p>
+      <p aria-live="polite" className="text-center text-sm">
+        {summary(seats)}
+      </p>
       <ul
         aria-label="Legenda"
         className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground"

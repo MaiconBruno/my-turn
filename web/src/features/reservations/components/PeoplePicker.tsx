@@ -12,14 +12,18 @@ interface Props {
   /** Quantas pessoas cabem; com 1, escolher troca a anterior. */
   max: number;
   onChange: (chosen: Named[]) => void;
+  /** Quem não pode ser escolhido aqui (o dono, entre os participantes). */
+  exclude?: string;
 }
 
 /** RF59, RNF21: a busca mostra só nome e equipe de quem está no alcance. */
-export function PeoplePicker({ id, label, chosen, max, onChange }: Props) {
+export function PeoplePicker({ id, label, chosen, max, onChange, exclude }: Props) {
   const [search, setSearch] = useState('');
   const full = max > 1 && chosen.length >= max;
   const people = usePeople(search.trim(), !full && search.trim().length > 0);
-  const options = people.data?.filter((person) => !chosen.some((item) => item.id === person.id));
+  const options = people.data?.filter(
+    (person) => person.id !== exclude && !chosen.some((item) => item.id === person.id),
+  );
 
   return (
     <div className="flex flex-col gap-2">
