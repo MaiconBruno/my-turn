@@ -16,6 +16,8 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — README (ressalva das capturas removida), PREVIEW reordenado pelo fluxo, com seção do administrador pendente, DESTAQUES com seis telas.
 
+**PR** — [#74](https://github.com/MaiconBruno/my-turn/pull/74), aberto para `develop`, sem merge, para revisão das imagens.
+
 **Pendente** — capturas 15, 16 e 17 (admin) e validação do administrador; confirmar o mapa com reserva pendente; 403 de `/api/teams/options` em `/reservas` do colaborador; `make test-e2e` passou: 22 testes, sem falhas.
 
 ## 2026-12-10 — ADR 0014 aceita e PR #73 em `develop`
