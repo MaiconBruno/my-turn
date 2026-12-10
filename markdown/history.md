@@ -16,7 +16,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — RF88, RF89, UC13 e roadmaps das FE-21 e FE-22.
 
-**Pendente** — revisão do PR #67. O PR #66 ficou sem merge (recusado pelo modo automático); este é empilhado sobre ele.
+**Revisão do PR #67** — por subagente, sem bloqueios; a leitura de livres passa a ser refeita após recusa, some em dia passado e durante o envio, e é anunciada ao leitor de tela.
+
+**Pendente** — E2E de equipamento e veículo (FE-24). O PR #66 ficou sem merge (recusado pelo modo automático); este é empilhado sobre ele.
 
 ---
 

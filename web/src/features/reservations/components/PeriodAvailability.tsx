@@ -39,9 +39,5 @@ export function PeriodAvailability({ resource, from, to, startAt, endAt }: Props
   } else {
     text = 'Nenhuma unidade livre nesse período.';
   }
-  return (
-    <p aria-live="polite" className="text-center text-sm text-muted-foreground">
-      {text}
-    </p>
-  );
+  return <p className="text-center text-sm text-muted-foreground">{text}</p>;
 }

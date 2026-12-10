@@ -289,4 +289,33 @@ describe('nova reserva', () => {
 
     expect(await screen.findByText('Nenhum recurso nesta categoria.')).toBeInTheDocument();
   });
+
+  it('RF89: dia que já passou não mostra disponibilidade', async () => {
+    const calls = fakeApi(reads, {}, me);
+    await renderRoute('/reservas/nova?recurso=v1&data=2020-01-06');
+
+    await screen.findByRole('button', { name: 'Continuar' });
+    expect(calls.map((call) => call.path).join()).not.toContain('/resources/v1/agenda');
+  });
+
+  it('RF88: depois da recusa, relê o que está livre', async () => {
+    const calls = fakeApi(
+      reads,
+      { 'POST /reservations': () => refuse('NO_UNITS_AVAILABLE', 409) },
+      me,
+    );
+    const { user } = await renderRoute('/reservas/nova?recurso=q1&data=2030-01-07');
+    const readsOfAgenda = () =>
+      calls.filter((call) => call.path.startsWith('/resources/q1/agenda')).length;
+    await pick(user);
+    await screen.findByText('4 de 4 unidades livres no período escolhido.');
+    const before = readsOfAgenda();
+
+    await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    await user.click(screen.getByRole('button', { name: 'Reservar' }));
+
+    await waitFor(() => {
+      expect(readsOfAgenda()).toBeGreaterThan(before);
+    });
+  });
 });
