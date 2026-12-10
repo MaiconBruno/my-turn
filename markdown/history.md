@@ -16,7 +16,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — RF86, RF87, seção 9 de `codigos-de-erro.md`, card e roadmaps da FE-19.
 
-**Pendente** — revisão do PR #65.
+**Revisão do PR #65** — por subagente, sem bloqueios; corrigidos o teste dos lugares livres, a mensagem de mínimo da mesa, o teste de mesa vazia e dois trechos de documentação.
+
+**Pendente** — nada.
 
 ---
 

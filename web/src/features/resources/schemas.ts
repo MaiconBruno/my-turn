@@ -54,14 +54,17 @@ export const resourceSchema = z
     for (const field of fieldsOf(values.category, values.layout)) {
       const value = values[field].trim();
       const valid = NUMERIC.includes(field) ? /^[1-9]\d{0,3}$/.test(value) : value !== '';
-      if (!valid) {
+      // RF87: a mesa começa em 2 lugares, e a mensagem dela é tratada abaixo.
+      const table = field === 'capacity' && isTable(values.category, values.layout);
+      if (!valid && !table) {
         const message = NUMERIC.includes(field)
           ? 'Informe um número a partir de 1.'
           : 'Campo obrigatório.';
         context.addIssue({ code: 'custom', path: [field], message });
       }
     }
-    if (isTable(values.category, values.layout) && values.capacity.trim() === '1') {
+    const seats = values.capacity.trim();
+    if (isTable(values.category, values.layout) && !/^([2-9]|[1-9]\d{1,3})$/.test(seats)) {
       const message = 'Informe um número a partir de 2.';
       context.addIssue({ code: 'custom', path: ['capacity'], message });
     }

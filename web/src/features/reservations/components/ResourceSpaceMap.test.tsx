@@ -223,6 +223,13 @@ describe('mapa do espaço com reserva no período', () => {
     expect(writesOf(calls)).toHaveLength(1);
   });
 
+  it('RF87: mesa sem reserva no período tem todos os lugares livres', async () => {
+    open([], { extra: TABLE, total: 3 });
+
+    expect(await screen.findByText('3 de 3 lugares livres')).toBeInTheDocument();
+    expect(await reserve()).toBeEnabled();
+  });
+
   it('RF87: mesa cheia no período não aceita reserva', async () => {
     open([entry('09:00', '12:00'), entry('10:00', '11:00'), entry('10:30', '11:30')], {
       extra: TABLE,

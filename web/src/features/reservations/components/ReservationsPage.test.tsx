@@ -143,10 +143,16 @@ describe('agenda do recurso', () => {
       occupancyMode: 'shared_seats',
       capacity: 4,
     });
-    fakeApi({ '/resources/m1/agenda': { ...agenda, resource: table } }, {}, me);
+    // Reserva de mesa não tem quantidade: cada uma conta um lugar.
+    const taken = { quantity: null, reservation: null };
+    const entries = [
+      { startAt: '2030-01-07T12:00:00Z', endAt: '2030-01-07T14:00:00Z', ...taken },
+      { startAt: '2030-01-07T13:00:00Z', endAt: '2030-01-07T15:00:00Z', ...taken },
+    ];
+    fakeApi({ '/resources/m1/agenda': { ...agenda, resource: table, entries } }, {}, me);
     await renderRoute('/recursos/m1?data=2030-01-07&visao=dia');
 
-    expect(await screen.findByText(/de 4 livres/)).toBeInTheDocument();
+    expect(await screen.findByText('2 de 4 livres')).toBeInTheDocument();
   });
 
   it('ADR 0019: a tela do recurso mostra só a agenda', async () => {
