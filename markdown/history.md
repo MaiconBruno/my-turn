@@ -6,6 +6,52 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — README com as imagens separadas por perfil
+
+**O que foi feito** — a pedido da pessoa responsável, a seção "O sistema em imagens" do README foi separada em colaborador, gerente e administrador, com seis imagens em cada. Colaborador e gerente estão completos. Para o gerente, foram capturadas duas telas novas: reservas da equipe (20) e detalhe da equipe (21). O administrador ainda não tem as seis capturas; falta a senha de teste atual do admin.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `docs/preview/PREVIEW.md`, `docs/preview/20-reservas-da-equipe.png`, `docs/preview/21-detalhe-equipe.png`.
+
+**Documentação** — README e PREVIEW alinhados à nova divisão por perfil.
+
+**Ajuste** — no bloco do colaborador, "Alterar reserva" saiu do README e entrou "Nova reserva" (`06-nova-reserva.png`, categorias com os desenhos grandes). A alteração segue no PREVIEW.
+
+**Pendências** — saiu a pendência das capturas do administrador.
+
+**Admin** — capturas feitas com login de admin de teste: recursos (15), configurações (16), auditoria filtrada por ação de usuário (17), usuários (22), equipes (23) e veículos (24). A tela de pendências do admin saiu da lista por estar vazia ("Nada para aprovar").
+
+**Pendente** — nada no bloco do administrador.
+
+## 2026-12-10 — Celular conferido e INF-06 (Cloudflare) finalizada
+
+**O que foi feito** — a pedido da pessoa responsável: a conferência em celular real (320 a 414 px) está ok, e a publicação no Cloudflare Pages (INF-06, roadmap 8.6) está finalizada. Saíram do README e de `pendencias.md` como pendência; FE-16 foi para "feito".
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `markdown/pendencias.md`, `markdown/roadmap.md`, `tasks/README.md`, `tasks/infra/INF-06-publicacao-cloudflare/roadmap.md`, `tasks/ui/FE-16-responsividade/roadmap.md`.
+
+**Documentação** — README: a frase de estado agora cita só a conferência com leitor de tela (9.3).
+
+**Pendente** — conferência com leitor de tela (9.3); capturas 15 a 17 (admin), com senha de teste atual do admin.
+
+## 2026-12-10 — Capturas atualizadas e validação dos fluxos (colaborador e gerente)
+
+**O que foi feito** — a pedido da pessoa responsável, os fluxos foram percorridos no navegador com colaborador e gerente, e as capturas de `docs/preview/` foram refeitas sobre a versão atual: 01 a 14, 04b, 06b a 06e, 18 e 19, em PNG, 1440x900 (06d e 06e: 1440x1000) e celular 390x844 com escala 2. Validado: login, início, catálogo, agenda do recurso, nova reserva em sala com mapa (reserva criada, vai para aprovação), conflito de horário da mesma pessoa (recusado com a mensagem do catálogo), alterar reserva, aceitar e recusar pendência pelo gerente, notificações e perfil. O administrador não foi validado nem capturado: o login de teste falhou, porque a senha exibida por `make get-account` já foi trocada. Achados em `pendencias.md`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `docs/preview/*.png`, `docs/preview/PREVIEW.md`, `docs/preview/DESTAQUES.md`, `README.md`, `markdown/pendencias.md`.
+
+**Documentação** — README (ressalva das capturas removida), PREVIEW reordenado pelo fluxo, com seção do administrador pendente, DESTAQUES com seis telas.
+
+**PR** — [#74](https://github.com/MaiconBruno/my-turn/pull/74), mergeado em `develop` a pedido da pessoa responsável.
+
+**Admin** — login feito pelo navegador da aplicação; validados `/recursos`, `/usuarios`, `/configuracoes` e `/auditoria` (texto e telas). A auditoria mostrou que cada 403 de `/api/teams/options` vira registro "Recusa por regra".
+
+**Pendente** — capturas 15, 16 e 17 (admin) e validação do administrador; confirmar o mapa com reserva pendente; 403 de `/api/teams/options` em `/reservas` do colaborador; `make test-e2e` passou: 22 testes, sem falhas.
+
 ## 2026-12-10 — ADR 0014 aceita e PR #73 em `develop`
 
 **O que foi feito** — a pedido da pessoa responsável: a ADR 0014 passou de "proposta" para "aceita", e o PR #73 foi mergeado em `develop`.

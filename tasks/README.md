@@ -33,7 +33,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [INF-03](infra/INF-03-commitlint-husky/roadmap.md) | Commitlint e histórico obrigatório | 1 | feito | — |
 | [INF-04](infra/INF-04-e2e-playwright/roadmap.md) | Playwright em `e2e/` | 1 | feito | INF-01, INF-02 |
 | [INF-05](infra/INF-05-seed-e2e/roadmap.md) | Seed próprio do E2E | 2 | feito | INF-04, BE-06 |
-| [INF-06](infra/INF-06-publicacao-cloudflare/roadmap.md) | Publicação no Cloudflare Pages | 8 | a fazer | FE-17, BE-29 |
+| [INF-06](infra/INF-06-publicacao-cloudflare/roadmap.md) | Publicação no Cloudflare Pages | 8 | feito | FE-17, BE-29 |
 | [BE-33](infra/BE-33-paginacao-listas/roadmap.md) | Paginação das listas na API e no front | 10 | feito | — |
 
 ## Interface (design) (`ui`)
@@ -41,7 +41,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | Card | Tarefa | Fase | Status | Depende de |
 |---|---|---|---|---|
 | [FE-02](ui/FE-02-base-da-aplicacao/roadmap.md) | Base da aplicação: HTTP, erros, layout | 3 | feito | FE-01 |
-| [FE-16](ui/FE-16-responsividade/roadmap.md) | Revisão de responsividade | 8 | em revisão | FE-10, FE-11, FE-12, FE-13, FE-14, FE-15, R.6, R.10 |
+| [FE-16](ui/FE-16-responsividade/roadmap.md) | Revisão de responsividade | 8 | feito | FE-10, FE-11, FE-12, FE-13, FE-14, FE-15, R.6, R.10 |
 | [FE-17](ui/FE-17-revisao-mensagens-privacidade/roadmap.md) | Revisão de mensagens e privacidade | 8 | feito | FE-16, R.6, R.10 |
 | [R.8](ui/R8-calendario-agenda-timeline/roadmap.md) | Calendário, agenda do recurso e timeline de notificações no bento | redesenho | feito | R.4 (PR #24) |
 | [R.5](ui/R5-wrappers-shadcn/roadmap.md) | Wrappers Shadcn nos painéis feitos à mão | redesenho | feito | R.4 |

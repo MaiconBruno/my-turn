@@ -6,18 +6,42 @@ O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *q
 
 ## O sistema em imagens
 
+As telas estão separadas pelo perfil que as usa. Cada um vê só o que lhe cabe.
+
+### Colaborador
+
 Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horário e, nas salas e estações, vê o **mapa do espaço** antes de confirmar. Depois acompanha, altera ou cancela as próprias reservas.
 
-| Sala compartilhada | Sala individual | Catálogo |
+| Início | Catálogo de salas | Mapa de sala compartilhada |
 | :---: | :---: | :---: |
-| ![Mapa da sala com 12 lugares](docs/preview/06d-mapa-de-lugares.png) | ![Mapa da cabine de uma pessoa](docs/preview/06e-mapa-sala-individual.png) | ![Salas com andar, capacidade e descrição](docs/preview/04b-catalogo-salas.png) |
-| **Próximas reservas** | **Minhas reservas** | **Alterar reserva** |
-| ![Início com as próximas reservas](docs/preview/03-inicio-colaborador.png) | ![Reservas confirmadas e canceladas](docs/preview/07-minhas-reservas.png) | ![Alteração e cancelamento de reserva](docs/preview/08-detalhe-reserva.png) |
+| ![Início com as próximas reservas](docs/preview/03-inicio-colaborador.png) | ![Salas com andar, capacidade e descrição](docs/preview/04b-catalogo-salas.png) | ![Mapa da sala com 12 lugares](docs/preview/06d-mapa-de-lugares.png) |
+| **Mapa de sala individual** | **Minhas reservas** | **Nova reserva** |
+| ![Mapa da cabine de uma pessoa](docs/preview/06e-mapa-sala-individual.png) | ![Reservas confirmadas e aguardando aprovação](docs/preview/07-minhas-reservas.png) | ![Categorias para escolher o tipo de reserva](docs/preview/06-nova-reserva.png) |
 
-<sub>Capturas do ambiente de desenvolvimento, com dados de teste, anteriores aos últimos ajustes visuais (desenhos 3D, equipes em cartões, saudação no menu). Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
+### Gerente
+
+O gerente aprova ou recusa reservas das equipes dele, acompanha a agenda do time e cuida das pessoas e das equipes.
+
+| Início | Pendências | Reservas da equipe |
+| :---: | :---: | :---: |
+| ![Início do gerente](docs/preview/11-inicio-gerente.png) | ![Reservas para aprovar, transferências e passagens](docs/preview/12-aprovacoes-pendentes.png) | ![Reservas da equipe com o nome de quem reservou](docs/preview/20-reservas-da-equipe.png) |
+| **Equipes** | **Detalhe da equipe** | **Usuários e convites** |
+| ![Cartões das equipes](docs/preview/13-equipes.png) | ![Colaboradores, gerentes e integração](docs/preview/21-detalhe-equipe.png) | ![Lista de usuários e convites](docs/preview/14-usuarios.png) |
+
+### Administrador
+
+O administrador cadastra recursos, configura o funcionamento, gerencia usuários e equipes e acompanha a auditoria.
+
+| Recursos | Configurações | Auditoria |
+| :---: | :---: | :---: |
+| ![Cadastro e lista de salas](docs/preview/15-recursos-admin.png) | ![Horário de funcionamento e limites de reserva](docs/preview/16-configuracoes.png) | ![Registros de ações de usuário](docs/preview/17-auditoria.png) |
+| **Usuários** | **Equipes** | **Veículos cadastrados** |
+| ![Lista de usuários com nível, bloqueio e exclusão](docs/preview/22-usuarios-admin.png) | ![Equipes e membros](docs/preview/23-equipes-admin.png) | ![Recursos da categoria veículo](docs/preview/24-recursos-veiculos-admin.png) |
+
+<sub>Capturas do ambiente de desenvolvimento, com dados fictícios, feitas sobre a versão atual da interface. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 
 > **Estado atual: fases 1 a 10 do [roadmap](markdown/roadmap.md) implementadas, em `develop`.**
-> Faltam a publicação no Cloudflare Pages e as conferências em celular real (8.1) e com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs/`](docs/).
+> Falta apenas a conferência com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs`](docs/).
 
 ## O que o sistema faz
 

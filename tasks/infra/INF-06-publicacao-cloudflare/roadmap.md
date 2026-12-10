@@ -1,6 +1,6 @@
 # INF-06 · Publicação no Cloudflare Pages — roadmap
 
-- **Status:** a fazer
+- **Status:** feito (executada pela pessoa responsável, confirmada em 2026-12-10)
 - **Fase:** 8
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 8.6
 - **Card:** [card.md](card.md)
