@@ -38,7 +38,7 @@ export function ManagerTeamDetail({ team, teamless, managers }: Props) {
   const [type, setType] = useState<'join' | 'handover'>('join');
   const rename = useAction((value: string) => renameTeam(team.id, value), CHANGED);
   const add = useAction((userId: string) => addMember(team.id, userId), CHANGED);
-  const send = useAction(sendManagerRequest, [teamKeys.managerRequests]);
+  const send = useAction(sendManagerRequest, [teamKeys.managerRequests], 'Pedido enviado.');
   const clear = () => {
     clearErrors(rename, add, send);
   };

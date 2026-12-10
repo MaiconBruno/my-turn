@@ -109,6 +109,7 @@ describe('tela de equipes do gerente', () => {
     await waitFor(() => {
       expect(to).toHaveValue('');
     });
+    expect(await screen.findByText('Pedido enviado.')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: '‹ Voltar às equipes' }));
     const requests = await region('Pedidos de passagem e integração enviados');
     expect(requests.getByText(/integrar Otávio/)).toBeInTheDocument();

@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Revisão e merge do PR #72 (UC26, RF56)
+
+**O que foi feito** — revisão por subagente. Corrigido o achado importante: "Enviar pedido" agora avisa "Pedido enviado.". PR #72 registrado como mergeado em `develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ManagerTeamDetail.tsx`, `pull-requests.md`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — achados menores da revisão: requisitos e casos de uso não descrevem a lista e o detalhe de equipes, a saudação e os desenhos 3D; o filtro de período não permite filtrar só "até"; o `error_log` do Nginx não mascara o nome buscado quando a API está fora; o foco do teclado não volta ao lápis depois de editar o nome da equipe.
+
 ## 2026-12-10 — Desenho 3D nos cartões de equipe (UC25, RF16)
 
 **O que foi feito** — a pedido da pessoa responsável: nos cartões de `/equipes`, o ícone de linha de grupo deu lugar a um desenho 3D em SVG, no mesmo estilo dos de categoria, com 40 px.
