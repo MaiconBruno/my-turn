@@ -140,20 +140,57 @@ export function ComponentesPage() {
       </Section>
 
       <Section title="Mapa do espaço (SpaceMap)">
-        <SpaceMap
-          label="Exemplo de lugares"
-          seats={[
-            { id: '1', name: 'Cabine', state: 'free', details: ['Livre o dia todo'] },
-            {
-              id: '2',
-              name: 'Estação',
-              state: 'occupied',
-              details: ['09:00–10:00 · Lia'],
-              people: ['Lia'],
-            },
-            { id: '3', name: 'Foco', state: 'mine', details: ['14:00–15:00'] },
-          ]}
-        />
+        <div className="grid gap-6 lg:grid-cols-2">
+          <SpaceMap
+            label="Cabine"
+            layout="single"
+            seats={[
+              {
+                id: '1',
+                name: 'Cabine',
+                state: 'occupied',
+                details: ['09:00–10:00 · Lia'],
+                people: ['Lia'],
+              },
+            ]}
+          />
+          <SpaceMap
+            label="Mesa compartilhada"
+            layout="shared_table"
+            seats={[
+              {
+                id: '1',
+                name: 'Lugar A1',
+                label: 'A1',
+                state: 'occupied',
+                details: ['09:00–10:00 · Lia'],
+                people: ['Lia'],
+              },
+              {
+                id: '2',
+                name: 'Lugar A2',
+                label: 'A2',
+                state: 'mine',
+                details: ['14:00–15:00'],
+                people: ['Caio Souza'],
+              },
+              {
+                id: '3',
+                name: 'Lugar A3',
+                label: 'A3',
+                state: 'free',
+                details: ['Livre o dia todo'],
+              },
+              {
+                id: '4',
+                name: 'Lugar A4',
+                label: 'A4',
+                state: 'free',
+                details: ['Livre o dia todo'],
+              },
+            ]}
+          />
+        </div>
       </Section>
       <Section title="Selo de estado (StatusBadge)">
         <div className="flex flex-wrap items-center gap-2">

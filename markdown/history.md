@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-18: mapas em SVG da cabine, da mesa compartilhada e da sala de reunião (RF86, RF87, RF32)
+
+**O que foi feito** — a pedido da pessoa responsável, o mapa aparece para toda sala e estação, desenhado em SVG conforme o tipo: cabine (mesa e cadeira), mesa compartilhada (lugares A1 a An) e sala de reunião (mesa oval, uma cadeira por lugar). Círculo com as iniciais de quem reservou, "+" no lugar vazio; na cabine e na mesa, clicar no lugar livre abre a reserva; na sala de reunião há uma ação só, para a sala. A lista em texto segue abaixo do desenho.
+
+**Decisões e ADRs** — decisão da pessoa responsável: o mapa mostra o dia inteiro (não um horário escolhido). Na mesa, as reservas são distribuídas pelos lugares (quem começa depois de outra terminar reaproveita o lugar), sem lugar nomeado (ADR 0016). Na sala, só o dono tem nome; os participantes aparecem como círculo genérico (a leitura não traz os nomes). O FE-18 absorveu o desenho do FE-19 e do FE-20; os cards foram ajustados.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`, `occupation.ts` (`assignSeats`), `features/reservations/components/ResourceSpaceMap.tsx`.
+
+**Documentação** — requisitos (RF86), cards e roadmaps do FE-18, FE-19 e FE-20. O `seed-dev` ganhou a "Mesa Compartilhada Ala Leste" (6 lugares) para conferir o desenho.
+
+**Pendente** — conferência visual e em celular; reservas além do total de lugares (em andamento após reduzir a mesa) não aparecem no desenho.
+
+---
+
 ## 2026-12-09 — FE-18: círculo com as iniciais de quem reservou (RF86, RF40)
 
 **O que foi feito** — o lugar reservado mostra um círculo por pessoa com as iniciais; sem permissão para o nome, um ícone genérico. O lugar vazio segue sem círculo.

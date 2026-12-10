@@ -7,6 +7,8 @@
 
 ## Entregas
 
-- [ ] Layout da mesa por total de lugares
-- [ ] Ocupados e livres
+- [x] Layout da mesa por total de lugares (no FE-18)
+- [x] Ocupados e livres (no FE-18)
+- [ ] Criar mesa compartilhada pela tela de recursos
+- [ ] Lugares livres na agenda do recurso
 - [ ] Teste de componente e E2E parcial

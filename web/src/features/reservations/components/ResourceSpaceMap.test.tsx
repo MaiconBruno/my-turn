@@ -9,6 +9,8 @@ import { me, resource } from '@/test/reservations';
 // 2030-01-07 é segunda-feira; o funcionamento do exemplo é das 08:00 às 18:00.
 const DAY = '2030-01-07';
 const cabin = resource('c1', 'Cabine', { capacity: 1, layout: 'single' });
+const TABLE = { category: 'workstation', layout: 'shared_table', capacity: 3 };
+const MEETING = { layout: 'meeting', capacity: 4 };
 const agenda = (extra: object = {}) => ({
   resource: { ...cabin, ...extra },
   businessHours: [{ weekday: 1, opensAt: '08:00', closesAt: '18:00' }],
@@ -23,11 +25,11 @@ const entry = (from: string, to: string, extra: object = {}) => ({
   ...extra,
 });
 
-function open(entries: object[], extra: object = {}, date = DAY) {
+function open(entries: object[], extra: object = {}, date = DAY, total = 1) {
   fakeApi(
     {
       '/resources/c1/agenda': agenda(extra),
-      '/resources/c1/occupancy': { total: 1, entries },
+      '/resources/c1/occupancy': { total, entries },
     },
     {},
     me,
@@ -35,9 +37,10 @@ function open(entries: object[], extra: object = {}, date = DAY) {
   return renderRoute(`/recursos/c1?data=${date}`);
 }
 const map = async () => within(await screen.findByRole('list', { name: 'Mapa do espaço' }));
+const drawing = () => screen.getByRole('img', { name: 'Desenho: Mapa do espaço' });
 const link = { name: 'Abrir reserva' };
 
-describe('mapa da sala individual', () => {
+describe('mapa do espaço', () => {
   afterEach(() => {
     vi.useRealTimers();
   });
@@ -65,20 +68,29 @@ describe('mapa da sala individual', () => {
 
   it('RF86: tomado o dia inteiro, fica ocupado, com quem reservou e sem link', async () => {
     await open([
-      entry('08:00', '12:00', { ownerName: 'Lia' }),
+      entry('08:00', '12:00', { ownerName: 'Lia Souza' }),
       entry('12:00', '18:00', { ownerName: 'Bia' }),
     ]);
     const seat = await map();
 
     expect(seat.getByText('Ocupado')).toBeInTheDocument();
-    expect(seat.getByText('08:00–12:00 · Lia')).toBeInTheDocument();
+    expect(seat.getByText('12:00–18:00 · Bia')).toBeInTheDocument();
     expect(seat.queryByRole('link')).not.toBeInTheDocument();
+    // O desenho mostra as iniciais de quem reservou, num círculo.
+    expect(within(drawing()).getByText('LS')).toHaveAttribute('data-slot', 'seat-person');
+  });
+
+  it('RF40: sem permissão para o nome, o círculo do desenho é genérico', async () => {
+    await open([entry('08:00', '18:00')]);
+    await map();
+
+    expect(drawing().querySelector('[data-slot="seat-person"]')?.tagName).toBe('svg');
   });
 
   it('RNF14: a própria reserva é identificada por texto', async () => {
     await open([entry('09:00', '10:00', { mine: true, ownerName: 'Caio' })]);
-
     const seat = await map();
+
     expect(seat.getByText('Sua reserva')).toBeInTheDocument();
     expect(seat.getByText('Ainda há horário livre')).toBeInTheDocument();
     expect(seat.getByRole('link', link)).toBeInTheDocument();
@@ -90,6 +102,46 @@ describe('mapa da sala individual', () => {
 
     expect(seat.getByText('Sem horário livre')).toBeInTheDocument();
     expect(seat.queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('RF87: a mesa distribui as reservas pelos lugares, e clicar num livre abre a reserva', async () => {
+    const { user, router } = await open(
+      [
+        entry('14:00', '15:00', { ownerName: 'Bia' }),
+        entry('09:00', '10:00', { ownerName: 'Lia Souza' }),
+        entry('09:00', '12:00', { ownerName: 'Caio Henrique' }),
+      ],
+      TABLE,
+      DAY,
+      3,
+    );
+    const seats = await map();
+    const item = (name: string) => within(seats.getByText(name).closest('li') as HTMLElement);
+
+    // Quem começa depois de outra terminar reaproveita o lugar.
+    expect(item('Lugar A1').getByText('14:00–15:00 · Bia')).toBeInTheDocument();
+    expect(item('Lugar A2').getByText('09:00–12:00 · Caio Henrique')).toBeInTheDocument();
+    expect(item('Lugar A3').getByText('Livre o dia todo')).toBeInTheDocument();
+    expect(seats.getAllByRole('link', link)).toHaveLength(3);
+    expect(within(drawing()).getByText('A3')).toBeInTheDocument();
+    expect(within(drawing()).getByText('CH')).toBeInTheDocument();
+
+    await user.click(drawing().querySelector('[data-seat="A3"]') as Element);
+    expect(router.state.location.pathname).toBe('/reservas/nova');
+  });
+
+  it('RF32: na sala de reunião os lugares são o dono e os participantes, e a reserva é da sala', async () => {
+    await open([entry('09:00', '10:00', { seats: 3, ownerName: 'Lia Souza' })], MEETING, DAY, 4);
+    const seats = await map();
+    const item = (name: string) => within(seats.getByText(name).closest('li') as HTMLElement);
+
+    expect(item('Lugar 1').getByText('09:00–10:00 · Lia Souza')).toBeInTheDocument();
+    expect(item('Lugar 3').getByText('09:00–10:00')).toBeInTheDocument();
+    expect(item('Lugar 4').getByText('Livre o dia todo')).toBeInTheDocument();
+    expect(within(drawing()).getByText('LS')).toBeInTheDocument();
+    // Uma ação só, para a sala inteira.
+    expect(seats.queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', link)).toHaveLength(1);
   });
 
   it('RF25: dia que já passou não aparece como livre', async () => {
@@ -121,32 +173,11 @@ describe('mapa da sala individual', () => {
     expect(within(card).getByText('Carregando…')).toBeInTheDocument();
   });
 
-  it('RF86: o lugar reservado mostra as iniciais de quem reservou, num círculo', async () => {
-    await open([
-      entry('09:00', '10:00', { ownerName: 'Lia Souza' }),
-      entry('10:00', '11:00', { ownerName: 'Lia Souza' }),
-      entry('11:00', '12:00', { ownerName: 'Bia' }),
-    ]);
-    const seat = await map();
-
-    expect(seat.getByText('LS')).toHaveAttribute('data-slot', 'seat-person');
-    expect(seat.getByText('B')).toBeInTheDocument();
-  });
-
-  it('RF40: sem permissão para o nome, o círculo é genérico', async () => {
-    await open([entry('09:00', '10:00')]);
-    const card = (await screen.findByRole('list', { name: 'Mapa do espaço' })).querySelector(
-      '[data-slot="seat-person"]',
-    );
-
-    expect(card).toHaveTextContent('');
-    expect(card?.querySelector('svg')).toBeInTheDocument();
-  });
-
-  it('RF19: recurso inativo não oferece reserva', async () => {
-    await open([], { isActive: false });
+  it('RF19: recurso inativo não oferece reserva e diz por quê', async () => {
+    await open([], { ...MEETING, isActive: false }, DAY, 4);
 
     expect((await map()).queryByRole('link')).not.toBeInTheDocument();
+    expect(screen.getByText('Recurso inativo: não aceita reserva.')).toBeInTheDocument();
   });
 
   it('RF25: dia sem funcionamento aparece como fechado', async () => {
@@ -169,8 +200,8 @@ describe('mapa da sala individual', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
   });
 
-  it('ADR 0016: sala de reunião não usa o mapa individual', async () => {
-    await open([], { layout: 'meeting' });
+  it('ADR 0016: veículo não tem mapa do espaço', async () => {
+    await open([], { category: 'vehicle', capacity: 5 });
 
     expect(await screen.findByRole('heading', { name: 'Cabine' })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: /Mapa do espaço em/ })).not.toBeInTheDocument();

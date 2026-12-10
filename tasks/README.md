@@ -86,7 +86,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [FE-07](recursos/FE-07-tela-recursos/roadmap.md) | Telas de recursos | 5 | feito | FE-02, BE-16 |
 | [BE-31](recursos/BE-31-modo-ocupacao-espaco/roadmap.md) | Tipo de espaço e modo de ocupação do recurso | 9 | feito | — |
 | [BE-32](recursos/BE-32-ocupacao-do-dia/roadmap.md) | Leitura de ocupação do recurso no dia | 9 | feito | BE-31 |
-| [FE-18](recursos/FE-18-mapa-sala-individual/roadmap.md) | Mapa do espaço (`SpaceMap`) e sala individual | 9 | em revisão | BE-32, R.6 |
+| [FE-18](recursos/FE-18-mapa-sala-individual/roadmap.md) | Mapa do espaço (`SpaceMap`) em SVG: cabine, mesa e sala de reunião | 9 | em revisão | BE-32, R.6 |
 | [FE-19](recursos/FE-19-mapa-mesa-compartilhada/roadmap.md) | Mapa da mesa compartilhada | 9 | a fazer | FE-18, BE-31 |
 | [FE-20](recursos/FE-20-mapa-sala-reuniao/roadmap.md) | Mapa da sala de reunião | 9 | a fazer | FE-18 |
 | [FE-21](recursos/FE-21-caixa-perifericos/roadmap.md) | Caixa de periféricos | 9 | a fazer | R.9 |

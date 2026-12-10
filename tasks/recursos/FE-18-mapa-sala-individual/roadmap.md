@@ -11,3 +11,4 @@
 - [x] Mapa da sala individual na tela do recurso
 - [x] Clique no livre abre a reserva
 - [x] Testes de componente e vitrine
+- [x] Desenho em SVG da cabine, da mesa compartilhada e da sala de reunião (escopo ampliado em 2026-12-09)

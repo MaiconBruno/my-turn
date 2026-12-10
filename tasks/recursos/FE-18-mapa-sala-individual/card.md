@@ -1,4 +1,4 @@
-# FE-18 · Mapa do espaço (`SpaceMap`) e sala individual
+# FE-18 · Mapa do espaço (`SpaceMap`) em SVG: cabine, mesa e sala de reunião
 
 - **Feature:** recursos
 - **Área:** Front-end
@@ -10,11 +10,11 @@
 
 ## O quê e por quê
 
-Componente `SpaceMap` em `components/shared/agenda/` e o mapa da sala individual: um espaço desenhado em cartão, com o lugar livre clicável ("abrir") que inicia a reserva e o ocupado em cinza com o ícone de quem reservou (círculo com as iniciais; genérico quando o nome não é visível. Foto de usuário não existe no sistema). Estado livre/ocupado/meu com ícone e texto, nunca só cor.
+Componente `SpaceMap` em `components/shared/agenda/` e o mapa na tela do recurso (sala e estação), desenhado em SVG conforme o tipo de espaço: **cabine** (mesa com monitor e uma cadeira), **mesa compartilhada** (mesa comprida com os lugares A1 a An dos dois lados) e **sala de reunião** (mesa oval com uma cadeira por lugar da capacidade). Mostra o **dia inteiro** escolhido (decisão da pessoa responsável, 2026-12-09): cada lugar lista os horários ocupados e segue livre enquanto sobrar horário no funcionamento. O lugar ocupado tem um círculo com as iniciais de quem reservou (genérico quando o nome não é visível, RF40); o livre tem "+" e, na cabine e na mesa, clicar nele inicia a reserva. Na sala de reunião a reserva é da sala inteira: uma ação só, abaixo do desenho, e as cadeiras ocupadas são o dono mais os participantes (RF32). Estado livre/ocupado/meu/encerrado com ícone e texto, nunca só cor, numa lista abaixo do desenho.
 
 ## Fora do escopo
 
-Mesa compartilhada (FE-19), sala de reunião (FE-20) e regras de reserva.
+Criar mesa compartilhada pela tela (FE-19), cadeiras reagindo aos participantes na nova reserva (FE-20) e regras de reserva.
 
 ## Pronto quando
 

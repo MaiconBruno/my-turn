@@ -110,3 +110,24 @@ export function coversOpening(
   }
   return covered >= Date.parse(toInstant(day, opening.closesAt));
 }
+
+/**
+ * Mesa compartilhada (RF87): distribui as ocupações pelos lugares, sem lugar nomeado. Quem começa
+ * depois de outra terminar reaproveita o lugar; as ocupações vêm em qualquer ordem.
+ */
+export function assignSeats<T extends Pick<AgendaEntry, 'startAt' | 'endAt'>>(periods: T[]): T[][] {
+  const seats: T[][] = [];
+  const ends: number[] = [];
+  const sorted = [...periods].sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt));
+  for (const period of sorted) {
+    const index = ends.findIndex((end) => end <= Date.parse(period.startAt));
+    if (index === -1) {
+      seats.push([period]);
+      ends.push(Date.parse(period.endAt));
+    } else {
+      seats[index]?.push(period);
+      ends[index] = Date.parse(period.endAt);
+    }
+  }
+  return seats;
+}
