@@ -6,6 +6,14 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-18: teste do seed conta a mesa compartilhada
+
+**O que foi feito** — o teste do `seed-dev` esperava 11 recursos; com a "Mesa Compartilhada Ala Leste" são 12. O commit anterior foi enviado sem o `make check` completo, e o teste falhou.
+
+**Documentação** — nada mudou. **Pendente** — nada.
+
+---
+
 ## 2026-12-09 — FE-18: mapas em SVG da cabine, da mesa compartilhada e da sala de reunião (RF86, RF87, RF32)
 
 **O que foi feito** — a pedido da pessoa responsável, o mapa aparece para toda sala e estação, desenhado em SVG conforme o tipo: cabine (mesa e cadeira), mesa compartilhada (lugares A1 a An) e sala de reunião (mesa oval, uma cadeira por lugar). Círculo com as iniciais de quem reservou, "+" no lugar vazio; na cabine e na mesa, clicar no lugar livre abre a reserva; na sala de reunião há uma ação só, para a sala. A lista em texto segue abaixo do desenho.
