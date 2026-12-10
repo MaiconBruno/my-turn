@@ -57,7 +57,13 @@ Uma sala individual usa o mesmo mapa, com um lugar só:
 
 ## 6. Administrador
 
-<!-- Telas 15, 16 e 17 ainda não capturadas: aguardam login do administrador de teste. -->
+| Recursos | Configurações |
+| :---: | :---: |
+| <img src="15-recursos-admin.png" alt="Recursos do administrador"> | <img src="16-configuracoes.png" alt="Configurações"> |
+| **Auditoria** | **Usuários** |
+| <img src="17-auditoria.png" alt="Auditoria"> | <img src="22-usuarios-admin.png" alt="Usuários do administrador"> |
+| **Equipes** | **Veículos** |
+| <img src="23-equipes-admin.png" alt="Equipes do administrador"> | <img src="24-recursos-veiculos-admin.png" alt="Recursos da categoria veículo"> |
 
 ## 7. No celular
 

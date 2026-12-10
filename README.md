@@ -30,7 +30,13 @@ O gerente aprova ou recusa reservas das equipes dele, acompanha a agenda do time
 
 ### Administrador
 
-<!-- Administrador: 6 capturas pendentes (15 a 17 e mais 3); aguardam senha de teste atual do admin. -->
+O administrador cadastra recursos, configura o funcionamento, gerencia usuários e equipes e acompanha a auditoria.
+
+| Recursos | Configurações | Auditoria |
+| :---: | :---: | :---: |
+| ![Cadastro e lista de salas](docs/preview/15-recursos-admin.png) | ![Horário de funcionamento e limites de reserva](docs/preview/16-configuracoes.png) | ![Registros de ações de usuário](docs/preview/17-auditoria.png) |
+| **Usuários** | **Equipes** | **Veículos cadastrados** |
+| ![Lista de usuários com nível, bloqueio e exclusão](docs/preview/22-usuarios-admin.png) | ![Equipes e membros](docs/preview/23-equipes-admin.png) | ![Recursos da categoria veículo](docs/preview/24-recursos-veiculos-admin.png) |
 
 <sub>Capturas do ambiente de desenvolvimento, com dados fictícios, feitas sobre a versão atual da interface. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 

@@ -18,7 +18,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Ajuste** — no bloco do colaborador, "Alterar reserva" saiu do README e entrou "Nova reserva" (`06-nova-reserva.png`, categorias com os desenhos grandes). A alteração segue no PREVIEW.
 
-**Pendente** — seis capturas do administrador (15 a 17 e mais três), com senha de teste atual do admin.
+**Admin** — capturas feitas com login de admin de teste: recursos (15), configurações (16), auditoria filtrada por ação de usuário (17), usuários (22), equipes (23) e veículos (24). A tela de pendências do admin saiu da lista por estar vazia ("Nada para aprovar").
+
+**Pendente** — nada no bloco do administrador.
 
 ## 2026-12-10 — Celular conferido e INF-06 (Cloudflare) finalizada
 
