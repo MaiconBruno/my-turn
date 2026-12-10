@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Alterar reserva muda só o período (UC17, RF35)
+
+**O que foi feito** — a pedido da pessoa responsável: em "Alterar reserva" saiu a lista de categorias e recursos e o campo de unidades; ficam o cartão do recurso reservado, o período e "Salvar alteração". Vale para todos os papéis. O cancelamento e o bloco de participantes não mudaram.
+
+**Decisões e ADRs** — pela tela, recurso e unidades não se alteram; a API continua aceitando (RF35). Nenhuma ADR nova.
+
+**Arquivos principais** — `ChangeReservationForm.tsx`, `ReservationPage.tsx` e teste.
+
+**Documentação** — RF35, UC17 e roadmap da FE-11; os demais não precisaram mudar.
+
+**Pendente** — revisão do PR.
+
+---
+
 ## 2026-12-10 — Tela de perfil redesenhada (UC33, RF66, RNF14)
 
 **O que foi feito** — a pedido da pessoa responsável: cartão "Conta" com iniciais, nome, nível, e-mail e equipe; "Nome" e "Senha" lado a lado no desktop. Só aparência, igual para todos os papéis; campos, regras e chamadas não mudaram.
