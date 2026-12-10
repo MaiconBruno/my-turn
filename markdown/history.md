@@ -6,6 +6,48 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-18: calendário e recurso ao lado do mapa, e horários da agenda mais legíveis (RF22, RF86)
+
+**O que foi feito** — a pedido da pessoa responsável, para caber mais sem rolar: à esquerda (40%), o cartão do recurso e, embaixo, o cartão "Escolher data" com o calendário ocupando a largura do cartão (células mais baixas) e, na sala e na estação, o início e o fim abaixo dele; à direita (60%), só o mapa da sala. As duas colunas terminam na mesma altura (o cartão do calendário estica e o mapa fica centralizado no dele), sem vão. No celular vêm o recurso, a data e o horário, e depois o mapa. (A disposição foi acertada com a pessoa responsável em três rodadas no mesmo dia.) O cartão do recurso ficou melhor: selo do tipo (e "Inativo"), local, capacidade (lugares na mesa, pessoas na sala), modelo, placa e unidades com ícone, e a descrição. Na agenda (`components/shared/agenda/Agenda.tsx`, vale também para a vitrine `/componentes`): no mês, o horário fica em cima e quem reservou embaixo (lado a lado, a célula estreita deixava o nome com largura zero e só o horário aparecia); na semana e no dia, cada ocupação é uma faixa translúcida com barra à esquerda e o horário em negrito, com as linhas das horas aparecendo por trás para mostrar de onde a onde vai; com detalhes, cor da marca, e só "ocupado" (RF40), cinza.
+
+**Decisões e ADRs** — pedidos de layout da pessoa responsável; nenhuma ADR nova; na 0018, "no cartão do recurso" virou "abaixo do calendário".
+
+**Arquivos principais** — `ResourceAgendaPage.tsx` (`ResourceSummary` e o layout), `components/shared/agenda/Agenda.tsx`, `ReservationsPage.test.tsx` (resumo do recurso de sala, veículo e equipamento).
+
+**Documentação** — card e roadmap do FE-18. `README.md`, `CLAUDE.md`, `docs/` e ADRs não precisaram mudar.
+
+**Pendente** — leitor de tela e E2E completo do FE-24. PR #57 para `develop` (`markdown/pull-requests.md` atualizado: #55 e #56 em `develop`, #57 aberto).
+
+---
+
+## 2026-12-09 — FE-18: layout da tela do recurso e mapa sem hover (ADR 0018, RF86)
+
+**O que foi feito** — a pedido da pessoa responsável: as cadeiras do SVG não têm mais efeito de mouse (anel, dica nativa e a linha que mudava com o cursor saíram; ficam o nome acessível de cada cadeira e o resumo fixo abaixo do desenho). Início e fim passaram para o cartão do recurso, com o funcionamento do dia (dia fechado diz "escolha outra data"). Primeira linha da tela: recurso à esquerda (35%) e calendário maior à direita (65%, células maiores). O cartão do mapa tem como título só a data e o horário escolhidos ("10 de dezembro de 2026 · 10:00 às 12:00", ou só a data antes do horário), centralizado. `BentoCard` ganhou `centerTitle`; `AgendaCalendar` aceita `className`; o período válido saiu para `features/reservations/period.ts`.
+
+**Decisões e ADRs** — pedidos de layout da pessoa responsável; a ADR 0018 só ganhou "no cartão do recurso" no texto da decisão.
+
+**Arquivos principais** — `ResourceAgendaPage.tsx`, `ResourceSpaceMap.tsx` (`MapPeriodFields` e o mapa) e o teste dele, `features/reservations/period.ts`, `components/shared/agenda/SpaceMap.tsx`, `AgendaCalendar.tsx`, `bento/BentoCard.tsx`.
+
+**Documentação** — ADR 0018, card e roadmap do FE-18. `README.md`, `CLAUDE.md` e requisitos não precisaram mudar.
+
+**Pendente** — o mesmo de antes: leitor de tela, E2E completo do FE-24 e o PR desta branch.
+
+---
+
+## 2026-12-09 — FE-18: período antes do mapa e reserva no próprio mapa (ADR 0018, RF86, UC14)
+
+**O que foi feito** — a pedido da pessoa responsável, a tela do recurso (sala e estação) pede primeiro a data (no calendário da tela) e o início e o fim; só então o mapa aparece, mostrando o que está ocupado **nesse período**. O período vai para a URL (`inicio`, `fim`), e trocar a data mantém o horário. A reserva é feita no próprio mapa, pelo botão "Reservar das HH:MM às HH:MM", sem ir para `/reservas/nova`: mesma chamada `POST /reservations` e mesma chave de pedido (RNF07, agora no hook `useCommandId`, usado também pela nova reserva). Na sala de reunião os participantes (RF31) e, para gerente e admin, o "em nome de" (RF24) ficam no mapa. Depois de reservar: toast ("Reserva confirmada." ou "Reserva enviada para aprovação.", RF28) e o mapa já mostra a reserva. Horário passado (RF25), recurso inativo (RF19), conta bloqueada (RF80) e recusa da API aparecem no mapa. Nenhum lugar é clicável: na mesa a reserva ocupa um dos livres e a tela diz que o lugar não é marcado. O link "Reservar" do cartão do recurso ficou só para veículo e equipamento. Saiu o `coversOpening`, que só servia ao mapa do dia.
+
+**Decisões e ADRs** — **ADR 0018** (aceita pela pessoa responsável): primeiro o período, depois o mapa, reserva no mapa, nenhum lugar clicável; substitui da 0016 o trecho do clique no lugar livre. Opção A escolhida pela pessoa responsável: na mesa **não se escolhe lugar** (no teste no navegador, o lugar clicado, A3, não era o que aparecia depois, A1, porque a mesa não grava assento). Assento nomeado fica para uma ADR própria, se pedirem.
+
+**Arquivos principais** — `features/reservations/components/ResourceSpaceMap.tsx` e o teste dele, `features/reservations/command.ts`, `NewReservationForm.tsx`, `ResourceAgendaPage.tsx`, `routes/_app/recursos/$id.tsx`, `components/shared/agenda/SpaceMap.tsx`, `occupation.ts`; no E2E, o passo de UC13 a UC15 de `collaborator.spec.ts` reserva a sala pelo mapa (helper `pickDay` em `steps.ts`).
+
+**Documentação** — ADR 0018 nova, status da 0016 e índice das ADRs; RF86 (requisitos) e UC13 (casos de uso); card e roadmap do FE-18; card do FE-23 (a ordem data, mapa e reserva já vale para sala e estação). `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — conferência com leitor de tela; E2E do fluxo (FE-24); PR desta branch (`feat/fe18-reserva-pelo-mapa`, que leva também a planta vista de cima) ainda não aberto. Ficou uma reserva de teste da conta de colaborador no banco local (mesa da Ala Leste, 10/12, 10h às 12h).
+
+---
+
 ## 2026-12-09 — FE-18: planta vista de cima e mapa sem a lista abaixo (RF86, RNF14, RNF32)
 
 **O que foi feito** — a pedido da pessoa responsável, o `SpaceMap` virou uma planta vista de cima: piso de tábuas, paredes, janela, porta com arco de abertura, plantas, cadeiras com encosto viradas para a mesa e sombra leve nos móveis. A cabine ganhou mesa com monitor, teclado e luminária e painéis acústicos; a mesa compartilhada mostra um notebook em cada lugar tomado; a sala de reunião tem mesa oval, viva-voz e tela na parede. A lista abaixo do desenho saiu (repetia o desenho). Para não perder teclado e leitor de tela, cada cadeira tem nome acessível (lugar, estado e horários) e, quando abre a reserva, é botão focável (Enter ou espaço); uma linha abaixo descreve o lugar sob o mouse ou o foco, ou resume os lugares livres; a legenda mostra os estados com ícone. O "+" só aparece onde o clique abre a reserva (não na sala de reunião). O tamanho máximo do desenho acompanha a planta, para a cabine não ocupar a tela toda. A vitrine ganhou a sala de reunião.

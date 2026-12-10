@@ -48,7 +48,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **UC11** Inativar recurso, com conferência das reservas afetadas (admin).
 - **UC30** Reativar recurso inativo (admin), avisando os donos das reservas canceladas na inativação.
 - **UC12** Configurar funcionamento da empresa, antecedência máxima e limites de reservas ativas (admin). A mudança do horário de funcionamento mostra as reservas que ficam fora para confirmação.
-- **UC13** Consultar recursos: lista com filtro por categoria e agenda em calendário por recurso (todos). *Planejado (ADR 0016, RF86, RF88, RF89):* mapa do espaço (sala, mesa compartilhada, sala de reunião), caixa de periféricos e lista de veículos.
+- **UC13** Consultar recursos: lista com filtro por categoria e agenda em calendário por recurso (todos). *Mapa do espaço pronto para sala e estação (ADR 0016 e 0018, RF86):* com data e horário escolhidos, mostra o que está ocupado e reserva ali mesmo. *Planejado (RF88, RF89):* caixa de periféricos e lista de veículos.
 
 ### Reservas
 - **UC14** Criar reserva. Colaborador, gerente e admin criam a própria. O gerente também cria em nome de colaborador das próprias equipes, e o admin em nome de qualquer usuário.

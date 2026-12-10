@@ -1,5 +1,5 @@
 import { CircleDashed, CircleSlash, User, UserCheck } from 'lucide-react';
-import { useId, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import { cn } from 'cn';
 
 export type SeatState = 'free' | 'occupied' | 'mine' | 'closed';
@@ -18,8 +18,6 @@ export interface Seat {
   details: string[];
   /** Quem ocupa; `null` quando o nome não pode ser visto (RF40). O primeiro aparece no desenho. */
   people?: (string | null)[];
-  /** Inicia a reserva; só em lugar com horário livre. Vale para clique, Enter e espaço. */
-  onOpen?: () => void;
 }
 
 // RNF14 e RNF32: o estado tem ícone e texto (legenda e nome acessível), nunca só a cor.
@@ -131,20 +129,21 @@ function Chair({ state, rotate }: { state: SeatState; rotate: number }) {
   );
 }
 
-/** O que vai no assento: "+" no livre que abre a reserva, as iniciais ou um ícone genérico (RF40). */
+/**
+ * O que vai no assento: as iniciais de quem ocupa, um ícone genérico (RF40), "–" no ocupado sem
+ * pessoa, e nada no livre: a cadeira vazia já diz que está livre, e o lugar não se escolhe.
+ */
 function Glyph({ seat }: { seat: Seat }) {
   const person = seat.people?.[0];
   if (person === undefined) {
-    const free = seat.state === 'free';
-    // O "+" convida a clicar: só aparece onde o clique abre a reserva.
-    if (free && !seat.onOpen) return null;
+    if (seat.state === 'free') return null;
     return (
       <text
         textAnchor="middle"
         dominantBaseline="central"
-        className={cn('text-lg font-semibold', free ? 'fill-primary' : 'fill-zinc-400')}
+        className="fill-zinc-400 text-lg font-semibold"
       >
-        {free ? '+' : '–'}
+        –
       </text>
     );
   }
@@ -321,29 +320,12 @@ function MeetingRoom({ plan, shadow }: { plan: Plan; shadow: string }) {
   );
 }
 
-function Drawing({
-  label,
-  layout,
-  seats,
-  active,
-  onActive,
-}: {
-  label: string;
-  layout: SpaceLayout;
-  seats: Seat[];
-  active: number | null;
-  onActive: (index: number | null) => void;
-}) {
+function Drawing({ label, layout, seats }: { label: string; layout: SpaceLayout; seats: Seat[] }) {
   const id = useId();
   const floor = `${id}-floor`;
   const shadow = `url(#${id}-shadow)`;
   const plan = planOf(layout, seats.length);
   const { width, height, places, doorX } = plan;
-  const press = (open: () => void) => (event: KeyboardEvent) => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
-    event.preventDefault();
-    open();
-  };
 
   return (
     <svg
@@ -383,42 +365,15 @@ function Drawing({
       {seats.map((seat, index) => {
         const place = places[index];
         if (!place) return null;
-        const { onOpen } = seat;
         return (
           <g key={seat.id}>
             <g
-              role={onOpen ? 'button' : 'img'}
-              tabIndex={onOpen ? 0 : undefined}
+              role="img"
               aria-label={describe(seat)}
               data-seat={seat.label ?? seat.id}
               data-state={seat.state}
               transform={`translate(${String(place.x)} ${String(place.y)})`}
-              onClick={onOpen}
-              onKeyDown={onOpen ? press(onOpen) : undefined}
-              onMouseEnter={() => {
-                onActive(index);
-              }}
-              onMouseLeave={() => {
-                onActive(null);
-              }}
-              onFocus={() => {
-                onActive(index);
-              }}
-              onBlur={() => {
-                onActive(null);
-              }}
-              className={cn('outline-none', onOpen && 'cursor-pointer')}
             >
-              <title>{describe(seat)}</title>
-              <circle
-                r={32}
-                strokeWidth={2}
-                className={
-                  active === index
-                    ? 'fill-primary/10 stroke-primary'
-                    : 'fill-transparent stroke-none'
-                }
-              />
               <Chair state={seat.state} rotate={place.rotate} />
               <Glyph seat={seat} />
             </g>
@@ -440,12 +395,12 @@ function Drawing({
   );
 }
 
-/** Linha abaixo do desenho sem lugar em foco: o próprio lugar na cabine, um resumo nos demais. */
+/** Linha abaixo do desenho: o próprio lugar na cabine, um resumo nos demais. */
 function summary(seats: Seat[]) {
   const [only] = seats;
   if (seats.length === 1 && only) return [STATE_TEXT[only.state], ...only.details].join('. ');
   const free = seats.filter((seat) => seat.state === 'free').length;
-  return `${String(free)} de ${String(seats.length)} lugares com horário livre`;
+  return `${String(free)} de ${String(seats.length)} lugares livres`;
 }
 
 interface Props {
@@ -458,20 +413,16 @@ interface Props {
 
 /**
  * Mapa do espaço (ADR 0016, RF86): a planta vista de cima, com uma cadeira por lugar. Não escolhe o
- * lugar nem decide regra. Cada cadeira tem nome acessível com estado e horários, e a linha abaixo do
- * desenho descreve o lugar sob o mouse ou o foco do teclado.
+ * lugar nem decide regra. Cada cadeira tem nome acessível com estado e horários (sem efeito de
+ * mouse), e a linha abaixo do desenho resume o espaço. A ação de reservar fica no `footer`.
  */
 export function SpaceMap({ label, layout, seats, footer }: Props) {
-  const [active, setActive] = useState<number | null>(null);
-  const focused = active === null ? undefined : seats[active];
   const closed = seats.some((seat) => seat.state === 'closed');
 
   return (
     <div className="flex flex-col gap-3">
-      <Drawing label={label} layout={layout} seats={seats} active={active} onActive={setActive} />
-      <p aria-live="polite" className="min-h-5 text-center text-sm">
-        {focused ? describe(focused) : summary(seats)}
-      </p>
+      <Drawing label={label} layout={layout} seats={seats} />
+      <p className="text-center text-sm">{summary(seats)}</p>
       <ul
         aria-label="Legenda"
         className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-muted-foreground"

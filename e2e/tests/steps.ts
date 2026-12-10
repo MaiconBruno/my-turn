@@ -90,9 +90,14 @@ const MONTHS = [
 
 /** Escolhe o dia (`AAAA-MM-DD`) no campo de data com calendário: abre, anda até o mês e clica no dia. */
 export async function pickDate(page: Page, label: string, day: string): Promise<void> {
+  await page.getByLabel(label, { exact: true }).click();
+  await pickDay(page, day);
+}
+
+/** Num calendário já aberto (o do campo ou o da tela do recurso), anda até o mês e clica no dia. */
+export async function pickDay(page: Page, day: string): Promise<void> {
   const [year, month, date] = day.split('-').map(Number) as [number, number, number];
   const monthName = MONTHS[month - 1] ?? '';
-  await page.getByLabel(label, { exact: true }).click();
   const caption = page.getByRole('status').filter({ hasText: /\d{4}/ });
   for (let step = 0; step < 24; step += 1) {
     if ((await caption.textContent())?.trim() === `${monthName} ${String(year)}`) break;
