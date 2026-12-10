@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Documentação central atualizada
+
+**O que foi feito** — a pedido da pessoa responsável, a documentação foi conferida com o código: README (estado das fases, listas e mapa, comandos, portas do E2E, subida sem `make migrate`, contagem de requisitos), arquitetura (pastas e rotas), versão da modelagem, glossário, tela de equipes no UC25, rotas e pastas nos `CLAUDE.md` de `web/` e `api/`, e limites conhecidos em `pendencias.md`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `docs/`, `web/CLAUDE.md`, `api/CLAUDE.md`.
+
+**Documentação** — é a própria entrega. `CLAUDE.md` da raiz, requisitos, fluxos, matriz e códigos de erro não precisaram mudar.
+
+**Pendente** — revisão e merge do PR; capturas de tela novas para o README; ADR 0014 ainda como "proposta".
+
 ## 2026-12-10 — Revisão e merge do PR #72 (UC26, RF56)
 
 **O que foi feito** — revisão por subagente. Corrigido o achado importante: "Enviar pedido" agora avisa "Pedido enviado.". PR #72 registrado como mergeado em `develop`.

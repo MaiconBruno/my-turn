@@ -1,4 +1,4 @@
-# Falqon: arquitetura (v0.4)
+# Falqon: arquitetura (v0.5)
 
 Base: `docs/casos-de-uso.md` (v0.6) e `docs/requisitos.md` (v0.4). Este documento fecha as pendências de arquitetura (seção 6 dos casos de uso) e define a estrutura do sistema, das pastas e dos fluxos principais. Não há código de implementação aqui: o objetivo é validar as decisões antes de começar.
 
@@ -7,6 +7,7 @@ Histórico:
 - v0.2 front em TanStack Router (SPA com Vite) e TanStack Query; Cloudflare como destino do front publicado; portas fora do padrão; limite de requisições; instância única da API; Redis e balanceador registrados como fora do MVP.
 - v0.3 estrutura de contexto para desenvolvimento orientado a IA: `CLAUDE.md` por nível, skills do projeto, `docs/`, `markdown/` (roadmap e histórico), README raiz, glossário, catálogo de erros, ADRs, comando único de verificação (seções 3 e 3.4).
 - v0.4 pontos da seção 13 validados com o time: calendário próprio (ADR 0011), Scalar no lugar do Swagger UI (ADR 0012), demais itens aceitos.
+- v0.5 árvores de pastas e grupos de rotas conferidos com o código (paginação, log, rotas de equipe, prévias de impacto).
 
 Status das decisões:
 - **Validada**: aprovada na conversa.
@@ -109,6 +110,9 @@ falqon/
 │   ├── modelagem.md          # diagrama, tabelas, enums, índices e restrições; espelha o schema.prisma
 │   ├── glossario.md          # termo de negócio ↔ nome no código (reserva → Reservation, equipe → Team…)
 │   ├── codigos-de-erro.md    # code, HTTP, mensagem em português, regra de origem (RF/RN)
+│   ├── fluxos.md             # casos de uso, estados da reserva e sequências
+│   ├── matriz-permissoes.md  # quem pode fazer o quê
+│   ├── preview/              # capturas das telas usadas no README
 │   └── adr/                  # uma decisão por arquivo, com alternativas descartadas
 │       ├── 0001-spa-tanstack-em-vez-de-nextjs.md
 │       ├── 0002-instancia-unica-sem-redis.md
@@ -147,6 +151,7 @@ api/
 └── src/
     ├── main.ts
     ├── app.module.ts
+    ├── health/              # verificação de saúde (GET /api/health)
     ├── config/              # leitura e validação das variáveis de ambiente
     ├── common/
     │   ├── prisma/          # PrismaService e helper de transação
@@ -155,7 +160,9 @@ api/
     │   ├── rate-limit/      # configuração do throttler, chave por IP/e-mail/usuário, leitura do IP real
     │   ├── errors/          # BusinessRuleError, catálogo de códigos (espelha docs/codigos-de-erro.md), filtro global
     │   ├── time/            # conversão UTC ↔ America/Sao_Paulo, início/fim de dia
-    │   └── privacy/         # máscara de e-mail (RF82, RNF30)
+    │   ├── logging/         # log em JSON e request_id (RNF29)
+    │   ├── pagination/      # parâmetros e formato das listas paginadas (RNF35)
+    │   └── privacy/         # máscara de e-mail e de nome, URL sem token (RF82, RNF30, RNF31)
     ├── modules/
     │   ├── auth/            # login, logout, troca obrigatória, esqueci minha senha
     │   ├── profile/         # nome e senha do próprio usuário
@@ -229,7 +236,8 @@ web/
         ├── pending/
         ├── notifications/   # sininho, popup, timeline, popup de mudança de equipe
         ├── audit/
-        └── settings/
+        ├── settings/
+        └── preview/         # vitrine dos componentes (/componentes, só em desenvolvimento)
 ```
 
 - Rotas em português na URL (o que o usuário vê); nomes de pastas de `features/` e de código em inglês.
@@ -351,8 +359,8 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `auth` | login, logout, sessão atual, troca obrigatória, esqueci a senha, redefinir senha | UC01, UC24 |
 | `invitations` e `invitation-links` | criar, listar pendentes, reenviar, cancelar; validar token e aceitar (sem sessão, em `invitation-links`) | UC02, UC03, UC31 |
 | `profile` | ver, editar nome, trocar senha | UC33 |
-| `users` | listar paginado (filtro por equipe e busca por nome), opções para seletor, mudar nível, bloquear, desbloquear, anonimizar | UC04, UC05, UC27, UC34 |
-| `teams` | listar, nomes de todas (`directory`), criar, editar, gerentes (admin), adicionar membro, remover (admin), mover (admin) | UC06, UC25, UC28 |
+| `users` | listar paginado (filtro por equipe e busca por nome), opções para seletor, mudar nível, desbloquear; bloquear e anonimizar (com prévia) | UC04, UC05, UC27, UC34 |
+| `teams` | listar, opções para seletor, detalhar, gerentes e membros paginados, nomes de todas (`directory`), criar, editar, gerentes (admin), adicionar membro, remover (admin), mover (admin) | UC06, UC25, UC28 |
 | `team-transfers` | enviadas, candidatos (`candidates`), solicitar, cancelar; aceitar e recusar em `pending` | UC07, UC08, UC32 |
 | `team-manager-requests` | enviados, candidatos (`candidates`), passar ou integrar; aceitar e recusar em `pending` | UC26 |
 | `resources` | listar paginado (filtro por categoria), opções para seletor, detalhar, criar, editar (com prévia de impacto), inativar (com prévia), reativar | UC10, UC11, UC13, UC30 |
@@ -363,6 +371,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `pending` | três listas paginadas (`/pending/reservations`, com filtros; `/pending/transfers`; `/pending/manager-requests`) | UC29 |
 | `notifications` | listar (timeline), contador de não lidas, marcar uma, marcar todas, confirmar mudança de equipe | UC09, UC22 |
 | `audit` | listar com filtro por tipo e área | UC23 |
+| `health` | verificação de saúde da API, usada pelo Docker | — |
 
 Ações com impacto (inativar, editar recurso, mudar funcionamento, bloquear, anonimizar) têm duas chamadas: uma **prévia**, que só lista as reservas afetadas, e a **execução**, que reconfere a lista dentro da transação (RNF28).
 

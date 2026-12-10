@@ -34,7 +34,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **UC27** Consultar usuários. O admin vê todos, com filtro por equipe e busca por nome. O gerente vê os membros das próprias equipes e os colaboradores sem equipe.
 
 ### Equipes
-- **UC25** Criar e editar equipe. O admin cria e edita qualquer equipe e define os gerentes. O gerente cria a própria equipe (até 3) e vira gerente dela.
+- **UC25** Criar e editar equipe. O admin cria e edita qualquer equipe e define os gerentes. O gerente cria a própria equipe (até 3) e vira gerente dela. Na tela do gerente, as equipes aparecem em cartões e cada uma abre o próprio detalhe (colaboradores, gerentes e nome).
 - **UC26** Passar equipe ou integrar outro gerente (gerente). O gerente que recebe aceita ou recusa.
 - **UC28** Adicionar à equipe um colaborador sem equipe (gerente nas próprias equipes, admin em qualquer equipe).
 - **UC06** Remover usuário de uma equipe (admin). O último gerente de uma equipe só é removido depois que o admin indica outro gerente ou transfere os colaboradores.

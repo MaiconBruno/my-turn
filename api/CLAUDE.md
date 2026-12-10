@@ -37,7 +37,8 @@ modules/reservations/
 | `rate-limit/` | throttler, chave por IP/e-mail/usuário, leitura do IP real |
 | `errors/` | `BusinessRuleError`, catálogo de códigos, filtro global |
 | `time/` | conversão UTC ↔ `America/Sao_Paulo`, início e fim de dia |
-| `privacy/` | máscara de e-mail (RF82, RNF30) |
+| `pagination/` | `page`/`pageSize` e o formato `{ items, total, page, pageSize }` (RNF35) |
+| `privacy/` | máscara de e-mail, nome nos textos e URL sem token (RF82, RF81, RNF30, RNF31) |
 | `logging/` | logger JSON na saída padrão e `request_id` por requisição (RNF29) |
 
 ## Regras não negociáveis
