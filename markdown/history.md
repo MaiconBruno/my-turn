@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Subtítulos sem negrito (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, os subtítulos dentro dos cartões (Equipes, categorias de Recursos e da Nova reserva) perderam o negrito. Os títulos dos cartões e das telas seguem como estavam. Só lint.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `TeamCard.tsx`, `ManagerTeamCard.tsx`, `CategoryHeader.tsx`, `ResourcePicker.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
 ## 2026-12-10 — Espaçamento dos campos em Equipes (RNF14)
 
 **O que foi feito** — a pedido da pessoa responsável, em `/equipes` os campos ficam a 30 px um do outro, também lado a lado, e os blocos dentro do cartão de equipe usam o mesmo espaço. Só lint e os testes de equipes.

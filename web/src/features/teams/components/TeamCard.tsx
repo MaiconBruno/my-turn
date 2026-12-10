@@ -58,7 +58,7 @@ export function TeamCard({ team, users }: { team: TeamSummary; users: UserOption
 
         <div className="grid gap-7.5 md:grid-cols-2">
           <div className="flex min-w-0 flex-col gap-3">
-            <h3 className="text-sm font-medium">Gerentes ({team.managerIds.length})</h3>
+            <h3 className="text-sm">Gerentes ({team.managerIds.length})</h3>
             <SelectField
               id={`gerente-${team.id}`}
               label={`Adicionar gerente a ${team.name}`}
@@ -97,7 +97,7 @@ export function TeamCard({ team, users }: { team: TeamSummary; users: UserOption
           </div>
 
           <div className="flex min-w-0 flex-col gap-3">
-            <h3 className="text-sm font-medium">Colaboradores ({team.memberCount})</h3>
+            <h3 className="text-sm">Colaboradores ({team.memberCount})</h3>
             <SelectField
               id={`membro-${team.id}`}
               label={`Adicionar ou mover colaborador para ${team.name}`}
