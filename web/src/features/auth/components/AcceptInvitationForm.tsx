@@ -41,7 +41,7 @@ export function AcceptInvitationForm({ token }: { token: string }) {
     <AuthCard title={`Crie sua conta (${invitation.data.email})`}>
       <form
         noValidate
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-7.5"
         onSubmit={(event) =>
           void handleSubmit(({ name, password }) => {
             accept.mutate({ name, password });

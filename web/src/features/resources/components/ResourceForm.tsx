@@ -57,7 +57,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
         <CategoryIcon category={category} large />
         <span className="text-center text-sm font-medium">{CATEGORY_LABELS[category]}</span>
       </div>
-      <div className="grid min-w-0 flex-1 items-start gap-3 sm:grid-cols-2">
+      <div className="grid min-w-0 flex-1 items-start gap-x-3 gap-y-7.5 sm:grid-cols-2">
         <SelectField
           id="category"
           label="Categoria"

@@ -19,7 +19,7 @@ export function ChangePasswordForm() {
     <AuthCard title="Defina uma nova senha para continuar.">
       <form
         noValidate
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-7.5"
         onSubmit={(event) =>
           void handleSubmit(({ newPassword }) => {
             change.mutate(newPassword);

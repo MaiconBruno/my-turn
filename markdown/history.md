@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — 30 px entre os campos nas demais telas (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, o espaço vertical de 30 px entre campos, já usado nos filtros de Reservas e Pendências, passou aos formulários das outras telas (acesso, perfil, usuários, equipes, recursos, reserva, auditoria e configurações). Só classes de espaçamento; só o lint, sem suíte.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — os formulários em `web/src/features/`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
 ## 2026-12-10 — Filtros em coluna (60%) e calendário à direita (40%) (RF90)
 
 **O que foi feito** — a pedido da pessoa responsável, nos filtros de Reservas e Pendências os campos ficam um embaixo do outro, em 60% do cartão, à esquerda, e o calendário ocupa os 40% da direita (ajustado de 50/50 a pedido), com 30 px entre um campo e outro. No celular, o calendário vem abaixo dos campos. Sem testes novos nem execução da suíte, também a pedido; só o lint.

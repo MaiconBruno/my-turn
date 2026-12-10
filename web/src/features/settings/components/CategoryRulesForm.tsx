@@ -25,7 +25,7 @@ export function CategoryRulesForm({ initial }: { initial: CategoryRule[] }) {
     <Section title="Regras de reserva por tipo de recurso">
       <p className="text-sm text-muted-foreground">Mudanças aqui valem só para reservas novas.</p>
       <form
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-7.5"
         onSubmit={(event) => {
           event.preventDefault();
           save.mutate(rules);
@@ -34,7 +34,7 @@ export function CategoryRulesForm({ initial }: { initial: CategoryRule[] }) {
         {rules.map((rule) => {
           const category = CATEGORY_LABELS[rule.category];
           return (
-            <fieldset key={rule.category} className="grid gap-3 sm:grid-cols-2">
+            <fieldset key={rule.category} className="grid gap-x-3 gap-y-7.5 sm:grid-cols-2">
               <legend className="mb-2 text-sm font-semibold">{category}</legend>
               <Field
                 id={`antecedencia-${rule.category}`}

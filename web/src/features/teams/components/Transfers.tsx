@@ -42,7 +42,7 @@ export function Transfers({
         </p>
       ) : (
         <form
-          className="grid items-end gap-3 sm:grid-cols-3"
+          className="grid items-end gap-x-3 gap-y-7.5 sm:grid-cols-3"
           onSubmit={(event) => {
             event.preventDefault();
             clearErrors(request, cancel);

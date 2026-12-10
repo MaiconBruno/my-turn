@@ -57,7 +57,7 @@ export function ManagerTeamsPage({
       <Section title="Nova equipe">
         <form
           noValidate
-          className="grid items-end gap-3 sm:grid-cols-2"
+          className="grid items-end gap-x-3 gap-y-7.5 sm:grid-cols-2"
           onSubmit={(event) =>
             void handleSubmit((values) => {
               create.mutate(values, {

@@ -104,7 +104,7 @@ export function UsersPage({
         />
       )}
       <Section title="Lista de usuários">
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-7.5 sm:grid-cols-2">
           <Field
             id="busca-nome"
             label="Buscar por nome"

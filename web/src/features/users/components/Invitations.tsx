@@ -39,7 +39,7 @@ export function Invitations({
     <Section title="Convites">
       <form
         noValidate
-        className="grid items-end gap-3 sm:grid-cols-4"
+        className="grid items-end gap-x-3 gap-y-7.5 sm:grid-cols-4"
         onSubmit={(event) =>
           void handleSubmit((values) => {
             resend.reset();

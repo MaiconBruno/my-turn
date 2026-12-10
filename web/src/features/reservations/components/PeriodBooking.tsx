@@ -190,7 +190,7 @@ export function PeriodBooking({
       />
       <ErrorAlert errors={[agenda.error]} />
       <BookingLayout resource={resource} title={when || 'Reserva'} picker={picker}>
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-7.5">
           {/* A região viva existe antes do texto, para o leitor de tela anunciar. */}
           <div aria-live="polite">
             {/* Depois de reservar, a própria reserva não vira "já reservado" antes de sair. */}

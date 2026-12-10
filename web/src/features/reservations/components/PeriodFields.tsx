@@ -65,7 +65,7 @@ export function PeriodFields({ daily, equipment, register, control, errors }: Pr
           </div>
         )}
       </div>
-      <div className="grid flex-1 content-start gap-3 sm:max-w-xs">
+      <div className="grid flex-1 content-start gap-7.5 sm:max-w-xs">
         {!daily && (
           <>
             <Field
