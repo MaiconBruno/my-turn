@@ -1,13 +1,13 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useNavigate } from '@tanstack/react-router';
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Button } from '@/components/ui/button';
 import type { Resource } from '@/features/resources/types';
 import { useAction } from '@/lib/use-action';
-import { uuid } from '@/lib/uuid';
 import { createReservation } from '../api';
+import { useCommandId } from '../command';
 import { RESERVATION_WRITES } from '../queries';
 import { bookingSchema, bookingValues, toPeriod, type BookingValues } from '../schemas';
 import type { Named, NewReservation } from '../types';
@@ -28,7 +28,7 @@ export function NewReservationForm({ resource, date, onBehalf }: Props) {
   const places = resource.category === 'room' ? (resource.capacity ?? 1) - 1 : 0;
   const [owner, setOwner] = useState<Named[]>([]);
   const [participants, setParticipants] = useState<Named[]>([]);
-  const command = useRef({ content: '', id: '' });
+  const commandId = useCommandId();
   const navigate = useNavigate();
   const create = useAction(createReservation, RESERVATION_WRITES);
   const { register, control, handleSubmit, formState } = useForm<BookingValues>({
@@ -44,13 +44,8 @@ export function NewReservationForm({ resource, date, onBehalf }: Props) {
       quantity: equipment ? Number(values.quantity) : undefined,
       participantIds: places > 0 ? participants.map((person) => person.id) : undefined,
     };
-    // RNF07: repetir o mesmo pedido reusa a chave; mudar qualquer campo é um pedido novo.
-    const content = JSON.stringify(body);
-    if (command.current.content !== content) {
-      command.current = { content, id: uuid() };
-    }
     create.mutate(
-      { ...body, commandId: command.current.id },
+      { ...body, commandId: commandId(body) },
       {
         onSuccess: ({ id }) => void navigate({ to: '/reservas/$id', params: { id } }),
       },

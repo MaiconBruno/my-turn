@@ -1,8 +1,8 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { fakeApi, manager, refuse } from '@/test/admin';
 import { renderRoute } from '@/test/render';
-import { booking, camera, me, meeting, room } from '@/test/reservations';
+import { booking, camera, car, me, meeting, room } from '@/test/reservations';
 
 const teams = [
   { id: 't1', name: 'Dados', managers: [], members: [] },
@@ -120,10 +120,8 @@ describe('agenda do recurso', () => {
     expect(screen.getByRole('link', { name: 'Caio (você participa) · 2 un.' })).toBeInTheDocument();
     // O estado da reserva aparece num selo ao lado do nome (StatusBadge), não no nome do link.
     expect(screen.getByText('Aguardando aprovação')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Reservar' })).toHaveAttribute(
-      'href',
-      '/reservas/nova?recurso=s1&data=2030-01-07',
-    );
+    // RF86: sala se reserva no mapa, com data e horário; o cartão não leva a outra tela.
+    expect(screen.queryByRole('link', { name: 'Reservar' })).not.toBeInTheDocument();
     expect(calls.map((call) => call.path)).toContain(
       '/resources/s1/agenda?from=2030-01-06&to=2030-01-12',
     );
@@ -132,6 +130,51 @@ describe('agenda do recurso', () => {
     await waitFor(() => {
       expect(router.state.location.search).toEqual({ visao: 'dia', data: '2030-01-07' });
     });
+  });
+
+  it('UC13: o cartão do recurso resume tipo, local, capacidade e descrição, com o calendário', async () => {
+    fakeApi(
+      {
+        '/resources/s1/agenda': {
+          ...agenda,
+          resource: { ...room, location: '2º andar', capacity: 6, description: 'Com TV' },
+        },
+      },
+      {},
+      me,
+    );
+    await renderRoute('/recursos/s1?data=2030-01-07');
+
+    const card = await screen.findByRole('region', { name: 'Recurso' });
+    expect(await within(card).findByText('Sala')).toBeInTheDocument();
+    expect(within(card).getByText('2º andar')).toBeInTheDocument();
+    expect(within(card).getByText('Até 6 pessoas')).toBeInTheDocument();
+    expect(within(card).getByText('Com TV')).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Escolher data' })).getByRole('grid', {
+        name: 'janeiro 2030',
+      }),
+    ).toBeInTheDocument();
+    expect(within(card).queryByText('Inativo')).not.toBeInTheDocument();
+  });
+
+  it('UC13: veículo e equipamento mostram placa, modelo e unidades, sem mapa', async () => {
+    const resources = [
+      [
+        'v1',
+        { ...car, plate: 'ABC1D23', model: 'Gol 1.0', isActive: false },
+        ['Placa ABC1D23', 'Gol 1.0', 'Inativo'],
+      ],
+      ['q1', camera, ['4 unidades']],
+    ] as const;
+    for (const [id, resource, texts] of resources) {
+      fakeApi({ [`/resources/${id}/agenda`]: { ...agenda, resource } }, {}, me);
+      const { unmount } = await renderRoute(`/recursos/${id}?data=2030-01-07`);
+      const card = await screen.findByRole('region', { name: 'Recurso' });
+      for (const text of texts) expect(await within(card).findByText(text)).toBeInTheDocument();
+      expect(screen.queryByRole('group', { name: 'Mapa do espaço' })).not.toBeInTheDocument();
+      unmount();
+    }
   });
 
   it('UC13: mostra o recurso que não existe', async () => {

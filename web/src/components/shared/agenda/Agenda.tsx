@@ -155,14 +155,16 @@ function MonthDay(props: Props & { day: string }) {
       ) : null}
       <ul className="flex flex-col gap-1">
         {entries.slice(0, MONTH_CHIPS).map((entry, index) => (
+          // Horário em cima e quem reservou embaixo: lado a lado, a célula estreita escondia o nome.
           <li
             key={entry.reservation?.id ?? `${entry.startAt}-${String(index)}`}
-            className="flex min-w-0 items-center gap-1.5 rounded-md border border-border bg-card px-1.5 py-0.5 text-xs"
+            className={cn(
+              'flex min-w-0 flex-col gap-0.5 rounded-md border-l-4 px-1.5 py-1 text-xs',
+              tone(entry),
+            )}
           >
-            <span className="shrink-0 font-medium text-muted-foreground">
-              {hoursOn(entry, day)}
-            </span>
-            <span className="min-w-0 truncate">{props.renderEntry(entry)}</span>
+            <span className="font-semibold">{hoursOn(entry, day)}</span>
+            <span className="min-w-0 overflow-hidden">{props.renderEntry(entry)}</span>
           </li>
         ))}
       </ul>
@@ -290,9 +292,14 @@ function TimeGrid(props: Props) {
                         const top = Math.max(from, first * 60);
                         const bottom = Math.min(to, last * 60);
                         return (
+                          // Faixa translúcida com barra à esquerda: as linhas das horas aparecem
+                          // por trás e mostram de onde a onde vai o horário ocupado.
                           <li
                             key={entry.reservation?.id ?? `${entry.startAt}-${String(index)}`}
-                            className="absolute overflow-hidden rounded-md border border-border bg-background px-1.5 py-0.5 text-xs shadow-card"
+                            className={cn(
+                              'absolute flex flex-col gap-0.5 overflow-hidden rounded-md border-l-4 px-2 py-1 text-xs',
+                              tone(entry),
+                            )}
                             style={{
                               top: `${String(((top - first * 60) / 60) * HOUR)}rem`,
                               height: `${String(Math.max(((bottom - top) / 60) * HOUR, 1.5))}rem`,
@@ -301,10 +308,8 @@ function TimeGrid(props: Props) {
                             }}
                             title={`${hoursOn(entry, day)} ${entry.reservation?.ownerName ?? ''}`.trim()}
                           >
-                            <span className="font-medium text-muted-foreground">
-                              {hoursOn(entry, day)}
-                            </span>{' '}
-                            <span>{props.renderEntry(entry)}</span>
+                            <span className="font-semibold">{hoursOn(entry, day)}</span>
+                            <span className="min-w-0">{props.renderEntry(entry)}</span>
                           </li>
                         );
                       })}
@@ -318,6 +323,16 @@ function TimeGrid(props: Props) {
       </div>
     </>
   );
+}
+
+/**
+ * Cor da ocupação: com detalhes (a pessoa pode ver a reserva), a cor da marca; só "ocupado" (RF40),
+ * cinza. A cor só reforça: o texto diz o mesmo.
+ */
+function tone(entry: AgendaEntry) {
+  return entry.reservation
+    ? 'border-primary bg-primary/10 text-foreground'
+    : 'border-muted-foreground/60 bg-muted-foreground/10 text-foreground';
 }
 
 /** Faixas fora do funcionamento, apagadas. */

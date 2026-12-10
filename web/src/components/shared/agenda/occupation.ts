@@ -1,5 +1,5 @@
 import { addDays, toInstant, toTime } from '@/lib/date';
-import type { AgendaEntry, Opening } from './types';
+import type { AgendaEntry } from './types';
 
 const startOf = (day: string) => Date.parse(toInstant(day, '00:00'));
 
@@ -92,23 +92,6 @@ export function placeOn(entries: AgendaEntry[], day: string): Placed[] {
   }
   close();
   return placed;
-}
-
-/**
- * O que resta do funcionamento do dia já está tomado? O que passou antes de `since` não conta.
- * As ocupações vêm em ordem de início.
- */
-export function coversOpening(
-  periods: Pick<AgendaEntry, 'startAt' | 'endAt'>[],
-  day: string,
-  opening: Pick<Opening, 'opensAt' | 'closesAt'>,
-  since: number,
-): boolean {
-  let covered = Math.max(Date.parse(toInstant(day, opening.opensAt)), since);
-  for (const { startAt, endAt } of periods) {
-    if (Date.parse(startAt) <= covered) covered = Math.max(covered, Date.parse(endAt));
-  }
-  return covered >= Date.parse(toInstant(day, opening.closesAt));
 }
 
 /**

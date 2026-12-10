@@ -46,6 +46,8 @@ interface Props {
   surface?: BentoSurface;
   /** Ação no canto do cabeçalho (ex.: um link "Ver todas"). */
   action?: ReactNode;
+  /** Título centralizado no cartão; o padrão é à esquerda. */
+  centerTitle?: boolean;
   children: ReactNode;
   className?: string;
 }
@@ -56,6 +58,7 @@ export function BentoCard({
   span = 'sm',
   surface = 'default',
   action,
+  centerTitle = false,
   children,
   className,
 }: Props) {
@@ -70,7 +73,12 @@ export function BentoCard({
       className={cn('rounded-lg border-0 py-0', SURFACE[surface], SPAN[span], className)}
     >
       <div className={cn('flex h-full flex-col', BENTO_PADDING, BENTO_GAP)}>
-        <div className="flex items-start justify-between gap-3">
+        <div
+          className={cn(
+            'flex items-start gap-3',
+            centerTitle ? 'justify-center text-center' : 'justify-between',
+          )}
+        >
           <h2 id={titleId} className="text-base font-semibold">
             {title}
           </h2>

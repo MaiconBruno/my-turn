@@ -190,6 +190,18 @@ export function ComponentesPage() {
               },
             ]}
           />
+          <SpaceMap
+            label="Sala de reunião"
+            layout="meeting"
+            seats={[1, 2, 3, 4, 5, 6].map((place) => ({
+              id: String(place),
+              name: `Lugar ${String(place)}`,
+              state: place <= 3 ? 'occupied' : 'free',
+              details: place <= 3 ? ['10:00–11:00'] : ['Livre o dia todo'],
+              people: place === 1 ? ['Lia Souza'] : place <= 3 ? [null] : undefined,
+            }))}
+            footer={<Button className="self-center">Abrir reserva</Button>}
+          />
         </div>
       </Section>
       <Section title="Selo de estado (StatusBadge)">

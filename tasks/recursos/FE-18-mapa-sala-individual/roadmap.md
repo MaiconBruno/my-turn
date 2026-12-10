@@ -12,3 +12,7 @@
 - [x] Clique no livre abre a reserva
 - [x] Testes de componente e vitrine
 - [x] Desenho em SVG da cabine, da mesa compartilhada e da sala de reunião (escopo ampliado em 2026-12-09)
+- [x] Planta vista de cima, sem a lista abaixo: nome acessível por cadeira, linha do lugar em foco e legenda (2026-12-09)
+- [x] Período antes do mapa e reserva no próprio mapa, sem lugar clicável (ADR 0018, 2026-12-09)
+- [x] Sem hover nas cadeiras; início e fim no cartão do recurso; título do mapa com data e horário (2026-12-09)
+- [x] Recurso e, embaixo, calendário com horário à esquerda (40%), só o mapa à direita (60%); resumo do recurso; agenda com nome no mês e faixas de horário na semana e no dia (2026-12-09)

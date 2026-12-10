@@ -12,6 +12,8 @@
 
 Reorganizar `NewReservationForm` e `PeriodFields` em passos curtos, como no Koalendar: escolher o recurso (mapa, caixa ou lista), escolher data e horário em calendário, confirmar. Só UX: as regras e a chamada à API são as de hoje.
 
+Para sala e estação, a ordem "data e horário, depois o mapa, depois reservar" já está pronta na tela do recurso (FE-18, ADR 0018). Aqui fica o mesmo padrão para veículo e equipamento e para `/reservas/nova`.
+
 ## Fora do escopo
 
 Regra nova, recusa nova, passo que a API não valide.

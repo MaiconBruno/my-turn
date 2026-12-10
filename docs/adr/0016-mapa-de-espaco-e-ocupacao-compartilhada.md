@@ -1,6 +1,6 @@
 # 0016 — Mapa de espaço e ocupação compartilhada
 
-- **Status:** aceita (2026-12-09, pela pessoa responsável)
+- **Status:** aceita (2026-12-09, pela pessoa responsável); o trecho do clique no lugar livre foi substituído pela [0018](0018-reserva-no-mapa-pelo-periodo.md)
 - **Data:** 2026-12-09
 - **Contexto:** a pessoa responsável quer que a reserva seja visual: sala individual com mapa próprio, mesa compartilhada com lugares (A1, A2, A3) e sala de reunião com slots que acompanham o número de participantes. Periféricos aparecem numa "caixa" com lista, e veículos numa lista que abre o formulário de datas. Hoje o banco não tem assento: `RESOURCES.capacity` é um número, sala e estação são individuais (`is_exclusive = true`, restrição de exclusão da modelagem 4.2) e a visualização é só a agenda por recurso (RF22). Nenhum RF cobre mapa. A ambiguidade "estação compartilhada" em `casos-de-uso.md` 3.6 também precisa fechar.
 - **Decisão:**

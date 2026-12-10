@@ -7,13 +7,15 @@ interface Props {
   /** Dia selecionado, `AAAA-MM-DD`; vazio mostra o mês de hoje sem dia marcado. */
   date: string;
   onSelect: (day: string) => void;
+  /** Classes extras do calendário, por exemplo células maiores (`[--cell-size:...]`). */
+  className?: string;
 }
 
 /**
  * Seletor de data da agenda (ADR 0011): o `Calendar` do Shadcn em português. O dia sai e entra
  * como `AAAA-MM-DD` (`lib/date.ts`), então a agenda nunca troca de dia por fuso.
  */
-export function AgendaCalendar({ date, onSelect }: Props) {
+export function AgendaCalendar({ date, onSelect, className }: Props) {
   const selected = date ? dayToDate(date) : undefined;
   // Mês controlado: acompanha a data de fora (ex.: "Hoje") sem remontar, e o foco do teclado fica.
   const [month, setMonth] = useState(selected ?? new Date());
@@ -30,6 +32,7 @@ export function AgendaCalendar({ date, onSelect }: Props) {
       month={month}
       onMonthChange={setMonth}
       locale={ptBR}
+      className={className}
       onSelect={(next) => {
         onSelect(dateToDay(next));
       }}
