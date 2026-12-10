@@ -36,8 +36,8 @@ export function ReservationFilters({ value, onChange, withStatus = false, childr
   return (
     <>
       <ErrorAlert errors={[resources.error]} />
-      <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-        <div className="grid flex-1 content-start gap-3 sm:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+        <div className="flex min-w-0 flex-col gap-3">
           {children}
           {withStatus && (
             <SelectField
@@ -80,11 +80,13 @@ export function ReservationFilters({ value, onChange, withStatus = false, childr
             ]}
           />
         </div>
-        <div role="group" aria-label="Datas" className="flex flex-col items-center gap-2 lg:w-72">
+        <div role="group" aria-label="Datas" className="flex min-w-0 flex-col items-center gap-2">
           <span className="self-start text-sm font-medium">Datas</span>
           <AgendaRangeCalendar
             from={value.from}
             to={value.to}
+            // Ocupa a metade direita do cartão; os dias esticam junto.
+            className="w-full"
             onSelect={(from, to) => {
               onChange({ ...value, from, to });
             }}

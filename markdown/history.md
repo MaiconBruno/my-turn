@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Filtros em coluna e calendário na metade direita (RF90)
+
+**O que foi feito** — a pedido da pessoa responsável, nos filtros de Reservas e Pendências os campos ficam um embaixo do outro, na metade esquerda do cartão, e o calendário ocupa a metade direita. No celular, o calendário vem abaixo dos campos. Sem testes novos nem execução da suíte, também a pedido; só o lint.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ReservationFilters.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
 ## 2026-12-10 — Pequenos ajustes de tela: Excluir, busca por nome, calendário visível e cadastro de recurso (RF16, RF50, RF81, RF90, RF91)
 
 **O que foi feito** — a pedido da pessoa responsável: em Usuários e nas mensagens, "anonimizar" aparece como "Excluir" (só o texto; o comportamento é o mesmo); o campo de nível se chama "Nível de acesso"; a lista de usuários ganhou busca por nome ao lado do filtro de equipe; as datas dos filtros de Pendências e Reservas e da alteração de reserva usam o calendário sempre visível; o cadastro de recurso mostra o ícone da categoria escolhida. O `DateField` saiu. O log do Nginx mascara o nome buscado.
