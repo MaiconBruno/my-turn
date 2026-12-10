@@ -12,7 +12,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Decisões e ADRs** — complementa a ADR 0022, sem mudar decisão. Um `curl` agendado, não um agente de IA: não consome tokens. O uso contínuo (cerca de 744 h/mês) cabe nas 750 h gratuitas da Render.
 
-**Arquivos principais** — `.github/workflows/manter-api-acordada.yml`.
+**Arquivos principais** — PR #83; `.github/workflows/manter-api-acordada.yml`.
 
 **Documentação** — ADR 0022 (consequência nova). Nada mais precisou mudar.
 
