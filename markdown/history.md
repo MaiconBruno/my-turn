@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Promoção de develop para main (PR #63)
+
+**O que foi feito** — a pedido da pessoa responsável: validada a `develop` (`make check` e `make test-e2e` passaram) e aberto o PR #63 para `main`, com os PRs #41 a #62.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o controle de PRs; o resto não precisou mudar.
+
+**Pendente** — revisão e merge do #63.
+
 ## 2026-12-10 — Preview visual das telas para o README
 
 **O que foi feito** — a pedido da pessoa responsável: capturas das telas do ambiente de desenvolvimento, com dados de teste, em `docs/preview/`. `PREVIEW.md` traz o percurso em ordem de fluxo e `DESTAQUES.md` só as telas selecionadas.
