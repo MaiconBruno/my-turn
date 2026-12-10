@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Desenho 3D da categoria no cadastro de recurso (RF16, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, o cadastro de recurso mostra à direita, em 40% do cartão, uma ilustração isométrica em SVG que muda com a categoria (sala, estação, veículo e caixa de equipamentos). No celular ela não aparece. Só lint e tipos, sem suíte.
+
+**Decisões e ADRs** — nenhuma. Os ícones pequenos das categorias seguem os mesmos.
+
+**Arquivos principais** — `CategoryArt.tsx`, `ResourceForm.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
 ## 2026-12-10 — 30 px entre os campos nas demais telas (RNF14)
 
 **O que foi feito** — a pedido da pessoa responsável, o espaço vertical de 30 px entre campos, já usado nos filtros de Reservas e Pendências, passou aos formulários das outras telas (acesso, perfil, usuários, equipes, recursos, reserva, auditoria e configurações). Só classes de espaçamento; só o lint, sem suíte.

@@ -13,7 +13,7 @@ import {
   type ResourceValues,
 } from '../schemas';
 import type { Resource } from '../types';
-import { CategoryIcon } from './CategoryIcon';
+import { CategoryArt } from './CategoryArt';
 
 const LABELS = {
   location: 'Localização',
@@ -44,7 +44,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
     <form
       noValidate
       onChange={onChange}
-      className="flex flex-col gap-4 md:flex-row md:items-start"
+      className="grid gap-6 md:grid-cols-[3fr_2fr]"
       onSubmit={(event) =>
         void handleSubmit((values) => {
           onSubmit(values, () => {
@@ -53,11 +53,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
         })(event)
       }
     >
-      <div className="flex flex-col items-center gap-2 rounded-md bg-muted p-4 md:w-44">
-        <CategoryIcon category={category} large />
-        <span className="text-center text-sm font-medium">{CATEGORY_LABELS[category]}</span>
-      </div>
-      <div className="grid min-w-0 flex-1 items-start gap-x-3 gap-y-7.5 sm:grid-cols-2">
+      <div className="grid min-w-0 content-start items-start gap-x-3 gap-y-7.5 sm:grid-cols-2">
         <SelectField
           id="category"
           label="Categoria"
@@ -123,6 +119,11 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
             </Button>
           )}
         </div>
+      </div>
+      {/* No celular o desenho não aparece: não ocupa espaço do formulário (RNF14). */}
+      <div className="hidden flex-col items-center justify-center gap-3 rounded-md bg-muted p-6 md:flex">
+        <CategoryArt category={category} />
+        <span className="text-sm font-medium">{CATEGORY_LABELS[category]}</span>
       </div>
     </form>
   );
