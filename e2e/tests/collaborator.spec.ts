@@ -148,7 +148,9 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await expect(caio.getByText('Reserva confirmada.')).toBeVisible();
     await open(caio, 'Reservas');
     await caio.getByRole('link', { name: `Abrir ${desk}` }).click();
-    await expect(caio.getByText('Confirmada')).toBeVisible();
+    // Espera o detalhe abrir: a lista também mostra "Confirmada".
+    await expect(caio.getByRole('button', { name: 'Salvar alteração' })).toBeVisible();
+    await expect(caio.getByText('Confirmada', { exact: true })).toBeVisible();
 
     await caio.getByLabel('Fim').fill('16:00');
     await caio.getByRole('button', { name: 'Salvar alteração' }).click();

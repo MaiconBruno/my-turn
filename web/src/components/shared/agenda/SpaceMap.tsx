@@ -1,4 +1,5 @@
 import { CircleDashed, CircleSlash, User, UserCheck } from 'lucide-react';
+import { initials } from '@/lib/initials';
 import { useId, type ReactNode } from 'react';
 import { cn } from 'cn';
 
@@ -49,13 +50,6 @@ const CHAIR: Record<SeatState, { seat: string; back: string }> = {
   occupied: { seat: 'fill-zinc-200 stroke-zinc-400', back: 'fill-zinc-400' },
   mine: { seat: 'fill-primary/15 stroke-primary', back: 'fill-primary' },
   closed: { seat: 'fill-zinc-100 stroke-zinc-300', back: 'fill-zinc-300' },
-};
-
-const initials = (name: string) => {
-  const words = name.trim().split(/\s+/);
-  return [words[0], words.length > 1 ? words.at(-1) : '']
-    .map((word) => word?.charAt(0).toUpperCase())
-    .join('');
 };
 
 const describe = (seat: Seat) => [seat.name, STATE_TEXT[seat.state], ...seat.details].join('. ');

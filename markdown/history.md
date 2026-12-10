@@ -6,6 +6,36 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Tela de perfil redesenhada (UC33, RF66, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável: cartão "Conta" com iniciais, nome, nível, e-mail e equipe; "Nome" e "Senha" lado a lado no desktop. Só aparência, igual para todos os papéis; campos, regras e chamadas não mudaram.
+
+**Decisões e ADRs** — nenhuma ADR nova.
+
+**Arquivos principais** — `ProfilePage.tsx`, `lib/initials.ts` (saiu do `SpaceMap.tsx`); `collaborator.spec.ts` (o passo do UC17 passou a esperar o detalhe abrir, que falhava de forma intermitente).
+
+**Documentação** — histórico e `pull-requests.md`; nada mais precisou mudar.
+
+**Revisão do PR #60** — por subagente, sem bloqueios; corrigidos o nome sem espaços que estourava a tela, a quebra no meio da palavra, os testes do cartão e o roadmap da R.6.
+
+**Pendente** — a equipe aparece só com o ícone, sem rótulo visível; o selo de nível usa a exceção de contraste do tema.
+
+---
+
+## 2026-12-10 — Conta bloqueada consulta só a agenda (ADR 0019, RF80)
+
+**O que foi feito** — decisão da pessoa responsável: a conta bloqueada não precisa ver o mapa de ocupação; a agenda do recurso basta. Só registro, sem mudança de código.
+
+**Decisões e ADRs** — consequência acrescentada à ADR 0019.
+
+**Arquivos principais** — `docs/adr/0019-nova-reserva-no-mapa-e-catalogo-sem-passos.md`.
+
+**Documentação** — a ADR 0019; nada mais precisou mudar.
+
+**Pendente** — o trecho do mapa para conta bloqueada segue no código, sem ser alcançado.
+
+---
+
 ## 2026-12-10 — Reserva no mapa em "Nova reserva", agenda só consulta e lista em cartões (ADR 0019)
 
 **O que foi feito** — a pedido da pessoa responsável: "minhas reservas" e "reservas da equipe" em cartões compactos, clicáveis por inteiro (UC20, UC21); a reserva de sala e estação no mapa passou para `/reservas/nova`, sem a agenda (UC14, RF86); `/recursos/$id` mostra só a agenda (UC13, RF22) e o catálogo não tem passos; popup de confirmação antes de reservar pelo mapa. `make check` e `make test-e2e` (desktop e celular) passaram.

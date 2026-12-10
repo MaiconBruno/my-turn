@@ -13,3 +13,4 @@
 - **Consequências:**
   - Quem consulta a agenda de um recurso reserva por "Reservas" → "Nova reserva".
   - O formulário de `/reservas/nova` não tem mais participantes, que só existem em sala e ficam no mapa.
+  - Conta bloqueada não vê o mapa de ocupação; consulta só a agenda do recurso (confirmado pela pessoa responsável, 2026-12-10).
