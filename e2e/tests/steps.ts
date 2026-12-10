@@ -92,6 +92,8 @@ const MONTHS = [
 export async function pickDate(page: Page, label: string, day: string): Promise<void> {
   await page.getByLabel(label, { exact: true }).click();
   await pickDay(page, day);
+  // O popover fecha com animação: sem esperar, o próximo campo vê dois calendários.
+  await expect(page.getByRole('grid')).toHaveCount(0);
 }
 
 /** Num calendário já aberto (o do campo ou o da tela do recurso), anda até o mês e clica no dia. */
