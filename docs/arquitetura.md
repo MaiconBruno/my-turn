@@ -34,7 +34,7 @@ flowchart LR
 | `api` | Regras de negócio, autenticação, agendador, envio de e-mail, limite de requisições | 47300 | não |
 | `db` | PostgreSQL 16 | 47432 | sim (só para desenvolvimento) |
 | `mailpit` (caixa de entrada web) | Leitura dos e-mails de teste (RNF25) | 47025 | sim |
-| `mailpit` (SMTP) | Recebe os e-mails enviados pela API | 47125 | não |
+| `mailpit` (SMTP) | Recebe os e-mails enviados pela API | 47125 | não; no `make dev` (API no host), só em 127.0.0.1 |
 
 Todas as portas são **validadas**, fora do padrão e configuráveis no `.env`.
 

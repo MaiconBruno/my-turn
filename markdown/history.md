@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — `make dev`: hot-reload com API e front no host
+
+**O que foi feito** — a pedido da pessoa responsável: `make dev` para `api` e `web` do Docker, sobe banco e Mailpit, aplica as migrações e roda no host a API (Nest em modo watch) e o front (Vite em 5173), que recarregam a cada mudança. `Ctrl+C` encerra os dois.
+
+**Decisões e ADRs** — sem ADR. Para o e-mail funcionar com a API no host, `docker/compose.dev.yml` publica o SMTP do Mailpit só em 127.0.0.1, e só no `make dev`; o `make up` segue sem publicar (arquitetura 1.1).
+
+**Arquivos principais** — `Makefile`, `docker/compose.dev.yml`.
+
+**Documentação** — `README.md`, `CLAUDE.md`, `docs/arquitetura.md` (tabela de portas) e `.env.example`.
+
+**Pendente** — nada.
+
+---
+
 ## 2026-12-09 — FE-18: teste do seed conta a mesa compartilhada
 
 **O que foi feito** — o teste do `seed-dev` esperava 11 recursos; com a "Mesa Compartilhada Ala Leste" são 12. O commit anterior foi enviado sem o `make check` completo, e o teste falhou.
