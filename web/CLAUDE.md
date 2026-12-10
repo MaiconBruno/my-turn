@@ -1,6 +1,6 @@
 # CLAUDE.md — web/ (React + Vite)
 
-SPA estática do Falqon. TanStack Router (rotas por arquivos) + TanStack Query sobre Axios, Shadcn/ui. Leia primeiro o `CLAUDE.md` da raiz.
+SPA estática do Falqon My Turn. TanStack Router (rotas por arquivos) + TanStack Query sobre Axios, Shadcn/ui. Leia primeiro o `CLAUDE.md` da raiz.
 
 ## Divisão de responsabilidade
 
@@ -35,6 +35,7 @@ features/<nome>/
 - **Datas sempre por `lib/date.ts`** (horário de Brasília). Nunca formatar data à mão no componente.
 - **Componentes do Shadcn entram pela CLI.** `components/ui/` não é editado à mão.
 - **Tela nova usa os componentes de `components/shared/`** (vitrine em `/componentes`): `Page` e `Section` para o layout em cartões, `Field`, `SelectField`, `Textarea` e `FieldInput` nos campos (sem borda, ADR 0017), `QueryList`, `ErrorAlert`, `StatusBadge`, `ImpactConfirm`. Nada de `<input>`, `<select>`, `<textarea>` ou `<button>` crus.
+- **Toda lista vinda da API usa `QueryList` com paginação no backend, no máximo 10 itens por página (RNF35).** A API devolve `{ items, total, page, pageSize }` (`lib/pagination.ts`), o `QueryList` recebe `pagination={{ page, data, onPageChange }}`, a página fica na URL (`pagina`), filtro novo volta para a primeira e a chave do Query leva página e filtros. Nunca paginar no front. Exceções, que trazem o conjunto completo por rota própria: seletores (`…/options`), agenda e calendário, e a confirmação de impacto. Única variação: as listas dentro de um cartão de equipe (`TeamPeople`) guardam a página no estado da tela, não na URL.
 - **Sucesso de ação é toast:** passe a mensagem como 3º argumento do `useAction` (`lib/notify.ts`, `sonner`). Erro de regra continua no `ErrorAlert` do formulário.
 - **Agenda é nossa** (ADR 0011): calendário próprio em `components/shared/agenda/`, feito com Shadcn e `lib/date.ts`. Nada de FullCalendar ou similar.
 - **Visibilidade e permissão vêm da API.** O front não decide quem vê o nome de quem reservou nem quem pode aprovar: ele exibe o que a API devolveu. Esconder menu e rota por perfil é só conforto de navegação (RNF02, RNF03).
@@ -65,12 +66,15 @@ URL em português, arquivo em inglês quando for código de apoio:
 ```
 /login  /esqueci-senha  /redefinir-senha/$token  /convite/$token
 _app/
-  /recursos  /recursos/$id            lista com filtro e agenda do recurso
+  /                                   início, com as próximas reservas
+  /trocar-senha                       troca obrigatória (RF47)
+  /recursos  /recursos/$id            catálogo por categoria; agenda do recurso, só consulta (ADR 0019)
   /reservas  /reservas/nova           criar, minhas, da equipe
   /reservas/$id                       detalhe: alterar, participantes, cancelar, sair
   /pendencias                         tela única de aprovações
   /equipes   /usuarios
   /notificacoes  /perfil  /auditoria  /configuracoes
+/componentes                          vitrine, só em desenvolvimento
 ```
 
 ## Notificações

@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { adminAccount } from './accounts';
-import { acceptInvitation, invitationLink, open, signIn } from './steps';
+import { acceptInvitation, findInPages, invitationLink, open, selectTeam, signIn } from './steps';
 
 test('UC31, UC04, UC06: o admin cuida de convite, nível e membro de equipe', async ({
   page,
@@ -27,6 +27,8 @@ test('UC31, UC04, UC06: o admin cuida de convite, nível e membro de equipe', as
     const row = pending.getByRole('listitem').filter({ hasText: guest });
     await expect(row).toHaveCount(1);
     await row.getByRole('button', { name: 'Reenviar' }).click();
+    // O reenvio troca o convite: cancelar antes de a lista voltar atinge o antigo, já fechado.
+    await expect(page.getByText('Convite enviado.')).toBeVisible();
     await expect(page.getByRole('alert')).toHaveCount(0);
     await row.getByRole('button', { name: 'Cancelar convite' }).click();
     await expect(row).toHaveCount(0);
@@ -50,7 +52,7 @@ test('UC31, UC04, UC06: o admin cuida de convite, nível e membro de equipe', as
     await page.getByLabel('Nome da equipe').fill(team);
     await page.getByLabel('Gerente', { exact: true }).selectOption({ label: bossName });
     await page.getByRole('button', { name: 'Criar equipe' }).click();
-    await expect(page.getByRole('region', { name: team })).toBeVisible();
+    await selectTeam(page, team);
   });
 
   await test.step('UC02, UC03: convida um colaborador para a equipe', async () => {
@@ -70,22 +72,26 @@ test('UC31, UC04, UC06: o admin cuida de convite, nível e membro de equipe', as
   await test.step('UC04: promove e rebaixa o colaborador', async () => {
     await open(page, 'Usuários');
     await page.reload();
-    const level = page.getByLabel(`Nível de ${memberName}`);
+    const level = page.getByLabel(`Nível de acesso de ${memberName}`);
+    await findInPages(page, 'Usuários', level);
     await level.selectOption('manager');
+    await findInPages(page, 'Usuários', level);
     await expect(level).toHaveValue('manager');
     await level.selectOption('collaborator');
+    await findInPages(page, 'Usuários', level);
     await expect(level).toHaveValue('collaborator');
   });
 
   await test.step('UC28, UC06: coloca e remove o colaborador da equipe', async () => {
     await open(page, 'Equipes');
     await page.reload();
+    await selectTeam(page, team);
     await page
       .getByLabel(`Adicionar ou mover colaborador para ${team}`)
       .selectOption({ label: memberName });
     const members = page.getByRole('list', { name: `Colaboradores de ${team}`, exact: true });
     await expect(members).toContainText(memberName);
     await page.getByRole('button', { name: `Remover ${memberName}` }).click();
-    await expect(members).not.toContainText(memberName);
+    await expect(page.getByRole('button', { name: `Remover ${memberName}` })).toHaveCount(0);
   });
 });

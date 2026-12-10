@@ -7,7 +7,7 @@ import { mailpitURL } from '../playwright.config';
 test('infra: a página inicial abre pelo Nginx', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { name: 'Falqon' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Falqon My Turn' })).toBeVisible();
 });
 
 test('infra: rota da SPA aberta direto cai no index.html e no router', async ({ page }) => {

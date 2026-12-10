@@ -7,15 +7,20 @@ type Props = ComponentProps<'select'> & {
   label: string;
   options: { value: string; label: string }[];
   error?: string;
+  /** Classes extras do rótulo, como o peso da letra. */
+  labelClassName?: string;
 };
 
-export function SelectField({ label, options, error, id, ...props }: Props) {
+export function SelectField({ label, options, error, id, labelClassName, ...props }: Props) {
   return (
-    <div className="flex flex-col gap-2">
-      <Label htmlFor={id}>{label}</Label>
+    // `min-w-0`: sem isso, a opção mais longa alarga o campo e a tela no celular (RNF14).
+    <div className="flex min-w-0 flex-col gap-2">
+      <Label htmlFor={id} className={labelClassName}>
+        {label}
+      </Label>
       <select
         id={id}
-        className={cn('h-9 px-3 text-sm outline-none', FIELD_CLASS)}
+        className={cn('h-9 w-full min-w-0 px-3 text-sm outline-none', FIELD_CLASS)}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-erro` : undefined}
         {...props}

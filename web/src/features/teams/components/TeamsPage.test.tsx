@@ -58,6 +58,8 @@ describe('tela de equipes', () => {
     const calls = fakeApi(reads);
     const { user: person } = await renderRoute('/equipes');
     const product = await card('Produto');
+    await product.findByRole('button', { name: 'Remover gerente Gui' });
+    await product.findByRole('button', { name: 'Remover Caio' });
 
     const name = product.getByLabelText('Nome de Produto');
     await person.type(name, ' Digital');
@@ -88,7 +90,8 @@ describe('tela de equipes', () => {
         { method: 'POST', path: '/teams/t1/members/caio/remove', body: null },
       ]);
     });
-    expect((await card('Operações')).getByText('Nenhum colaborador.')).toBeInTheDocument();
+    await person.click(screen.getByRole('button', { name: /^Operações/ }));
+    expect(await (await card('Operações')).findByText('Nenhum colaborador.')).toBeInTheDocument();
   });
 
   it('RF79: mostra a recusa de deixar a equipe sem gerente', async () => {
@@ -96,7 +99,7 @@ describe('tela de equipes', () => {
     const { user: person } = await renderRoute('/equipes');
 
     await person.click(
-      (await card('Produto')).getByRole('button', { name: 'Remover gerente Gui' }),
+      await (await card('Produto')).findByRole('button', { name: 'Remover gerente Gui' }),
     );
 
     expect(await screen.findByRole('alert')).toHaveTextContent('ficaria sem gerente');
@@ -120,9 +123,39 @@ describe('tela de equipes', () => {
     const { user: person } = await renderRoute('/equipes');
     const product = await card('Produto');
 
-    await person.click(product.getByRole('button', { name: 'Remover gerente Gui' }));
+    await person.click(await product.findByRole('button', { name: 'Remover gerente Gui' }));
 
     expect(product.getByRole('button', { name: 'Remover gerente Gui' })).toBeDisabled();
     expect(product.getByLabelText('Adicionar gerente a Produto')).toBeDisabled();
+  });
+
+  it('RNF35: equipes e colaboradores paginam, e a equipe escolhida fica na URL', async () => {
+    const members = Array.from({ length: 11 }, (_, index) => ({
+      id: `m${String(index)}`,
+      name: `Pessoa ${String(index)}`,
+      email: `m${String(index)}@falqon.test`,
+    }));
+    const many = Array.from({ length: 11 }, (_, index) => ({
+      id: `t${String(index)}`,
+      name: `Equipe ${String(index)}`,
+      managers: [],
+      members: index === 10 ? members : [],
+    }));
+    fakeApi({ '/users': [], '/teams': many });
+    const { user: person, router } = await renderRoute('/equipes');
+    const list = await card('Equipes');
+
+    await person.click(await list.findByRole('button', { name: 'Próxima' }));
+    // Só a décima primeira equipe tem 11 colaboradores; o nome sozinho também casaria com "Equipe 1".
+    await person.click(await list.findByRole('button', { name: /11 colaborador/ }));
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ pagina: 2, equipe: 't10' });
+    });
+
+    const team = await card('Equipe 10');
+    expect(await team.findByText('Pessoa 0')).toBeInTheDocument();
+    expect(team.queryByText('Pessoa 10')).not.toBeInTheDocument();
+    await person.click(team.getByRole('button', { name: 'Próxima' }));
+    expect(await team.findByText('Pessoa 10')).toBeInTheDocument();
   });
 });

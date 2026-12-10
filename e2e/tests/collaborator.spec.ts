@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { adminAccount } from './accounts';
-import { emailLink, invitationLink, open, pickDay, signIn, signOut } from './steps';
+import { findInPages, emailLink, invitationLink, open, pickDay, signIn, signOut } from './steps';
 
 /** Próximo dia útil a partir de depois de amanhã, no formato `AAAA-MM-DD`. */
 function workday(): string {
@@ -51,7 +51,7 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
         name: category === 'room' ? /^Salas:/ : /^Estações de trabalho:/,
       })
       .click();
-    await expect(admin.getByRole('button', { name: `Inativar ${name}` })).toBeVisible();
+    await findInPages(admin, 'Recursos', admin.getByRole('button', { name: `Inativar ${name}` }));
     await admin.getByRole('button', { name: '‹ Voltar às categorias' }).click();
   }
   await open(admin, 'Usuários');
@@ -61,13 +61,12 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
   await open(gestor, 'Equipes');
   await gestor.getByLabel('Nome da equipe').fill(team);
   await gestor.getByRole('button', { name: 'Criar equipe' }).click();
-  await expect(gestor.getByRole('region', { name: team })).toBeVisible();
+  await expect(gestor.getByRole('button', { name: new RegExp(team) })).toBeVisible();
   await open(gestor, 'Usuários');
   const caio = await invite(gestor, 'caio', undefined, team);
   await open(gestor, 'Equipes');
-  await gestor
-    .getByLabel(`Adicionar colaborador sem equipe a ${team}`)
-    .selectOption({ label: names.lia });
+  await gestor.getByRole('button', { name: new RegExp(team) }).click();
+  await gestor.getByLabel('Adicionar colaborador sem equipe').selectOption({ label: names.lia });
   await gestor
     .getByRole('region', { name: team })
     .getByRole('button', { name: 'Adicionar', exact: true })
@@ -96,7 +95,9 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await caio.getByRole('button', { name: 'Confirmar reserva' }).click();
     await expect(caio.getByText('Reserva enviada para aprovação.')).toBeVisible();
     await open(caio, 'Reservas');
-    await expect(caio.getByText('Aguardando aprovação')).toBeVisible();
+    await expect(
+      caio.getByRole('list', { name: 'Minhas reservas' }).getByText('Aguardando aprovação'),
+    ).toBeVisible();
   });
 
   await test.step('UC16: o gerente aprova nas pendências', async () => {
@@ -108,7 +109,9 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
 
   await test.step('UC22: o dono recebe o aviso e o marca como lido', async () => {
     await caio.reload();
-    await expect(caio.getByText('Confirmada')).toBeVisible();
+    await expect(
+      caio.getByRole('list', { name: 'Minhas reservas' }).getByText('Confirmada'),
+    ).toBeVisible();
     await caio.getByRole('button', { name: /^Notificações: [1-9]/ }).click();
     await caio.getByRole('button', { name: 'Marcar todas como lidas' }).click();
     await expect(caio.getByRole('button', { name: 'Notificações: 0 não lida(s)' })).toBeVisible();

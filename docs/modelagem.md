@@ -1,4 +1,4 @@
-# Falqon: modelagem do banco (v1.1)
+# Falqon: modelagem do banco (v1.2)
 
 Base: `docs/casos-de-uso.md` (seção 4) e `docs/arquitetura.md` (seções 5 e 10). Este documento é a **fonte única da modelagem** e espelha o `api/prisma/schema.prisma`. Toda migração Prisma atualiza este arquivo na mesma tarefa.
 

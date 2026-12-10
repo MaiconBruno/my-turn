@@ -5,16 +5,17 @@ import { Section } from '@/components/shared/Page';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
 import { userKeys } from '@/features/users/queries';
-import type { User } from '@/features/users/types';
+import type { UserOption } from '@/features/users/types';
 import { useAction } from '@/lib/use-action';
 import { addMember, removeMember, renameTeam, setManagers } from '../api';
 import { teamKeys } from '../queries';
-import type { Team } from '../types';
+import type { TeamSummary } from '../types';
+import { TeamPeople } from './TeamPeople';
 
 const CHANGED = [teamKeys.all, userKeys.all];
 
-/** UC25, UC28, UC06, RF10: o admin edita nome, gerentes e membros. */
-export function TeamCard({ team, users }: { team: Team; users: User[] }) {
+/** UC25, UC28, UC06, RF10: o admin edita nome, gerentes e membros da equipe escolhida. */
+export function TeamCard({ team, users }: { team: TeamSummary; users: UserOption[] }) {
   const [name, setName] = useState(team.name);
   const rename = useAction((value: string) => renameTeam(team.id, value), CHANGED);
   const managers = useAction((ids: string[]) => setManagers(team.id, ids), CHANGED);
@@ -22,10 +23,8 @@ export function TeamCard({ team, users }: { team: Team; users: User[] }) {
   const remove = useAction((userId: string) => removeMember(team.id, userId), CHANGED);
   // Cada gravação parte da lista da tela: enquanto uma não volta, nenhuma outra sai.
   const busy = managers.isPending || add.isPending || remove.isPending;
-  const managerIds = team.managers.map((manager) => manager.id);
-  const memberIds = new Set(team.members.map((member) => member.id));
-  const options = (list: User[], placeholder: string) => [
-    { value: '', label: placeholder },
+  const options = (list: UserOption[]) => [
+    { value: '', label: 'Escolha…' },
     ...list.map((user) => ({
       value: user.id,
       label: user.team ? `${user.name} (${user.team.name})` : user.name,
@@ -35,95 +34,113 @@ export function TeamCard({ team, users }: { team: Team; users: User[] }) {
 
   return (
     <Section title={team.name}>
-      <form
-        className="flex items-end gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          rename.mutate(name);
-        }}
-      >
-        <Field
-          id={`nome-${team.id}`}
-          label={`Nome de ${team.name}`}
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value);
+      <div className="flex flex-col gap-7.5">
+        <form
+          className="flex items-end gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            rename.mutate(name);
           }}
-        />
-        <Button type="submit" variant="outline" disabled={!name.trim() || name === team.name}>
-          Renomear
-        </Button>
-      </form>
-      <ErrorAlert errors={[rename.error, managers.error, add.error, remove.error]} />
+        >
+          <Field
+            id={`nome-${team.id}`}
+            label={`Nome de ${team.name}`}
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value);
+            }}
+          />
+          <Button type="submit" variant="outline" disabled={!name.trim() || name === team.name}>
+            Renomear
+          </Button>
+        </form>
+        <ErrorAlert errors={[rename.error, managers.error, add.error, remove.error]} />
 
-      <h3 className="text-sm font-medium">Gerentes</h3>
-      <ul aria-label={`Gerentes de ${team.name}`} className="flex flex-col gap-1 text-sm">
-        {team.managers.map((manager) => (
-          <li key={manager.id} className="flex items-center justify-between gap-2">
-            <span className="min-w-0 break-words">{manager.name}</span>
-            <Button
-              variant="ghost"
-              size="sm"
+        <div className="grid gap-7.5 md:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-3">
+            <h3 className="text-sm font-medium">Gerentes ({team.managerIds.length})</h3>
+            <SelectField
+              id={`gerente-${team.id}`}
+              labelClassName="font-light"
+              label={`Adicionar gerente a ${team.name}`}
+              value=""
               disabled={busy}
-              aria-label={`Remover gerente ${manager.name}`}
-              onClick={() => {
-                managers.mutate(managerIds.filter((id) => id !== manager.id));
+              options={options(
+                active.filter((u) => u.role === 'manager' && !team.managerIds.includes(u.id)),
+              )}
+              onChange={(event) => {
+                managers.mutate([...team.managerIds, event.target.value]);
               }}
+            />
+            <TeamPeople
+              teamId={team.id}
+              kind="managers"
+              label={`Gerentes de ${team.name}`}
+              empty="Nenhum gerente."
             >
-              Remover
-            </Button>
-          </li>
-        ))}
-      </ul>
-      <SelectField
-        id={`gerente-${team.id}`}
-        label={`Adicionar gerente a ${team.name}`}
-        value=""
-        disabled={busy}
-        options={options(
-          active.filter((user) => user.role === 'manager' && !managerIds.includes(user.id)),
-          'Escolha…',
-        )}
-        onChange={(event) => {
-          managers.mutate([...managerIds, event.target.value]);
-        }}
-      />
+              {(manager) => (
+                <>
+                  <span className="min-w-0 text-sm break-words">{manager.name}</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={busy}
+                    aria-label={`Remover gerente ${manager.name}`}
+                    onClick={() => {
+                      managers.mutate(team.managerIds.filter((id) => id !== manager.id));
+                    }}
+                  >
+                    Remover
+                  </Button>
+                </>
+              )}
+            </TeamPeople>
+          </div>
 
-      <h3 className="text-sm font-medium">Colaboradores</h3>
-      {team.members.length === 0 && (
-        <p className="text-sm text-muted-foreground">Nenhum colaborador.</p>
-      )}
-      <ul aria-label={`Colaboradores de ${team.name}`} className="flex flex-col gap-1 text-sm">
-        {team.members.map((member) => (
-          <li key={member.id} className="flex items-center justify-between gap-2">
-            <span className="min-w-0 break-words">{member.name}</span>
-            <Button
-              variant="ghost"
-              size="sm"
+          <div className="flex min-w-0 flex-col gap-3">
+            <h3 className="text-sm font-medium">Colaboradores ({team.memberCount})</h3>
+            <SelectField
+              id={`membro-${team.id}`}
+              labelClassName="font-light"
+              label={`Adicionar ou mover colaborador para ${team.name}`}
+              value=""
               disabled={busy}
-              aria-label={`Remover ${member.name}`}
-              onClick={() => {
-                remove.mutate(member.id);
+              options={options(
+                active.filter((u) => u.role === 'collaborator' && u.team?.id !== team.id),
+              )}
+              onChange={(event) => {
+                add.mutate(event.target.value);
               }}
+            />
+            <TeamPeople
+              teamId={team.id}
+              kind="members"
+              label={`Colaboradores de ${team.name}`}
+              empty="Nenhum colaborador."
             >
-              Remover
-            </Button>
-          </li>
-        ))}
-      </ul>
-      <SelectField
-        id={`membro-${team.id}`}
-        label={`Adicionar ou mover colaborador para ${team.name}`}
-        value=""
-        disabled={busy}
-        options={options(
-          active.filter((user) => user.role === 'collaborator' && !memberIds.has(user.id)),
-          'Escolha…',
-        )}
-        onChange={(event) => {
-          add.mutate(event.target.value);
-        }}
-      />
+              {(member) => (
+                <>
+                  <span className="flex min-w-0 flex-col text-sm wrap-anywhere">
+                    {member.name}
+                    <span className="text-muted-foreground">{member.email}</span>
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={busy}
+                    aria-label={`Remover ${member.name}`}
+                    onClick={() => {
+                      remove.mutate(member.id);
+                    }}
+                  >
+                    Remover
+                  </Button>
+                </>
+              )}
+            </TeamPeople>
+          </div>
+        </div>
+      </div>
     </Section>
   );
 }

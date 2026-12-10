@@ -31,6 +31,22 @@ describe('painel: segurança, concorrência e consistência', () => {
         .body as { id: string }
     ).id;
 
+  it('RF50: a busca por nome ignora maiúsculas e respeita o que o perfil vê', async () => {
+    const mine = await app.user('Zuleica Alvo', 'manager');
+    const mineTeam = await team(mine.id);
+    await app.user('Zuleica Dentro', 'collaborator', mineTeam);
+    const other = await app.user('Gerente de fora', 'manager');
+    await app.user('Zuleica Fora', 'collaborator', await team(other.id));
+    const names = async (client: typeof admin) =>
+      (
+        (await client.get('/users?name=zuleica').expect(200)).body as { items: { name: string }[] }
+      ).items.map((item) => item.name);
+
+    await expect(names(admin)).resolves.toEqual(['Zuleica Alvo', 'Zuleica Dentro', 'Zuleica Fora']);
+    await expect(names(await app.signIn(mine.email))).resolves.toEqual(['Zuleica Dentro']);
+    await admin.get(`/users?name=${'a'.repeat(101)}`).expect(422);
+  });
+
   it('RNF04: o token do convite não vai para a auditoria', async () => {
     await admin
       .post('/invitations', { email: 'segredo@falqon.test', role: 'collaborator' })
@@ -262,9 +278,13 @@ describe('painel: segurança, concorrência e consistência', () => {
       ...[
         '/users',
         '/teams',
+        '/teams/options',
         '/teams/directory',
+        '/users/options',
         '/invitations',
-        '/pending',
+        '/pending/reservations',
+        '/pending/transfers',
+        '/pending/manager-requests',
         '/team-transfers',
         '/team-transfers/candidates',
         '/team-manager-requests',

@@ -26,6 +26,7 @@ function AppLayout() {
   return (
     <AppShell
       role={user?.role}
+      userName={user?.name}
       actions={<NotificationBell />}
       onLogout={() => {
         logout.mutate();

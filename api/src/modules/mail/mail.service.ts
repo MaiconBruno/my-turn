@@ -24,8 +24,8 @@ export class MailService {
     await this.transport.sendMail({
       from: this.from,
       to,
-      subject: 'Seu convite para o Falqon',
-      text: `Você foi convidado para o Falqon.\n\nCrie sua senha em ${this.appUrl}/convite/${token}\n\nO link vale 7 dias e só pode ser usado uma vez.`,
+      subject: 'Seu convite para o Falqon My Turn',
+      text: `Você foi convidado para o Falqon My Turn.\n\nCrie sua senha em ${this.appUrl}/convite/${token}\n\nO link vale 7 dias e só pode ser usado uma vez.`,
     });
   }
 
@@ -33,7 +33,7 @@ export class MailService {
     await this.transport.sendMail({
       from: this.from,
       to,
-      subject: 'Redefinição de senha do Falqon',
+      subject: 'Redefinição de senha do Falqon My Turn',
       text: `Recebemos um pedido para redefinir a sua senha.\n\nCrie a senha nova em ${this.appUrl}/redefinir-senha/${token}\n\nO link vale 1 hora e só pode ser usado uma vez. Se não foi você, ignore este e-mail.`,
     });
   }

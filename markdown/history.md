@@ -6,6 +6,484 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — PR #76 de promoção para `main`
+
+**O que foi feito** — a pedido da pessoa responsável, aberto o PR #76 de `develop` para `main` com a versão 1.0.0.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o painel de PRs.
+
+**Pendente** — merge pela pessoa responsável e a tag `v1.0.0`.
+
+---
+
+## 2026-12-10 — Revisão do PR #75 e merge em `develop`
+
+**O que foi feito** — a revisão apontou uma senha de exemplo local em `.env.example` (`SEED_DEV_PASSWORD`), levada junto no commit; a linha voltou a ficar vazia. Merge com squash, para o valor não entrar no histórico de `develop`. Também: nome novo no `Makefile` e nos títulos do PREVIEW e DESTAQUES, ADR 0021 (fonte do título) e pendências da animação e das capturas.
+
+**Decisões e ADRs** — ADR 0021.
+
+**Arquivos principais** — `.env.example`, `docs/adr/0021-fonte-propria-no-titulo-sem-sessao.md`, `markdown/pendencias.md`, `markdown/pull-requests.md`.
+
+**Documentação** — ADR nova, pendências, README, PREVIEW, DESTAQUES.
+
+**Pendente** — merge do PR para `main` pela pessoa responsável e a tag `v1.0.0`.
+
+---
+
+## 2026-12-10 — PR #75 aberto para `develop`
+
+**O que foi feito** — a pedido da pessoa responsável, a entrega da FE-29 e da versão 1.0.0 foi publicada no PR #75. O corpo do primeiro commit passou do limite do commitlint e foi recusado; a entrega inteira ficou no commit `chore(infra): versionar o app como 1.0.0`.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o painel de PRs.
+
+**Pendente** — revisão e merge.
+
+---
+
+## 2026-12-10 — Versão 1.0.0
+
+**O que foi feito** — a pedido da pessoa responsável, o app foi versionado como 1.0.0 (raiz, `api/`, `web/`, `e2e/` e documentação da API) e ganhou um `CHANGELOG.md`.
+
+**Decisões e ADRs** — versionamento semântico. A tag `v1.0.0` é criada no commit da `main`, depois do merge do PR de promoção.
+
+**Arquivos principais** — `CHANGELOG.md`, `package.json` (os quatro), `api/src/app.docs.ts`, `README.md`.
+
+**Documentação** — README com a versão.
+
+**Pendente** — merge do PR para `main` pela pessoa responsável e a tag.
+
+---
+
+## 2026-12-10 — Título em maiúsculas no login e no "Esqueci minha senha"
+
+**O que foi feito** — a pedido da pessoa responsável, o título dessas duas telas passou a maiúsculas na fonte Space Grotesk, hospedada no próprio app. A pessoa responsável dispensou os testes nesta alteração: `make check` e E2E não foram rodados.
+
+**Decisões e ADRs** — dependência nova: `@fontsource-variable/space-grotesk`.
+
+**Arquivos principais** — `web/src/features/auth/components/AuthCard.tsx`, `web/src/theme/typography.ts`, `web/src/index.css`, `web/package.json`.
+
+**Documentação** — capturas das duas telas refeitas depois.
+
+**Pendente** — nada: `make check` e E2E (22 testes) passaram no fechamento.
+
+---
+
+## 2026-12-10 — Nome "Falqon My Turn", ícone no título e painel até a borda
+
+**O que foi feito** — a pedido da pessoa responsável: o produto passa a se chamar **Falqon My Turn** na interface, no título da aba, nos e-mails, na documentação da API, no `.env.example` e nos títulos do README e dos `CLAUDE.md`. As telas sem sessão ganharam o ícone ao lado do nome. No desktop, o painel do login e do "Esqueci minha senha" ocupa toda a altura e encosta na borda direita.
+
+**Decisões e ADRs** — decisão de nome, sem ADR. Nomes internos (pacotes, contêineres, banco) não mudaram.
+
+**Arquivos principais** — `AuthCard.tsx`, `ShowcasePanel.tsx`, `AppShell.tsx`, `web/index.html`, `api/src/modules/mail/mail.service.ts`, `api/src/app.docs.ts`, `.env.example`.
+
+**Documentação** — título do README e dos `CLAUDE.md`; capturas do login e do "Esqueci minha senha". ADRs, histórico antigo e demais `docs/` seguem citando "Falqon".
+
+**Pendente** — as outras capturas de `docs/preview/` ainda mostram o nome antigo; aprovação do visual; commit e PR.
+
+---
+
+## 2026-12-10 — FE-29: painel de segurança em "Esqueci minha senha" (UC24, RNF33)
+
+**O que foi feito** — a pedido da pessoa responsável, a tela ganhou o mesmo layout do login, com um cadeado e uma chave em 3D flutuando (parados para quem pede redução de movimento). A moldura do painel virou um componente compartilhado entre as duas telas.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/src/features/auth/components/SecurityShowcase.tsx`, `ShowcasePanel.tsx`, `ForgotPasswordForm.tsx`, `LoginShowcase.tsx`, `docs/preview/02-esqueci-senha.png`.
+
+**Documentação** — card e roadmap da FE-29 e captura da tela; nada mais precisou mudar.
+
+**Pendente** — aprovação do visual; commit e PR.
+
+---
+
+## 2026-12-10 — FE-29: login com apresentação animada das categorias (RNF33)
+
+**O que foi feito** — a pedido da pessoa responsável, o login ganhou um painel que alterna os desenhos em 3D das categorias, com legenda e seletores. No desktop o formulário fica à esquerda e o painel à direita; no celular o painel fica abaixo. A troca automática para ao escolher uma categoria e não acontece para quem pede redução de movimento. As outras telas sem sessão não mudaram.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/src/features/auth/components/LoginShowcase.tsx`, `AuthCard.tsx`, `LoginForm.tsx`, `web/src/index.css`, `docs/preview/01-login.png`, `tasks/ui/FE-29-login-animado/`.
+
+**Documentação** — card e roadmap da FE-29, `tasks/README.md`, roadmap geral (10.6) e captura do login; nada mais precisou mudar.
+
+**Pendente** — aprovação do visual pela pessoa responsável; commit e PR.
+
+---
+
+## 2026-12-10 — README com as imagens separadas por perfil
+
+**O que foi feito** — a pedido da pessoa responsável, a seção "O sistema em imagens" do README foi separada em colaborador, gerente e administrador, com seis imagens em cada. Colaborador e gerente estão completos. Para o gerente, foram capturadas duas telas novas: reservas da equipe (20) e detalhe da equipe (21). O administrador ainda não tem as seis capturas; falta a senha de teste atual do admin.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `docs/preview/PREVIEW.md`, `docs/preview/20-reservas-da-equipe.png`, `docs/preview/21-detalhe-equipe.png`.
+
+**Documentação** — README e PREVIEW alinhados à nova divisão por perfil.
+
+**Ajuste** — no bloco do colaborador, "Alterar reserva" saiu do README e entrou "Nova reserva" (`06-nova-reserva.png`, categorias com os desenhos grandes). A alteração segue no PREVIEW.
+
+**Pendências** — saiu a pendência das capturas do administrador.
+
+**Admin** — capturas feitas com login de admin de teste: recursos (15), configurações (16), auditoria filtrada por ação de usuário (17), usuários (22), equipes (23) e veículos (24). A tela de pendências do admin saiu da lista por estar vazia ("Nada para aprovar").
+
+**Pendente** — nada no bloco do administrador.
+
+## 2026-12-10 — Celular conferido e INF-06 (Cloudflare) finalizada
+
+**O que foi feito** — a pedido da pessoa responsável: a conferência em celular real (320 a 414 px) está ok, e a publicação no Cloudflare Pages (INF-06, roadmap 8.6) está finalizada. Saíram do README e de `pendencias.md` como pendência; FE-16 foi para "feito".
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `markdown/pendencias.md`, `markdown/roadmap.md`, `tasks/README.md`, `tasks/infra/INF-06-publicacao-cloudflare/roadmap.md`, `tasks/ui/FE-16-responsividade/roadmap.md`.
+
+**Documentação** — README: a frase de estado agora cita só a conferência com leitor de tela (9.3).
+
+**Pendente** — conferência com leitor de tela (9.3); capturas 15 a 17 (admin), com senha de teste atual do admin.
+
+## 2026-12-10 — Capturas atualizadas e validação dos fluxos (colaborador e gerente)
+
+**O que foi feito** — a pedido da pessoa responsável, os fluxos foram percorridos no navegador com colaborador e gerente, e as capturas de `docs/preview/` foram refeitas sobre a versão atual: 01 a 14, 04b, 06b a 06e, 18 e 19, em PNG, 1440x900 (06d e 06e: 1440x1000) e celular 390x844 com escala 2. Validado: login, início, catálogo, agenda do recurso, nova reserva em sala com mapa (reserva criada, vai para aprovação), conflito de horário da mesma pessoa (recusado com a mensagem do catálogo), alterar reserva, aceitar e recusar pendência pelo gerente, notificações e perfil. O administrador não foi validado nem capturado: o login de teste falhou, porque a senha exibida por `make get-account` já foi trocada. Achados em `pendencias.md`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `docs/preview/*.png`, `docs/preview/PREVIEW.md`, `docs/preview/DESTAQUES.md`, `README.md`, `markdown/pendencias.md`.
+
+**Documentação** — README (ressalva das capturas removida), PREVIEW reordenado pelo fluxo, com seção do administrador pendente, DESTAQUES com seis telas.
+
+**PR** — [#74](https://github.com/MaiconBruno/my-turn/pull/74), mergeado em `develop` a pedido da pessoa responsável.
+
+**Admin** — login feito pelo navegador da aplicação; validados `/recursos`, `/usuarios`, `/configuracoes` e `/auditoria` (texto e telas). A auditoria mostrou que cada 403 de `/api/teams/options` vira registro "Recusa por regra".
+
+**Pendente** — capturas 15, 16 e 17 (admin) e validação do administrador; confirmar o mapa com reserva pendente; 403 de `/api/teams/options` em `/reservas` do colaborador; `make test-e2e` passou: 22 testes, sem falhas.
+
+## 2026-12-10 — ADR 0014 aceita e PR #73 em `develop`
+
+**O que foi feito** — a pedido da pessoa responsável: a ADR 0014 passou de "proposta" para "aceita", e o PR #73 foi mergeado em `develop`.
+
+**Decisões e ADRs** — ADR 0014 aceita.
+
+**Arquivos principais** — `docs/adr/0014-ambiente-proprio-para-o-e2e.md`, `docs/adr/README.md`.
+
+**Documentação** — a ADR, o índice, `pendencias.md` e o controle de PRs.
+
+**Pendente** — capturas de tela novas para o README; validação para promover `develop` para `main`.
+
+## 2026-12-10 — Documentação central atualizada
+
+**O que foi feito** — a pedido da pessoa responsável, a documentação foi conferida com o código: README (estado das fases, listas e mapa, comandos, portas do E2E, subida sem `make migrate`, contagem de requisitos), arquitetura (pastas e rotas), versão da modelagem, glossário, tela de equipes no UC25, rotas e pastas nos `CLAUDE.md` de `web/` e `api/`, e limites conhecidos em `pendencias.md`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `docs/`, `web/CLAUDE.md`, `api/CLAUDE.md`.
+
+**Documentação** — é a própria entrega. `CLAUDE.md` da raiz, requisitos, fluxos, matriz e códigos de erro não precisaram mudar.
+
+**Revisão do PR #73** — por subagente, sem bloqueios; corrigidos a ordem para preencher `SEED_DEV_PASSWORD`, o que faltava nas árvores e comandos da arquitetura, a descrição de `docker/` e dois detalhes do glossário e do `api/CLAUDE.md`.
+
+**Pendente** — merge do PR #73; capturas de tela novas para o README; ADR 0014 ainda como "proposta".
+
+## 2026-12-10 — Revisão e merge do PR #72 (UC26, RF56)
+
+**O que foi feito** — revisão por subagente. Corrigido o achado importante: "Enviar pedido" agora avisa "Pedido enviado.". PR #72 registrado como mergeado em `develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ManagerTeamDetail.tsx`, `pull-requests.md`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — achados menores da revisão: requisitos e casos de uso não descrevem a lista e o detalhe de equipes, a saudação e os desenhos 3D; o filtro de período não permite filtrar só "até"; o `error_log` do Nginx não mascara o nome buscado quando a API está fora; o foco do teclado não volta ao lápis depois de editar o nome da equipe.
+
+## 2026-12-10 — Desenho 3D nos cartões de equipe (UC25, RF16)
+
+**O que foi feito** — a pedido da pessoa responsável: nos cartões de `/equipes`, o ícone de linha de grupo deu lugar a um desenho 3D em SVG, no mesmo estilo dos de categoria, com 40 px.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `TeamArt.tsx`, `ManagerTeamsPage.tsx`, `CategoryArt.tsx` (exporta o sólido usado nos desenhos).
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — revisão e merge do PR #72.
+
+## 2026-12-10 — Ícones menores em /recursos (RF16)
+
+**O que foi feito** — a pedido da pessoa responsável: em `/recursos`, os desenhos 3D dos cartões de categoria e dos cartões de recurso passaram a ter 40 px de largura. As outras telas não mudaram.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `CategoryIcon.tsx`, `CategoryCards.tsx`, `ResourceBrowser.tsx`, `ResourceCard.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — revisão e merge do PR #72.
+
+## 2026-12-10 — Saudação e marca no menu, desenhos 3D maiores (RF16, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável: o menu lateral mostra "Olá, {nome}" e a marca (o ícone da aba) ao lado de "Falqon"; os desenhos 3D das categorias ficaram maiores e centralizados. Dentro dos botões eles saíam com 16 px, pelo estilo do Shadcn; corrigido.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `AppShell.tsx`, `CategoryArt.tsx`, `CategoryIcon.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Lápis no nome da equipe, ícone nos cartões e miniaturas 3D (UC25, RF16)
+
+**O que foi feito** — a pedido da pessoa responsável: na tela do gerente, "Nova equipe" vem primeiro; o nome da equipe é editado por um lápis ao lado do título, e o cartão "Dados da equipe" saiu; os cartões de equipe têm ícone de grupo; os desenhos 3D das categorias substituem os ícones de linha no catálogo, na nova reserva, nas listas de reservas e na alteração.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ManagerTeamDetail.tsx`, `ManagerTeamsPage.tsx`, `CategoryIcon.tsx`, `CategoryCards.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Equipes do gerente: lista em cartões e detalhe por equipe (UC25, UC26, UC28)
+
+**O que foi feito** — a pedido da pessoa responsável, a tela de equipes do gerente lista as equipes como cartões; ao clicar, abre o detalhe, com os blocos "Colaboradores", "Gerentes" (com passar ou integrar) e "Dados da equipe", e rótulos curtos. A equipe aberta fica na URL. A tela do admin não mudou.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ManagerTeamsPage.tsx`, `ManagerTeamDetail.tsx` (substitui `ManagerTeamCard.tsx`), rota `equipes`, testes de componente e E2E.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Cursor de mão no que é clicável (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, links, botões e caixas de seleção habilitados mostram o cursor `pointer`. Desabilitados ficam com o cursor padrão. Só lint.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/src/index.css`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Rótulos de adicionar pessoa sem negrito (RNF14)
+
+**O que foi feito** — a pessoa responsável pediu para tirar o negrito dos rótulos "Adicionar gerente" e "Adicionar ou mover colaborador" nos cartões de equipe. A primeira leitura tirou o dos títulos; isso foi desfeito e os títulos seguem com negrito. Os rótulos usam o peso leve (`font-light`), por `labelClassName` no `SelectField`. Só lint.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `TeamCard.tsx`, `ManagerTeamCard.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Espaçamento dos campos em Equipes (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, em `/equipes` os campos ficam a 30 px um do outro, também lado a lado, e os blocos dentro do cartão de equipe usam o mesmo espaço. Só lint e os testes de equipes.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/src/features/teams/components/`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Desenho 3D da categoria no cadastro de recurso (RF16, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, o cadastro de recurso mostra à direita, em 40% do cartão, uma ilustração isométrica em SVG que muda com a categoria (sala, estação, veículo e caixa de equipamentos). No celular ela não aparece. Só lint e tipos, sem suíte. Em veículo, placa, modelo e capacidade ficam lado a lado. Os quatro desenhos têm a mesma altura e tamanho.
+
+**Decisões e ADRs** — nenhuma. Os ícones pequenos das categorias seguem os mesmos.
+
+**Arquivos principais** — `CategoryArt.tsx`, `ResourceForm.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — 30 px entre os campos nas demais telas (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, o espaço vertical de 30 px entre campos, já usado nos filtros de Reservas e Pendências, passou aos formulários das outras telas (acesso, perfil, usuários, equipes, recursos, reserva, auditoria e configurações). Só classes de espaçamento; só o lint, sem suíte.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — os formulários em `web/src/features/`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Filtros em coluna (60%) e calendário à direita (40%) (RF90)
+
+**O que foi feito** — a pedido da pessoa responsável, nos filtros de Reservas e Pendências os campos ficam um embaixo do outro, em 60% do cartão, à esquerda, e o calendário ocupa os 40% da direita (ajustado de 50/50 a pedido), com 30 px entre um campo e outro. No celular, o calendário vem abaixo dos campos. Sem testes novos nem execução da suíte, também a pedido; só o lint.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ReservationFilters.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Pequenos ajustes de tela: Excluir, busca por nome, calendário visível e cadastro de recurso (RF16, RF50, RF81, RF90, RF91)
+
+**O que foi feito** — a pedido da pessoa responsável: em Usuários e nas mensagens, "anonimizar" aparece como "Excluir" (só o texto; o comportamento é o mesmo); o campo de nível se chama "Nível de acesso"; a lista de usuários ganhou busca por nome ao lado do filtro de equipe; as datas dos filtros de Pendências e Reservas e da alteração de reserva usam o calendário sempre visível; o cadastro de recurso mostra o ícone da categoria escolhida. O `DateField` saiu. O log do Nginx mascara o nome buscado.
+
+**Decisões e ADRs** — nenhuma ADR nova. Nos filtros, um único calendário de intervalo substitui "De" e "Até" (escolha da pessoa responsável). A busca não ignora acentos.
+
+**Arquivos principais** — `ReservationFilters.tsx`, `PeriodFields.tsx`, `UsersPage.tsx`, `ResourceForm.tsx`, `users.service.ts`, `web/nginx.conf`.
+
+**Documentação** — RF50, RF81, RF90, glossário, códigos de erro, roadmap do R.10.
+
+**Revisão do PR #72** — corrigidos: a busca não apaga o que se digita durante a navegação nem enche o histórico; o calendário de intervalo acompanha a URL; erro de data volta a receber o foco; dica de como trocar o período; teste da máscara do Nginx; casos de uso e arquitetura. O `Calendar` gerado pelo Shadcn se recria a cada renderização (anterior a este PR): ficou como está.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — PR #71 em `develop`
+
+**O que foi feito** — a pedido da pessoa responsável, que informou ter revisado e testado, as entregas da fase 10 e o ajuste do cancelamento entraram em `develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o controle de PRs.
+
+**Pendente** — validação para promover `develop` para `main`.
+
+## 2026-12-10 — Detalhe da reserva: cancelar no topo (UC18)
+
+**O que foi feito** — pedido da pessoa responsável: saiu o cartão "Cancelamento"; o botão "Cancelar reserva" fica à direita do cartão do topo, com o resumo. O motivo e a confirmação abrem no mesmo cartão.
+
+**Arquivos principais** — `web/src/features/reservations/components/ReservationPage.tsx`.
+
+**Documentação** — nada mais mudou.
+
+## 2026-12-10 — Listas paginadas, filtros de reservas, calendário e ajustes de tela (RF90, RF91, RNF35)
+
+**O que foi feito** — pedido da pessoa responsável. Todas as listas visíveis passam a vir paginadas da API, em páginas de 10; reservas e pendências ganham filtros; equipamento e veículo são reservados no calendário, como as salas; a aba Equipes vira lista com detalhe; sino e ícone de equipamentos no padrão dos demais; ícone no botão "Sair".
+
+**Decisões e ADRs** — ADR 0020 (calendário para equipamento e veículo). Seletores, agenda, calendário e confirmação de impacto continuam completos, por rotas `…/options` quando preciso. As rotas de lista mudaram de formato (`{ items, total, page, pageSize }`) e `/pending` virou três rotas. A caixa de brinquedos do RF88 foi trocada por um ícone no padrão das outras categorias.
+
+**Arquivos principais** — `api/src/common/pagination/`, `reservations/queries/filters.ts`, `web/src/components/shared/Pager.tsx`, `QueryList.tsx`, `agenda/AgendaRangeCalendar.tsx`, `PeriodBooking.tsx`, `TeamsPage.tsx`, `test/integration/lists.spec.ts`.
+
+**Documentação** — requisitos, ADR 0020, arquitetura, casos de uso, glossário, `web/CLAUDE.md`, skill `nova-tela-web`, cards e roadmaps da fase 10.
+
+**Pendente** — nada; entrou em `develop` pelo PR #71.
+
+## 2026-12-10 — PRs #66 a #70 em `develop`
+
+**O que foi feito** — a pedido da pessoa responsável, os PRs empilhados entraram em `develop`, em ordem: #66, #67, #68, #69 e #70. Antes, o E2E passou no topo da pilha (22/22). O ambiente local foi zerado e reconstruído para teste, com os dados de exemplo.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/pendencias.md`.
+
+**Documentação** — só o controle de PRs e as pendências; nada mais mudou.
+
+**Pendente** — validação da pessoa responsável para promover `develop` para `main`; itens de `pendencias.md`.
+
+## 2026-12-10 — Decisões sobre as pendências: mesa em pé, caixa de equipamentos e nome nos motivos (RF81, RF86, RF88, RNF14)
+
+**O que foi feito** — decisões da pessoa responsável: com mais de 8 lugares, a mesa compartilhada e a sala de reunião são desenhadas na vertical; as unidades livres seguem aparecendo depois do período; a categoria "Equipamentos" ganhou uma caixa de brinquedos em SVG; a anonimização passa a apagar nome e e-mail também dos motivos, avisos e auditoria. A INF-07 (gravação de tela e link do repositório) saiu do projeto: não é instrução dele.
+
+**Decisões e ADRs** — nenhuma ADR nova; o motivo segue a ADR 0007. Só o trecho com o dado pessoal muda, nenhum registro é removido. A vertical vale para qualquer tela.
+
+**Arquivos principais** — `users/forget-reasons.ts`, `SpaceMap.tsx`, `ToyBoxIcon.tsx`, `CategoryIcon.tsx`, `markdown/pendencias.md`.
+
+**Documentação** — RF81, RF86, casos de uso 3.9, cards e roadmaps da FE-18 e FE-21, `tasks/README.md`, `README.md`, `plano-pendencias.md`.
+
+**Revisão do PR #70** — corrigidos o notebook espelhado e fora do tampo na planta em pé, a troca de nome que cortava outra palavra ou o e-mail de outra pessoa (inclusive nos avisos já existentes, `common/privacy/redact-name.ts`) e o roadmap da FE-18. Limites restantes em `pendencias.md`.
+
+**Pendente** — merge do PR #70, empilhado sobre o #69.
+
+---
+
+## 2026-12-10 — Fechamento das fases 8 e 9, telas em 320 px e pendências (RNF14, RNF16, RNF20)
+
+**O que foi feito** — E2E novo que confere a largura de 320 px; ele achou e foram corrigidos o e-mail longo que alargava Usuários, convites e equipe, e o calendário da nova reserva que passava do cartão. Corrigida uma corrida no E2E do reenvio de convite (UC31). Textos de notificação conferidos (FE-17). FE-17, FE-23, R.10, FE-22 e FE-24 marcadas como feitas (a FE-21 aguarda decisão); painel de PRs antigo atualizado.
+
+**Decisões e ADRs** — nenhuma. As que dependem da pessoa responsável estão em `markdown/pendencias.md`.
+
+**Arquivos principais** — `markdown/pendencias.md`, `e2e/tests/responsive.spec.ts`, `UsersPage.tsx`, `Invitations.tsx`, `ManagerTeamCard.tsx`, `MapBooking.tsx`.
+
+**Documentação** — `README.md` (estado atual), roadmaps, `tasks/README.md` e `pull-requests.md`. `docs/` e `CLAUDE.md` não precisaram mudar.
+
+**Revisão do PR #69** — por subagente; o E2E de 320 px passa a criar os próprios dados e a ver telas do gerente, e achou um defeito real: opção longa alargava o campo de seleção e cobria o botão "Pedir transferência" no celular (corrigido em `SelectField` e `Field`); FE-21 voltou para "em revisão".
+
+**Pendente** — merge dos PRs #66 a #69, em ordem; FE-16 (celular real) e FE-18 (leitor de tela).
+
+---
+
+## 2026-12-10 — FE-24: E2E dos mapas e listas de reserva (UC10, UC13, UC14, ADR 0009)
+
+**O que foi feito** — um percurso de ponta a ponta, em desktop e celular: o admin cadastra mesa compartilhada, sala individual, sala de reunião, equipamento e veículo, e uma pessoa reserva cada um. `pickDate` passa a esperar o calendário fechar, o que falhava no celular com dois campos de data seguidos.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `e2e/tests/maps.spec.ts`, `e2e/tests/steps.ts`.
+
+**Documentação** — roadmaps da FE-24.
+
+**Revisão do PR #68** — por subagente; o percurso passa a conferir a unidade e o veículo já reservados no mesmo período.
+
+**Pendente** — merge; empilhado sobre o #67 e o #66.
+
+---
+
+## 2026-12-10 — FE-21 e FE-22: periféricos e veículos na nova reserva (UC13, UC14, RF88, RF89)
+
+**O que foi feito** — a lista de veículos mostra modelo e placa; a de equipamentos já mostrava as unidades. Escolhido o período, a tela diz quantas unidades estão livres ou se o veículo já está reservado (leitura da agenda; a API segue decidindo e o pedido não é bloqueado). Categoria sem recurso avisa que está vazia.
+
+**Decisões e ADRs** — sem ADR. A "caixa" é o cartão da categoria "Equipamentos"; a disponibilidade aparece por período, e não na lista, porque sem período não há número certo. A conferir pela pessoa responsável.
+
+**Arquivos principais** — `PeriodAvailability.tsx`, `NewReservationForm.tsx`, `NewReservationPage.tsx`, `features/resources/details.ts`.
+
+**Documentação** — RF88, RF89, UC13 e roadmaps das FE-21 e FE-22.
+
+**Revisão do PR #67** — por subagente, sem bloqueios; a leitura de livres passa a ser refeita após recusa, some em dia passado e durante o envio, e é anunciada ao leitor de tela.
+
+**Pendente** — E2E de equipamento e veículo (FE-24). O PR #66 ficou sem merge (recusado pelo modo automático); este é empilhado sobre ele.
+
+---
+
+## 2026-12-10 — FE-20: cadeiras da sala de reunião acompanham os participantes (UC14, UC15, RF32, RF86)
+
+**O que foi feito** — na sala de reunião livre, o mapa mostra o dono (a própria pessoa ou o "em nome de") e os participantes escolhidos ocupando as cadeiras, com o estado "Nesta reserva, a confirmar" em texto e na legenda. O total de cadeiras segue sendo a capacidade. Só tela; nenhuma regra nem chamada nova.
+
+**Decisões e ADRs** — o card falava em "slots que aparecem"; como o desenho já tem uma cadeira por lugar (FE-18), elas passam a ser preenchidas, sem surgir nem sumir.
+
+**Arquivos principais** — `SpaceMap.tsx`, `ResourceSpaceMap.tsx` e testes.
+
+**Documentação** — RF86 e roadmaps da FE-20.
+
+**Revisão do PR #66** — por subagente; corrigido o caso em que a mesma pessoa, escolhida como dona e participante, ocupava duas cadeiras; a linha de lugares livres passa a ser anunciada.
+
+**Pendente** — nada.
+
+---
+
+## 2026-12-10 — FE-19: mesa compartilhada criada pela tela (UC10, UC13, RF87)
+
+**O que foi feito** — no cadastro de recurso, estação de trabalho ganhou "Tipo de estação" (individual ou mesa compartilhada) e, na mesa, "Lugares" (mínimo 2); o tipo não muda na edição. A agenda do recurso mostra os lugares livres da mesa. E2E novo do cadastro à reserva no mapa.
+
+**Decisões e ADRs** — nenhuma ADR nova. O lugar não é clicável (ADR 0018).
+
+**Arquivos principais** — `ResourceForm.tsx`, `features/resources/schemas.ts`, `ResourceAgendaPage.tsx`, `e2e/tests/maps.spec.ts`.
+
+**Documentação** — RF86, RF87, seção 9 de `codigos-de-erro.md`, card e roadmaps da FE-19.
+
+**Revisão do PR #65** — por subagente, sem bloqueios; corrigidos o teste dos lugares livres, a mensagem de mínimo da mesa, o teste de mesa vazia e dois trechos de documentação.
+
+**Pendente** — nada.
+
+---
+
 ## 2026-12-10 — Promoção de develop para main (PR #63)
 
 **O que foi feito** — a pedido da pessoa responsável: validada a `develop` (`make check` e `make test-e2e` passaram) e aberto o PR #63 para `main`, com os PRs #41 a #62.

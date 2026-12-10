@@ -1,23 +1,49 @@
-# Falqon
+# Falqon My Turn
 
 Sistema web interno para **gerenciamento e reserva de recursos compartilhados** de uma empresa: salas de reunião, estações de trabalho, veículos e equipamentos.
 
 O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *quem pode reservar o quê* e *quem precisa aprovar*. Tudo com histórico, e sem apagar nada.
 
+**Versão 1.0.0** — veja o [CHANGELOG](CHANGELOG.md).
+
 ## O sistema em imagens
+
+As telas estão separadas pelo perfil que as usa. Cada um vê só o que lhe cabe.
+
+### Colaborador
 
 Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horário e, nas salas e estações, vê o **mapa do espaço** antes de confirmar. Depois acompanha, altera ou cancela as próprias reservas.
 
-| Sala compartilhada | Sala individual | Catálogo |
+| Início | Catálogo de salas | Mapa de sala compartilhada |
 | :---: | :---: | :---: |
-| ![Mapa da sala com 12 lugares](docs/preview/06d-mapa-de-lugares.png) | ![Mapa da cabine de uma pessoa](docs/preview/06e-mapa-sala-individual.png) | ![Salas com andar, capacidade e descrição](docs/preview/04b-catalogo-salas.png) |
-| **Próximas reservas** | **Minhas reservas** | **Alterar reserva** |
-| ![Início com as próximas reservas](docs/preview/03-inicio-colaborador.png) | ![Reservas confirmadas e canceladas](docs/preview/07-minhas-reservas.png) | ![Alteração e cancelamento de reserva](docs/preview/08-detalhe-reserva.png) |
+| ![Início com as próximas reservas](docs/preview/03-inicio-colaborador.png) | ![Salas com andar, capacidade e descrição](docs/preview/04b-catalogo-salas.png) | ![Mapa da sala com 12 lugares](docs/preview/06d-mapa-de-lugares.png) |
+| **Mapa de sala individual** | **Minhas reservas** | **Nova reserva** |
+| ![Mapa da cabine de uma pessoa](docs/preview/06e-mapa-sala-individual.png) | ![Reservas confirmadas e aguardando aprovação](docs/preview/07-minhas-reservas.png) | ![Categorias para escolher o tipo de reserva](docs/preview/06-nova-reserva.png) |
 
-<sub>Capturas do ambiente de desenvolvimento, com dados de teste. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
+### Gerente
 
-> **Estado atual: painéis do administrador, do gerente e do colaborador prontos (fases 1 a 7).**
-> Os painéis do administrador, do gerente e do colaborador estão em `develop`. Falta a publicação no Cloudflare Pages, a revisão de responsividade e de mensagens das telas e o restante do redesenho visual; veja o [roadmap](markdown/roadmap.md). As regras que valem estão em [`docs/`](docs/).
+O gerente aprova ou recusa reservas das equipes dele, acompanha a agenda do time e cuida das pessoas e das equipes.
+
+| Início | Pendências | Reservas da equipe |
+| :---: | :---: | :---: |
+| ![Início do gerente](docs/preview/11-inicio-gerente.png) | ![Reservas para aprovar, transferências e passagens](docs/preview/12-aprovacoes-pendentes.png) | ![Reservas da equipe com o nome de quem reservou](docs/preview/20-reservas-da-equipe.png) |
+| **Equipes** | **Detalhe da equipe** | **Usuários e convites** |
+| ![Cartões das equipes](docs/preview/13-equipes.png) | ![Colaboradores, gerentes e integração](docs/preview/21-detalhe-equipe.png) | ![Lista de usuários e convites](docs/preview/14-usuarios.png) |
+
+### Administrador
+
+O administrador cadastra recursos, configura o funcionamento, gerencia usuários e equipes e acompanha a auditoria.
+
+| Recursos | Configurações | Auditoria |
+| :---: | :---: | :---: |
+| ![Cadastro e lista de salas](docs/preview/15-recursos-admin.png) | ![Horário de funcionamento e limites de reserva](docs/preview/16-configuracoes.png) | ![Registros de ações de usuário](docs/preview/17-auditoria.png) |
+| **Usuários** | **Equipes** | **Veículos cadastrados** |
+| ![Lista de usuários com nível, bloqueio e exclusão](docs/preview/22-usuarios-admin.png) | ![Equipes e membros](docs/preview/23-equipes-admin.png) | ![Recursos da categoria veículo](docs/preview/24-recursos-veiculos-admin.png) |
+
+<sub>Capturas do ambiente de desenvolvimento, com dados fictícios, as da área logada são anteriores ao nome "Falqon My Turn". Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
+
+> **Estado atual: fases 1 a 10 do [roadmap](markdown/roadmap.md) implementadas, em `develop`.**
+> Falta apenas a conferência com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs`](docs/).
 
 ## O que o sistema faz
 
@@ -27,7 +53,8 @@ Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horár
 | **Perfis** | Administrador (um só), gerente (até 3 equipes) e colaborador, com promoção e rebaixamento. |
 | **Equipes** | Um colaborador em no máximo uma equipe. Transferência entre equipes com aceite das duas pontas, passagem e integração de gerentes. |
 | **Recursos** | Quatro categorias: sala, estação de trabalho e veículo (individuais) e equipamento (por quantidade de unidades). Inativação em vez de exclusão. |
-| **Reservas** | Sala por intervalo (até 3 h), estação por intervalo (até 8 h), veículo por dia, equipamento por horário ou por dia. Sem sobreposição e sem conflito de pessoa. |
+| **Reservas** | Sala por intervalo (até 3 h), estação por intervalo (até 8 h), veículo por dia, equipamento por horário ou por dia. Sem sobreposição e sem conflito de pessoa. Escolha no calendário, com mapa do espaço para salas e estações (inclusive mesa compartilhada, por lugares). |
+| **Listas** | Paginadas na API (10 por página), com filtros de reservas e pendências guardados na URL e busca de usuários por nome. |
 | **Aprovação** | Sala com capacidade maior que 1 e veículo precisam de aprovação do gerente da equipe (ou do admin). Reserva pendente já bloqueia o horário, e é cancelada se não for aprovada até 1 hora antes do início. |
 | **Notificações** | Internas: sininho, timeline e popup. E-mail só para convite e recuperação de senha. |
 | **Auditoria** | Log para o administrador, com ações de usuário, recusas por regra, ações automáticas e erros técnicos. |
@@ -54,7 +81,7 @@ Decisões, alternativas descartadas e fluxos: [`docs/arquitetura.md`](docs/arqui
 
 | Camada | Escolha |
 |---|---|
-| Front-end | React + TypeScript + Vite (SPA estática), TanStack Router, TanStack Query, Axios, Shadcn/ui, react-hook-form + zod |
+| Front-end | React + TypeScript + Vite (SPA estática), TanStack Router, TanStack Query, Axios, Shadcn/ui, lucide-react, sonner, react-hook-form + zod |
 | Back-end | Nest.js + TypeScript, Prisma ORM, class-validator, `@nestjs/throttler`, `@nestjs/schedule`, Nodemailer |
 | Banco | PostgreSQL 16 com a extensão `btree_gist` |
 | Infra local | Docker Compose: `web`, `api`, `db`, `mailpit` |
@@ -76,15 +103,20 @@ Todas fora do padrão e configuráveis no `.env`. As expostas escutam só em `12
 | `mailpit` (SMTP) | 47125 | não; só no `make dev`, em 127.0.0.1 |
 | front com hot-reload (`make dev`) | 47090 | sim, em 127.0.0.1 |
 
+O `make test-e2e` usa portas próprias (47081, 47433 e 47026), para não tocar no ambiente do `make up`.
+
 ## Como rodar
 
 Pré-requisitos: Docker com Compose (ou Podman com um provedor de compose) e Node 24.
 
 ```bash
 npm install        # na raiz: hooks de commit (commitlint e histórico)
-make up            # cria o .env a partir do .env.example, se faltar, e sobe tudo
-make migrate       # aplica as migrações do banco
+make env           # cria o .env a partir do .env.example, se faltar
+make up            # sobe tudo
+make seed-dev      # opcional: dados de exemplo
 ```
+
+Para o `make seed-dev`, preencha `SEED_DEV_PASSWORD` no `.env` **antes** do `make up` (o container só lê o `.env` ao ser criado; se editar depois, rode `make up` de novo). A API aplica as migrações e cria o primeiro administrador sozinha ao subir.
 
 - Aplicação: <http://localhost:47080>
 - Caixa de entrada de teste (Mailpit): <http://localhost:47025>
@@ -124,6 +156,7 @@ Comandos do `Makefile` (`make` sozinho lista todos):
 
 | Comando | O que faz |
 |---|---|
+| `make install` / `env` | instala as dependências; cria o `.env` a partir do `.env.example`, se faltar |
 | `make up` / `down` / `logs` | sobe, derruba e acompanha os containers |
 | `make dev` | hot-reload: banco e Mailpit no Docker, API e front no host; ver abaixo |
 | `make migrate` / `seed` / `seed-dev` | migrações, dados iniciais e dados de exemplo, dentro do container da API |
@@ -143,13 +176,15 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 ├── README.md        # este arquivo: o que é e como rodar
 ├── CLAUDE.md        # contexto raiz para a IA
 ├── .claude/         # settings e skills do projeto
+├── .husky/          # hooks de commit: commitlint e histórico obrigatório
+├── package.json     # só ferramentas do repositório (husky, commitlint)
 ├── docs/            # o quê e por quê: regras, requisitos, modelagem, decisões
 ├── tasks/           # board por feature: uma pasta por tarefa (card.md e roadmap.md)
 ├── markdown/        # acompanhamento: roadmap, histórico e controle de PRs
 ├── docker-compose.yml
 ├── Makefile         # comandos únicos
 ├── .env.example     # variáveis do ambiente local (copie para .env)
-├── docker/          # apoio ao compose (criação do banco)
+├── docker/          # apoio ao compose: criação do banco, make dev e E2E
 ├── api/             # back-end Nest.js
 ├── web/             # front-end React
 └── e2e/             # testes de ponta a ponta (Playwright)
@@ -160,7 +195,7 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 | Arquivo | Responde |
 |---|---|
 | [`docs/casos-de-uso.md`](docs/casos-de-uso.md) | Atores, 34 casos de uso e todas as regras de negócio |
-| [`docs/requisitos.md`](docs/requisitos.md) | 85 requisitos funcionais e 31 não funcionais, com rastreio aos UC |
+| [`docs/requisitos.md`](docs/requisitos.md) | 91 requisitos funcionais e 34 não funcionais, com rastreio aos UC |
 | [`docs/arquitetura.md`](docs/arquitetura.md) | Estrutura do sistema, stack, pastas, travas, fluxos |
 | [`docs/modelagem.md`](docs/modelagem.md) | UML do banco: entidades, enums, índices e restrições |
 | [`docs/fluxos.md`](docs/fluxos.md) | Diagramas de casos de uso, sequência e estados da reserva |
@@ -169,6 +204,7 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 | [`docs/glossario.md`](docs/glossario.md) | Termo de negócio em português ↔ nome no código em inglês |
 | [`docs/adr/`](docs/adr/) | Decisões de arquitetura, uma por arquivo, com o que foi descartado |
 | [`markdown/roadmap.md`](markdown/roadmap.md) | O que falta, por fase |
+| [`markdown/pendencias.md`](markdown/pendencias.md) | O que depende da pessoa responsável e limites conhecidos |
 | [`markdown/history.md`](markdown/history.md) | O que já foi feito, uma entrada por alteração ou definição |
 | [`markdown/pull-requests.md`](markdown/pull-requests.md) | O que está em revisão, em `develop` e em `main` |
 | [`tasks/`](tasks/README.md) | Board por feature, com o status de cada tarefa |

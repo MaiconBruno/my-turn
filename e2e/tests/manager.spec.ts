@@ -48,7 +48,7 @@ test('UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC32: o gerente cuida das 
       await open(page, 'Equipes');
       await page.getByLabel('Nome da equipe').fill(team);
       await page.getByRole('button', { name: 'Criar equipe' }).click();
-      await expect(page.getByRole('region', { name: team })).toBeVisible();
+      await expect(page.getByRole('button', { name: new RegExp(team) })).toBeVisible();
     }
   });
 
@@ -63,8 +63,9 @@ test('UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC32: o gerente cuida das 
 
   await test.step('UC28: traz quem está sem equipe', async () => {
     await open(otavio, 'Equipes');
+    await openTeam(otavio, teamB);
     await otavio
-      .getByLabel(`Adicionar colaborador sem equipe a ${teamB}`)
+      .getByLabel('Adicionar colaborador sem equipe')
       .selectOption({ label: names.solta });
     await otavio
       .getByRole('region', { name: teamB })
@@ -98,16 +99,16 @@ test('UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC32: o gerente cuida das 
     await open(otavio, 'Pendências');
     await otavio.getByRole('button', { name: `Aceitar transferência de ${names.novato}` }).click();
     await open(otavio, 'Equipes');
+    await openTeam(otavio, teamB);
     await expect(otavio.getByRole('list', { name: `Colaboradores de ${teamB}` })).toContainText(
       names.novato,
     );
   });
 
   await test.step('UC26: integra outro gerente, que aceita', async () => {
-    await otavio
-      .getByLabel(`Gerente que recebe o pedido de ${teamB}`)
-      .selectOption({ label: names.marina });
+    await otavio.getByLabel('Gerente que recebe o pedido').selectOption({ label: names.marina });
     await otavio.getByRole('button', { name: 'Enviar pedido' }).click();
+    await open(otavio, 'Equipes');
     await expect(
       otavio.getByRole('list', { name: 'Pedidos de passagem e integração enviados' }),
     ).toContainText(names.marina);
@@ -115,19 +116,19 @@ test('UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC32: o gerente cuida das 
     await open(marina, 'Pendências');
     await marina.getByRole('button', { name: `Aceitar pedido da equipe ${teamB}` }).click();
     await open(marina, 'Equipes');
-    await expect(marina.getByRole('region', { name: teamB })).toBeVisible();
+    await expect(marina.getByRole('button', { name: new RegExp(teamB) })).toBeVisible();
     await open(marina, 'Pendências');
     await expect(marina.getByLabel('Filtrar por equipe')).toBeVisible();
   });
 
   await test.step('UC26: passa a equipe a outro gerente, que aceita', async () => {
     await open(marina, 'Equipes');
+    await openTeam(marina, teamA);
     const card = marina.getByRole('region', { name: teamA });
-    await card.getByLabel(`O que fazer com ${teamA}`).selectOption('handover');
-    await card
-      .getByLabel(`Gerente que recebe o pedido de ${teamA}`)
-      .selectOption({ label: names.otavio });
+    await card.getByLabel('O que fazer').selectOption('handover');
+    await card.getByLabel('Gerente que recebe o pedido').selectOption({ label: names.otavio });
     await card.getByRole('button', { name: 'Enviar pedido' }).click();
+    await open(marina, 'Equipes');
     await expect(
       marina.getByRole('list', { name: 'Pedidos de passagem e integração enviados' }),
     ).toContainText(names.otavio);
@@ -135,12 +136,18 @@ test('UC02, UC07, UC08, UC25, UC26, UC27, UC28, UC29, UC32: o gerente cuida das 
     await open(otavio, 'Pendências');
     await otavio.getByRole('button', { name: `Aceitar pedido da equipe ${teamA}` }).click();
     await open(otavio, 'Equipes');
-    await expect(otavio.getByRole('region', { name: teamA })).toBeVisible();
+    await expect(otavio.getByRole('button', { name: new RegExp(teamA) })).toBeVisible();
     await marina.reload();
-    await expect(marina.getByRole('region', { name: teamB })).toBeVisible();
-    await expect(marina.getByRole('region', { name: teamA })).toHaveCount(0);
+    await expect(marina.getByRole('button', { name: new RegExp(teamB) })).toBeVisible();
+    await expect(marina.getByRole('button', { name: new RegExp(teamA) })).toHaveCount(0);
   });
 });
+
+/** O cartão da equipe abre o detalhe dela. */
+async function openTeam(page: Page, team: string): Promise<void> {
+  await page.getByRole('button', { name: new RegExp(team) }).click();
+  await expect(page.getByRole('region', { name: team })).toBeVisible();
+}
 
 async function join(browser: Browser, link: string, name: string, password: string): Promise<Page> {
   const context = await browser.newContext();

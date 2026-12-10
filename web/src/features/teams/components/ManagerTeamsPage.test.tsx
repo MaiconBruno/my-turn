@@ -38,14 +38,16 @@ const reads = {
   '/team-manager-requests/candidates': [{ id: 'otavio', name: 'Otávio' }],
 };
 const region = async (name: string) => within(await screen.findByRole('region', { name }));
-const open = (writes = {}, data: object = reads) => {
+const open = (writes = {}, data: object = reads, path = '/equipes?equipe=t1') => {
   const calls = fakeApi(data as typeof reads, writes, manager);
-  return renderRoute('/equipes').then((rendered) => ({ ...rendered, calls }));
+  return renderRoute(path).then((rendered) => ({ ...rendered, calls }));
 };
+/** A lista de equipes, com o cadastro, as transferências e os pedidos enviados. */
+const list = (writes = {}, data: object = reads) => open(writes, data, '/equipes');
 
 describe('tela de equipes do gerente', () => {
   it('UC25, RF54: cria equipe só com o nome', async () => {
-    const { user, calls } = await open();
+    const { user, calls } = await list();
     const submit = await screen.findByRole('button', { name: 'Criar equipe' });
 
     expect(screen.queryByLabelText('Gerente')).not.toBeInTheDocument();
@@ -65,15 +67,13 @@ describe('tela de equipes do gerente', () => {
     const { user, calls } = await open();
     const product = await region('Produto');
 
-    expect(product.getByText('ca***@falqon.test')).toBeInTheDocument();
+    expect(await product.findByText('ca***@falqon.test')).toBeInTheDocument();
     expect(product.queryByRole('button', { name: /Remover/ })).not.toBeInTheDocument();
     expect(product.queryByRole('option', { name: 'Presa' })).not.toBeInTheDocument();
-    await user.type(product.getByLabelText('Nome de Produto'), ' Digital');
-    await user.click(product.getByRole('button', { name: 'Renomear' }));
-    await user.selectOptions(
-      product.getByLabelText('Adicionar colaborador sem equipe a Produto'),
-      'solta',
-    );
+    await user.click(product.getByRole('button', { name: 'Editar nome da equipe' }));
+    await user.type(product.getByLabelText('Nome da equipe'), ' Digital');
+    await user.click(product.getByRole('button', { name: 'Salvar' }));
+    await user.selectOptions(product.getByLabelText('Adicionar colaborador sem equipe'), 'solta');
     // Escolher não grava nada: só o botão adiciona.
     expect(writesOf(calls).map((call) => call.method)).toEqual(['PATCH']);
     await user.click(product.getByRole('button', { name: 'Adicionar' }));
@@ -90,10 +90,10 @@ describe('tela de equipes do gerente', () => {
     const { user, calls } = await open();
     const product = await region('Produto');
     const send = product.getByRole('button', { name: 'Enviar pedido' });
-    const to = product.getByLabelText('Gerente que recebe o pedido de Produto');
+    const to = product.getByLabelText('Gerente que recebe o pedido');
 
     expect(send).toBeDisabled();
-    await user.selectOptions(product.getByLabelText('O que fazer com Produto'), 'handover');
+    await user.selectOptions(product.getByLabelText('O que fazer'), 'handover');
     await user.selectOptions(to, 'otavio');
     await user.click(send);
 
@@ -109,13 +109,15 @@ describe('tela de equipes do gerente', () => {
     await waitFor(() => {
       expect(to).toHaveValue('');
     });
+    expect(await screen.findByText('Pedido enviado.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '‹ Voltar às equipes' }));
     const requests = await region('Pedidos de passagem e integração enviados');
     expect(requests.getByText(/integrar Otávio/)).toBeInTheDocument();
     expect(requests.getByText(/passar a equipe para Rafa/)).toBeInTheDocument();
   });
 
   it('UC07, RF11: o destino de quem é de fora é uma equipe do gerente', async () => {
-    const { user, calls } = await open();
+    const { user, calls } = await list();
     const transfers = await region('Transferências');
     const who = transfers.getByLabelText('Colaborador a transferir');
     const to = transfers.getByLabelText('Equipe de destino');
@@ -143,7 +145,7 @@ describe('tela de equipes do gerente', () => {
   });
 
   it('UC32, RF67, RF68: cancela o que pediu e mostra a recusa do catálogo', async () => {
-    const { user, calls } = await open({
+    const { user, calls } = await list({
       'POST /team-transfers': () => refuse('TRANSFER_ALREADY_PENDING'),
     });
     const transfers = await region('Transferências');
@@ -161,7 +163,7 @@ describe('tela de equipes do gerente', () => {
   });
 
   it('mostra os estados vazios', async () => {
-    await open(
+    await list(
       {},
       {
         ...reads,
@@ -196,11 +198,11 @@ describe('tela de equipes do gerente', () => {
       },
     );
     const product = await region('Produto');
-    const type = product.getByLabelText('O que fazer com Produto');
-    const to = product.getByLabelText('Gerente que recebe o pedido de Produto');
+    const type = product.getByLabelText('O que fazer');
+    const to = product.getByLabelText('Gerente que recebe o pedido');
     const send = product.getByRole('button', { name: 'Enviar pedido' });
 
-    expect(product.getByText('Nenhum colaborador.')).toBeInTheDocument();
+    expect(await product.findByText('Nenhum colaborador.')).toBeInTheDocument();
     await product.findByRole('option', { name: 'Otávio' });
     expect(within(to).queryByRole('option', { name: 'Rafa' })).not.toBeInTheDocument();
     await user.selectOptions(type, 'handover');
@@ -230,14 +232,12 @@ describe('tela de equipes do gerente', () => {
     const product = await region('Produto');
 
     await product.findByRole('option', { name: 'Otávio' });
-    await user.selectOptions(
-      product.getByLabelText('Gerente que recebe o pedido de Produto'),
-      'otavio',
-    );
+    await user.selectOptions(product.getByLabelText('Gerente que recebe o pedido'), 'otavio');
     await user.click(product.getByRole('button', { name: 'Enviar pedido' }));
     expect(await product.findByRole('alert')).toHaveTextContent('limite de equipes');
-    await user.type(product.getByLabelText('Nome de Produto'), ' Digital');
-    await user.click(product.getByRole('button', { name: 'Renomear' }));
+    await user.click(product.getByRole('button', { name: 'Editar nome da equipe' }));
+    await user.type(product.getByLabelText('Nome da equipe'), ' Digital');
+    await user.click(product.getByRole('button', { name: 'Salvar' }));
 
     await waitFor(() => {
       expect(product.getByRole('alert')).toHaveTextContent('Não foi possível');
@@ -246,7 +246,7 @@ describe('tela de equipes do gerente', () => {
   });
 
   it('RF67: o erro antigo da transferência some na ação seguinte', async () => {
-    const { user } = await open({
+    const { user } = await list({
       'POST /team-transfers': () => refuse('TRANSFER_ALREADY_PENDING'),
     });
     const transfers = await region('Transferências');
@@ -269,8 +269,9 @@ describe('tela de equipes do gerente', () => {
     const { user, calls } = await open();
     const product = await region('Produto');
 
-    await user.clear(product.getByLabelText('Nome de Produto'));
-    await user.click(product.getByRole('button', { name: 'Renomear' }));
+    await user.click(product.getByRole('button', { name: 'Editar nome da equipe' }));
+    await user.clear(product.getByLabelText('Nome da equipe'));
+    await user.click(product.getByRole('button', { name: 'Salvar' }));
 
     expect(await product.findByText('Informe o nome da equipe.')).toBeInTheDocument();
     expect(writesOf(calls)).toEqual([]);
@@ -287,30 +288,29 @@ describe('tela de equipes do gerente', () => {
       http.post('/api/team-transfers/tr1/cancel', hang),
     );
     const product = await region('Produto');
-    const transfers = await region('Transferências');
-    const rename = product.getByRole('button', { name: 'Renomear' });
     const add = product.getByRole('button', { name: 'Adicionar' });
-    const cancel = await transfers.findByRole('button', { name: 'Cancelar transferência de Rui' });
 
-    await user.type(product.getByLabelText('Nome de Produto'), ' Digital');
+    await user.click(product.getByRole('button', { name: 'Editar nome da equipe' }));
+    await user.type(product.getByLabelText('Nome da equipe'), ' Digital');
+    const rename = product.getByRole('button', { name: 'Salvar' });
     await user.click(rename);
     await product.findByRole('option', { name: 'Solta' });
-    await user.selectOptions(
-      product.getByLabelText('Adicionar colaborador sem equipe a Produto'),
-      'solta',
-    );
+    await user.selectOptions(product.getByLabelText('Adicionar colaborador sem equipe'), 'solta');
     await user.click(add);
-    await user.click(cancel);
-
     await waitFor(() => {
       expect(rename).toBeDisabled();
     });
     expect(add).toBeDisabled();
+    await user.click(screen.getByRole('button', { name: '‹ Voltar às equipes' }));
+    const transfers = await region('Transferências');
+    const cancel = await transfers.findByRole('button', { name: 'Cancelar transferência de Rui' });
+    await user.click(cancel);
+
     expect(cancel).toBeDisabled();
   });
 
   it('RF11: quem não gerencia equipe vê a explicação no lugar do pedido', async () => {
-    await open({}, { ...reads, '/teams': [] });
+    await list({}, { ...reads, '/teams': [] });
     const transfers = await region('Transferências');
 
     expect(await transfers.findByText(/Crie uma equipe ou integre-se/)).toBeInTheDocument();
@@ -321,9 +321,41 @@ describe('tela de equipes do gerente', () => {
   });
 
   it('mostra o carregamento e depois o erro', async () => {
-    await open({}, { ...reads, '/teams': refuse('INTERNAL_ERROR', 500) });
+    await list({}, { ...reads, '/teams': refuse('INTERNAL_ERROR', 500) });
 
     expect(screen.getAllByText('Carregando…').length).toBeGreaterThan(0);
     expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível');
+  });
+
+  it('UC25: a lista mostra cada equipe como cartão e o clique abre o detalhe', async () => {
+    const { user, router } = await list();
+
+    const card = await screen.findByRole('button', { name: /Produto.*1 gerente/ });
+    expect(screen.queryByLabelText('O que fazer')).not.toBeInTheDocument();
+    await user.click(card);
+
+    expect(await screen.findByRole('region', { name: 'Produto' })).toBeInTheDocument();
+    expect(router.state.location.search).toEqual({ equipe: 't1' });
+    await user.click(screen.getByRole('button', { name: '‹ Voltar às equipes' }));
+    expect(await screen.findByRole('region', { name: 'Minhas equipes' })).toBeInTheDocument();
+  });
+
+  it('UC25: o lápis abre o nome para editar e dá para desistir', async () => {
+    const { user, calls } = await open();
+    const product = await region('Produto');
+
+    expect(product.queryByLabelText('Nome da equipe')).not.toBeInTheDocument();
+    await user.click(product.getByRole('button', { name: 'Editar nome da equipe' }));
+    const field = product.getByLabelText('Nome da equipe');
+    expect(field).toHaveFocus();
+    expect(product.getByRole('button', { name: 'Salvar' })).toBeDisabled();
+    await user.type(field, ' X');
+    await user.keyboard('{Escape}');
+    await user.click(product.getByRole('button', { name: 'Editar nome da equipe' }));
+    expect(product.getByLabelText('Nome da equipe')).toHaveValue('Produto');
+    await user.click(product.getByRole('button', { name: 'Cancelar' }));
+
+    expect(product.getByRole('heading', { name: 'Produto' })).toBeInTheDocument();
+    expect(writesOf(calls)).toEqual([]);
   });
 });

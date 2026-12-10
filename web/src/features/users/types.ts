@@ -16,6 +16,9 @@ export interface User {
   managedTeams: Named[];
 }
 
+/** Linha de seletor: sem e-mail (RNF35). */
+export type UserOption = Pick<User, 'id' | 'name' | 'role' | 'isBlocked' | 'isAnonymized' | 'team'>;
+
 export interface Invitation {
   id: string;
   email: string;

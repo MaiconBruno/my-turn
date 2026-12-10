@@ -64,6 +64,18 @@ describe('tela de recursos', () => {
     });
   });
 
+  it('RF16: o ícone do cadastro acompanha a categoria escolhida', async () => {
+    fakeApi(reads);
+    const { user, container } = await renderRoute('/recursos');
+    const icon = () => container.querySelector('form [data-category]');
+
+    const category = await screen.findByLabelText('Categoria');
+    expect(icon()).toHaveAttribute('data-category', 'room');
+    await user.selectOptions(category, 'vehicle');
+
+    expect(icon()).toHaveAttribute('data-category', 'vehicle');
+  });
+
   it('RF69: editar mostra o impacto antes de salvar', async () => {
     const calls = fakeApi(reads, {
       'POST /resources/r1/update-preview': () => Response.json(impact),
@@ -106,13 +118,41 @@ describe('tela de recursos', () => {
     const { user } = await renderRoute('/recursos');
     await openCategory(user, 'Estações de trabalho');
     await user.click(await screen.findByRole('button', { name: 'Editar Mesa coletiva' }));
-    expect(screen.getByLabelText('Capacidade')).toHaveValue('4');
+    expect(screen.getByLabelText('Lugares')).toHaveValue('4');
+    expect(screen.getByLabelText('Tipo de estação')).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
 
     await waitFor(() => {
       expect(writesOf(calls)[0]).toMatchObject({
         path: '/resources/r3/update-preview',
         body: { location: '1º andar', capacity: 4 },
+      });
+    });
+  });
+
+  it('RF87: cria a mesa compartilhada, com pelo menos 2 lugares', async () => {
+    const calls = fakeApi(reads);
+    const { user } = await renderRoute('/recursos');
+    await user.selectOptions(await screen.findByLabelText('Categoria'), 'workstation');
+    await user.selectOptions(screen.getByLabelText('Tipo de estação'), 'shared_table');
+    await user.type(screen.getByLabelText('Nome'), 'Mesa coletiva');
+    await user.type(screen.getByLabelText('Localização'), '1º andar');
+    await user.type(screen.getByLabelText('Lugares'), '1');
+    await user.click(screen.getByRole('button', { name: 'Cadastrar recurso' }));
+    expect(await screen.findByText('Informe um número a partir de 2.')).toBeInTheDocument();
+
+    await user.clear(screen.getByLabelText('Lugares'));
+    await user.type(screen.getByLabelText('Lugares'), '4');
+    await user.click(screen.getByRole('button', { name: 'Cadastrar recurso' }));
+
+    await waitFor(() => {
+      expect(writesOf(calls)[0]?.body).toEqual({
+        category: 'workstation',
+        name: 'Mesa coletiva',
+        description: '',
+        location: '1º andar',
+        capacity: 4,
+        layout: 'shared_table',
       });
     });
   });
@@ -170,7 +210,7 @@ describe('tela de recursos', () => {
 
     await openCategory(user, 'Salas');
     await waitFor(() => {
-      expect(calls.map((c) => c.path)).toContain('/resources?category=room');
+      expect(calls.map((c) => c.path)).toContain('/resources?category=room&page=1');
     });
     expect(router.state.location.search).toEqual({ categoria: 'room' });
     await back(user);

@@ -1,14 +1,12 @@
-import { cn } from 'cn';
 import { AgendaCalendar } from '@/components/shared/agenda/AgendaCalendar';
-import { BentoCard, BENTO_GRID_GAP } from '@/components/shared/bento/BentoCard';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Loading } from '@/components/shared/Loading';
 import { Steps } from '@/components/shared/Steps';
-import { ResourceSummary } from '@/features/resources/components/ResourceSummary';
 import type { Resource } from '@/features/resources/types';
 import { formatLongDay, weekdayOf } from '@/lib/date';
 import { periodOf } from '../period';
 import { useAgenda } from '../queries';
+import { BOOKING_CALENDAR_CLASS, BookingLayout } from './BookingLayout';
 import { MapPeriodFields, ResourceSpaceMap } from './ResourceSpaceMap';
 
 interface Props {
@@ -61,16 +59,14 @@ export function MapBooking({
         }
       />
       <ErrorAlert errors={[agenda.error]} />
-      <div className={cn('grid grid-cols-1 lg:grid-cols-[40fr_60fr]', BENTO_GRID_GAP)}>
-        <div className={cn('flex flex-col', BENTO_GRID_GAP)}>
-          <BentoCard title="Recurso">
-            <strong>{resource.name}</strong>
-            <ResourceSummary resource={resource} />
-          </BentoCard>
-          <BentoCard title="Escolher data" className="flex-1">
+      <BookingLayout
+        resource={resource}
+        title={mapTitle}
+        picker={
+          <>
             <AgendaCalendar
               date={date}
-              className="w-full! p-0 [--cell-size:--spacing(10)] [&_td]:aspect-auto [&_td_button]:aspect-auto [&_td_button]:h-(--cell-size)"
+              className={BOOKING_CALENDAR_CLASS}
               onSelect={onDateChange}
             />
             {agenda.data && (
@@ -81,23 +77,20 @@ export function MapBooking({
                 onPeriodChange={onPeriodChange}
               />
             )}
-          </BentoCard>
-        </div>
-        <BentoCard title={mapTitle} centerTitle>
-          <div className="flex flex-1 flex-col justify-center">
-            {!agenda.data && !agenda.error && <Loading className="min-h-96 justify-center" />}
-            {agenda.data && (
-              <ResourceSpaceMap
-                resource={resource}
-                date={date}
-                opening={opening}
-                start={start}
-                end={end}
-              />
-            )}
-          </div>
-        </BentoCard>
-      </div>
+          </>
+        }
+      >
+        {!agenda.data && !agenda.error && <Loading className="min-h-96 justify-center" />}
+        {agenda.data && (
+          <ResourceSpaceMap
+            resource={resource}
+            date={date}
+            opening={opening}
+            start={start}
+            end={end}
+          />
+        )}
+      </BookingLayout>
     </>
   );
 }

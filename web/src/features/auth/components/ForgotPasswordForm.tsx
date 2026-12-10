@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { forgotPassword } from '../api';
 import { forgotSchema, type ForgotValues } from '../schemas';
 import { AuthCard } from './AuthCard';
+import { SecurityShowcase } from './SecurityShowcase';
 
 /** UC24, RF48: a resposta é a mesma exista ou não a conta. */
 export function ForgotPasswordForm() {
@@ -18,7 +19,7 @@ export function ForgotPasswordForm() {
   });
 
   return (
-    <AuthCard title="Receba um link para criar uma senha nova.">
+    <AuthCard title="Receba um link para criar uma senha nova." aside={<SecurityShowcase />}>
       {request.isSuccess ? (
         <p role="status">
           Se o e-mail estiver cadastrado, você receberá um link em instantes. Ele vale 1 hora.
@@ -26,7 +27,7 @@ export function ForgotPasswordForm() {
       ) : (
         <form
           noValidate
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-7.5"
           onSubmit={(event) =>
             void handleSubmit(({ email }) => {
               request.mutate(email);

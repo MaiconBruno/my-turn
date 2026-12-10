@@ -2,6 +2,7 @@ import { Body, Controller, Get, HttpCode, Post, Query } from '@nestjs/common';
 import { CurrentUser, Roles } from '../../common/auth/decorators';
 import type { SessionUser } from '../../common/auth/types';
 import { IdParam } from '../../common/errors/request-input';
+import { ReservationFiltersDto } from '../reservations/dto/reservations.dto';
 import { ListPendingDto, RefuseDto } from './dto/pending.dto';
 import { PendingService } from './pending.service';
 
@@ -11,9 +12,19 @@ import { PendingService } from './pending.service';
 export class PendingController {
   constructor(private readonly pending: PendingService) {}
 
-  @Get('pending')
-  list(@CurrentUser() actor: SessionUser, @Query() query: ListPendingDto) {
-    return this.pending.list(actor, query);
+  @Get('pending/reservations')
+  reservations(@CurrentUser() actor: SessionUser, @Query() query: ReservationFiltersDto) {
+    return this.pending.reservations(actor, query);
+  }
+
+  @Get('pending/transfers')
+  transfers(@CurrentUser() actor: SessionUser, @Query() query: ListPendingDto) {
+    return this.pending.transfers(actor, query);
+  }
+
+  @Get('pending/manager-requests')
+  managerRequests(@CurrentUser() actor: SessionUser, @Query() query: ListPendingDto) {
+    return this.pending.managerRequests(actor, query);
   }
 
   @Post('reservations/:id/approve')

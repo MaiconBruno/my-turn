@@ -25,9 +25,9 @@ const page = {
       createdAt: '2027-01-04T11:00:00Z',
     },
   ],
-  total: 120,
+  total: 25,
   page: 1,
-  pageSize: 50,
+  pageSize: 10,
 };
 
 describe('tela de auditoria', () => {
@@ -75,7 +75,7 @@ describe('tela de auditoria', () => {
   });
 
   it('mostra a lista vazia', async () => {
-    fakeApi({ '/audit': { items: [], total: 0, page: 1, pageSize: 50 } });
+    fakeApi({ '/audit': { items: [], total: 0, page: 1, pageSize: 10 } });
     await renderRoute('/auditoria');
 
     expect(await screen.findByText(/Nenhum registro/)).toBeInTheDocument();

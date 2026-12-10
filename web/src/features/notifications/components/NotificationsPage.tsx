@@ -2,6 +2,7 @@ import { Loading } from '@/components/shared/Loading';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { BENTO_GRID_GAP, BentoCard } from '@/components/shared/bento/BentoCard';
 import { Page, Section } from '@/components/shared/Page';
+import { Pager } from '@/components/shared/Pager';
 import { Button } from '@/components/ui/button';
 import { formatLongDay, toDate } from '@/lib/date';
 import { useAction } from '@/lib/use-action';
@@ -15,12 +16,18 @@ import { NotificationItem } from './NotificationItem';
  * cheio na cor de marca quando não lido, apagado quando lido (o texto "Não lida" continua
  * no item, então o estado não depende só da cor).
  */
-export function NotificationsPage() {
-  const list = useNotifications();
+export function NotificationsPage({
+  page,
+  onPageChange,
+}: {
+  page: number;
+  onPageChange: (page: number) => void;
+}) {
+  const list = useNotifications(page);
   const read = useAction(markRead, [notificationKeys.all]);
   const readAll = useAction(markAllRead, [notificationKeys.all]);
   const days = new Map<string, Notification[]>();
-  for (const notification of list.data ?? []) {
+  for (const notification of list.data?.items ?? []) {
     const day = toDate(notification.createdAt);
     days.set(day, [...(days.get(day) ?? []), notification]);
   }
@@ -40,7 +47,7 @@ export function NotificationsPage() {
         </Button>
         <ErrorAlert errors={[list.error, read.error, readAll.error]} />
         {!list.data && !list.error && <Loading />}
-        {list.data?.length === 0 && <p className="text-muted-foreground">Nenhuma notificação.</p>}
+        {list.data?.total === 0 && <p className="text-muted-foreground">Nenhuma notificação.</p>}
       </Section>
       <div className={`flex flex-col ${BENTO_GRID_GAP}`}>
         {[...days].map(([day, notifications]) => (
@@ -71,6 +78,13 @@ export function NotificationsPage() {
           </BentoCard>
         ))}
       </div>
+      <Pager
+        label="Notificações"
+        page={page}
+        data={list.data}
+        onPageChange={onPageChange}
+        stale={list.isPlaceholderData}
+      />
     </Page>
   );
 }

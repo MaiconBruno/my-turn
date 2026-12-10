@@ -223,6 +223,46 @@ describe('mapa do espaço com reserva no período', () => {
     expect(writesOf(calls)).toHaveLength(1);
   });
 
+  it('RF87: mesa sem reserva no período tem todos os lugares livres', async () => {
+    open([], { extra: TABLE, total: 3 });
+
+    expect(await screen.findByText('3 de 3 lugares livres')).toBeInTheDocument();
+    expect(await reserve()).toBeEnabled();
+  });
+
+  it.each([
+    [8, false],
+    [9, true],
+  ])('RNF14: com %i lugares a mesa em pé é %s', async (total, vertical) => {
+    open([entry('10:00', '11:00', { mine: true })], {
+      extra: { ...TABLE, capacity: total },
+      total,
+    });
+
+    const [, , width, height] = ((await drawing()).getAttribute('viewBox') ?? '')
+      .split(' ')
+      .map(Number) as [number, number, number, number];
+    expect(height > width).toBe(vertical);
+    // Todos os lugares continuam no desenho, com o rótulo.
+    expect(await seat(`Lugar A${String(total)}`)).toHaveAccessibleName(
+      `Lugar A${String(total)}. Livre`,
+    );
+  });
+
+  it('RNF14: na mesa em pé o notebook fica virado para a cadeira, sobre o tampo', async () => {
+    open([entry('10:00', '11:00', { mine: true })], { extra: { ...TABLE, capacity: 9 }, total: 9 });
+
+    const notebook = (await drawing()).querySelector('g[transform*="rotate"] rect')?.parentElement;
+    expect(notebook).toHaveAttribute('transform', expect.stringContaining('131.5'));
+    expect(notebook).toHaveAttribute('transform', expect.stringContaining('rotate(90)'));
+  });
+
+  it('RNF14: sala de reunião grande também fica em pé', async () => {
+    open([], { extra: { ...MEETING, capacity: 12 }, total: 12 });
+
+    expect(await drawing()).toHaveAttribute('viewBox', '0 0 290 590');
+  });
+
   it('RF87: mesa cheia no período não aceita reserva', async () => {
     open([entry('09:00', '12:00'), entry('10:00', '11:00'), entry('10:30', '11:30')], {
       extra: TABLE,
@@ -250,6 +290,67 @@ describe('mapa do espaço com reserva no período', () => {
 
     expect(await screen.findByText('Reserva enviada para aprovação.')).toBeInTheDocument();
     expect(writesOf(calls)[0]?.body).toMatchObject({ participantIds: ['p1'] });
+  });
+
+  it('RF32: as cadeiras acompanham o dono e os participantes, até a capacidade', async () => {
+    const { rendered } = open([], { extra: { ...MEETING, capacity: 3 }, total: 3 });
+    const { user } = await rendered;
+
+    // Só o dono.
+    expect(await seat('Lugar 1')).toHaveAccessibleName('Lugar 1. Nesta reserva, a confirmar. Caio');
+    expect(await seat('Lugar 2')).toHaveAccessibleName('Lugar 2. Livre');
+    expect(screen.getByText('2 de 3 lugares livres')).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText('Participantes'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+    expect(await seat('Lugar 2')).toHaveAccessibleName('Lugar 2. Nesta reserva, a confirmar. Lia');
+    await user.type(screen.getByLabelText('Participantes'), 'bi');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Bia (sem equipe)' }));
+
+    // Capacidade cheia: a reserva continua possível.
+    expect(screen.getByText('0 de 3 lugares livres')).toBeInTheDocument();
+    expect(await reserve()).toBeEnabled();
+    expect(
+      within(screen.getByRole('list', { name: 'Legenda' })).getByText('Nesta reserva, a confirmar'),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Remover Bia' }));
+    expect(await seat('Lugar 3')).toHaveAccessibleName('Lugar 3. Livre');
+  });
+
+  it('RF24: em nome de outra pessoa, a cadeira do dono é dela', async () => {
+    const { rendered } = open([], { extra: MEETING, total: 4, user: manager });
+    const { user } = await rendered;
+
+    await user.type(await screen.findByLabelText('Reservar em nome de (opcional)'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+
+    expect(await seat('Lugar 1')).toHaveAccessibleName('Lugar 1. Nesta reserva, a confirmar. Lia');
+  });
+
+  it('RF32: quem vira o dono sai dos participantes e ocupa uma cadeira só', async () => {
+    const { calls, rendered } = open([], {
+      extra: MEETING,
+      total: 4,
+      user: manager,
+      writes: { 'POST /reservations': created('pending') },
+    });
+    const { user } = await rendered;
+
+    await user.type(await screen.findByLabelText('Participantes'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+    await user.type(screen.getByLabelText('Reservar em nome de (opcional)'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+
+    expect(await seat('Lugar 2')).toHaveAccessibleName('Lugar 2. Livre');
+    await user.type(screen.getByLabelText('Participantes'), 'li');
+    await screen.findByRole('button', { name: 'Adicionar Bia (sem equipe)' });
+    expect(screen.queryByRole('button', { name: 'Adicionar Lia (Dados)' })).not.toBeInTheDocument();
+    await user.click(await reserve());
+    await user.click(await confirm());
+
+    await screen.findByText('Reserva enviada para aprovação.');
+    expect(writesOf(calls)[0]?.body).toMatchObject({ ownerId: 'p1', participantIds: [] });
   });
 
   it('RF32: com reserva no período, a sala de reunião fica toda ocupada', async () => {
@@ -340,10 +441,10 @@ describe('mapa do espaço com reserva no período', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
   });
 
-  it('ADR 0016: veículo não tem mapa do espaço e segue no formulário', async () => {
+  it('ADR 0020: veículo não tem mapa do espaço; escolhe os dias no calendário', async () => {
     open([], { extra: { category: 'vehicle', capacity: 5 } });
 
-    expect(await screen.findByRole('button', { name: 'Continuar' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Escolher data' })).toBeInTheDocument();
     expect(screen.queryByRole('group', { name: 'Mapa do espaço' })).not.toBeInTheDocument();
   });
 });

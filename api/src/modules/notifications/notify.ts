@@ -1,5 +1,6 @@
 import type { NotificationType, Prisma } from '@prisma/client';
 import type { TransactionClient } from '../../common/prisma/prisma.service';
+import { redactor } from '../../common/privacy/redact-name';
 
 /** Uma cópia por destinatário, na transação do evento (RF44). */
 export async function notify(
@@ -35,7 +36,7 @@ export async function forgetName(
     const { person, ...rest } = payload as { person: { name: string } } & Prisma.JsonObject;
     await tx.notification.update({
       where: { id },
-      data: { message: message.replaceAll(person.name, placeholder), payload: rest },
+      data: { message: redactor(person, placeholder)(message), payload: rest },
     });
   }
 }

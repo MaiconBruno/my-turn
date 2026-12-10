@@ -64,7 +64,7 @@ describe('tela de usuários', () => {
     expect((await rowOf('Lia')).getByText(/bloqueado/)).toBeInTheDocument();
     expect((await rowOf('Ada')).queryByRole('button')).not.toBeInTheDocument();
     expect((await rowOf('Usuário removido')).queryByRole('button')).not.toBeInTheDocument();
-    const level = within(screen.getByLabelText('Nível de Caio'));
+    const level = within(screen.getByLabelText('Nível de acesso de Caio'));
     expect(level.queryByRole('option', { name: 'Administrador' })).not.toBeInTheDocument();
     expect(screen.getByText(/velha@falqon.test.*vencido/)).toBeInTheDocument();
   });
@@ -79,7 +79,7 @@ describe('tela de usuários', () => {
 
     await person.selectOptions(filter, 't1');
     await waitFor(() => {
-      expect(calls.map((c) => c.path)).toContain('/users?teamId=t1');
+      expect(calls.map((c) => c.path)).toContain('/users?teamId=t1&page=1');
     });
     expect(router.state.location.search).toEqual({ equipe: 't1' });
     await person.selectOptions(filter, '');
@@ -92,7 +92,7 @@ describe('tela de usuários', () => {
     const calls = fakeApi(reads);
     const { user: person } = await renderRoute('/usuarios');
 
-    await person.selectOptions(await screen.findByLabelText('Nível de Caio'), 'manager');
+    await person.selectOptions(await screen.findByLabelText('Nível de acesso de Caio'), 'manager');
     await person.click((await rowOf('Lia')).getByRole('button', { name: 'Desbloquear' }));
 
     await waitFor(() => {
@@ -107,7 +107,10 @@ describe('tela de usuários', () => {
     fakeApi(reads, { 'PATCH /users/gui/role': () => refuse('LAST_TEAM_MANAGER') });
     const { user: person } = await renderRoute('/usuarios');
 
-    await person.selectOptions(await screen.findByLabelText('Nível de Gui'), 'collaborator');
+    await person.selectOptions(
+      await screen.findByLabelText('Nível de acesso de Gui'),
+      'collaborator',
+    );
 
     expect(await screen.findByRole('alert')).toHaveTextContent('ficaria sem gerente');
   });
@@ -133,7 +136,7 @@ describe('tela de usuários', () => {
   it('RF81: anonimizar avisa que não tem volta e permite desistir', async () => {
     const calls = fakeApi(reads);
     const { user: person } = await renderRoute('/usuarios');
-    await person.click((await rowOf('Caio')).getByRole('button', { name: 'Anonimizar' }));
+    await person.click((await rowOf('Caio')).getByRole('button', { name: 'Excluir' }));
 
     expect(await screen.findByText('Nenhuma reserva futura é afetada.')).toBeInTheDocument();
     expect(screen.getByText(/Não dá para desfazer/)).toHaveTextContent(
@@ -233,9 +236,9 @@ describe('tela de usuários do gerente', () => {
     await renderRoute('/usuarios');
 
     expect(await screen.findByText('Caio')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Nível de Caio')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Nível de acesso de Caio')).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Bloquear' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Anonimizar' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Excluir' })).not.toBeInTheDocument();
   });
 
   it('UC02, RF04: convida colaborador, sempre para uma equipe', async () => {
@@ -258,6 +261,58 @@ describe('tela de usuários do gerente', () => {
         role: 'collaborator',
         teamId: 't1',
       });
+    });
+  });
+});
+
+describe('busca por nome', () => {
+  it('RF50: busca na API depois da digitação e guarda na URL', async () => {
+    const calls = fakeApi(reads);
+    const { user: person, router } = await renderRoute('/usuarios?pagina=2');
+
+    const field = await screen.findByLabelText('Buscar por nome');
+    await person.type(field, 'Ca');
+
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ busca: 'Ca' });
+    });
+    await waitFor(() => {
+      expect(calls.map((call) => call.path)).toContain('/users?page=1&name=Ca');
+    });
+    await person.clear(field);
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({});
+    });
+  });
+
+  it('RF50: o que se digita enquanto a URL atualiza não é apagado, nem enche o histórico', async () => {
+    fakeApi(reads);
+    const { user: person, router } = await renderRoute('/usuarios');
+    const before = router.history.length;
+    const field = await screen.findByLabelText('Buscar por nome');
+
+    await person.type(field, 'Ca');
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ busca: 'Ca' });
+    });
+    await person.type(field, 'io');
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ busca: 'Caio' });
+    });
+
+    expect(field).toHaveValue('Caio');
+    expect(router.history.length).toBe(before);
+  });
+
+  it('RF50: o campo vem preenchido pela URL e acompanha o voltar do navegador', async () => {
+    fakeApi(reads);
+    const { router } = await renderRoute('/usuarios?busca=Lia');
+
+    const field = await screen.findByLabelText('Buscar por nome');
+    expect(field).toHaveValue('Lia');
+    await router.navigate({ to: '/usuarios', search: {} });
+    await waitFor(() => {
+      expect(field).toHaveValue('');
     });
   });
 });

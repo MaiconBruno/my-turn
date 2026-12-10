@@ -1,4 +1,4 @@
-import { Body, Controller, Get, HttpCode, Param, Post, Res } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Param, Post, Query, Res } from '@nestjs/common';
 import type { Response } from 'express';
 import { CurrentUser, Public, Roles } from '../../common/auth/decorators';
 import { SessionService } from '../../common/auth/session.service';
@@ -7,6 +7,7 @@ import { IdParam } from '../../common/errors/request-input';
 import { RateLimit } from '../../common/rate-limit/rate-limit';
 import { AcceptInvitationDto, CreateInvitationDto } from './dto/invitations.dto';
 import { InvitationsService } from './invitations.service';
+import { PageQueryDto } from '../../common/pagination/page-query.dto';
 
 @Roles('admin', 'manager')
 @Controller('invitations')
@@ -14,8 +15,8 @@ export class InvitationsController {
   constructor(private readonly invitations: InvitationsService) {}
 
   @Get()
-  list(@CurrentUser() actor: SessionUser) {
-    return this.invitations.listPending(actor);
+  list(@CurrentUser() actor: SessionUser, @Query() query: PageQueryDto) {
+    return this.invitations.listPending(actor, query.page);
   }
 
   @RateLimit('invitation')

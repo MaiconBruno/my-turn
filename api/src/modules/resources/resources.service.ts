@@ -17,6 +17,7 @@ import { categoryColumns } from './category-fields';
 import type { CreateResourceDto, ResourceFieldsDto, UpdateResourceDto } from './dto/resources.dto';
 import { invalidatedBy } from './invalidated';
 import type { Actor } from '../../common/access/access';
+import { pageArgs, toPaged } from '../../common/pagination/pagination';
 
 export const DEACTIVATED_REASON = 'Recurso inativado';
 
@@ -32,9 +33,20 @@ export class ResourcesService {
   ) {}
 
   /** Recurso inativo só aparece para o admin (RF19). */
-  list(actor: Actor, category?: ResourceCategory): Promise<Resource[]> {
+  async list(actor: Actor, category?: ResourceCategory, page?: number) {
+    const where = { category, ...visibleTo(actor) };
+    const total = await this.prisma.resource.count({ where });
+    const items = await this.prisma.resource.findMany({
+      where,
+      orderBy: [{ name: 'asc' }, { id: 'asc' }],
+      ...pageArgs(page),
+    });
+    return toPaged(items, total, page);
+  }
+
+  options(actor: Actor): Promise<Resource[]> {
     return this.prisma.resource.findMany({
-      where: { category, ...visibleTo(actor) },
+      where: visibleTo(actor),
       orderBy: [{ name: 'asc' }, { id: 'asc' }],
     });
   }

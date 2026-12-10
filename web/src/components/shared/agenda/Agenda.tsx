@@ -13,7 +13,7 @@ interface Props {
   date: string;
   entries: AgendaEntry[];
   businessHours: Opening[];
-  /** Total de unidades, só em equipamento. */
+  /** Total de unidades (equipamento) ou de lugares (mesa compartilhada, RF87). */
   units?: number | null;
   onChange: (view: AgendaViewMode, date: string) => void;
   renderEntry: (entry: AgendaEntry) => ReactNode;

@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { Prisma } from '@prisma/client';
 import { assertTeamScope, currentActor, type Actor } from '../../common/access/access';
 import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService, type TransactionClient } from '../../common/prisma/prisma.service';
@@ -11,8 +12,19 @@ import {
   cancelRequestsOf,
   moveCollaborator,
 } from './membership';
+import { pageArgs, toPaged } from '../../common/pagination/pagination';
 
-const person = { select: { id: true, name: true, email: true } };
+const summaryOf = {
+  managers: { select: { userId: true } },
+  _count: { select: { members: true } },
+} satisfies Prisma.TeamInclude;
+
+const summary = (team: Prisma.TeamGetPayload<{ include: typeof summaryOf }>) => ({
+  id: team.id,
+  name: team.name,
+  managerIds: team.managers.map((link) => link.userId),
+  memberCount: team._count.members,
+});
 
 @Injectable()
 export class TeamsService {
@@ -21,27 +33,64 @@ export class TeamsService {
     private readonly audit: AuditService,
   ) {}
 
-  /** O gerente vê só as equipes dele, com o e-mail dos outros mascarado (RF82). */
-  async list(actor: Actor) {
+  /** O gerente vê só as equipes dele. Gerentes e membros vêm por rota própria, paginados. */
+  async list(actor: Actor, page?: number) {
+    const where = this.scope(actor);
+    const total = await this.prisma.team.count({ where });
     const teams = await this.prisma.team.findMany({
-      where: actor.role === 'admin' ? {} : { managers: { some: { userId: actor.id } } },
+      where,
       orderBy: [{ name: 'asc' }, { id: 'asc' }],
-      include: {
-        managers: { include: { user: person } },
-        members: { ...person, orderBy: { name: 'asc' } },
-      },
+      include: summaryOf,
+      ...pageArgs(page),
     });
-    const seen = (one: { id: string; name: string; email: string }) => ({
+    return toPaged(teams.map(summary), total, page);
+  }
+
+  /** Todas as equipes do escopo, só id e nome, para filtros e seletores (RNF35). */
+  options(actor: Actor) {
+    return this.prisma.team.findMany({
+      where: this.scope(actor),
+      orderBy: [{ name: 'asc' }, { id: 'asc' }],
+      select: { id: true, name: true },
+    });
+  }
+
+  async detail(actor: Actor, teamId: string) {
+    const team = await this.prisma.team.findUnique({ where: { id: teamId }, include: summaryOf });
+    if (!team) throw new BusinessRuleError('TEAM_NOT_FOUND');
+    await assertTeamScope(this.prisma, actor, teamId);
+    return summary(team);
+  }
+
+  managers(actor: Actor, teamId: string, page?: number) {
+    return this.people(actor, teamId, { managedTeams: { some: { teamId } } }, page);
+  }
+
+  members(actor: Actor, teamId: string, page?: number) {
+    return this.people(actor, teamId, { teamId }, page);
+  }
+
+  /** O e-mail dos outros sai mascarado para o gerente (RF82). */
+  private async people(actor: Actor, teamId: string, where: Prisma.UserWhereInput, page?: number) {
+    await this.find(this.prisma, teamId);
+    await assertTeamScope(this.prisma, actor, teamId);
+    const total = await this.prisma.user.count({ where });
+    const found = await this.prisma.user.findMany({
+      where,
+      orderBy: [{ name: 'asc' }, { id: 'asc' }],
+      select: { id: true, name: true, email: true },
+      ...pageArgs(page),
+    });
+    const items = found.map((one) => ({
       id: one.id,
       name: one.name,
       email: emailFor(actor, one),
-    });
-    return teams.map(({ id, name, managers, members }) => ({
-      id,
-      name,
-      managers: managers.map((link) => seen(link.user)),
-      members: members.map(seen),
     }));
+    return toPaged(items, total, page);
+  }
+
+  private scope(actor: Actor): Prisma.TeamWhereInput {
+    return actor.role === 'admin' ? {} : { managers: { some: { userId: actor.id } } };
   }
 
   /** Só id e nome, para o gerente escolher o destino de uma transferência (RF11). */

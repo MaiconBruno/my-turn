@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { AutoCancelJob } from '../../src/modules/jobs/auto-cancel.job';
-import { reserve, startApp, type TestApp, workday } from '../helpers/app';
+import { itemsOf, reserve, startApp, type TestApp, workday } from '../helpers/app';
 import { seedCalendar } from '../helpers/calendar';
 
 type Client = Awaited<ReturnType<TestApp['signIn']>>;
@@ -102,7 +102,7 @@ describe('reservas', () => {
 
   it('RF21 e RF19: todos consultam os recursos, mas o inativo só o admin vê', async () => {
     const names = async (client: Client) =>
-      ((await client.get('/resources').expect(200)).body as { name: string }[]).map(
+      itemsOf<{ name: string }>(await client.get('/resources').expect(200)).map(
         (item) => item.name,
       );
     expect(await names(who.caio)).not.toContain('Fechada');
@@ -514,15 +514,15 @@ describe('reservas', () => {
         participantIds: [ids.lia],
       }),
     );
-    const mine = (await who.lia.get('/reservations/mine').expect(200)).body as object[];
+    const mine = itemsOf(await who.lia.get('/reservations/mine').expect(200));
     expect(mine).toEqual([expect.objectContaining({ id, participating: true })]);
-    expect((await who.lia.get('/reservations/mine?scope=past')).body).toEqual([]);
+    expect(itemsOf(await who.lia.get('/reservations/mine?scope=past'))).toEqual([]);
     const team = await who.marina.get(`/reservations/team?teamId=${ids.produto}`).expect(200);
-    expect(team.body).toEqual([
+    expect(itemsOf(team)).toEqual([
       expect.objectContaining({ id, owner: { id: ids.caio, name: 'Caio' } }),
     ]);
-    expect((await who.marina.get(`/reservations/team?teamId=${ids.operacoes}`)).body).toEqual([]);
-    expect((await who.ada.get('/reservations/team').expect(200)).body).toHaveLength(1);
+    expect(itemsOf(await who.marina.get(`/reservations/team?teamId=${ids.operacoes}`))).toEqual([]);
+    expect(itemsOf(await who.ada.get('/reservations/team').expect(200))).toHaveLength(1);
     await who.caio.get('/reservations/team').expect(403);
     await who.lia.get(`/reservations/${id}`).expect(200);
     await who.ada.get(`/reservations/${id}`).expect(200);
@@ -580,10 +580,9 @@ describe('reservas', () => {
         unread: number;
         teamChange: { id: string } | null;
       };
-    const list = (await who.rui.get('/notifications?limit=5').expect(200)).body as {
-      id: string;
-      type: string;
-    }[];
+    const list = itemsOf<{ id: string; type: string }>(
+      await who.rui.get('/notifications').expect(200),
+    );
     expect(list).toHaveLength(3);
     const one = list.find((item) => item.type === 'approval_decided')?.id ?? '';
     // O aviso é de outra pessoa: nada muda.
@@ -687,5 +686,28 @@ describe('reservas', () => {
     expect(await mentioned()).toBe(1);
     await who.ada.post(`/users/${eva.id}/anonymize`, {}).expect(200);
     expect(await mentioned()).toBe(0);
+  });
+
+  it('RF81: a anonimização apaga o nome digitado por outra pessoa no motivo', async () => {
+    await reset();
+    const eva = await app.user('Eva Souza', 'collaborator', ids.produto);
+    const created = await book(who.caio, rooms.big, slot(7, '09:00', '10:00')).expect(201);
+    const { id } = created.body as { id: string };
+    await who.marina
+      .post(`/reservations/${id}/refuse`, { reason: 'Sala reservada para eva souza' })
+      .expect(204);
+
+    await who.ada.post(`/users/${eva.id}/anonymize`, {}).expect(200);
+
+    const left = [
+      await app.db.prisma.reservationStatusControl.findMany(),
+      await app.db.prisma.notification.findMany(),
+      await app.db.prisma.auditLog.findMany(),
+    ];
+    expect(JSON.stringify(left).toLowerCase()).not.toContain('eva souza');
+    const control = await app.db.prisma.reservationStatusControl.findUniqueOrThrow({
+      where: { reservationId: id },
+    });
+    expect(control.statusReason).toBe('Sala reservada para Usuário removido');
   });
 });

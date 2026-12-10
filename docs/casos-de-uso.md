@@ -31,10 +31,10 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **UC04** Promover e rebaixar usuário (admin). O último gerente de uma equipe só é rebaixado depois que o admin indica outro gerente ou transfere os colaboradores.
 - **UC05** Bloquear e desbloquear usuário (admin). O bloqueio impede novas reservas.
 - **UC34** Anonimizar usuário que saiu da empresa (admin).
-- **UC27** Consultar usuários. O admin vê todos, com filtro por equipe. O gerente vê os membros das próprias equipes e os colaboradores sem equipe.
+- **UC27** Consultar usuários. O admin vê todos, com filtro por equipe e busca por nome. O gerente vê os membros das próprias equipes e os colaboradores sem equipe.
 
 ### Equipes
-- **UC25** Criar e editar equipe. O admin cria e edita qualquer equipe e define os gerentes. O gerente cria a própria equipe (até 3) e vira gerente dela.
+- **UC25** Criar e editar equipe. O admin cria e edita qualquer equipe e define os gerentes. O gerente cria a própria equipe (até 3) e vira gerente dela. Na tela do gerente, as equipes aparecem em cartões e cada uma abre o próprio detalhe (colaboradores, gerentes e nome).
 - **UC26** Passar equipe ou integrar outro gerente (gerente). O gerente que recebe aceita ou recusa.
 - **UC28** Adicionar à equipe um colaborador sem equipe (gerente nas próprias equipes, admin em qualquer equipe).
 - **UC06** Remover usuário de uma equipe (admin). O último gerente de uma equipe só é removido depois que o admin indica outro gerente ou transfere os colaboradores.
@@ -48,7 +48,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **UC11** Inativar recurso, com conferência das reservas afetadas (admin).
 - **UC30** Reativar recurso inativo (admin), avisando os donos das reservas canceladas na inativação.
 - **UC12** Configurar funcionamento da empresa, antecedência máxima e limites de reservas ativas (admin). A mudança do horário de funcionamento mostra as reservas que ficam fora para confirmação.
-- **UC13** Consultar recursos: lista com filtro por categoria e agenda em calendário por recurso (todos). *Mapa do espaço pronto para sala e estação (ADR 0016, 0018 e 0019, RF86):* em "Nova reserva", com data e horário escolhidos, mostra o que está ocupado e reserva ali mesmo. *Planejado (RF88, RF89):* caixa de periféricos e lista de veículos.
+- **UC13** Consultar recursos: lista com filtro por categoria e agenda em calendário por recurso (todos). *Mapa do espaço pronto para sala e estação (ADR 0016, 0018 e 0019, RF86):* em "Nova reserva", com data e horário escolhidos, mostra o que está ocupado e reserva ali mesmo. *Equipamentos e veículos (RF88, RF89):* lista na nova reserva e, escolhido o período, o que está livre.
 
 ### Reservas
 - **UC14** Criar reserva. Colaborador, gerente e admin criam a própria. O gerente também cria em nome de colaborador das próprias equipes, e o admin em nome de qualquer usuário.
@@ -94,7 +94,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **Reservas na mudança de equipe:** quando um colaborador é transferido ou removido, ou um gerente é rebaixado, todas as reservas continuam valendo. As pendentes passam para a fila de aprovação da nova equipe, ou do admin se a pessoa ficar sem equipe. As confirmadas seguem confirmadas, inclusive as aprovadas por um gerente que foi rebaixado. Os envolvidos são avisados.
 
 ### 3.3 Consulta de usuários
-- Admin: vê todos os usuários, com filtro por equipe, e pode vincular qualquer pessoa a qualquer equipe.
+- Admin: vê todos os usuários, com filtro por equipe e busca por nome (o gerente também busca por nome no que pode ver), e pode vincular qualquer pessoa a qualquer equipe.
 - Gerente: vê os membros das próprias equipes e a lista de colaboradores sem equipe.
 - Colaborador: não tem tela de usuários. Só busca participantes, dentro da própria equipe (seção 3.7).
 - O e-mail aparece mascarado conforme a seção 3.13.
@@ -109,7 +109,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **Edição com reservas futuras:** se a edição deixa reservas futuras inválidas (capacidade abaixo do número de pessoas, contando o dono, quantidade de equipamento abaixo do reservado, troca do modo de reserva), o sistema mostra a lista afetada e o admin confirma (as reservas são canceladas e os envolvidos avisados) ou desiste. Edições que não afetam reservas, como nome, descrição ou localização, seguem sem aviso.
 - O histórico guarda o nome do recurso e os detalhes importantes, sem afetar reservas passadas.
 - O equipamento é reservado por horário ou por dia, conforme definido no cadastro. Padrão: por horário, com limite de 8 horas.
-- **ADR 0016, RF86 a RF89 (tipo de espaço e soma de lugares prontos no back-end, BE-31; mapas nas telas ainda planejados):** o recurso passa a ter um tipo de espaço (individual, mesa compartilhada, sala de reunião) que define o mapa mostrado. Na **mesa compartilhada** o recurso tem um total de lugares, e várias reservas ocupam um lugar cada, no mesmo período, até o total (soma como no equipamento, sem aprovação). Não há assento nomeado: o mapa mostra os lugares ocupados e quem reservou, e o lugar não é escolhido. Na **sala de reunião** os slots ocupados são o dono mais os participantes ativos. Equipamentos aparecem numa caixa com lista, e veículos numa lista que abre as datas. A "estação compartilhada" citada em 3.6 passa a ser a mesa compartilhada, e só vale depois dessa mudança.
+- **ADR 0016, RF86 a RF89 (tipo de espaço e soma de lugares prontos no back-end, BE-31; mapas de sala, estação e mesa prontos nas telas; lista de equipamentos e de veículos também):** o recurso passa a ter um tipo de espaço (individual, mesa compartilhada, sala de reunião) que define o mapa mostrado. Na **mesa compartilhada** o recurso tem um total de lugares, e várias reservas ocupam um lugar cada, no mesmo período, até o total (soma como no equipamento, sem aprovação). Não há assento nomeado: o mapa mostra os lugares ocupados e quem reservou, e o lugar não é escolhido. Na **sala de reunião** os slots ocupados são o dono mais os participantes ativos. Equipamentos aparecem numa caixa com lista, e veículos numa lista que abre as datas. A "estação compartilhada" citada em 3.6 passa a ser a mesa compartilhada, e só vale depois dessa mudança.
 
 ### 3.5 Reservas
 - Modelo de reserva por categoria:
@@ -139,7 +139,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **Sem gerente:** as reservas de colaborador sem equipe são aprovadas pelo admin e aparecem nas pendências dele marcadas como "sem gerente".
 - **Prazo de aprovação:** se a reserva não for aprovada até **1 hora antes do início**, ela é cancelada automaticamente, o horário é liberado e quem pediu é avisado com o motivo "não aprovada a tempo".
 - Um pedido que depende de aprovação não é aceito, nem alterado, para começar em menos de 1 hora: ele já nasceria fora do prazo.
-- **Tela de pendências:** reúne reservas para aprovar, transferências de colaborador e passagens ou integrações de equipe, com filtro por tipo e botões aceitar e recusar. O gerente vê as pendências das próprias equipes. O admin vê as de todas.
+- **Tela de pendências:** reúne reservas para aprovar, transferências de colaborador e passagens ou integrações de equipe, com filtro por tipo e botões aceitar e recusar. O gerente vê as pendências das próprias equipes. O admin vê as de todas. As reservas pendentes têm filtros por equipe, categoria, recurso e período (RF90), e cada lista é paginada (RNF35).
 - A recusa aceita um motivo opcional, que vai na notificação para quem pediu.
 
 ### 3.7 Participantes de sala coletiva
@@ -165,7 +165,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - As reservas futuras do usuário são canceladas, e as participações dele em reservas de outras pessoas são removidas.
 - A reserva em andamento segue até o horário de término. Uma sala coletiva organizada por ele é cancelada para todos.
 - Os envolvidos são avisados.
-- **Anonimização:** o admin anonimiza um usuário que saiu da empresa. Nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, e o histórico de reservas e a auditoria continuam íntegros. As reservas futuras seguem a regra do bloqueio, e os convites que a pessoa enviou e ninguém aceitou são cancelados. A anonimização não pode ser desfeita.
+- **Anonimização:** o admin anonimiza um usuário que saiu da empresa. Nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, e o histórico de reservas e a auditoria continuam íntegros; nome e e-mail também saem dos textos de motivo digitados por qualquer pessoa. As reservas futuras seguem a regra do bloqueio, e os convites que a pessoa enviou e ninguém aceitou são cancelados. A anonimização não pode ser desfeita.
 
 ### 3.10 Visibilidade
 - Colaborador: vê a disponibilidade, "minhas reservas" (com as participações) e o filtro por tipo. Nas reservas dos outros, só aparece "ocupado".

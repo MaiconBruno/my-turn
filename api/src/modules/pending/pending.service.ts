@@ -1,6 +1,8 @@
 import { Injectable } from '@nestjs/common';
 import type { Prisma } from '@prisma/client';
 import { assertTeamScope, isManagerOf, type Actor } from '../../common/access/access';
+import { pageArgs, toPaged } from '../../common/pagination/pagination';
+import { reservationFilters, type ReservationFilter } from '../reservations/queries/filters';
 import { BusinessRuleError } from '../../common/errors/business-rule.error';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { AuditService } from '../audit/audit.service';
@@ -8,9 +10,15 @@ import { notify } from '../notifications/notify';
 import { lockMembership } from '../reservations/locking/locks';
 import { assertTeamLimit, cancelRequestsOf, moveCollaborator } from '../teams/membership';
 import { decideReservation } from '../reservations/commands/decide-reservation';
-import type { ListPendingDto } from './dto/pending.dto';
 
 const name = { select: { name: true } };
+
+interface PendingQuery {
+  teamId?: string;
+  page?: number;
+}
+
+type PendingReservationsQuery = PendingQuery & Omit<ReservationFilter, 'status'>;
 
 const managedBy = (userId: string) => ({ managers: { some: { userId } } });
 
@@ -30,20 +38,6 @@ export class PendingService {
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
   ) {}
-
-  /**
-   * UC29, RF60, RF61, RF84: o admin vê as de todas as equipes; o gerente, as que ele pode decidir.
-   * `teamId` é o filtro por equipe (RF58).
-   */
-  async list(actor: Actor, { type, teamId }: ListPendingDto = {}) {
-    if (teamId) await assertTeamScope(this.prisma, actor, teamId);
-    const wants = (kind: ListPendingDto['type']) => !type || type === kind;
-    return {
-      reservations: wants('reservations') ? await this.reservations(actor, teamId) : [],
-      transfers: wants('transfers') ? await this.transfers(actor, teamId) : [],
-      managerRequests: wants('managerRequests') ? await this.managerRequests(actor, teamId) : [],
-    };
-  }
 
   approveReservation(actor: Actor, reservationId: string): Promise<void> {
     return decideReservation(this.prisma, this.audit, { actor, reservationId, approve: true });
@@ -167,18 +161,31 @@ export class PendingService {
     });
   }
 
-  private async reservations(actor: Actor, teamId?: string) {
+  /**
+   * UC29, RF60, RF61, RF84: o admin vê as de todas as equipes; o gerente, as que ele pode decidir.
+   * `teamId` é o filtro por equipe (RF58).
+   */
+  async reservations(actor: Actor, { teamId, page, ...filter }: PendingReservationsQuery) {
+    await this.assertTeam(actor, teamId);
     // Reserva de quem não tem equipe é do admin (RF84).
     const owner: Prisma.UserWhereInput = {
       ...(teamId ? { teamId } : {}),
       ...(actor.role === 'admin' ? {} : { team: managedBy(actor.id) }),
     };
+    const where: Prisma.ReservationWhereInput = {
+      AND: [
+        { startAt: { gt: new Date() }, statusControl: { status: 'pending' }, owner },
+        ...reservationFilters(filter),
+      ],
+    };
+    const total = await this.prisma.reservation.count({ where });
     const found = await this.prisma.reservation.findMany({
-      where: { startAt: { gt: new Date() }, statusControl: { status: 'pending' }, owner },
+      where,
       orderBy: [{ startAt: 'asc' }, { id: 'asc' }],
       include: { resource: name, owner: { select: { name: true, team: name } } },
+      ...pageArgs(page),
     });
-    return found.map((one) => ({
+    const items = found.map((one) => ({
       id: one.id,
       resourceName: one.resource.name,
       ownerName: one.owner.name,
@@ -186,51 +193,66 @@ export class PendingService {
       startAt: one.startAt,
       endAt: one.endAt,
     }));
+    return toPaged(items, total, page);
   }
 
-  private async transfers(actor: Actor, teamId?: string) {
+  async transfers(actor: Actor, { teamId, page }: PendingQuery) {
+    await this.assertTeam(actor, teamId);
     const mine: Prisma.TeamTransferWhereInput = {
       OR: [
         { fromManagerId: { not: null }, toTeam: managedBy(actor.id) },
         { toManagerId: { not: null }, fromTeam: managedBy(actor.id) },
       ],
     };
+    const where: Prisma.TeamTransferWhereInput = {
+      status: 'pending',
+      AND: [
+        actor.role === 'admin' ? {} : mine,
+        teamId ? { OR: [{ fromTeamId: teamId }, { toTeamId: teamId }] } : {},
+      ],
+    };
+    const total = await this.prisma.teamTransfer.count({ where });
     const found = await this.prisma.teamTransfer.findMany({
-      where: {
-        status: 'pending',
-        AND: [
-          actor.role === 'admin' ? {} : mine,
-          teamId ? { OR: [{ fromTeamId: teamId }, { toTeamId: teamId }] } : {},
-        ],
-      },
+      where,
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       include: { user: name, fromTeam: name, toTeam: name, requestedBy: name },
+      ...pageArgs(page),
     });
-    return found.map((one) => ({
+    const items = found.map((one) => ({
       id: one.id,
       userName: one.user.name,
       fromTeamName: one.fromTeam.name,
       toTeamName: one.toTeam.name,
       requestedByName: one.requestedBy.name,
     }));
+    return toPaged(items, total, page);
   }
 
-  private async managerRequests(actor: Actor, teamId?: string) {
+  async managerRequests(actor: Actor, { teamId, page }: PendingQuery) {
+    await this.assertTeam(actor, teamId);
+    const where: Prisma.TeamManagerRequestWhereInput = {
+      status: 'pending',
+      teamId,
+      ...(actor.role === 'admin' ? {} : { toManagerId: actor.id }),
+    };
+    const total = await this.prisma.teamManagerRequest.count({ where });
     const found = await this.prisma.teamManagerRequest.findMany({
-      where: {
-        status: 'pending',
-        teamId,
-        ...(actor.role === 'admin' ? {} : { toManagerId: actor.id }),
-      },
+      where,
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       include: { team: name, fromManager: name, toManager: name },
+      ...pageArgs(page),
     });
-    return found.map((one) => ({
+    const items = found.map((one) => ({
       id: one.id,
       type: one.type,
       teamName: one.team.name,
       fromManagerName: one.fromManager.name,
       toManagerName: one.toManager.name,
     }));
+    return toPaged(items, total, page);
+  }
+
+  private async assertTeam(actor: Actor, teamId?: string) {
+    if (teamId) await assertTeamScope(this.prisma, actor, teamId);
   }
 }

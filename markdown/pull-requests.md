@@ -34,7 +34,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 | [#4](https://github.com/MaiconBruno/my-turn/pull/4) | `docs/fase-0-pontos-de-validacao` | `develop` | 0.12 | em develop | mergeado; fecha os 9 pontos da seção 13; ADRs 0011 e 0012 |
 | [#6](https://github.com/MaiconBruno/my-turn/pull/6) | `docs/fase-0-board-de-tarefas` | `develop` | board em `tasks/` e prompts do projeto | em develop | só documentação |
 
-| [#23](https://github.com/MaiconBruno/my-turn/pull/23) | `docs/tasks-por-feature` | `develop` | regra de registro no `CLAUDE.md` e board de `tasks/` por feature, com `card.md` e `roadmap.md` por tarefa | aberto | sai de `develop`, independente dos PRs #21 e #22 |
+| [#23](https://github.com/MaiconBruno/my-turn/pull/23) | `docs/tasks-por-feature` | `develop` | regra de registro no `CLAUDE.md` e board de `tasks/` por feature, com `card.md` e `roadmap.md` por tarefa | em develop | sai de `develop`, independente dos PRs #21 e #22 |
 ## Fase 1 — Infraestrutura local
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
@@ -68,15 +68,15 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
-| [#17](https://github.com/MaiconBruno/my-turn/pull/17) | `feat/colaborador` | `develop` | painel do colaborador: 3.6, 3.8, 3.10, 3.12, 3.13, 5.1, 5.3, 5.5 a 5.16, 7.1, 7.4 | aberto | atravessa as fases 3, 5 e 7; revisado por subagente, pontos corrigidos; aguarda a pessoa responsável |
+| [#17](https://github.com/MaiconBruno/my-turn/pull/17) | `feat/colaborador` | `develop` | painel do colaborador: 3.6, 3.8, 3.10, 3.12, 3.13, 5.1, 5.3, 5.5 a 5.16, 7.1, 7.4 | em develop | atravessa as fases 3, 5 e 7; revisado por subagente, pontos corrigidos; mergeado |
 
 ## Trabalho fora de fase
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
 | [#21](https://github.com/MaiconBruno/my-turn/pull/21) | `refactor/componentes-globais` | `develop` | sistema de design (RNF14): tokens com contraste AA, componentes Shadcn, grade bento, favicon e vitrine `/componentes` | em develop | mergeado em develop (commit e5a9db1); a etapa 2 e a documentação ficaram de fora e entram pelo #24 |
-| [#24](https://github.com/MaiconBruno/my-turn/pull/24) | `refactor/componentes-globais` | `develop` | sistema de design, sidebar e cartões bento: etapas 1 e 2, ADR 0015, RNF32 e RNF33 (RNF14, RNF02, RNF33) | aberto | junta #21 e #22 e incorpora `develop` (`799f523`) |
-| [#27](https://github.com/MaiconBruno/my-turn/pull/27) | `docs/ui-fecha-r8` | `develop` | fecha a R.8: registros nos roadmaps, no painel e no histórico (RF22, RNF14, RNF33) | aberto | só documentação |
+| [#24](https://github.com/MaiconBruno/my-turn/pull/24) | `refactor/componentes-globais` | `develop` | sistema de design, sidebar e cartões bento: etapas 1 e 2, ADR 0015, RNF32 e RNF33 (RNF14, RNF02, RNF33) | em develop | junta #21 e #22 e incorpora `develop` (`799f523`) |
+| [#27](https://github.com/MaiconBruno/my-turn/pull/27) | `docs/ui-fecha-r8` | `develop` | fecha a R.8: registros nos roadmaps, no painel e no histórico (RF22, RNF14, RNF33) | em develop | só documentação |
 | [#26](https://github.com/MaiconBruno/my-turn/pull/26) | `refactor/ui-agenda-pt2` | `develop` | R.8 pt2: agenda em grade de horas, chips no mês, botão Hoje, cartão neutro, título abreviado, vitrine e contraste (RF22, RNF14, RNF32, RNF33) | em develop | mergeado em `develop` (`5f00da1`); celular conferido pela pessoa responsável; fecha a R.8 |
 | [#25](https://github.com/MaiconBruno/my-turn/pull/25) | `refactor/ui-calendario-timeline` | `develop` | calendário, agenda do recurso e timeline de notificações no bento (R.8 etapas 1 a 3; RF22, RF43, RNF14, RNF33) | em develop | o #24 foi mergeado em `develop` (`aa5aec0`), então o PR foi retargetado de `refactor/componentes-globais` para `develop`, sem conflito; a etapa 4 (vitrine e registro em FE-09, FE-10 e FE-13) e as verificações de E2E seguem em um PR seguinte (pt2), conforme o [roadmap da R.8](../tasks/ui/R8-calendario-agenda-timeline/roadmap.md) |
 | [#22](https://github.com/MaiconBruno/my-turn/pull/22) | `refactor/ui-fase-2-estrutura-compartilhada` | `refactor/componentes-globais` | estrutura compartilhada (RNF14, RNF02): sidebar, Page/Section em cartão, QueryList e campos sem borda | mergeado na base | mergeado em `refactor/componentes-globais`, não em develop; entra em develop pelo #24 |
@@ -100,7 +100,7 @@ Nenhum PR ainda.
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
 | [#18](https://github.com/MaiconBruno/my-turn/pull/18) | `app-v1` | `develop` | 8.7 | fechado | sem merge: a branch foi renomeada e o PR reaberto como #19 |
-| [#19](https://github.com/MaiconBruno/my-turn/pull/19) | `feat/versao-piloto` | `develop` | 8.7 | aberto | versão piloto: `make get-account`, log do limite de requisições e `.env.example`; revisão por subagente corrigida no mesmo PR |
+| [#19](https://github.com/MaiconBruno/my-turn/pull/19) | `feat/versao-piloto` | `develop` | 8.7 | em develop | versão piloto: `make get-account`, log do limite de requisições e `.env.example`; revisão por subagente corrigida no mesmo PR |
 | [#56](https://github.com/MaiconBruno/my-turn/pull/56) | `chore/infra-make-dev` | `feat/fe18-mapa-sala-individual` (empilhado; retargetar para `develop` quando o #55 for mergeado) | `make dev` | em develop | mergeado na branch do #55 e levado a `develop` com ele em 2026-12-09 |
 
 ---
@@ -125,8 +125,8 @@ Nenhum PR ainda.
 |---|---|---|---|---|
 | [#11](https://github.com/MaiconBruno/my-turn/pull/11) | `develop` → `main` | fases 0 a 2 e login (#1 a #8 e #10); mergeado | pessoa responsável (pediu a abertura) | 2026-12-08 |
 | [#14](https://github.com/MaiconBruno/my-turn/pull/14) | `develop` → `main` | painel do administrador (#12, #13); mergeado | pessoa responsável | 2026-12-08 |
-| [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-09 |
-| [#63](https://github.com/MaiconBruno/my-turn/pull/63) | `develop` → `main` | #41 a #62; aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-10 |
+| [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); mergeado | pessoa responsável (pediu a abertura) | 2026-12-09 |
+| [#63](https://github.com/MaiconBruno/my-turn/pull/63) | `develop` → `main` | #41 a #62; mergeado | pessoa responsável (pediu a abertura) | 2026-12-10 |
 
 ## Plano das pendências (`markdown/plano-pendencias.md`)
 
@@ -154,3 +154,15 @@ Nenhum PR ainda.
 | #50 | `refactor/ui-r10-aplicar-componentes-vitrine` | `develop` | R.10; leva também o registro do R.6 concluído | mergeado | erros por `AlertText`, `StatusBadge` nas listas, correção `canceled`, `DateField` com calendário |
 | #51 | `refactor/ui-fe16-responsividade` | `develop` | FE-16 (RNF14) | mergeado | horários de funcionamento e nomes longos de equipe quebram linha no celular |
 | #52 | `refactor/ui-fe17-mensagens-privacidade` | `develop` | FE-17 (RNF15, RNF16, RNF20, RNF30) | mergeado | seção 9 do catálogo e teste que a cobra |
+| [#65](https://github.com/MaiconBruno/my-turn/pull/65) | `feat/fe19-mesa-compartilhada` | `develop` | FE-19 (9.4) | em develop | criar mesa compartilhada pela tela e lugares livres na agenda |
+| [#66](https://github.com/MaiconBruno/my-turn/pull/66) | `feat/fe20-sala-reuniao` | `develop` | FE-20 (9.5) | em develop | cadeiras acompanham dono e participantes; mergeado em 2026-12-10 |
+| [#67](https://github.com/MaiconBruno/my-turn/pull/67) | `feat/fe21-fe22-perifericos-veiculos` | `develop` | FE-21, FE-22 (9.6, 9.7) | em develop | modelo e placa na lista, disponibilidade no período; mergeado em 2026-12-10 |
+| [#68](https://github.com/MaiconBruno/my-turn/pull/68) | `test/fe24-e2e-mapas` | `develop` | FE-24 (9.9) | em develop | E2E das cinco visualizações; mergeado em 2026-12-10 |
+| [#69](https://github.com/MaiconBruno/my-turn/pull/69) | `docs/fechamento-fases-8-9` | `develop` | 8.1, 8.2, 8.4, R.10, FE-23; pendências | em develop | E2E em 320 px, ajustes de celular e documento de pendências; mergeado em 2026-12-10 |
+| [#70](https://github.com/MaiconBruno/my-turn/pull/70) | `feat/decisoes-pendencias` | `develop` | FE-18, FE-21, RF81 | em develop | mesa em pé, caixa de equipamentos, nome nos motivos; mergeado em 2026-12-10 |
+| [#71](https://github.com/MaiconBruno/my-turn/pull/71) | `feat/paginacao-filtros-calendario` | `develop` | FE-25 a FE-28, BE-33 (10.1 a 10.5) | em develop | paginação no backend, filtros de reservas, calendário e ajustes de tela; mergeado em 2026-12-10 |
+| [#72](https://github.com/MaiconBruno/my-turn/pull/72) | `fix/pequenos-ajustes` | `develop` | UC25, UC26, UC28, RF16, RF50, RF81, RF90, RF91, RNF14 | em develop | excluir, busca por nome, calendário visível, equipes em cartões e detalhe, desenhos 3D, saudação no menu; mergeado em 2026-12-10 |
+| [#73](https://github.com/MaiconBruno/my-turn/pull/73) | `docs/atualizar-documentacao` | `develop` | documentação central | em develop | README, arquitetura, modelagem, glossário, UC25, CLAUDE.md, pendências, ADR 0014 aceita; mergeado em 2026-12-10 |
+| [#74](https://github.com/MaiconBruno/my-turn/pull/74) | `docs/atualizar-capturas` | `develop` | documentação das telas (sem tarefa de fase) | em develop; mergeado em 2026-12-10 | capturas refeitas (colaborador, gerente e admin), README, PREVIEW e DESTAQUES; FE-16 e INF-06 marcadas como feitas; README separado por perfil, com capturas do administrador |
+| [#75](https://github.com/MaiconBruno/my-turn/pull/75) | `feat/fase-10-login-animado` | `develop` | FE-29 (10.6) e versão 1.0.0 | em develop; mergeado em 2026-12-10 | login animado, painel em "Esqueci minha senha", nome Falqon My Turn; merge com squash |
+| [#76](https://github.com/MaiconBruno/my-turn/pull/76) | `develop` | `main` | promoção da versão 1.0.0 | aberto | aguarda o merge da pessoa responsável; depois, tag `v1.0.0` |

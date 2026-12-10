@@ -46,7 +46,7 @@ Nunca `employee`, `member` nem `user` para colaborador: `user` é qualquer pesso
 
 Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipamento é por quantidade de unidades.
 
-**Planejado (ADR 0016):**
+**Mapas de reserva e listas (ADR 0016, RNF35):**
 
 | Português | Código | Significado |
 |---|---|---|
@@ -56,6 +56,7 @@ Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipam
 | ocupação do dia | `occupancy` | lugares do recurso numa data: total, ocupados, de quem (se visível) e "meu" |
 | mapa do espaço | `SpaceMap` | desenho do ambiente com lugares livres, ocupados e meus |
 | caixa de periféricos | | ícone e lista dos equipamentos disponíveis |
+| paginação | `page`, `pageSize`, `Paged` | 10 itens por página (RNF35) |
 
 ## 4. Estados e tipos
 
@@ -87,7 +88,7 @@ Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipam
 | ocupa o horário | `occupiesSlot` | `true` em pendente e confirmada |
 | é individual | `isExclusive` | alimenta a restrição de exclusão |
 | bloqueado | `isBlocked` | bloqueia reservas, não a consulta |
-| anonimizado | `anonymizedAt` | |
+| anonimizado | `anonymizedAt` | Na interface, a ação aparece como "Excluir" e o evento como "Usuário excluído"; o comportamento é a anonimização (RF81). |
 | troca obrigatória de senha | `mustChangePassword` | |
 | chave do comando | `commandId` | idempotência da criação de reserva |
 | versão | `version` | controle otimista na alteração |
@@ -101,6 +102,7 @@ Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipam
 | escopo de equipe | `teamScope` | o que o gerente alcança |
 | máscara de e-mail | `maskEmail` | `jo***@empresa.com` |
 | calendário da agenda | `Agenda` | `components/shared/agenda/` |
+| desenho 3D da categoria e da equipe | `CategoryArt`, `TeamArt` | ilustração decorativa, sem requisito próprio |
 | reservar em nome de | `onBehalf` | gerente e admin (RF24) |
 | próximas / anteriores | `upcoming` / `past` | filtro das listas de reservas |
 
@@ -110,6 +112,7 @@ A URL fica em português (é o que o usuário vê); a pasta da feature, em ingl�
 
 | Tela | Rota (URL) | Feature |
 |---|---|---|
+| início, com as próximas reservas | `/` | `auth` |
 | entrar | `/login` | `auth` |
 | troca obrigatória de senha | `/trocar-senha` | `auth` |
 | esqueci minha senha | `/esqueci-senha` | `auth` |
@@ -127,6 +130,7 @@ A URL fica em português (é o que o usuário vê); a pasta da feature, em ingl�
 | perfil | `/perfil` | `profile` |
 | auditoria | `/auditoria` | `audit` |
 | configurações | `/configuracoes` | `settings` |
+| vitrine dos componentes (só em desenvolvimento) | `/componentes` | `preview` |
 
 ## 7. Termos proibidos
 

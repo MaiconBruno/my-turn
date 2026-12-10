@@ -5,12 +5,12 @@ import { Page, Section } from '@/components/shared/Page';
 import { sessionQuery } from '@/features/auth/queries';
 import { CategoryCards } from '@/features/resources/components/CategoryCards';
 import { CategoryHeader } from '@/features/resources/components/CategoryHeader';
-import { useResources } from '@/features/resources/queries';
+import { useResourceOptions } from '@/features/resources/queries';
 import type { Category } from '@/features/resources/types';
 import { ResourcePicker } from '@/features/resources/components/ResourcePicker';
 import { today } from '@/lib/date';
 import { MapBooking } from './MapBooking';
-import { NewReservationForm } from './NewReservationForm';
+import { PeriodBooking, type PeriodChoice } from './PeriodBooking';
 import { Steps } from '@/components/shared/Steps';
 import { BlockedNotice } from '@/components/shared/BlockedNotice';
 
@@ -20,6 +20,9 @@ interface Props {
   date?: string;
   start?: string;
   end?: string;
+  until?: string;
+  quantity?: number;
+  onChoiceChange: (choice: PeriodChoice) => void;
   onDateChange: (date: string) => void;
   onPeriodChange: (start?: string, end?: string) => void;
   onChoose: (choice: { categoria?: Category; recurso?: string }) => void;
@@ -32,12 +35,15 @@ export function NewReservationPage({
   date,
   start,
   end,
+  until,
+  quantity,
+  onChoiceChange,
   onDateChange,
   onPeriodChange,
   onChoose,
 }: Props) {
   const { data: user } = useSuspenseQuery(sessionQuery);
-  const resources = useResources();
+  const resources = useResourceOptions();
   // O administrador também enxerga os inativos, que não aceitam reserva.
   const active = resources.data?.filter((resource) => resource.isActive) ?? [];
   const chosen = active.find((resource) => resource.id === resourceId);
@@ -74,10 +80,15 @@ export function NewReservationPage({
   if (chosen) {
     return (
       <Page title="Nova reserva">
-        <NewReservationForm
+        <PeriodBooking
           key={chosen.id}
           resource={chosen}
           date={date}
+          until={until}
+          start={start}
+          end={end}
+          quantity={quantity}
+          onChange={onChoiceChange}
           onBehalf={user?.role !== 'collaborator'}
           onChangeResource={() => {
             onChoose({ categoria: chosen.category });
@@ -117,6 +128,9 @@ export function NewReservationPage({
         {category && (
           <>
             <CategoryHeader category={category} />
+            {active.length > 0 && inCategory.length === 0 && (
+              <p className="text-muted-foreground">Nenhum recurso nesta categoria.</p>
+            )}
             <ResourcePicker
               resources={inCategory}
               onChange={(recurso) => {
