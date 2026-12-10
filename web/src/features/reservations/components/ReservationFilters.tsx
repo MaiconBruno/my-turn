@@ -37,7 +37,7 @@ export function ReservationFilters({ value, onChange, withStatus = false, childr
     <>
       <ErrorAlert errors={[resources.error]} />
       <div className="grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-start">
-        <div className="flex min-w-0 flex-col gap-5">
+        <div className="flex min-w-0 flex-col gap-10">
           {children}
           {withStatus && (
             <SelectField
