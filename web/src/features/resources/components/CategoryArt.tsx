@@ -1,7 +1,8 @@
 import type { Category } from '../types';
+import { COS, SIN, point } from './isometric';
 
 /** Cores de um sólido: topo (mais claro), face da esquerda e face da direita (mais escura). */
-type Shades = [top: string, left: string, right: string];
+export type Shades = [top: string, left: string, right: string];
 
 const CORAL: Shades = ['#ffa98c', '#fb7b52', '#d95f39'];
 const WOOD: Shades = ['#f2d8ae', '#d9b57f', '#bd965f'];
@@ -12,13 +13,6 @@ const GLASS: Shades = ['#d6efff', '#9fd3f5', '#7cbde6'];
 const YELLOW: Shades = ['#ffe08a', '#fbbf24', '#d99a0b'];
 const PURPLE: Shades = ['#c9b8ff', '#a78bfa', '#8465e0'];
 const GREEN: Shades = ['#8fd6a0', '#4cb368', '#378c4f'];
-
-const COS = 0.866;
-const SIN = 0.5;
-
-/** Projeção isométrica: `x` desce para a direita, `y` para a esquerda e `z` sobe. */
-const point = (x: number, y: number, z: number) =>
-  `${((x - y) * COS).toFixed(1)},${((x + y) * SIN - z).toFixed(1)}`;
 
 const face = (...corners: [number, number, number][]) =>
   corners.map((corner) => point(...corner)).join(' ');
@@ -32,7 +26,7 @@ interface BoxProps {
 }
 
 /** Um paralelepípedo com as três faces visíveis: é a peça de que os desenhos são feitos. */
-function Box({ at: [x, y, z], size: [w, d, h], color: [top, left, right] }: BoxProps) {
+export function Box({ at: [x, y, z], size: [w, d, h], color: [top, left, right] }: BoxProps) {
   const [X, Y, Z] = [x + w, y + d, z + h];
   return (
     <g strokeLinejoin="round" strokeWidth={0.8}>

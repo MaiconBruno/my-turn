@@ -6,6 +6,30 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Desenho 3D nos cartões de equipe (UC25, RF16)
+
+**O que foi feito** — a pedido da pessoa responsável: nos cartões de `/equipes`, o ícone de linha de grupo deu lugar a um desenho 3D em SVG, no mesmo estilo dos de categoria, com 40 px.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `TeamArt.tsx`, `ManagerTeamsPage.tsx`, `CategoryArt.tsx` (exporta o sólido usado nos desenhos).
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — revisão e merge do PR #72.
+
+## 2026-12-10 — Ícones menores em /recursos (RF16)
+
+**O que foi feito** — a pedido da pessoa responsável: em `/recursos`, os desenhos 3D dos cartões de categoria e dos cartões de recurso passaram a ter 40 px de largura. As outras telas não mudaram.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `CategoryIcon.tsx`, `CategoryCards.tsx`, `ResourceBrowser.tsx`, `ResourceCard.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — revisão e merge do PR #72.
+
 ## 2026-12-10 — Saudação e marca no menu, desenhos 3D maiores (RF16, RNF14)
 
 **O que foi feito** — a pedido da pessoa responsável: o menu lateral mostra "Olá, {nome}" e a marca (o ícone da aba) ao lado de "Falqon"; os desenhos 3D das categorias ficaram maiores e centralizados. Dentro dos botões eles saíam com 16 px, pelo estilo do Shadcn; corrigido.

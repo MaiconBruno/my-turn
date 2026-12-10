@@ -6,10 +6,11 @@ import { CategoryIcon } from './CategoryIcon';
 interface Props {
   resources: Resource[];
   onSelect: (category: Category) => void;
+  iconSize?: 'small' | 'large';
 }
 
 /** Um cartão por categoria que tem recurso, com a quantidade. */
-export function CategoryCards({ resources, onSelect }: Props) {
+export function CategoryCards({ resources, onSelect, iconSize = 'large' }: Props) {
   return (
     <ul aria-label="Categorias" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {groupByCategory(resources).map((group) => {
@@ -25,7 +26,7 @@ export function CategoryCards({ resources, onSelect }: Props) {
                 onSelect(group.category);
               }}
             >
-              <CategoryIcon category={group.category} large />
+              <CategoryIcon category={group.category} size={iconSize} />
               <strong>{group.label}</strong>
               <span className="text-xs font-normal text-muted-foreground">{count}</span>
             </Button>

@@ -1,7 +1,6 @@
 import { Loading } from '@/components/shared/Loading';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { Users } from 'lucide-react';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
 import { Page, Section } from '@/components/shared/Page';
@@ -22,6 +21,7 @@ import {
 import { teamSchema } from '../schemas';
 import { teamCounts } from '../labels';
 import { ManagerTeamDetail } from './ManagerTeamDetail';
+import { TeamArt } from './TeamArt';
 import { Transfers } from './Transfers';
 
 const nameSchema = teamSchema.pick({ name: true });
@@ -133,9 +133,7 @@ export function ManagerTeamsPage({
                     onTeamSelect(team.id);
                   }}
                 >
-                  <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                    <Users aria-hidden="true" className="size-6" />
-                  </span>
+                  <TeamArt className="size-10 shrink-0" />
                   <span className="flex min-w-0 flex-col gap-1">
                     <strong className="text-base wrap-anywhere">{team.name}</strong>
                     <span className="text-sm font-normal text-muted-foreground">

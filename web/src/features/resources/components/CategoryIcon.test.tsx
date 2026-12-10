@@ -19,8 +19,14 @@ describe('ícone da categoria', () => {
   );
 
   it('RF16: nos cartões de categoria o desenho é maior', () => {
-    const { container } = render(<CategoryIcon category="room" large />);
+    const { container } = render(<CategoryIcon category="room" size="large" />);
 
     expect(container.querySelector('span')).toHaveClass('w-40');
+  });
+
+  it('RF16: usa a miniatura de 40 px quando pedida', () => {
+    const { container } = render(<CategoryIcon category="room" size="small" />);
+
+    expect(container.querySelector('span')).toHaveClass('w-10');
   });
 });

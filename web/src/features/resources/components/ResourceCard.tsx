@@ -7,7 +7,7 @@ export function ResourceCard({ resource }: { resource: Resource }) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
-        <CategoryIcon category={resource.category} />
+        <CategoryIcon category={resource.category} size="small" />
         <strong className="min-w-0">{resource.name}</strong>
       </div>
       <ResourceSummary resource={resource} />
