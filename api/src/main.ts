@@ -19,7 +19,10 @@ async function bootstrap(): Promise<void> {
   setupApp(app);
   setupApiDocs(app, config.get('NODE_ENV', { infer: true }));
   app.enableShutdownHooks();
-  await app.listen(config.get('API_PORT', { infer: true }), '0.0.0.0');
+  await app.listen(
+    config.get('API_PORT', { infer: true }),
+    config.get('API_HOST', { infer: true }),
+  );
 }
 
 void bootstrap();

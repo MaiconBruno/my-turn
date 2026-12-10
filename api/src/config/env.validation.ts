@@ -45,6 +45,11 @@ export class EnvironmentVariables {
   @Max(65535)
   API_PORT: number = 47300;
 
+  /** Onde a API escuta. No Docker, todas as interfaces da rede interna; no `make dev`, só a máquina. */
+  @IsString()
+  @IsNotEmpty()
+  API_HOST: string = '0.0.0.0';
+
   @IsEnum(LogLevel)
   LOG_LEVEL: LogLevel = LogLevel.Log;
 
