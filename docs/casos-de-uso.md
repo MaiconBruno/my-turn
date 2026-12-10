@@ -31,7 +31,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **UC04** Promover e rebaixar usuário (admin). O último gerente de uma equipe só é rebaixado depois que o admin indica outro gerente ou transfere os colaboradores.
 - **UC05** Bloquear e desbloquear usuário (admin). O bloqueio impede novas reservas.
 - **UC34** Anonimizar usuário que saiu da empresa (admin).
-- **UC27** Consultar usuários. O admin vê todos, com filtro por equipe. O gerente vê os membros das próprias equipes e os colaboradores sem equipe.
+- **UC27** Consultar usuários. O admin vê todos, com filtro por equipe e busca por nome. O gerente vê os membros das próprias equipes e os colaboradores sem equipe.
 
 ### Equipes
 - **UC25** Criar e editar equipe. O admin cria e edita qualquer equipe e define os gerentes. O gerente cria a própria equipe (até 3) e vira gerente dela.
@@ -94,7 +94,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **Reservas na mudança de equipe:** quando um colaborador é transferido ou removido, ou um gerente é rebaixado, todas as reservas continuam valendo. As pendentes passam para a fila de aprovação da nova equipe, ou do admin se a pessoa ficar sem equipe. As confirmadas seguem confirmadas, inclusive as aprovadas por um gerente que foi rebaixado. Os envolvidos são avisados.
 
 ### 3.3 Consulta de usuários
-- Admin: vê todos os usuários, com filtro por equipe, e pode vincular qualquer pessoa a qualquer equipe.
+- Admin: vê todos os usuários, com filtro por equipe e busca por nome (o gerente também busca por nome no que pode ver), e pode vincular qualquer pessoa a qualquer equipe.
 - Gerente: vê os membros das próprias equipes e a lista de colaboradores sem equipe.
 - Colaborador: não tem tela de usuários. Só busca participantes, dentro da própria equipe (seção 3.7).
 - O e-mail aparece mascarado conforme a seção 3.13.

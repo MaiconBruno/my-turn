@@ -17,6 +17,19 @@ describe('redactPath', () => {
     );
   });
 
+  it('RNF31: o nome buscado em usuários não vai para o log do Nginx', () => {
+    const nginx = readFileSync(join(__dirname, '../../../../web/nginx.conf'), 'utf8');
+    const source = /"~(\^\(\?<before_name>.*)" "\$before_name:nome\$after_name";/.exec(nginx)?.[1];
+    // O texto do arquivo é a própria expressão: o Nginx usa a sintaxe de grupos do JavaScript.
+    const rule = new RegExp(String(source));
+    const hide = (url: string) => url.replace(rule, '$<before_name>:nome$<after_name>');
+
+    expect(hide('/api/users?page=1&name=Fulano')).toBe('/api/users?page=1&name=:nome');
+    expect(hide('/usuarios?busca=Fulano%20Silva&pagina=2')).toBe('/usuarios?busca=:nome&pagina=2');
+    expect(hide('/api/teams?name=Produto')).toBe('/api/teams?name=Produto');
+    expect(nginx).toContain('"$request_method $safe_uri"');
+  });
+
   it('RNF31: toda rota da API com :token na URL é mascarada, também no Nginx', () => {
     const root = join(__dirname, '../..');
     const nginx = readFileSync(join(root, '../../web/nginx.conf'), 'utf8');

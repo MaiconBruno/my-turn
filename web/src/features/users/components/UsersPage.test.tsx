@@ -285,6 +285,25 @@ describe('busca por nome', () => {
     });
   });
 
+  it('RF50: o que se digita enquanto a URL atualiza não é apagado, nem enche o histórico', async () => {
+    fakeApi(reads);
+    const { user: person, router } = await renderRoute('/usuarios');
+    const before = router.history.length;
+    const field = await screen.findByLabelText('Buscar por nome');
+
+    await person.type(field, 'Ca');
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ busca: 'Ca' });
+    });
+    await person.type(field, 'io');
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ busca: 'Caio' });
+    });
+
+    expect(field).toHaveValue('Caio');
+    expect(router.history.length).toBe(before);
+  });
+
   it('RF50: o campo vem preenchido pela URL e acompanha o voltar do navegador', async () => {
     fakeApi(reads);
     const { router } = await renderRoute('/usuarios?busca=Lia');

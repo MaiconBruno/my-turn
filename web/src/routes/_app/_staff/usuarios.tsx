@@ -23,13 +23,14 @@ export const Route = createFileRoute('/_app/_staff/usuarios')({
 function UsersRoute() {
   const { equipe, busca, pagina, convites } = Route.useSearch();
   const navigate = Route.useNavigate();
-  const change = (next: Search) =>
-    void navigate({ search: (prev) => ({ ...prev, ...next }), resetScroll: false });
+  const change = (next: Search, replace = false) =>
+    void navigate({ search: (prev) => ({ ...prev, ...next }), resetScroll: false, replace });
   return (
     <UsersPage
       name={busca}
       onNameChange={(value) => {
-        change({ busca: value, pagina: undefined });
+        // Sem entrada nova no histórico a cada pausa: "voltar" sai da tela.
+        change({ busca: value, pagina: undefined }, true);
       }}
       teamId={equipe}
       onTeamChange={(value) => {

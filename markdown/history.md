@@ -16,7 +16,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — RF50, RF81, RF90, glossário, códigos de erro, roadmap do R.10.
 
-**Pendente** — revisão do PR #72.
+**Revisão do PR #72** — corrigidos: a busca não apaga o que se digita durante a navegação nem enche o histórico; o calendário de intervalo acompanha a URL; erro de data volta a receber o foco; dica de como trocar o período; teste da máscara do Nginx; casos de uso e arquitetura. O `Calendar` gerado pelo Shadcn se recria a cada renderização (anterior a este PR): ficou como está.
+
+**Pendente** — merge do PR #72.
 
 ## 2026-12-10 — PR #71 em `develop`
 

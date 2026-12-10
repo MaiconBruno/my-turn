@@ -42,15 +42,19 @@ interface Props {
 function useNameSearch(name: string | undefined, onChange: (name?: string) => void) {
   const [term, setTerm] = useState(name ?? '');
   const [seen, setSeen] = useState(name);
-  // A URL mudou por fora (voltar do navegador): o campo acompanha.
+  const [sent, setSent] = useState(name);
+  // Só sincroniza o campo quando a URL muda por fora (voltar do navegador): a chegada do que
+  // foi enviado não pode apagar as letras digitadas enquanto a navegação não terminava.
   if (seen !== name) {
     setSeen(name);
-    if ((term.trim() || undefined) !== name) setTerm(name ?? '');
+    setSent(name);
+    if (name !== sent) setTerm(name ?? '');
   }
   useEffect(() => {
     const next = term.trim() || undefined;
     if (next === name) return undefined;
     const timer = setTimeout(() => {
+      setSent(next);
       onChange(next);
     }, 300);
     return () => {

@@ -169,6 +169,10 @@ describe('detalhe da reserva', () => {
     await user.click(days().getByRole('button', { name: /(^|\D)14 de janeiro de 2030/ }));
     await user.click(screen.getByRole('button', { name: 'Salvar alteração' }));
     expect(await screen.findByText('Informe o último dia.')).toBeInTheDocument();
+    // RNF32: o erro está ligado ao grupo e o foco vai para ele.
+    const group = screen.getByRole('group', { name: 'Dias' });
+    expect(group).toHaveAccessibleDescription('Informe o último dia.');
+    expect(group).toHaveFocus();
     await user.click(days().getByRole('button', { name: /(^|\D)15 de janeiro de 2030/ }));
     await user.click(screen.getByRole('button', { name: 'Salvar alteração' }));
 
