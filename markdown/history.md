@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Celular conferido e INF-06 (Cloudflare) finalizada
+
+**O que foi feito** — a pedido da pessoa responsável: a conferência em celular real (320 a 414 px) está ok, e a publicação no Cloudflare Pages (INF-06, roadmap 8.6) está finalizada. Saíram do README e de `pendencias.md` como pendência; FE-16 foi para "feito".
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `markdown/pendencias.md`, `markdown/roadmap.md`, `tasks/README.md`, `tasks/infra/INF-06-publicacao-cloudflare/roadmap.md`, `tasks/ui/FE-16-responsividade/roadmap.md`.
+
+**Documentação** — README: a frase de estado agora cita só a conferência com leitor de tela (9.3).
+
+**Pendente** — conferência com leitor de tela (9.3); capturas 15 a 17 (admin), com senha de teste atual do admin.
+
 ## 2026-12-10 — Capturas atualizadas e validação dos fluxos (colaborador e gerente)
 
 **O que foi feito** — a pedido da pessoa responsável, os fluxos foram percorridos no navegador com colaborador e gerente, e as capturas de `docs/preview/` foram refeitas sobre a versão atual: 01 a 14, 04b, 06b a 06e, 18 e 19, em PNG, 1440x900 (06d e 06e: 1440x1000) e celular 390x844 com escala 2. Validado: login, início, catálogo, agenda do recurso, nova reserva em sala com mapa (reserva criada, vai para aprovação), conflito de horário da mesma pessoa (recusado com a mensagem do catálogo), alterar reserva, aceitar e recusar pendência pelo gerente, notificações e perfil. O administrador não foi validado nem capturado: o login de teste falhou, porque a senha exibida por `make get-account` já foi trocada. Achados em `pendencias.md`.

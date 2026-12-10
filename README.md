@@ -17,7 +17,7 @@ Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horár
 <sub>Capturas do ambiente de desenvolvimento, com dados fictícios, feitas sobre a versão atual da interface. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 
 > **Estado atual: fases 1 a 10 do [roadmap](markdown/roadmap.md) implementadas, em `develop`.**
-> Faltam a publicação no Cloudflare Pages e as conferências em celular real (8.1) e com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs/`](docs/).
+> Falta apenas a conferência com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs`](docs/).
 
 ## O que o sistema faz
 
