@@ -1,4 +1,4 @@
-# Comandos únicos do Falqon, os mesmos para pessoas e para a IA (CLAUDE.md, "Comandos").
+# Comandos únicos do Falqon My Turn, os mesmos para pessoas e para a IA (CLAUDE.md, "Comandos").
 # `make` sozinho lista todos. O ambiente sobe no Docker; lint, tipos e testes rodam no host
 # (os de integração usam o Postgres do `DATABASE_URL`).
 
@@ -47,7 +47,7 @@ env: ## cria o .env a partir do .env.example, se ainda não existir
 
 up: env ## sobe web, api, db e mailpit e espera todos ficarem prontos
 	$(COMPOSE) up -d --build --wait
-	@echo "Falqon:  http://localhost:$(WEB_PORT)"
+	@echo "Falqon My Turn:  http://localhost:$(WEB_PORT)"
 	@echo "Mailpit: http://localhost:$(MAILPIT_WEB_PORT)"
 
 dev: api/node_modules/.installed web/node_modules/.installed env ## hot-reload: banco e Mailpit no Docker, API e front no host (Ctrl+C encerra)
@@ -65,7 +65,7 @@ dev-start:
 	@DATABASE_URL="$(DATABASE_URL)" SEED_ADMIN_NAME="$(SEED_ADMIN_NAME)" \
 	  SEED_ADMIN_EMAIL="$(SEED_ADMIN_EMAIL)" SEED_ADMIN_PASSWORD="$(SEED_ADMIN_PASSWORD)" \
 	  npm --prefix api run --silent db:seed
-	@echo "Falqon (hot-reload): http://localhost:$(DEV_WEB_PORT)"
+	@echo "Falqon My Turn (hot-reload): http://localhost:$(DEV_WEB_PORT)"
 	@echo "Mailpit: http://localhost:$(MAILPIT_WEB_PORT)"
 	@# Os binários rodam direto, sem npm no meio, para o sinal de encerrar chegar a eles. Se um
 	@# dos dois cair, o outro é encerrado junto.

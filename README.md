@@ -40,7 +40,7 @@ O administrador cadastra recursos, configura o funcionamento, gerencia usuários
 | **Usuários** | **Equipes** | **Veículos cadastrados** |
 | ![Lista de usuários com nível, bloqueio e exclusão](docs/preview/22-usuarios-admin.png) | ![Equipes e membros](docs/preview/23-equipes-admin.png) | ![Recursos da categoria veículo](docs/preview/24-recursos-veiculos-admin.png) |
 
-<sub>Capturas do ambiente de desenvolvimento, com dados fictícios, feitas sobre a versão atual da interface. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
+<sub>Capturas do ambiente de desenvolvimento, com dados fictícios, as da área logada são anteriores ao nome "Falqon My Turn". Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 
 > **Estado atual: fases 1 a 10 do [roadmap](markdown/roadmap.md) implementadas, em `develop`.**
 > Falta apenas a conferência com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs`](docs/).

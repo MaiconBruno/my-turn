@@ -24,6 +24,7 @@ Uma decisão por arquivo, com o que foi **descartado** e por quê. Serve para n�
 | [0018](0018-reserva-no-mapa-pelo-periodo.md) | Reserva no mapa pelo período escolhido, sem lugar clicável (substitui parte da 0016) | aceita |
 | [0019](0019-nova-reserva-no-mapa-e-catalogo-sem-passos.md) | Reserva no mapa em "Nova reserva"; tela do recurso só com a agenda (substitui parte da 0018) | aceita |
 | [0020](0020-calendario-para-equipamento-e-veiculo.md) | Equipamento e veículo reservados no calendário (substitui parte da 0018 e da 0019) | aceita |
+| [0021](0021-fonte-propria-no-titulo-sem-sessao.md) | Fonte própria no título do login | aceita |
 
 ## Como escrever uma ADR
 

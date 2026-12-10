@@ -1,4 +1,4 @@
-<h2 align="center">Falqon em imagens</h2>
+<h2 align="center">Falqon My Turn em imagens</h2>
 <p align="center">Reserva de salas, estações de trabalho, veículos e equipamentos, do login à aprovação.</p>
 
 <p align="center"><img src="03-inicio-colaborador.png" alt="Início do colaborador com as próximas reservas" width="100%"></p>

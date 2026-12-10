@@ -1,4 +1,4 @@
-<h2 align="center">Falqon em imagens</h2>
+<h2 align="center">Falqon My Turn em imagens</h2>
 <p align="center">Reserve salas, estações de trabalho, veículos e equipamentos, escolhendo o lugar direto no mapa.</p>
 
 | Mapa de lugares | Próximas reservas | Catálogo de salas |

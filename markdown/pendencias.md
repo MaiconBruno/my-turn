@@ -9,6 +9,9 @@ Quando uma for resolvida, apague a linha daqui e registre no [histórico](histor
 
 ## 2. Anotado, sem ação
 
+- A troca automática e a flutuação do login não têm botão de pausar (WCAG 2.2.2): a troca para ao escolher uma categoria, e ambas param com "reduzir movimento".
+- A apresentação animada do login (FE-29) não tem requisito próprio em `docs/requisitos.md`.
+- As capturas da área logada em `docs/preview/` ainda mostram o nome antigo, "Falqon".
 - O `error_log` do Nginx não mascara o nome buscado quando a API está fora do ar (a máscara vale só para o log de acesso).
 - A saudação do menu e os desenhos 3D são só visuais e não têm requisito próprio.
 - Os testes de integração emitem o aviso do `pg` "Calling client.query() when the client is already executing a query", que vira erro no `pg` 9. Vale tratar antes de atualizar essa dependência.

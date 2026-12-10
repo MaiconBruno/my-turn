@@ -3,7 +3,7 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/space-grotesk';
 
 /**
- * Tipografia do Falqon. É o único lugar onde a fonte é definida: troque `family` aqui para trocar a
+ * Tipografia do Falqon. É onde a fonte do app é definida (o título do login tem a sua, ADR 0021): troque `family` aqui para trocar a
  * fonte do app inteiro. A fonte é hospedada no próprio app (pacote `@fontsource-variable/inter`,
  * importado acima), sem chamada a CDN de terceiros. Ela é aplicada no boot (`applyTypography`, em
  * main.tsx) e chega às classes do Tailwind (`font-sans`) por meio do `@theme` de src/index.css.
