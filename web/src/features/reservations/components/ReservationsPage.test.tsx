@@ -137,21 +137,24 @@ describe('agenda do recurso', () => {
     });
   });
 
-  it('UC13: o cartão do recurso resume tipo, local, capacidade e descrição, com o calendário', async () => {
-    fakeApi(
-      {
-        '/resources/s1/agenda': {
-          ...agenda,
-          resource: { ...room, location: '2º andar', capacity: 6, description: 'Com TV' },
-        },
-      },
-      {},
-      me,
-    );
+  it('ADR 0019: a tela do recurso mostra só a agenda', async () => {
+    fakeApi({ '/resources/s1/agenda': agenda }, {}, me);
     await renderRoute('/recursos/s1?data=2030-01-07');
 
+    expect(await screen.findByRole('region', { name: 'Agenda' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Recurso' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Escolher data' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Mapa do espaço' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Reservar' })).not.toBeInTheDocument();
+  });
+
+  it('UC14: o cartão do recurso resume tipo, local, capacidade e descrição, com o calendário', async () => {
+    const resource = { ...room, location: '2º andar', capacity: 6, description: 'Com TV' };
+    fakeApi({ '/resources': [resource], '/resources/s1/agenda': { ...agenda, resource } }, {}, me);
+    await renderRoute('/reservas/nova?recurso=s1&data=2030-01-07');
+
     const card = await screen.findByRole('region', { name: 'Recurso' });
-    expect(await within(card).findByText('Sala')).toBeInTheDocument();
+    expect(within(card).getByText('Sala')).toBeInTheDocument();
     expect(within(card).getByText('2º andar')).toBeInTheDocument();
     expect(within(card).getByText('Até 6 pessoas')).toBeInTheDocument();
     expect(within(card).getByText('Com TV')).toBeInTheDocument();
@@ -160,23 +163,18 @@ describe('agenda do recurso', () => {
         name: 'janeiro 2030',
       }),
     ).toBeInTheDocument();
-    expect(within(card).queryByText('Inativo')).not.toBeInTheDocument();
   });
 
-  it('UC13: veículo e equipamento mostram placa, modelo e unidades, sem mapa', async () => {
+  it('UC14: veículo e equipamento mostram placa, modelo e unidades, sem mapa', async () => {
     const resources = [
-      [
-        'v1',
-        { ...car, plate: 'ABC1D23', model: 'Gol 1.0', isActive: false },
-        ['Placa ABC1D23', 'Gol 1.0', 'Inativo'],
-      ],
+      ['v1', { ...car, plate: 'ABC1D23', model: 'Gol 1.0' }, ['Placa ABC1D23', 'Gol 1.0']],
       ['q1', camera, ['4 unidades']],
     ] as const;
     for (const [id, resource, texts] of resources) {
-      fakeApi({ [`/resources/${id}/agenda`]: { ...agenda, resource } }, {}, me);
-      const { unmount } = await renderRoute(`/recursos/${id}?data=2030-01-07`);
+      fakeApi({ '/resources': [resource] }, {}, me);
+      const { unmount } = await renderRoute(`/reservas/nova?recurso=${id}`);
       const card = await screen.findByRole('region', { name: 'Recurso' });
-      for (const text of texts) expect(await within(card).findByText(text)).toBeInTheDocument();
+      for (const text of texts) expect(within(card).getByText(text)).toBeInTheDocument();
       expect(screen.queryByRole('group', { name: 'Mapa do espaço' })).not.toBeInTheDocument();
       unmount();
     }

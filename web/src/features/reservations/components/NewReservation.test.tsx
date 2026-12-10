@@ -14,7 +14,6 @@ const reads = {
   '/reservations/r1': booking(),
 };
 const created = () => HttpResponse.json({ id: 'r1', status: 'pending', version: 1 });
-const COMMAND = expect.any(String) as string;
 
 const MONTHS = [
   'janeiro',
@@ -48,21 +47,36 @@ async function pickDay(user: ReturnType<typeof userEvent.setup>, label: string, 
 }
 
 describe('nova reserva', () => {
-  it('UC14, UC15: reserva a sala com participantes até a capacidade', async () => {
-    const calls = fakeApi(reads, { 'POST /reservations': created }, me);
-    const { user, router } = await renderRoute('/reservas/nova?data=2030-01-07');
+  it('UC14, RF86: sala e estação reservam no mapa sem sair de "Nova reserva"', async () => {
+    const agenda = (resource: object) => ({ resource, businessHours: [], entries: [] });
+    for (const [category, name, chosen] of [
+      ['Salas', 'Sala Aurora (Sala)', room],
+      ['Estações de trabalho', 'Estação 1 (Estação de trabalho)', desk],
+    ] as const) {
+      fakeApi({ ...reads, [`/resources/${chosen.id}/agenda`]: agenda(chosen) }, {}, me);
+      const { user, router, unmount } = await renderRoute('/reservas/nova?data=2030-01-07');
 
-    const step = () => screen.getByRole('listitem', { current: 'step' });
-    const rooms = await screen.findByRole('button', { name: 'Salas: 1 recurso' });
-    expect(step()).toHaveTextContent('Categoria');
-    await user.click(rooms);
-    expect(step()).toHaveTextContent('Recurso');
-    expect(screen.queryByRole('button', { name: /Fechada/ })).not.toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Sala Aurora (Sala)' }));
-    expect(step()).toHaveTextContent('Data e horário');
-    expect(screen.getByLabelText('Data')).toHaveTextContent('07 de janeiro de 2030');
+      const step = () => screen.getByRole('listitem', { current: 'step' });
+      const card = await screen.findByRole('button', { name: `${category}: 1 recurso` });
+      expect(step()).toHaveTextContent('Categoria');
+      await user.click(card);
+      expect(step()).toHaveTextContent('Recurso');
+      expect(screen.queryByRole('button', { name: /Fechada/ })).not.toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name }));
 
-    await user.click(screen.getByRole('button', { name: 'Continuar' }));
+      expect(await screen.findByRole('button', { name: '‹ Voltar aos recursos' })).toBeVisible();
+      expect(step()).toHaveTextContent('Data e horário');
+      expect(router.state.location.pathname).toBe('/reservas/nova');
+      expect(screen.queryByRole('region', { name: 'Agenda' })).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('UC14: o formulário por hora cobra início e fim em ordem', async () => {
+    fakeApi(reads, {}, me);
+    const { user } = await renderRoute('/reservas/nova?recurso=q1&data=2030-01-07');
+
+    await user.click(await screen.findByRole('button', { name: 'Continuar' }));
     expect(await screen.findByText('Informe o início.')).toBeInTheDocument();
     expect(screen.getByText('Informe o fim.')).toBeInTheDocument();
 
@@ -70,37 +84,6 @@ describe('nova reserva', () => {
     await user.type(screen.getByLabelText('Fim'), '09:00');
     await user.click(screen.getByRole('button', { name: 'Continuar' }));
     expect(await screen.findByText('O fim precisa ser depois do início.')).toBeInTheDocument();
-    await user.clear(screen.getByLabelText('Fim'));
-    await user.type(screen.getByLabelText('Fim'), '11:00');
-    await user.click(screen.getByRole('button', { name: 'Continuar' }));
-    expect(screen.getByText('07 de janeiro de 2030 · 10:00 às 11:00')).toBeInTheDocument();
-    expect(screen.queryByLabelText(/em nome de/)).not.toBeInTheDocument();
-
-    const search = screen.getByLabelText('Participantes');
-    await user.type(search, 'li{Enter}');
-    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
-    await user.type(screen.getByLabelText('Participantes'), 'bi');
-    await user.click(await screen.findByRole('button', { name: 'Adicionar Bia (sem equipe)' }));
-    expect(screen.getByText('Não há mais lugares na sala.')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Remover Bia' }));
-    await user.click(screen.getByRole('button', { name: 'Reservar' }));
-
-    await waitFor(() => {
-      expect(router.state.location.pathname).toBe('/reservas/r1');
-    });
-    expect(writesOf(calls)).toEqual([
-      {
-        method: 'POST',
-        path: '/reservations',
-        body: {
-          commandId: COMMAND,
-          resourceId: 's1',
-          startAt: '2030-01-07T10:00:00-03:00',
-          endAt: '2030-01-07T11:00:00-03:00',
-          participantIds: ['p1'],
-        },
-      },
-    ]);
   });
 
   it('RNF07: repete a chave no mesmo pedido e troca quando ele muda', async () => {
@@ -109,7 +92,7 @@ describe('nova reserva', () => {
       { 'POST /reservations': () => refuse('SLOT_UNAVAILABLE', 409) },
       me,
     );
-    const { user } = await renderRoute('/reservas/nova?recurso=e1&data=2030-01-07');
+    const { user } = await renderRoute('/reservas/nova?recurso=q1&data=2030-01-07');
 
     await user.type(await screen.findByLabelText('Início'), '10:00');
     await user.type(screen.getByLabelText('Fim'), '11:00');
@@ -205,12 +188,12 @@ describe('nova reserva', () => {
 
   it('RNF14: troca de recurso e volta às categorias', async () => {
     fakeApi(reads, {}, me);
-    const { user, router } = await renderRoute('/reservas/nova?recurso=e1');
+    const { user, router } = await renderRoute('/reservas/nova?recurso=v1');
 
     await user.click(await screen.findByRole('button', { name: '‹ Voltar aos recursos' }));
 
     expect(await screen.findByRole('group', { name: 'Recurso' })).toBeInTheDocument();
-    expect(router.state.location.search).toEqual({ categoria: 'workstation' });
+    expect(router.state.location.search).toEqual({ categoria: 'vehicle' });
     await user.click(screen.getByRole('button', { name: '‹ Voltar às categorias' }));
     expect(await screen.findByRole('list', { name: 'Categorias' })).toBeInTheDocument();
     expect(router.state.location.search).toEqual({});

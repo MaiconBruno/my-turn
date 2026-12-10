@@ -10,6 +10,8 @@ interface Props<Item> {
   empty: string;
   /** Cartões em grade (1, 2 ou 3 colunas) em vez de linhas. */
   grid?: boolean;
+  /** Na grade, cartões compactos e clicáveis por inteiro (o filho traz um link esticado). */
+  subtle?: boolean;
   children: (item: Item) => ReactNode;
 }
 
@@ -20,6 +22,7 @@ export function QueryList<Item extends { id: string }>({
   items,
   empty,
   grid = false,
+  subtle = false,
   children,
 }: Props<Item>) {
   if (query.error) return <ErrorAlert errors={[query.error]} />;
@@ -37,7 +40,9 @@ export function QueryList<Item extends { id: string }>({
           key={item.id}
           className={
             grid
-              ? 'flex flex-col justify-between gap-4 rounded-lg border border-border bg-card p-4'
+              ? subtle
+                ? 'relative flex items-center gap-3 rounded-md border border-border bg-card p-3 shadow-xs transition-colors hover:bg-muted/60'
+                : 'flex flex-col justify-between gap-4 rounded-lg border border-border bg-card p-4'
               : 'flex flex-wrap items-center justify-between gap-3 rounded-md px-2 py-3 transition-colors hover:bg-muted/60'
           }
         >

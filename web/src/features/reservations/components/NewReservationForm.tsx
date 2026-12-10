@@ -30,16 +30,14 @@ interface Props {
 }
 
 /**
- * UC14, UC15 em passos (FE-23): data e horário, depois a confirmação. Um formulário só, para os
+ * UC14 em passos (FE-23), para veículo e equipamento: data e horário, depois a confirmação. Um formulário só, para os
  * valores e a chave do pedido (RNF07) sobreviverem à ida e volta; a API continua quem decide.
  */
 export function NewReservationForm({ resource, date, onBehalf, onChangeResource }: Props) {
   const [step, setStep] = useState<3 | 4>(3);
   const daily = resource.bookingMode === 'daily';
   const equipment = resource.category === 'equipment';
-  const places = resource.category === 'room' ? (resource.capacity ?? 1) - 1 : 0;
   const [owner, setOwner] = useState<Named[]>([]);
-  const [participants, setParticipants] = useState<Named[]>([]);
   const commandId = useCommandId();
   const navigate = useNavigate();
   const create = useAction(createReservation, RESERVATION_WRITES);
@@ -54,7 +52,6 @@ export function NewReservationForm({ resource, date, onBehalf, onChangeResource 
       ...toPeriod(values, daily),
       ownerId: owner[0]?.id,
       quantity: equipment ? Number(values.quantity) : undefined,
-      participantIds: places > 0 ? participants.map((person) => person.id) : undefined,
     };
     create.mutate(
       { ...body, commandId: commandId(body) },
@@ -141,15 +138,6 @@ export function NewReservationForm({ resource, date, onBehalf, onChangeResource 
                     chosen={owner}
                     max={1}
                     onChange={setOwner}
-                  />
-                )}
-                {places > 0 && (
-                  <PeoplePicker
-                    id="participants"
-                    label="Participantes"
-                    chosen={participants}
-                    max={places}
-                    onChange={setParticipants}
                   />
                 )}
                 <ErrorAlert errors={[create.error]} />

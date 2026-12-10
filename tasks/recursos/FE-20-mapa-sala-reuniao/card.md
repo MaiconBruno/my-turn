@@ -10,7 +10,7 @@
 
 ## O quê e por quê
 
-> **2026-12-09:** o desenho da sala na tela do recurso (cadeiras pela capacidade, ocupadas pelo dono e pelos participantes) foi entregue no FE-18. Fica aqui a reação ao `PeoplePicker` na nova reserva.
+> **2026-12-09:** o desenho da sala em "Nova reserva" (ADR 0019; cadeiras pela capacidade, ocupadas pelo dono e pelos participantes) foi entregue no FE-18. Fica aqui a reação ao `PeoplePicker` na nova reserva.
 
 Slots que aparecem dinamicamente conforme o número de participantes (dono mais participantes ativos), limitados pela capacidade. Reage ao `PeoplePicker` na criação da reserva.
 

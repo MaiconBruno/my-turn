@@ -6,6 +6,7 @@ import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
 import { sessionQuery } from '@/features/auth/queries';
+import { CategoryIcon } from '@/features/resources/components/CategoryIcon';
 import { useTeams } from '@/features/teams/queries';
 import { useMine, useTeamReservations } from '../queries';
 import type { Reservation, Scope } from '../types';
@@ -98,19 +99,26 @@ function List({
           Mostrando só as {PAGE_LIMIT} primeiras reservas.
         </p>
       )}
-      <QueryList label={label} query={query} items={items} empty="Nenhuma reserva neste período.">
+      <QueryList
+        label={label}
+        query={query}
+        items={items}
+        empty="Nenhuma reserva neste período."
+        grid
+        subtle
+      >
         {(reservation) => (
           <>
-            <ReservationSummary reservation={reservation} showOwner={showOwner} />
-            <Button asChild variant="outline" size="sm">
-              <Link
-                to="/reservas/$id"
-                params={{ id: reservation.id }}
-                aria-label={`Abrir ${reservation.resource.name}`}
-              >
-                Abrir
-              </Link>
-            </Button>
+            <CategoryIcon category={reservation.resource.category} />
+            <div className="min-w-0">
+              <ReservationSummary reservation={reservation} showOwner={showOwner} compact />
+            </div>
+            <Link
+              to="/reservas/$id"
+              params={{ id: reservation.id }}
+              aria-label={`Abrir ${reservation.resource.name}`}
+              className="absolute inset-0 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            />
           </>
         )}
       </QueryList>

@@ -7,9 +7,21 @@ import { SpaceMap, type Seat } from '@/components/shared/agenda/SpaceMap';
 import type { Opening } from '@/components/shared/agenda/types';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from '@/components/ui/alert-dialog';
 import { Button } from '@/components/ui/button';
 import { sessionQuery } from '@/features/auth/queries';
 import type { Resource } from '@/features/resources/types';
+import { formatLongDay } from '@/lib/date';
 import { notifySuccess } from '@/lib/notify';
 import { useAction } from '@/lib/use-action';
 import { createReservation } from '../api';
@@ -183,9 +195,41 @@ function PeriodMap({
       )}
       <ErrorAlert errors={[create.error]} />
       {bookable && (
-        <Button className="self-center" disabled={!free || create.isPending} onClick={reserve}>
-          Reservar das {period.start} às {period.end}
-        </Button>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button className="self-center" disabled={!free || create.isPending}>
+              Reservar das {period.start} às {period.end}
+            </Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent className="max-w-sm border-0 shadow-card">
+            <AlertDialogHeader>
+              <AlertDialogTitle>Confirmar reserva?</AlertDialogTitle>
+              <AlertDialogDescription>
+                {resource.name}, {formatLongDay(date)}, das {period.start} às {period.end}.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            {(owner.length > 0 || participants.length > 0) && (
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
+                {owner[0] && (
+                  <>
+                    <dt className="text-muted-foreground">Em nome de</dt>
+                    <dd>{owner[0].name}</dd>
+                  </>
+                )}
+                {participants.length > 0 && (
+                  <>
+                    <dt className="text-muted-foreground">Participantes</dt>
+                    <dd>{participants.map((person) => person.name).join(', ')}</dd>
+                  </>
+                )}
+              </dl>
+            )}
+            <AlertDialogFooter>
+              <AlertDialogCancel>Voltar</AlertDialogCancel>
+              <AlertDialogAction onClick={reserve}>Confirmar reserva</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       )}
     </div>
   );

@@ -8,6 +8,8 @@ import { CategoryHeader } from '@/features/resources/components/CategoryHeader';
 import { useResources } from '@/features/resources/queries';
 import type { Category } from '@/features/resources/types';
 import { ResourcePicker } from '@/features/resources/components/ResourcePicker';
+import { today } from '@/lib/date';
+import { MapBooking } from './MapBooking';
 import { NewReservationForm } from './NewReservationForm';
 import { Steps } from '@/components/shared/Steps';
 import { BlockedNotice } from '@/components/shared/BlockedNotice';
@@ -16,11 +18,24 @@ interface Props {
   resourceId?: string;
   category?: Category;
   date?: string;
+  start?: string;
+  end?: string;
+  onDateChange: (date: string) => void;
+  onPeriodChange: (start?: string, end?: string) => void;
   onChoose: (choice: { categoria?: Category; recurso?: string }) => void;
 }
 
 /** UC14 em passos (FE-23): categoria, recurso, data e horário, confirmação. */
-export function NewReservationPage({ resourceId, category, date, onChoose }: Props) {
+export function NewReservationPage({
+  resourceId,
+  category,
+  date,
+  start,
+  end,
+  onDateChange,
+  onPeriodChange,
+  onChoose,
+}: Props) {
   const { data: user } = useSuspenseQuery(sessionQuery);
   const resources = useResources();
   // O administrador também enxerga os inativos, que não aceitam reserva.
@@ -32,6 +47,26 @@ export function NewReservationPage({ resourceId, category, date, onChoose }: Pro
     return (
       <Page title="Nova reserva">
         <BlockedNotice />
+      </Page>
+    );
+  }
+
+  // ADR 0019: sala e estação se reservam no mapa, sem sair de "Nova reserva".
+  if (chosen && (chosen.category === 'room' || chosen.category === 'workstation')) {
+    return (
+      <Page title="Nova reserva">
+        <MapBooking
+          key={chosen.id}
+          resource={chosen}
+          date={date ?? today()}
+          start={start}
+          end={end}
+          onDateChange={onDateChange}
+          onPeriodChange={onPeriodChange}
+          onChangeResource={() => {
+            onChoose({ categoria: chosen.category });
+          }}
+        />
       </Page>
     );
   }

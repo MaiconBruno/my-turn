@@ -12,9 +12,9 @@
 
 Reorganizar `NewReservationForm` e `PeriodFields` em passos curtos, como no Koalendar: escolher o recurso (mapa, caixa ou lista), escolher data e horário em calendário, confirmar. Só UX: as regras e a chamada à API são as de hoje.
 
-Para sala e estação, a ordem "data e horário, depois o mapa, depois reservar" já está pronta na tela do recurso (FE-18, ADR 0018). Aqui fica o mesmo padrão para veículo e equipamento e para `/reservas/nova`.
+Para sala e estação, a ordem "data e horário, depois o mapa, depois reservar" está em `/reservas/nova` (FE-18, ADR 0018 e 0019). Aqui fica o mesmo padrão para veículo e equipamento.
 
-Pedido da pessoa responsável (2026-12-09): o fluxo começa por cartões de categoria; ao clicar, lista os recursos dela; os passos aparecem do início ao fim, também no catálogo (`/recursos`) e na tela do recurso. Os mapas de equipamento e veículo (FE-21, FE-22) continuam à parte.
+Pedido da pessoa responsável (2026-12-09): o fluxo começa por cartões de categoria; ao clicar, lista os recursos dela; os passos aparecem do início ao fim. Mudança de 2026-12-10 (ADR 0019): os passos ficam só em "Nova reserva"; o catálogo e a tela do recurso não têm passos. Os mapas de equipamento e veículo (FE-21, FE-22) continuam à parte.
 
 ## Fora do escopo
 
