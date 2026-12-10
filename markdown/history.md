@@ -16,7 +16,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — é a própria entrega. `CLAUDE.md` da raiz, requisitos, fluxos, matriz e códigos de erro não precisaram mudar.
 
-**Pendente** — revisão e merge do PR; capturas de tela novas para o README; ADR 0014 ainda como "proposta".
+**Pendente** — revisão e merge do PR #73; capturas de tela novas para o README; ADR 0014 ainda como "proposta".
 
 ## 2026-12-10 — Revisão e merge do PR #72 (UC26, RF56)
 
