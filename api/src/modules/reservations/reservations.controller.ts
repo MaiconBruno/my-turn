@@ -40,13 +40,13 @@ export class ReservationsController {
 
   @Get('reservations/mine')
   mine(@CurrentUser() actor: SessionUser, @Query() query: ListReservationsDto) {
-    return this.reservations.mine(actor, query.scope);
+    return this.reservations.mine(actor, query);
   }
 
   @Roles('admin', 'manager')
   @Get('reservations/team')
   team(@CurrentUser() actor: SessionUser, @Query() query: ListReservationsDto) {
-    return this.reservations.team(actor, query.scope, query.teamId);
+    return this.reservations.team(actor, query);
   }
 
   @Get('reservations/people')

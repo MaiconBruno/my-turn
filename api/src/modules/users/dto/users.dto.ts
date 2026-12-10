@@ -1,6 +1,7 @@
 import { IsIn, IsOptional, IsUUID, ValidateIf } from 'class-validator';
+import { PageQueryDto } from '../../../common/pagination/page-query.dto';
 
-export class ListUsersDto {
+export class ListUsersDto extends PageQueryDto {
   /** Id da equipe, ou `none` para colaboradores sem equipe. */
   @IsOptional()
   @ValidateIf((dto: ListUsersDto) => dto.teamId !== 'none')

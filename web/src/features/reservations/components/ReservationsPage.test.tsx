@@ -23,7 +23,7 @@ describe('minhas reservas e reservas da equipe', () => {
 
     await user.selectOptions(screen.getByLabelText('Período'), 'past');
     await waitFor(() => {
-      expect(calls.map((call) => call.path)).toContain('/reservations/mine?scope=past');
+      expect(calls.map((call) => call.path)).toContain('/reservations/mine?scope=past&page=1');
     });
   });
 
@@ -37,13 +37,14 @@ describe('minhas reservas e reservas da equipe', () => {
     expect(await screen.findByText('Nenhuma reserva neste período.')).toBeInTheDocument();
 
     await user.selectOptions(screen.getByLabelText('Mostrar'), 'team');
-    expect(await screen.findByText('Confirmada')).toBeInTheDocument();
+    const list = await screen.findByRole('list', { name: 'Reservas da equipe' });
+    expect(within(list).getByText('Confirmada')).toBeInTheDocument();
     expect(screen.getByText('Caio')).toBeInTheDocument();
     await user.selectOptions(await screen.findByLabelText('Filtrar por equipe'), 't2');
 
     await waitFor(() => {
       expect(calls.map((call) => call.path)).toContain(
-        '/reservations/team?scope=upcoming&teamId=t2',
+        '/reservations/team?scope=upcoming&page=1&teamId=t2',
       );
     });
     await user.selectOptions(screen.getByLabelText('Período'), 'past');
@@ -64,12 +65,44 @@ describe('minhas reservas e reservas da equipe', () => {
     expect(screen.getByRole('link', { name: 'Nova reserva' })).toBeInTheDocument();
   });
 
-  it('UC20: avisa quando a lista foi cortada', async () => {
-    const many = Array.from({ length: 100 }, (_, index) => booking({ id: `r${String(index)}` }));
-    fakeApi({ '/reservations/mine': many }, {}, me);
-    await renderRoute('/reservas');
+  it('RNF35: mostra 10 reservas por página, e a página fica na URL', async () => {
+    const many = Array.from({ length: 12 }, (_, index) => booking({ id: `r${String(index)}` }));
+    const calls = fakeApi({ '/reservations/mine': many }, {}, me);
+    const { user, router } = await renderRoute('/reservas');
 
-    expect(await screen.findByRole('status')).toHaveTextContent('só as 100 primeiras');
+    expect(await screen.findByText('Página 1 de 2')).toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /^Abrir/ })).toHaveLength(10);
+    await user.click(screen.getByRole('button', { name: 'Próxima' }));
+
+    await waitFor(() => {
+      expect(screen.getAllByRole('link', { name: /^Abrir/ })).toHaveLength(2);
+    });
+    expect(router.state.location.search).toEqual({ pagina: 2 });
+    expect(calls.map((call) => call.path)).toContain('/reservations/mine?scope=upcoming&page=2');
+
+    // Filtro novo volta para a primeira página.
+    await user.selectOptions(screen.getByLabelText('Situação'), 'confirmed');
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ situacao: 'confirmed' });
+    });
+  });
+
+  it('RF90: categoria, recurso e período vão para a API e dá para limpar', async () => {
+    const calls = fakeApi({ '/reservations/mine': [], '/resources': [room, camera] }, {}, me);
+    const { user, router } = await renderRoute('/reservas?de=2030-01-07&ate=2030-01-08');
+
+    await user.selectOptions(await screen.findByLabelText('Categoria'), 'room');
+    await user.selectOptions(screen.getByLabelText('Recurso'), room.id);
+
+    await waitFor(() => {
+      expect(calls.map((call) => call.path)).toContain(
+        `/reservations/mine?category=room&resourceId=${room.id}&from=2030-01-07&to=2030-01-08&scope=upcoming&page=1`,
+      );
+    });
+    await user.click(screen.getByRole('button', { name: 'Limpar filtros' }));
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({});
+    });
   });
 
   it('UC13: o colaborador consulta os recursos por categoria', async () => {
@@ -85,7 +118,7 @@ describe('minhas reservas e reservas da equipe', () => {
     expect(screen.getByRole('link', { name: 'Ver agenda de Sala Aurora' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Cadastrar recurso' })).not.toBeInTheDocument();
     await waitFor(() => {
-      expect(calls.map((call) => call.path)).toContain('/resources?category=room');
+      expect(calls.map((call) => call.path)).toContain('/resources?category=room&page=1');
     });
     expect(router.state.location.search).toEqual({ categoria: 'room' });
     await user.click(screen.getByRole('button', { name: '‹ Voltar às categorias' }));

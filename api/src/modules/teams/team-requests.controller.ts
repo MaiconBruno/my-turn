@@ -1,10 +1,11 @@
-import { Body, Controller, Get, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Post, Query } from '@nestjs/common';
 import { CurrentUser, Roles } from '../../common/auth/decorators';
 import type { SessionUser } from '../../common/auth/types';
 import { IdParam } from '../../common/errors/request-input';
 import { ManagerRequestDto, TransferRequestDto } from './dto/teams.dto';
 import { ManagerRequestsService } from './manager-requests.service';
 import { TeamTransfersService } from './team-transfers.service';
+import { PageQueryDto } from '../../common/pagination/page-query.dto';
 
 /** O admin move direto, sem pedido (RF10): pedir é só do gerente. */
 @Roles('manager')
@@ -13,8 +14,8 @@ export class TeamTransfersController {
   constructor(private readonly transfers: TeamTransfersService) {}
 
   @Get()
-  sent(@CurrentUser() actor: SessionUser) {
-    return this.transfers.sent(actor.id);
+  sent(@CurrentUser() actor: SessionUser, @Query() query: PageQueryDto) {
+    return this.transfers.sent(actor.id, query.page);
   }
 
   @Get('candidates')
@@ -41,8 +42,8 @@ export class ManagerRequestsController {
   constructor(private readonly requests: ManagerRequestsService) {}
 
   @Get()
-  sent(@CurrentUser() actor: SessionUser) {
-    return this.requests.sent(actor.id);
+  sent(@CurrentUser() actor: SessionUser, @Query() query: PageQueryDto) {
+    return this.requests.sent(actor.id, query.page);
   }
 
   @Get('candidates')

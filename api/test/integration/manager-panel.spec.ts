@@ -1,5 +1,5 @@
 import '../helpers/env-limits';
-import { reserve, startApp, statusOf, workday, type TestApp } from '../helpers/app';
+import { itemsOf, reserve, startApp, statusOf, workday, type TestApp } from '../helpers/app';
 
 type Client = Awaited<ReturnType<TestApp['signIn']>>;
 type Body = Record<string, unknown>;
@@ -40,19 +40,27 @@ describe('painel do gerente', () => {
     await app.close();
   });
 
-  const pendingOf = async (client: Client, query = '') =>
-    (await client.get(`/pending${query}`).expect(200)).body as Record<string, Body[]>;
+  const pendingOf = async (client: Client, query = '') => ({
+    reservations: itemsOf(await client.get(`/pending/reservations${query}`).expect(200)),
+    transfers: itemsOf(await client.get('/pending/transfers').expect(200)),
+    managerRequests: itemsOf(await client.get('/pending/manager-requests').expect(200)),
+  });
   const teamOf = async (userId: string) =>
     (await app.db.prisma.user.findUniqueOrThrow({ where: { id: userId } })).teamId;
 
   it('UC25, RF54: o gerente vira gerente do que cria e não escolhe quem gerencia', async () => {
-    const teams = (await marina.get('/teams').expect(200)).body as Body[];
+    const teams = itemsOf(await marina.get('/teams').expect(200));
 
     expect(names(teams)).toEqual(['Produto']);
-    expect(teams[0]).toMatchObject({
-      managers: [{ id: ids.marina, email: 'marina@falqon.test' }],
-      members: [{ id: ids.caio, email: 'ca***@falqon.test' }],
-    });
+    expect(teams[0]).toMatchObject({ managerIds: [ids.marina], memberCount: 1 });
+    const people = async (kind: string) =>
+      itemsOf(await marina.get(`/teams/${ids.produto}/${kind}`).expect(200));
+    expect(await people('managers')).toEqual([
+      expect.objectContaining({ id: ids.marina, email: 'marina@falqon.test' }),
+    ]);
+    expect(await people('members')).toEqual([
+      expect.objectContaining({ id: ids.caio, email: 'ca***@falqon.test' }),
+    ]);
     const chosen = { name: 'Outra', managerIds: [ids.otavio] };
     expect(code(await marina.post('/teams', chosen).expect(403))).toBe('FORBIDDEN_ROLE');
     expect(names((await marina.get('/teams/directory').expect(200)).body)).toEqual([
@@ -71,13 +79,13 @@ describe('painel do gerente', () => {
   });
 
   it('UC27, RF51, RF82: vê os membros e quem está sem equipe, com o e-mail mascarado', async () => {
-    const users = (await marina.get('/users').expect(200)).body as Named[];
+    const users = itemsOf<Named>(await marina.get('/users').expect(200));
 
     expect(names(users)).toEqual(['Caio', 'Solta']);
     expect(users[0]?.email).toBe('ca***@falqon.test');
     const member = await marina.get(`/users?teamId=${ids.produto}`).expect(200);
-    expect(names(member.body)).toEqual(['Caio']);
-    expect(names((await marina.get('/users?teamId=none').expect(200)).body)).toEqual(['Solta']);
+    expect(names(itemsOf(member))).toEqual(['Caio']);
+    expect(names(itemsOf(await marina.get('/users?teamId=none').expect(200)))).toEqual(['Solta']);
     const other = await marina.get(`/users?teamId=${ids.operacoes}`).expect(403);
     expect(code(other)).toBe('FORBIDDEN_SCOPE');
   });
@@ -104,10 +112,10 @@ describe('painel do gerente', () => {
 
     const sent = idOf(await marina.post('/invitations', invite).expect(201));
 
-    expect((await marina.get('/invitations').expect(200)).body).toEqual([
+    expect(itemsOf(await marina.get('/invitations').expect(200))).toEqual([
       expect.objectContaining({ email: 'no***@falqon.test', teamName: 'Produto' }),
     ]);
-    expect((await otavio.get('/invitations').expect(200)).body).toEqual([]);
+    expect(itemsOf(await otavio.get('/invitations').expect(200))).toEqual([]);
     expect(code(await otavio.post(`/invitations/${sent}/cancel`).expect(403))).toBe(
       'FORBIDDEN_SCOPE',
     );
@@ -135,7 +143,7 @@ describe('painel do gerente', () => {
     const transfer = idOf(await ask(ids.rui, ids.produto).expect(201));
 
     expect(code(await ask(ids.rui, ids.produto))).toBe('TRANSFER_ALREADY_PENDING');
-    expect((await marina.get('/team-transfers').expect(200)).body).toEqual([
+    expect(itemsOf(await marina.get('/team-transfers').expect(200))).toEqual([
       { id: transfer, userName: 'Rui', fromTeamName: 'Operacoes', toTeamName: 'Produto' },
     ]);
     // O pedido é o aceite de quem pediu: só a outra ponta decide (RF12).
@@ -194,14 +202,14 @@ describe('painel do gerente', () => {
     expect((await pendingOf(marina)).reservations).toEqual([
       expect.objectContaining({ id: mine.id, teamName: 'Produto' }),
     ]);
-    const filtered = await pendingOf(marina, `?teamId=${ids.produto}&type=reservations`);
+    const filtered = await pendingOf(marina, `?teamId=${ids.produto}`);
     expect(filtered.reservations).toHaveLength(1);
     expect((await pendingOf(admin, `?teamId=${ids.operacoes}`)).reservations).toEqual([
       expect.objectContaining({ id: theirs.id }),
     ]);
-    expect(code(await marina.get(`/pending?teamId=${ids.operacoes}`).expect(403))).toBe(
-      'FORBIDDEN_SCOPE',
-    );
+    expect(
+      code(await marina.get(`/pending/reservations?teamId=${ids.operacoes}`).expect(403)),
+    ).toBe('FORBIDDEN_SCOPE');
     expect(code(await marina.post(`/reservations/${theirs.id}/approve`).expect(403))).toBe(
       'FORBIDDEN_SCOPE',
     );
@@ -224,7 +232,7 @@ describe('painel do gerente', () => {
     const request = idOf(await ask(ids.produto, ids.otavio).expect(201));
 
     expect(code(await ask(ids.produto, ids.otavio))).toBe('MANAGER_REQUEST_ALREADY_PENDING');
-    expect((await marina.get('/team-manager-requests').expect(200)).body).toEqual([
+    expect(itemsOf(await marina.get('/team-manager-requests').expect(200))).toEqual([
       { id: request, type: 'join', teamName: 'Produto', toManagerName: 'Otavio' },
     ]);
     expect((await pendingOf(marina)).managerRequests).toEqual([]);
@@ -233,7 +241,10 @@ describe('painel do gerente', () => {
       'FORBIDDEN_SCOPE',
     );
     await otavio.post(`/team-manager-requests/${request}/accept`).expect(204);
-    expect(names((await otavio.get('/teams').expect(200)).body)).toEqual(['Operacoes', 'Produto']);
+    expect(names(itemsOf(await otavio.get('/teams').expect(200)))).toEqual([
+      'Operacoes',
+      'Produto',
+    ]);
     expect(code(await ask(ids.produto, ids.otavio))).toBe('VALIDATION_ERROR');
   });
 
@@ -252,7 +263,7 @@ describe('painel do gerente', () => {
       .post(`/team-manager-requests/${request}/accept`)
       .expect(204);
 
-    expect((await marina.get('/teams').expect(200)).body).toEqual([]);
+    expect(itemsOf(await marina.get('/teams').expect(200))).toEqual([]);
     await expect(
       app.db.prisma.teamTransfer.findUniqueOrThrow({ where: { id: transfer } }),
     ).resolves.toMatchObject({ status: 'canceled' });
@@ -349,7 +360,7 @@ describe('painel do gerente', () => {
 
     const again = idOf(await admin.post(`/invitations/${sent}/resend`).expect(200));
 
-    expect((await own.client.get('/invitations').expect(200)).body).toEqual([
+    expect(itemsOf(await own.client.get('/invitations').expect(200))).toEqual([
       expect.objectContaining({ id: again }),
     ]);
     await own.client.post(`/invitations/${again}/cancel`).expect(204);
@@ -478,12 +489,16 @@ describe('painel do gerente', () => {
     const client = await app.signIn('curiosa@falqon.test');
     for (const path of [
       '/teams',
+      '/teams/options',
       '/teams/directory',
+      '/users/options',
       '/team-transfers',
       '/team-transfers/candidates',
       '/team-manager-requests',
       '/team-manager-requests/candidates',
-      '/pending',
+      '/pending/reservations',
+      '/pending/transfers',
+      '/pending/manager-requests',
       '/invitations',
     ]) {
       expect(code(await client.get(path).expect(403))).toBe('FORBIDDEN_ROLE');

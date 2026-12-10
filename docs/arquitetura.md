@@ -233,7 +233,7 @@ web/
 ```
 
 - Rotas em português na URL (o que o usuário vê); nomes de pastas de `features/` e de código em inglês.
-- Filtros de tela (categoria, equipe, período, tipo de pendência, tipo e área da auditoria) ficam nos parâmetros de URL tipados do TanStack Router, então a tela filtrada pode ser recarregada ou compartilhada.
+- Filtros de tela (categoria, equipe, período, tipo de pendência, tipo e área da auditoria) ficam nos parâmetros de URL tipados do TanStack Router, então a tela filtrada pode ser recarregada ou compartilhada. A página de cada lista também vai na URL (`pagina`), menos a das listas dentro de um cartão de equipe; as listas vêm paginadas da API, em páginas de 10 (RNF35).
 - Cada feature tem um arquivo de chaves do TanStack Query. Depois de uma mutação, a feature invalida as chaves afetadas (ex.: criar reserva invalida agenda do recurso e "minhas reservas").
 - O controle de acesso no front (rotas e menus por perfil) é só conforto de navegação. Quem decide é a API (RNF02).
 - No Cloudflare Pages, a SPA é servida sem `404.html`, então as rotas do front caem no `index.html`, como o Nginx faz localmente.
@@ -351,16 +351,16 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `auth` | login, logout, sessão atual, troca obrigatória, esqueci a senha, redefinir senha | UC01, UC24 |
 | `invitations` e `invitation-links` | criar, listar pendentes, reenviar, cancelar; validar token e aceitar (sem sessão, em `invitation-links`) | UC02, UC03, UC31 |
 | `profile` | ver, editar nome, trocar senha | UC33 |
-| `users` | listar (filtro por equipe), mudar nível, bloquear, desbloquear, anonimizar | UC04, UC05, UC27, UC34 |
+| `users` | listar paginado (filtro por equipe), opções para seletor, mudar nível, bloquear, desbloquear, anonimizar | UC04, UC05, UC27, UC34 |
 | `teams` | listar, nomes de todas (`directory`), criar, editar, gerentes (admin), adicionar membro, remover (admin), mover (admin) | UC06, UC25, UC28 |
 | `team-transfers` | enviadas, candidatos (`candidates`), solicitar, cancelar; aceitar e recusar em `pending` | UC07, UC08, UC32 |
 | `team-manager-requests` | enviados, candidatos (`candidates`), passar ou integrar; aceitar e recusar em `pending` | UC26 |
-| `resources` | listar (filtro por categoria), detalhar, criar, editar (com prévia de impacto), inativar (com prévia), reativar | UC10, UC11, UC13, UC30 |
+| `resources` | listar paginado (filtro por categoria), opções para seletor, detalhar, criar, editar (com prévia de impacto), inativar (com prévia), reativar | UC10, UC11, UC13, UC30 |
 | `resources/:id/agenda` | ocupação do recurso num período | UC13 |
 | `resources/:id/occupancy` | lugares do recurso num dia, para o mapa (ADR 0016) | UC13, RF86 |
 | `settings` | funcionamento (com prévia de impacto), antecedência, limites | UC12 |
 | `reservations` | criar, alterar, cancelar, participantes (com a versão lida), sair, detalhar, minhas, da equipe, busca de pessoas (`people`); aprovar e recusar ficam no módulo `pending` | UC14 a UC21 |
-| `pending` | lista única com filtro por tipo | UC29 |
+| `pending` | três listas paginadas (`/pending/reservations`, com filtros; `/pending/transfers`; `/pending/manager-requests`) | UC29 |
 | `notifications` | listar (timeline), contador de não lidas, marcar uma, marcar todas, confirmar mudança de equipe | UC09, UC22 |
 | `audit` | listar com filtro por tipo e área | UC23 |
 

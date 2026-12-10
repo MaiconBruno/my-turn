@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { LIVE } from '@/lib/query';
 import { fetchNotifications, fetchSummary } from './api';
 
 export const notificationKeys = {
   all: ['notifications'] as const,
-  list: (limit?: number) => ['notifications', 'list', limit ?? 'all'] as const,
+  list: (page: number) => ['notifications', 'list', page] as const,
   summary: ['notifications', 'summary'] as const,
 };
 
@@ -17,9 +17,10 @@ export const useSummary = () =>
     refetchOnWindowFocus: 'always',
   });
 
-export const useNotifications = (limit?: number) =>
+export const useNotifications = (page = 1) =>
   useQuery({
-    queryKey: notificationKeys.list(limit),
-    queryFn: () => fetchNotifications(limit),
+    queryKey: notificationKeys.list(page),
+    queryFn: () => fetchNotifications(page),
+    placeholderData: keepPreviousData,
     ...LIVE,
   });

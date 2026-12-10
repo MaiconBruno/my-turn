@@ -1,8 +1,9 @@
 import { http } from '@/lib/http';
+import type { Paged } from '@/lib/pagination';
 import type { Notification, NotificationSummary } from './types';
 
-export const fetchNotifications = async (limit?: number) =>
-  (await http.get<Notification[]>('/notifications', { params: { limit } })).data;
+export const fetchNotifications = async (page?: number) =>
+  (await http.get<Paged<Notification>>('/notifications', { params: { page } })).data;
 
 export const fetchSummary = async () =>
   (await http.get<NotificationSummary>('/notifications/summary')).data;

@@ -139,7 +139,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **Sem gerente:** as reservas de colaborador sem equipe são aprovadas pelo admin e aparecem nas pendências dele marcadas como "sem gerente".
 - **Prazo de aprovação:** se a reserva não for aprovada até **1 hora antes do início**, ela é cancelada automaticamente, o horário é liberado e quem pediu é avisado com o motivo "não aprovada a tempo".
 - Um pedido que depende de aprovação não é aceito, nem alterado, para começar em menos de 1 hora: ele já nasceria fora do prazo.
-- **Tela de pendências:** reúne reservas para aprovar, transferências de colaborador e passagens ou integrações de equipe, com filtro por tipo e botões aceitar e recusar. O gerente vê as pendências das próprias equipes. O admin vê as de todas.
+- **Tela de pendências:** reúne reservas para aprovar, transferências de colaborador e passagens ou integrações de equipe, com filtro por tipo e botões aceitar e recusar. O gerente vê as pendências das próprias equipes. O admin vê as de todas. As reservas pendentes têm filtros por equipe, categoria, recurso e período (RF90), e cada lista é paginada (RNF35).
 - A recusa aceita um motivo opcional, que vai na notificação para quem pediu.
 
 ### 3.7 Participantes de sala coletiva

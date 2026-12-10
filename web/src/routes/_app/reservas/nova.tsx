@@ -8,27 +8,43 @@ interface Search {
   categoria?: Category;
   recurso?: string;
   data?: string;
-  /** Período escolhido no mapa do espaço (HH:MM), no horário de Brasília. */
+  /** Período escolhido (HH:MM), no horário de Brasília. */
   inicio?: string;
   fim?: string;
+  /** Último dia, na reserva por dia, e unidades de equipamento. */
+  ate?: string;
+  quantidade?: number;
 }
 
 const time = (value: unknown) =>
   typeof value === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(value) ? value : undefined;
 
 export const Route = createFileRoute('/_app/reservas/nova')({
-  validateSearch: ({ categoria, recurso, data, inicio, fim }: Record<string, unknown>): Search => ({
+  validateSearch: ({
+    categoria,
+    recurso,
+    data,
+    inicio,
+    fim,
+    ate,
+    quantidade,
+  }: Record<string, unknown>): Search => ({
     categoria: toCategory(categoria),
     recurso: typeof recurso === 'string' ? recurso : undefined,
     data: isDate(data) ? data : undefined,
     inicio: time(inicio),
     fim: time(fim),
+    ate: isDate(ate) ? ate : undefined,
+    quantidade:
+      Number.isInteger(Number(quantidade)) && Number(quantidade) > 1
+        ? Number(quantidade)
+        : undefined,
   }),
   component: NewReservationRoute,
 });
 
 function NewReservationRoute() {
-  const { categoria, recurso, data, inicio, fim } = Route.useSearch();
+  const { categoria, recurso, data, inicio, fim, ate, quantidade } = Route.useSearch();
   const navigate = Route.useNavigate();
   return (
     <NewReservationPage
@@ -37,6 +53,22 @@ function NewReservationRoute() {
       date={data}
       start={inicio}
       end={fim}
+      until={ate}
+      quantity={quantidade}
+      onChoiceChange={(choice) =>
+        void navigate({
+          search: (prev) => ({
+            ...prev,
+            data: choice.date,
+            ate: choice.until,
+            inicio: choice.start,
+            fim: choice.end,
+            quantidade: choice.quantity === 1 ? undefined : choice.quantity,
+          }),
+          replace: true,
+          resetScroll: false,
+        })
+      }
       onDateChange={(value) =>
         void navigate({ search: (prev) => ({ ...prev, data: value }), resetScroll: false })
       }

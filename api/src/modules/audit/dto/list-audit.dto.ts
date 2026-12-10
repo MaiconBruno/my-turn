@@ -1,7 +1,7 @@
-import { Type } from 'class-transformer';
-import { IsIn, IsInt, IsOptional, Max, Min } from 'class-validator';
+import { IsIn, IsOptional } from 'class-validator';
+import { PageQueryDto } from '../../../common/pagination/page-query.dto';
 
-export class ListAuditDto {
+export class ListAuditDto extends PageQueryDto {
   @IsOptional()
   @IsIn(['action', 'refusal', 'automatic', 'error'])
   type?: 'action' | 'refusal' | 'automatic' | 'error';
@@ -9,11 +9,4 @@ export class ListAuditDto {
   @IsOptional()
   @IsIn(['users', 'teams', 'resources', 'reservations', 'settings'])
   area?: 'users' | 'teams' | 'resources' | 'reservations' | 'settings';
-
-  @IsOptional()
-  @Type(() => Number)
-  @IsInt()
-  @Min(1)
-  @Max(100000)
-  page?: number;
 }

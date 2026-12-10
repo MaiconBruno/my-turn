@@ -1,5 +1,13 @@
 import '../helpers/env-limits';
-import { PASSWORD, reserve, startApp, statusOf, workday, type TestApp } from '../helpers/app';
+import {
+  itemsOf,
+  PASSWORD,
+  reserve,
+  startApp,
+  statusOf,
+  workday,
+  type TestApp,
+} from '../helpers/app';
 
 type Client = Awaited<ReturnType<TestApp['signIn']>>;
 type Body = Record<string, unknown>;
@@ -50,7 +58,7 @@ describe('painel: convites, usuários e equipes', () => {
     const invite = { email: 'nova@falqon.test', role: 'collaborator', teamId };
     const sent = await admin.post('/invitations', invite).expect(201);
     expect(sent.body).toMatchObject({ emailSent: true });
-    expect((await admin.get('/invitations').expect(200)).body).toEqual([
+    expect(itemsOf(await admin.get('/invitations').expect(200))).toEqual([
       expect.objectContaining({ email: invite.email, teamName: 'Produto', isExpired: false }),
     ]);
     expect(code(await admin.post('/invitations', invite).expect(422))).toBe(
@@ -151,14 +159,10 @@ describe('painel: convites, usuários e equipes', () => {
     await admin.post(`/teams/${teamId}/members`, { userId: member.id }).expect(204);
     await admin.post(`/teams/${otherTeamId}/members`, { userId: member.id }).expect(204);
 
-    const teams = (await admin.get('/teams').expect(200)).body as {
-      name: string;
-      members: { id: string }[];
-    }[];
+    const teams = itemsOf<{ name: string }>(await admin.get('/teams').expect(200));
     expect(teams.map((t) => t.name)).toContain('Produto Digital');
-    expect(teams.find((t) => t.name === 'Operações')?.members.map((m) => m.id)).toContain(
-      member.id,
-    );
+    const members = await admin.get(`/teams/${otherTeamId}/members`).expect(200);
+    expect(itemsOf<{ id: string }>(members).map((m) => m.id)).toContain(member.id);
     await expect(
       app.db.prisma.notification.count({ where: { userId: member.id, type: 'team_changed' } }),
     ).resolves.toBe(2);
@@ -202,15 +206,13 @@ describe('painel: convites, usuários e equipes', () => {
   it('UC04, UC27, RF07: filtra por equipe, promove e rebaixa', async () => {
     const person = await app.user('Rui', 'collaborator', teamId);
 
-    const filtered = (await admin.get(`/users?teamId=${teamId}`).expect(200)).body as {
-      id: string;
-    }[];
+    const filtered = itemsOf<{ id: string }>(
+      await admin.get(`/users?teamId=${teamId}`).expect(200),
+    );
     expect(filtered.map((u) => u.id)).toEqual(expect.arrayContaining([person.id, managerId]));
-    const loose = (await admin.get('/users?teamId=none').expect(200)).body as {
-      team: unknown;
-    }[];
+    const loose = itemsOf<{ team: unknown }>(await admin.get('/users?teamId=none').expect(200));
     expect(loose.every((u) => u.team === null)).toBe(true);
-    expect((await admin.get('/users').expect(200)).body).toEqual(
+    expect(itemsOf(await admin.get('/users').expect(200))).toEqual(
       expect.arrayContaining([expect.objectContaining({ email: 'rui@falqon.test' })]),
     );
 

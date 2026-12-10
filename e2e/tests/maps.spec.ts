@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { adminAccount } from './accounts';
-import { acceptInvitation, invitationLink, open, pickDate, pickDay, signIn } from './steps';
+import { acceptInvitation, invitationLink, open, pickDay, signIn } from './steps';
 
 /** Primeiro dia útil daqui a `ahead` dias, no formato `AAAA-MM-DD`. */
 function workday(ahead = 2): string {
@@ -21,6 +21,12 @@ async function period(page: Page, day: string, start: string, end: string): Prom
   await pickDay(page, day);
   await page.getByLabel('Início').fill(start);
   await page.getByLabel('Fim').fill(end);
+}
+
+/** RF91: reserva pelo calendário de veículo e equipamento. */
+async function confirm(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Reservar', exact: true }).click();
+  await page.getByRole('button', { name: 'Confirmar reserva' }).click();
 }
 
 /** Reserva no mapa o período já escolhido e confirma no popup. */
@@ -117,36 +123,33 @@ test('UC10, UC13, UC14: do cadastro à reserva em cada visualização', async ({
     await expect(person.getByRole('img', { name: /^Lugar 1\. Sua reserva\./ })).toBeVisible();
   });
 
-  await test.step('UC13, UC14: equipamento, com as unidades livres no período', async () => {
+  await test.step('UC13, UC14, RF91: equipamento, com as unidades livres no período', async () => {
     await newReservation(person, /^Equipamentos:/, `${camera} (Equipamento)`);
-    await pickDate(person, 'Data', date);
-    await person.getByLabel('Início').fill('09:00');
-    await person.getByLabel('Fim').fill('10:00');
+    await period(person, date, '09:00', '10:00');
     await expect(person.getByText('2 de 2 unidades livres no período escolhido.')).toBeVisible();
-    await person.getByRole('button', { name: 'Continuar' }).click();
-    await person.getByRole('button', { name: 'Reservar' }).click();
+    await confirm(person);
     await expect(person.getByText('Confirmada', { exact: true })).toBeVisible();
 
     // A unidade reservada sai da conta no mesmo período.
     await newReservation(person, /^Equipamentos:/, `${camera} (Equipamento)`);
-    await pickDate(person, 'Data', date);
-    await person.getByLabel('Início').fill('09:00');
-    await person.getByLabel('Fim').fill('10:00');
+    await period(person, date, '09:00', '10:00');
     await expect(person.getByText('1 de 2 unidades livres no período escolhido.')).toBeVisible();
   });
 
-  await test.step('UC13, UC14: veículo, por dia', async () => {
+  await test.step('UC13, UC14, RF91: veículo, por dia, com o intervalo no calendário', async () => {
+    // O mesmo dia clicado duas vezes: primeiro e último.
+    const tripDays = async () => {
+      await pickDay(person, trip);
+      await pickDay(person, trip);
+    };
     await newReservation(person, /^Veículos:/, `${car} (Veículo)`);
-    await pickDate(person, 'Primeiro dia', trip);
-    await pickDate(person, 'Último dia', trip);
+    await tripDays();
     await expect(person.getByText('Veículo livre no período escolhido.')).toBeVisible();
-    await person.getByRole('button', { name: 'Continuar' }).click();
-    await person.getByRole('button', { name: 'Reservar' }).click();
+    await confirm(person);
     await expect(person.getByText('Confirmada', { exact: true })).toBeVisible();
 
     await newReservation(person, /^Veículos:/, `${car} (Veículo)`);
-    await pickDate(person, 'Primeiro dia', trip);
-    await pickDate(person, 'Último dia', trip);
+    await tripDays();
     await expect(person.getByText('Veículo já reservado nesse período.')).toBeVisible();
   });
 });

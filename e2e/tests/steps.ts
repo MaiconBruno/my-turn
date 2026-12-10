@@ -1,4 +1,10 @@
-import { expect, type APIRequestContext, type Browser, type Page } from '@playwright/test';
+import {
+  expect,
+  type APIRequestContext,
+  type Browser,
+  type Locator,
+  type Page,
+} from '@playwright/test';
 import { mailpitURL } from '../playwright.config';
 import type { Account } from './accounts';
 
@@ -88,15 +94,7 @@ const MONTHS = [
   'dezembro',
 ];
 
-/** Escolhe o dia (`AAAA-MM-DD`) no campo de data com calendário: abre, anda até o mês e clica no dia. */
-export async function pickDate(page: Page, label: string, day: string): Promise<void> {
-  await page.getByLabel(label, { exact: true }).click();
-  await pickDay(page, day);
-  // O popover fecha com animação: sem esperar, o próximo campo vê dois calendários.
-  await expect(page.getByRole('grid')).toHaveCount(0);
-}
-
-/** Num calendário já aberto (o do campo ou o da tela do recurso), anda até o mês e clica no dia. */
+/** No calendário da tela do recurso, anda até o mês e clica no dia. */
 export async function pickDay(page: Page, day: string): Promise<void> {
   const [year, month, date] = day.split('-').map(Number) as [number, number, number];
   const monthName = MONTHS[month - 1] ?? '';
@@ -111,4 +109,39 @@ export async function pickDay(page: Page, day: string): Promise<void> {
       name: new RegExp(`(^|\\D)${String(date)} de ${monthName} de ${String(year)}`),
     })
     .click();
+}
+
+/**
+ * RNF35: as listas têm 10 por página e o E2E acumula dados; anda pelas páginas até o item aparecer.
+ */
+export async function findInPages(page: Page, list: string, item: Locator): Promise<void> {
+  const nav = page.getByRole('navigation', { name: `Paginação de ${list}` });
+  const next = nav.getByRole('button', { name: 'Próxima' });
+  const previous = nav.getByRole('button', { name: 'Anterior' });
+  const enabled = async (button: Locator) =>
+    (await button.count()) > 0 && (await button.isEnabled());
+  const first = page.getByRole('list', { name: list, exact: true }).getByRole('listitem').first();
+  // Até a resposta chegar a tela mostra a página anterior: só segue quando a lista mudar.
+  const turn = async (button: Locator) => {
+    const before = (await first.textContent()) ?? '';
+    await button.click();
+    await expect(first).not.toHaveText(before);
+  };
+  await expect(async () => {
+    if (!(await item.isVisible())) {
+      if (await enabled(next)) await turn(next);
+      else while (await enabled(previous)) await turn(previous);
+    }
+    await expect(item).toBeVisible({ timeout: 1000 });
+  }).toPass();
+}
+
+/** UC28: o administrador escolhe a equipe na lista para ver e editar o detalhe. */
+export async function selectTeam(page: Page, team: string): Promise<void> {
+  const item = page
+    .getByRole('list', { name: 'Equipes', exact: true })
+    .getByText(team, { exact: true });
+  await findInPages(page, 'Equipes', item);
+  await item.click();
+  await expect(page.getByRole('region', { name: team })).toBeVisible();
 }

@@ -1,21 +1,31 @@
-import { Loading } from '@/components/shared/Loading';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
 import { Page, Section } from '@/components/shared/Page';
+import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
-import { userKeys, useUsers } from '@/features/users/queries';
+import { userKeys, useUserOptions } from '@/features/users/queries';
 import { useAction } from '@/lib/use-action';
 import { createTeam } from '../api';
-import { teamKeys, useTeams } from '../queries';
+import { teamKeys, useTeam, useTeams } from '../queries';
 import { teamSchema, type TeamValues } from '../schemas';
 import { TeamCard } from './TeamCard';
 
-export function TeamsPage() {
-  const teams = useTeams();
-  const users = useUsers();
+interface Props {
+  page: number;
+  onPageChange: (page: number) => void;
+  teamId?: string;
+  onTeamSelect: (teamId: string) => void;
+}
+
+/** UC25, UC28: lista de equipes e o detalhe da escolhida (a primeira, sem escolha na URL). */
+export function TeamsPage({ page, onPageChange, teamId, onTeamSelect }: Props) {
+  const teams = useTeams(page);
+  const users = useUserOptions();
+  const selected = teamId ?? teams.data?.items[0]?.id;
+  const team = useTeam(selected);
   const create = useAction(
     ({ name, managerId }: TeamValues) => createTeam({ name, managerIds: [managerId] }),
     [teamKeys.all, userKeys.all],
@@ -63,19 +73,41 @@ export function TeamsPage() {
           </Button>
         </form>
       </Section>
-      <ErrorAlert errors={[create.error, teams.error, users.error]} />
-      {(!teams.data || teams.data.length === 0) && !teams.error && (
+      <ErrorAlert errors={[create.error, users.error, team.error]} />
+      <div className="grid items-start gap-4 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
         <Section title="Equipes">
-          {teams.data ? (
-            <p className="text-muted-foreground">Nenhuma equipe. Crie a primeira acima.</p>
-          ) : (
-            <Loading />
-          )}
+          <QueryList
+            label="Equipes"
+            query={teams}
+            items={teams.data?.items}
+            empty="Nenhuma equipe. Crie a primeira acima."
+            pagination={{ page, data: teams.data, onPageChange }}
+          >
+            {(one) => (
+              <Button
+                variant={one.id === selected ? 'secondary' : 'ghost'}
+                className="h-auto w-full flex-col items-start gap-0 py-2 text-left whitespace-normal"
+                aria-pressed={one.id === selected}
+                onClick={() => {
+                  onTeamSelect(one.id);
+                }}
+              >
+                <strong className="wrap-anywhere">{one.name}</strong>
+                <span className="text-xs font-normal opacity-75">
+                  {one.managerIds.length} gerente(s) · {one.memberCount} colaborador(es)
+                </span>
+              </Button>
+            )}
+          </QueryList>
         </Section>
-      )}
-      {teams.data?.map((team) => (
-        <TeamCard key={`${team.id}-${team.name}`} team={team} users={users.data ?? []} />
-      ))}
+        {team.data && (
+          <TeamCard
+            key={`${team.data.id}-${team.data.name}`}
+            team={team.data}
+            users={users.data ?? []}
+          />
+        )}
+      </div>
     </Page>
   );
 }

@@ -56,6 +56,7 @@ Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipam
 | ocupação do dia | `occupancy` | lugares do recurso numa data: total, ocupados, de quem (se visível) e "meu" |
 | mapa do espaço | `SpaceMap` | desenho do ambiente com lugares livres, ocupados e meus |
 | caixa de periféricos | | ícone e lista dos equipamentos disponíveis |
+| paginação | `page`, `pageSize`, `Paged` | 10 itens por página (RNF35) |
 
 ## 4. Estados e tipos
 

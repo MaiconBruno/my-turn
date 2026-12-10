@@ -4,12 +4,19 @@ import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
 import { Page, Section } from '@/components/shared/Page';
+import { Pager } from '@/components/shared/Pager';
 import { QueryList } from '@/components/shared/QueryList';
 import { Button } from '@/components/ui/button';
-import { userKeys, useUsers } from '@/features/users/queries';
+import { userKeys, useUserOptions } from '@/features/users/queries';
 import { useAction } from '@/lib/use-action';
 import { createTeam } from '../api';
-import { teamKeys, useManagerCandidates, useSentManagerRequests, useTeams } from '../queries';
+import {
+  teamKeys,
+  useManagerCandidates,
+  useSentManagerRequests,
+  useTeamOptions,
+  useTeams,
+} from '../queries';
 import { teamSchema } from '../schemas';
 import { ManagerTeamCard } from './ManagerTeamCard';
 import { Transfers } from './Transfers';
@@ -17,11 +24,28 @@ import { Transfers } from './Transfers';
 const nameSchema = teamSchema.pick({ name: true });
 
 /** UC25, UC28, UC26, UC07 e UC32 do ponto de vista do gerente. */
-export function ManagerTeamsPage() {
-  const teams = useTeams();
-  const teamless = useUsers('none');
+interface Props {
+  page: number;
+  onPageChange: (page: number) => void;
+  transfersPage: number;
+  onTransfersPageChange: (page: number) => void;
+  requestsPage: number;
+  onRequestsPageChange: (page: number) => void;
+}
+
+export function ManagerTeamsPage({
+  page,
+  onPageChange,
+  transfersPage,
+  onTransfersPageChange,
+  requestsPage,
+  onRequestsPageChange,
+}: Props) {
+  const teams = useTeams(page);
+  const teamOptions = useTeamOptions();
+  const teamless = useUserOptions('none');
   const managers = useManagerCandidates();
-  const requests = useSentManagerRequests();
+  const requests = useSentManagerRequests(requestsPage);
   const create = useAction(createTeam, [teamKeys.all, userKeys.all]);
   const { register, handleSubmit, reset, formState } = useForm<{ name: string }>({
     resolver: zodResolver(nameSchema),
@@ -56,7 +80,7 @@ export function ManagerTeamsPage() {
         </form>
       </Section>
       <ErrorAlert errors={[create.error, teams.error, teamless.error, managers.error]} />
-      {(!teams.data || teams.data.length === 0) && !teams.error && (
+      {(!teams.data || teams.data.total === 0) && !teams.error && (
         <Section title="Equipes">
           {teams.data ? (
             <p className="text-muted-foreground">Você ainda não gerencia nenhuma equipe.</p>
@@ -65,7 +89,7 @@ export function ManagerTeamsPage() {
           )}
         </Section>
       )}
-      {teams.data?.map((team) => (
+      {teams.data?.items.map((team) => (
         <ManagerTeamCard
           key={`${team.id}-${team.name}`}
           team={team}
@@ -73,13 +97,29 @@ export function ManagerTeamsPage() {
           managers={managers.data ?? []}
         />
       ))}
-      <Transfers teams={teams.data} />
+      <Pager
+        label="Equipes"
+        page={page}
+        data={teams.data}
+        onPageChange={onPageChange}
+        stale={teams.isPlaceholderData}
+      />
+      <Transfers
+        teams={teamOptions.data}
+        page={transfersPage}
+        onPageChange={onTransfersPageChange}
+      />
       <Section title="Pedidos de passagem e integração enviados">
         <QueryList
           label="Pedidos de passagem e integração enviados"
           query={requests}
-          items={requests.data}
+          items={requests.data?.items}
           empty="Nenhum pedido aguardando resposta."
+          pagination={{
+            page: requestsPage,
+            data: requests.data,
+            onPageChange: onRequestsPageChange,
+          }}
         >
           {(one) => (
             <span className="text-sm">

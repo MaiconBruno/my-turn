@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { accountFor, adminAccount } from './accounts';
-import { invitationLink, open, signIn } from './steps';
+import { findInPages, invitationLink, open, selectTeam, signIn } from './steps';
 
 test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta o ambiente pelo painel', async ({
   page,
@@ -37,7 +37,7 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
     await page.getByLabel('Nome da equipe').fill(`Equipe ${suffix}`);
     await page.getByLabel('Gerente', { exact: true }).selectOption({ label: `Gerente ${suffix}` });
     await page.getByRole('button', { name: 'Criar equipe' }).click();
-    await expect(page.getByRole('region', { name: `Equipe ${suffix}` })).toBeVisible();
+    await selectTeam(page, `Equipe ${suffix}`);
   });
 
   await test.step('UC10, UC11, UC30: cadastra, inativa e reativa um recurso', async () => {
@@ -47,7 +47,9 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
     await page.getByLabel('Capacidade').fill('4');
     await page.getByRole('button', { name: 'Cadastrar recurso' }).click();
     await page.getByRole('button', { name: /^Salas:/ }).click();
-    await page.getByRole('button', { name: `Inativar Sala ${suffix}` }).click();
+    const deactivate = page.getByRole('button', { name: `Inativar Sala ${suffix}` });
+    await findInPages(page, 'Recursos', deactivate);
+    await deactivate.click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Confirmar' }).click();
     await page.getByRole('button', { name: `Reativar Sala ${suffix}` }).click();
     await expect(page.getByRole('button', { name: `Inativar Sala ${suffix}` })).toBeVisible();
@@ -58,10 +60,16 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
     await open(page, 'Usuários');
     const row = page.getByRole('listitem').filter({ hasText: target });
     const confirm = page.getByRole('alertdialog').getByRole('button', { name: 'Confirmar' });
-    await row.getByRole('button', { name: 'Bloquear' }).click();
+    // O outro projeto cria contas ao mesmo tempo: a linha pode mudar de página entre as ações.
+    const act = async (name: string) => {
+      const button = row.getByRole('button', { name });
+      await findInPages(page, 'Usuários', button);
+      await button.click();
+    };
+    await act('Bloquear');
     await confirm.click();
-    await row.getByRole('button', { name: 'Desbloquear' }).click();
-    await row.getByRole('button', { name: 'Anonimizar' }).click();
+    await act('Desbloquear');
+    await act('Anonimizar');
     await confirm.click();
     await expect(row).toHaveCount(0);
   });

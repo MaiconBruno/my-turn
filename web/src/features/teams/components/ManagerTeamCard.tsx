@@ -11,13 +11,14 @@ import { clearErrors, useAction } from '@/lib/use-action';
 import { addMember, renameTeam, sendManagerRequest } from '../api';
 import { teamKeys } from '../queries';
 import { teamSchema } from '../schemas';
-import type { Named, Team } from '../types';
+import type { Named, TeamSummary } from '../types';
+import { TeamPeople } from './TeamPeople';
 
 const CHANGED = [teamKeys.all, userKeys.all];
 const nameSchema = teamSchema.pick({ name: true });
 
 interface Props {
-  team: Team;
+  team: TeamSummary;
   /** Colaboradores sem equipe: os únicos que o gerente traz direto (RF52). */
   teamless: (Named & { isBlocked: boolean })[];
   managers: Named[];
@@ -38,7 +39,7 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
     clearErrors(rename, add, send);
   };
   // Quem já gerencia a equipe não pode ser integrado de novo; passar a equipe para ele, pode.
-  const current = new Set(team.managers.map((manager) => manager.id));
+  const current = new Set(team.managerIds);
   const recipients = managers.filter((manager) => type === 'handover' || !current.has(manager.id));
   const recipient = recipients.some((manager) => manager.id === toManagerId) ? toManagerId : '';
 
@@ -66,19 +67,29 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
       </form>
       <ErrorAlert errors={[rename.error, add.error, send.error]} />
 
-      <p className="text-sm">Gerentes: {team.managers.map((manager) => manager.name).join(', ')}</p>
+      <h3 className="text-sm font-medium">Gerentes</h3>
+      <TeamPeople
+        teamId={team.id}
+        kind="managers"
+        label={`Gerentes de ${team.name}`}
+        empty="Nenhum gerente."
+      >
+        {(manager) => <span className="text-sm wrap-anywhere">{manager.name}</span>}
+      </TeamPeople>
 
       <h3 className="text-sm font-medium">Colaboradores</h3>
-      {team.members.length === 0 && (
-        <p className="text-sm text-muted-foreground">Nenhum colaborador.</p>
-      )}
-      <ul aria-label={`Colaboradores de ${team.name}`} className="flex flex-col gap-1 text-sm">
-        {team.members.map((member) => (
-          <li key={member.id} className="wrap-anywhere">
+      <TeamPeople
+        teamId={team.id}
+        kind="members"
+        label={`Colaboradores de ${team.name}`}
+        empty="Nenhum colaborador."
+      >
+        {(member) => (
+          <span className="text-sm wrap-anywhere">
             {member.name} <span className="text-muted-foreground">{member.email}</span>
-          </li>
-        ))}
-      </ul>
+          </span>
+        )}
+      </TeamPeople>
       <form
         className="flex items-end gap-2"
         onSubmit={(event) => {

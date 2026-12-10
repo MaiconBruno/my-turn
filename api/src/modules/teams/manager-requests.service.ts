@@ -7,6 +7,7 @@ import { AuditService } from '../audit/audit.service';
 import { notify } from '../notifications/notify';
 import { lockMembership } from '../reservations/locking/locks';
 import { assertTeamLimit } from './membership';
+import { pageArgs, toPaged } from '../../common/pagination/pagination';
 
 const name = { select: { name: true } };
 
@@ -24,18 +25,22 @@ export class ManagerRequestsService {
     private readonly audit: AuditService,
   ) {}
 
-  async sent(actorId: string) {
+  async sent(actorId: string, page?: number) {
+    const where = { status: 'pending' as const, fromManagerId: actorId };
+    const total = await this.prisma.teamManagerRequest.count({ where });
     const found = await this.prisma.teamManagerRequest.findMany({
-      where: { status: 'pending', fromManagerId: actorId },
+      where,
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       include: { team: name, toManager: name },
+      ...pageArgs(page),
     });
-    return found.map((one) => ({
+    const items = found.map((one) => ({
       id: one.id,
       type: one.type,
       teamName: one.team.name,
       toManagerName: one.toManager.name,
     }));
+    return toPaged(items, total, page);
   }
 
   /** Os outros gerentes, só com o nome, para escolher quem recebe o pedido. */

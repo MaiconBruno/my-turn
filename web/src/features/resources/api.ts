@@ -1,10 +1,14 @@
 import type { ImpactItem } from '@/components/shared/ImpactConfirm';
 import { http } from '@/lib/http';
+import type { Paged } from '@/lib/pagination';
 import { toPayload, type ResourceValues } from './schemas';
 import type { Category, Resource } from './types';
 
-export const fetchResources = async (category?: Category) =>
-  (await http.get<Resource[]>('/resources', { params: { category } })).data;
+export const fetchResources = async (category?: Category, page?: number) =>
+  (await http.get<Paged<Resource>>('/resources', { params: { category, page } })).data;
+
+export const fetchResourceOptions = async () =>
+  (await http.get<Resource[]>('/resources/options')).data;
 
 export const createResource = (values: ResourceValues) =>
   http.post('/resources', { category: values.category, ...toPayload(values) });

@@ -85,7 +85,7 @@ describe('tela de pendências', () => {
         expect(router.state.location.search).toEqual(type ? { tipo: type } : {});
       });
     }
-    expect(calls.map((c) => c.path)).toContain('/pending?type=transfers');
+    expect(calls.map((c) => c.path)).toContain('/pending/transfers?page=1');
   });
 });
 
@@ -101,7 +101,7 @@ describe('pendências do gerente', () => {
 
     await user.selectOptions(await screen.findByLabelText('Filtrar por equipe'), 't2');
     await waitFor(() => {
-      expect(calls.map((call) => call.path)).toContain('/pending?teamId=t2');
+      expect(calls.map((call) => call.path)).toContain('/pending/reservations?teamId=t2&page=1');
     });
     await user.selectOptions(screen.getByLabelText('Filtrar por equipe'), '');
     expect(screen.getByLabelText('Filtrar por equipe')).toHaveValue('');
@@ -113,7 +113,7 @@ describe('pendências do gerente', () => {
 
     expect(await screen.findByText(/Produto → Dados/)).toBeInTheDocument();
     await waitFor(() => {
-      expect(calls.map((call) => call.path)).toContain('/teams');
+      expect(calls.map((call) => call.path)).toContain('/teams/options');
       expect(queryClient.isFetching()).toBe(0);
     });
     expect(screen.queryByLabelText('Filtrar por equipe')).not.toBeInTheDocument();
@@ -124,7 +124,7 @@ describe('pendências do gerente', () => {
     const { queryClient } = await renderRoute('/pendencias?equipe=zzz');
 
     await waitFor(() => {
-      expect(calls.map((call) => call.path)).toContain('/pending');
+      expect(calls.map((call) => call.path)).toContain('/pending/reservations?page=1');
       expect(queryClient.isFetching()).toBe(0);
     });
     expect(await screen.findByText(/Produto → Dados/)).toBeInTheDocument();
@@ -141,7 +141,7 @@ describe('pendências do gerente', () => {
 
     expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível');
     await waitFor(() => {
-      expect(calls.map((call) => call.path)).toContain('/pending');
+      expect(calls.map((call) => call.path)).toContain('/pending/reservations?page=1');
     });
     expect(await screen.findByText(/Produto → Dados/)).toBeInTheDocument();
   });

@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { LIVE } from '@/lib/query';
 import { fetchAudit } from './api';
 import type { AuditFilters } from './types';
@@ -8,4 +8,9 @@ export const auditKeys = {
 };
 
 export const useAudit = (filters: AuditFilters) =>
-  useQuery({ queryKey: auditKeys.list(filters), queryFn: () => fetchAudit(filters), ...LIVE });
+  useQuery({
+    queryKey: auditKeys.list(filters),
+    queryFn: () => fetchAudit(filters),
+    placeholderData: keepPreviousData,
+    ...LIVE,
+  });

@@ -198,7 +198,7 @@ describe('tela de recursos', () => {
 
     await openCategory(user, 'Salas');
     await waitFor(() => {
-      expect(calls.map((c) => c.path)).toContain('/resources?category=room');
+      expect(calls.map((c) => c.path)).toContain('/resources?category=room&page=1');
     });
     expect(router.state.location.search).toEqual({ categoria: 'room' });
     await back(user);

@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../common/prisma/prisma.service';
+import { pageArgs, toPaged } from '../../common/pagination/pagination';
 
 /**
  * Mudança de equipe da própria pessoa. Gerentes e colegas recebem o mesmo tipo de aviso sobre
@@ -12,14 +13,16 @@ const ownTeamChange = (userId: string) =>
 export class NotificationsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  /** RF42 e RF43: do mais novo ao mais antigo; o resumo pede só os primeiros. */
-  list(userId: string, limit = 100) {
-    return this.prisma.notification.findMany({
+  /** RF42 e RF43: do mais novo ao mais antigo; o resumo usa os primeiros da primeira página. */
+  async list(userId: string, page?: number) {
+    const total = await this.prisma.notification.count({ where: { userId } });
+    const items = await this.prisma.notification.findMany({
       where: { userId },
       select: { id: true, type: true, message: true, payload: true, readAt: true, createdAt: true },
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
-      take: limit,
+      ...pageArgs(page),
     });
+    return toPaged(items, total, page);
   }
 
   /** O popup de mudança de equipe fica aberto enquanto houver aviso sem confirmação (RF76). */

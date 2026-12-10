@@ -9,6 +9,7 @@ import {
   MaxLength,
   Min,
 } from 'class-validator';
+import { PageQueryDto } from '../../../common/pagination/page-query.dto';
 import { Trim } from '../../../common/errors/request-input';
 
 export class ResourceFieldsDto {
@@ -76,7 +77,7 @@ export class UpdateResourceDto extends ResourceFieldsDto {
   confirmImpact?: boolean;
 }
 
-export class ListResourcesDto {
+export class ListResourcesDto extends PageQueryDto {
   @IsOptional()
   @IsIn(['room', 'workstation', 'vehicle', 'equipment'])
   category?: 'room' | 'workstation' | 'vehicle' | 'equipment';

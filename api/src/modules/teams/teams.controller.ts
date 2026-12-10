@@ -1,9 +1,10 @@
-import { Body, Controller, Get, HttpCode, Patch, Post, Put } from '@nestjs/common';
+import { Body, Controller, Get, HttpCode, Patch, Post, Put, Query } from '@nestjs/common';
 import { CurrentUser, Roles } from '../../common/auth/decorators';
 import type { SessionUser } from '../../common/auth/types';
 import { IdParam } from '../../common/errors/request-input';
 import { AddMemberDto, CreateTeamDto, ManagersDto, TeamNameDto } from './dto/teams.dto';
 import { TeamsService } from './teams.service';
+import { PageQueryDto } from '../../common/pagination/page-query.dto';
 
 @Roles('admin', 'manager')
 @Controller('teams')
@@ -11,13 +12,33 @@ export class TeamsController {
   constructor(private readonly teams: TeamsService) {}
 
   @Get()
-  list(@CurrentUser() actor: SessionUser) {
-    return this.teams.list(actor);
+  list(@CurrentUser() actor: SessionUser, @Query() query: PageQueryDto) {
+    return this.teams.list(actor, query.page);
+  }
+
+  @Get('options')
+  options(@CurrentUser() actor: SessionUser) {
+    return this.teams.options(actor);
   }
 
   @Get('directory')
   directory() {
     return this.teams.directory();
+  }
+
+  @Get(':id')
+  detail(@CurrentUser() actor: SessionUser, @IdParam() id: string) {
+    return this.teams.detail(actor, id);
+  }
+
+  @Get(':id/managers')
+  managers(@CurrentUser() actor: SessionUser, @IdParam() id: string, @Query() query: PageQueryDto) {
+    return this.teams.managers(actor, id, query.page);
+  }
+
+  @Get(':id/members')
+  members(@CurrentUser() actor: SessionUser, @IdParam() id: string, @Query() query: PageQueryDto) {
+    return this.teams.members(actor, id, query.page);
   }
 
   @Post()

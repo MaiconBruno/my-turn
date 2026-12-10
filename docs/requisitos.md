@@ -75,7 +75,7 @@ Histórico:
 | RF22 | Agenda em calendário por recurso, mostrando horários livres e ocupados. | UC13, 3.10 |
 | RF86 | **Feito (ADR 0016, 0018 e 0019): mapas da cabine, da mesa e da sala de reunião em SVG prontos (FE-18), no período escolhido e com a reserva feita no mapa; a mesa já é criada pela tela (FE-19) e, na sala de reunião, as cadeiras acompanham quem foi escolhido (FE-20).** Em "Nova reserva", escolhido o recurso, a pessoa escolhe a data e o início e o fim; então o mapa do espaço mostra, conforme o tipo, o que está ocupado nesse período: sala ou estação individual, mesa compartilhada (lugares A1 a An) e sala de reunião (slots que acompanham o número de participantes). Com mais de 8 lugares, a mesa e a sala de reunião são desenhadas na vertical. Ocupado, livre e meu aparecem com ícone e texto, não só com cor. A reserva é feita ali, por um botão com o período e um popup de confirmação, sem trocar de tela; nenhum lugar é clicável e o lugar da mesa não é marcado. | UC13, UC14, 3.4 |
 | RF87 | **Feito (BE-31, FE-18 e FE-19; ADR 0016).** Mesa compartilhada é uma estação de trabalho com tipo de espaço `shared_table`, escolhido na criação. É um recurso com total de lugares (`capacity`) e modo de ocupação compartilhado: várias reservas no mesmo período, cada uma ocupando um lugar, até o total, com a soma feita como no equipamento (RF27). Mínimo de 2 lugares; acima do total, a API recusa com `NO_SEATS_AVAILABLE`. Cada pessoa ocupa um lugar por vez (RF26). Não exige aprovação. | UC10, UC14, 3.4, 3.5 |
-| RF88 | **Feito (FE-21, ADR 0016).** Os equipamentos aparecem numa "caixa" (ícone genérico) com a lista dos itens e das unidades disponíveis; escolher um item abre o formulário de reserva. Uma reserva por item. | UC13, UC14, 3.4 |
+| RF88 | **Feito (FE-21, ADR 0016).** Os equipamentos aparecem numa "caixa" (ícone genérico; o desenho passou a ser o mesmo estilo dos outros cartões na FE-25) com a lista dos itens e das unidades disponíveis; escolher um item abre o formulário de reserva. Uma reserva por item. | UC13, UC14, 3.4 |
 | RF89 | **Feito (FE-22, ADR 0016).** Os veículos aparecem numa lista com ícone de carro (placa, modelo, lugares); escolher um veículo abre o preenchimento das datas. | UC13, UC14, 3.4 |
 
 ### 1.4 Reservas
@@ -107,6 +107,8 @@ Histórico:
 | RF38 | O usuário consulta as próprias reservas, incluindo as participações, identificadas como tal. | UC20, 3.7 |
 | RF39 | O gerente consulta as reservas das próprias equipes com o nome de quem reservou. O administrador consulta todas. | UC21, 3.10 |
 | RF40 | Colaborador vê apenas "ocupado" nas reservas de outras pessoas. Gerente vê apenas "ocupado" nas reservas de equipes que não gerencia. | 3.10 |
+| RF90 | As listas de reservas (minhas, da equipe e pendentes) têm filtros por categoria, recurso e período; minhas e da equipe também por situação; equipe e pendentes também por equipe. Os filtros ficam na URL e nunca ampliam o que o perfil pode ver. | UC13, UC16, 3.4 |
+| RF91 | Equipamento e veículo são reservados no mesmo padrão de sala e estação: calendário visível na tela e início e fim ao lado (horário no modo por hora; primeiro e último dia no modo por dia). | UC14, 3.4 |
 
 ### 1.5 Pendências, notificações e auditoria
 
@@ -169,6 +171,7 @@ Histórico:
 | RNF33 | Layout consistente entre as telas da área logada: navegação lateral no desktop e menu em folha no celular; conteúdo em cartões de mesmo respiro interno e mesma sombra (ADR 0015). |
 | RNF34 | Campos de formulário no mesmo padrão dos cartões: sem borda, sombra leve e cantos quase retos (ADR 0017). O campo tem fundo próprio (`field`), e o anel de foco e o de erro passam de 3:1 (RNF32). O preenchimento contra o cartão fica em cerca de 1,1:1, **abaixo do 3:1 do WCAG 1.4.11 para identificar o campo em repouso**: é uma exceção aceita pela pessoa responsável (ADR 0017), registrada no teste de contraste; o campo se destaca pela sombra e pelo anel de foco. |
 | RNF16 | Mensagens de erro de regra de negócio claras para o usuário, por exemplo "horário não está mais disponível", "limite de reservas ativas atingido", "este gerente já atingiu o limite de equipes", "este e-mail já está cadastrado" e "já existe uma transferência pendente para este colaborador". |
+| RNF35 | Toda lista exibida é paginada na API, com no máximo 10 itens por página, usando o componente de lista do front. Seletores, agenda e calendário e a confirmação de impacto trazem o conjunto completo. |
 
 ### 2.5 Operação e implantação
 

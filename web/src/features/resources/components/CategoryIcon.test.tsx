@@ -1,19 +1,18 @@
 import { render } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import type { Category } from '../types';
 import { CategoryIcon } from './CategoryIcon';
 
 describe('ícone da categoria', () => {
-  it('RF88: equipamento é a caixa de brinquedos, escondida do leitor de tela', () => {
-    const { container } = render(<CategoryIcon category="equipment" />);
+  it.each<Category>(['room', 'workstation', 'vehicle', 'equipment'])(
+    'RNF33: %s usa o mesmo bloco de ícone, escondido do leitor de tela',
+    (category) => {
+      const { container } = render(<CategoryIcon category={category} />);
 
-    const box = container.querySelector('[data-icon="toy-box"]');
-    expect(box).toHaveAttribute('aria-hidden', 'true');
-  });
-
-  it('RF89: as outras categorias seguem com o ícone de linha', () => {
-    const { container } = render(<CategoryIcon category="vehicle" />);
-
-    expect(container.querySelector('[data-icon="toy-box"]')).not.toBeInTheDocument();
-    expect(container.querySelector('svg')).toBeInTheDocument();
-  });
+      const tile = container.querySelector('span');
+      expect(tile).toHaveAttribute('aria-hidden', 'true');
+      expect(tile).toHaveClass('size-10', 'text-primary');
+      expect(tile?.querySelector('svg')).toBeInTheDocument();
+    },
+  );
 });

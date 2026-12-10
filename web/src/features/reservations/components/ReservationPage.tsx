@@ -2,13 +2,14 @@ import { Loading } from '@/components/shared/Loading';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
+import { BentoCard } from '@/components/shared/bento/BentoCard';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
 import { Page, Section } from '@/components/shared/Page';
 import { Button } from '@/components/ui/button';
 import { sessionQuery } from '@/features/auth/queries';
 import type { SessionUser } from '@/features/auth/types';
-import { useResources } from '@/features/resources/queries';
+import { useResourceOptions } from '@/features/resources/queries';
 import { messageFor } from '@/lib/errors';
 import { useAction } from '@/lib/use-action';
 import { cancelReservation, setParticipants, updateReservation } from '../api';
@@ -52,12 +53,7 @@ function Details({ reservation, user }: { reservation: Reservation; user: Sessio
 
   return (
     <>
-      <ReservationSummary reservation={reservation} showOwner />
-      {reservation.participants.length > 0 && (
-        <p className="text-sm">
-          Participantes: {reservation.participants.map((person) => person.name).join(', ')}
-        </p>
-      )}
+      <Summary reservation={reservation} cancellable={open && !user.isBlocked && manages} />
       {open && user.isBlocked && <BlockedNotice />}
       {open && !user.isBlocked && (
         <>
@@ -75,10 +71,76 @@ function Details({ reservation, user }: { reservation: Reservation; user: Sessio
               {messageFor('APPROVAL_REQUIRED_TO_CHANGE')}
             </p>
           )}
-          {manages && <Cancel id={reservation.id} />}
         </>
       )}
     </>
+  );
+}
+
+/** O cartão do topo: o resumo e, à direita, o cancelamento (UC18). */
+function Summary({ reservation, cancellable }: { reservation: Reservation; cancellable: boolean }) {
+  const [confirming, setConfirming] = useState(false);
+  const [reason, setReason] = useState('');
+  const cancel = useAction(cancelReservation(reservation.id), RESERVATION_WRITES);
+
+  return (
+    <BentoCard
+      title="Detalhes"
+      action={
+        cancellable &&
+        !confirming && (
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => {
+              setConfirming(true);
+            }}
+          >
+            Cancelar reserva
+          </Button>
+        )
+      }
+    >
+      <ReservationSummary reservation={reservation} showOwner />
+      {reservation.participants.length > 0 && (
+        <p className="text-sm">
+          Participantes: {reservation.participants.map((person) => person.name).join(', ')}
+        </p>
+      )}
+      {cancellable && confirming && (
+        <>
+          <Field
+            id="reason"
+            label="Motivo (opcional)"
+            maxLength={500}
+            value={reason}
+            onChange={(event) => {
+              setReason(event.target.value);
+            }}
+          />
+          <ErrorAlert errors={[cancel.error]} />
+          <div className="flex gap-2">
+            <Button
+              variant="destructive"
+              disabled={cancel.isPending}
+              onClick={() => {
+                cancel.mutate(reason.trim());
+              }}
+            >
+              Confirmar cancelamento
+            </Button>
+            <Button
+              variant="outline"
+              onClick={() => {
+                setConfirming(false);
+              }}
+            >
+              Voltar
+            </Button>
+          </div>
+        </>
+      )}
+    </BentoCard>
   );
 }
 
@@ -102,7 +164,7 @@ function Leave({ id }: { id: string }) {
 }
 
 function Participants({ reservation }: { reservation: Reservation }) {
-  const resources = useResources();
+  const resources = useResourceOptions();
   const [chosen, setChosen] = useState<Named[]>(reservation.participants);
   const save = useAction(setParticipants(reservation.id), RESERVATION_WRITES);
   const capacity = resources.data?.find((item) => item.id === reservation.resource.id)?.capacity;
@@ -136,7 +198,7 @@ function Participants({ reservation }: { reservation: Reservation }) {
 }
 
 function Change({ reservation }: { reservation: Reservation }) {
-  const resources = useResources();
+  const resources = useResourceOptions();
   // A escrita fica fora do formulário, que recomeça a cada versão nova: o aviso não se perde.
   const change = useAction(
     updateReservation(reservation.id),
@@ -153,60 +215,6 @@ function Change({ reservation }: { reservation: Reservation }) {
         change={change}
       />
       <ErrorAlert errors={[change.error]} />
-    </Section>
-  );
-}
-
-function Cancel({ id }: { id: string }) {
-  const [confirming, setConfirming] = useState(false);
-  const [reason, setReason] = useState('');
-  const cancel = useAction(cancelReservation(id), RESERVATION_WRITES);
-
-  return (
-    <Section title="Cancelamento">
-      {confirming ? (
-        <>
-          <Field
-            id="reason"
-            label="Motivo (opcional)"
-            maxLength={500}
-            value={reason}
-            onChange={(event) => {
-              setReason(event.target.value);
-            }}
-          />
-          <ErrorAlert errors={[cancel.error]} />
-          <div className="flex gap-2">
-            <Button
-              variant="destructive"
-              disabled={cancel.isPending}
-              onClick={() => {
-                cancel.mutate(reason.trim());
-              }}
-            >
-              Confirmar cancelamento
-            </Button>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setConfirming(false);
-              }}
-            >
-              Voltar
-            </Button>
-          </div>
-        </>
-      ) : (
-        <Button
-          variant="outline"
-          className="self-start"
-          onClick={() => {
-            setConfirming(true);
-          }}
-        >
-          Cancelar reserva
-        </Button>
-      )}
     </Section>
   );
 }

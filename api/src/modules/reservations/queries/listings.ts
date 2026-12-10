@@ -1,10 +1,10 @@
 import type { Prisma } from '@prisma/client';
 import type { Actor } from '../../../common/access/access';
 import { BusinessRuleError } from '../../../common/errors/business-rule.error';
+import { pageArgs, toPaged } from '../../../common/pagination/pagination';
 import type { PrismaService } from '../../../common/prisma/prisma.service';
 import { requiresApproval } from '../rules/reservation-rules';
-
-const PAGE = 100;
+import { reservationFilters, type ReservationFilter } from './filters';
 
 const INCLUDE = {
   resource: true,
@@ -58,50 +58,59 @@ const toItem = (reservation: Listed, viewer: Viewer) => ({
 
 export type ReservationScope = 'upcoming' | 'past';
 
+export interface ListQuery extends ReservationFilter {
+  scope?: ReservationScope;
+  teamId?: string;
+  page?: number;
+}
+
 async function list(
   prisma: PrismaService,
   actor: Actor,
-  where: Prisma.ReservationWhereInput,
-  scope: ReservationScope,
+  visible: Prisma.ReservationWhereInput,
+  { scope = 'upcoming', page, ...filter }: ListQuery,
 ) {
   const upcoming = scope === 'upcoming';
   const now = new Date();
+  const where: Prisma.ReservationWhereInput = {
+    AND: [visible, { endAt: upcoming ? { gt: now } : { lte: now } }, ...reservationFilters(filter)],
+  };
+  const total = await prisma.reservation.count({ where });
   const found = await prisma.reservation.findMany({
-    where: { ...where, endAt: upcoming ? { gt: now } : { lte: now } },
+    where,
     include: INCLUDE,
     orderBy: [{ startAt: upcoming ? 'asc' : 'desc' }, { id: 'asc' }],
-    take: PAGE,
+    ...pageArgs(page),
   });
   const viewer = await viewerOf(prisma, actor);
-  return found.map((reservation) => toItem(reservation, viewer));
+  return toPaged(
+    found.map((reservation) => toItem(reservation, viewer)),
+    total,
+    page,
+  );
 }
 
 /** UC20 e RF38: as reservas de que sou dono e as de que participo. */
-export const myReservations = (prisma: PrismaService, actor: Actor, scope: ReservationScope) =>
+export const myReservations = (prisma: PrismaService, actor: Actor, query: ListQuery) =>
   list(
     prisma,
     actor,
     { OR: [{ ownerId: actor.id }, { participants: { some: { userId: actor.id, leftAt: null } } }] },
-    scope,
+    query,
   );
 
 /** UC21, RF39 e RF58: o gerente vê as equipes dele; o admin, tudo. */
-export const teamReservations = (
-  prisma: PrismaService,
-  actor: Actor,
-  scope: ReservationScope,
-  teamId?: string,
-) =>
+export const teamReservations = (prisma: PrismaService, actor: Actor, query: ListQuery) =>
   list(
     prisma,
     actor,
     {
       owner: {
-        teamId,
+        teamId: query.teamId,
         ...(actor.role === 'admin' ? {} : { team: { managers: { some: { userId: actor.id } } } }),
       },
     },
-    scope,
+    query,
   );
 
 /** Uma reserva, para quem está nela ou responde por ela; para os demais, não existe. */

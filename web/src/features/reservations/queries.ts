@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from '@tanstack/react-router';
 import { notificationKeys } from '@/features/notifications/queries';
 import { LIVE } from '@/lib/query';
@@ -11,7 +11,9 @@ import {
   leaveReservation,
   searchPeople,
 } from './api';
-import type { Scope } from './types';
+
+type MineParams = Parameters<typeof fetchMine>[0];
+type TeamParams = Parameters<typeof fetchTeamReservations>[0];
 
 // Todas começam por `reservations`: invalidar `all` atualiza agenda, listas e detalhe.
 export const reservationKeys = {
@@ -20,9 +22,8 @@ export const reservationKeys = {
     ['reservations', 'agenda', resourceId, from, to] as const,
   occupancy: (resourceId: string, date: string) =>
     ['reservations', 'occupancy', resourceId, date] as const,
-  mine: (scope: Scope) => ['reservations', 'mine', scope] as const,
-  team: (scope: Scope, teamId?: string) =>
-    ['reservations', 'team', scope, teamId ?? 'all'] as const,
+  mine: (params: MineParams) => ['reservations', 'mine', params] as const,
+  team: (params: TeamParams) => ['reservations', 'team', params] as const,
   detail: (id: string) => ['reservations', 'detail', id] as const,
   people: (q: string) => ['reservations', 'people', q] as const,
 };
@@ -47,13 +48,19 @@ export const useOccupancy = (resourceId: string, date: string) =>
     ...LIVE,
   });
 
-export const useMine = (scope: Scope) =>
-  useQuery({ queryKey: reservationKeys.mine(scope), queryFn: () => fetchMine(scope), ...LIVE });
-
-export const useTeamReservations = (scope: Scope, teamId?: string) =>
+export const useMine = (params: MineParams) =>
   useQuery({
-    queryKey: reservationKeys.team(scope, teamId),
-    queryFn: () => fetchTeamReservations(scope, teamId),
+    queryKey: reservationKeys.mine(params),
+    queryFn: () => fetchMine(params),
+    placeholderData: keepPreviousData,
+    ...LIVE,
+  });
+
+export const useTeamReservations = (params: TeamParams) =>
+  useQuery({
+    queryKey: reservationKeys.team(params),
+    queryFn: () => fetchTeamReservations(params),
+    placeholderData: keepPreviousData,
     ...LIVE,
   });
 
