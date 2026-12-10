@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, within, waitFor } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { fakeApi, manager, refuse, writesOf } from '@/test/admin';
 import { renderRoute } from '@/test/render';
@@ -86,6 +86,38 @@ describe('tela de pendências', () => {
       });
     }
     expect(calls.map((c) => c.path)).toContain('/pending/transfers?page=1');
+  });
+});
+
+describe('filtro por datas', () => {
+  it('RF90: o período é escolhido no calendário e vai para a URL e a API', async () => {
+    const calls = fakeApi({ '/pending': pending });
+    const { user, router, queryClient } = await renderRoute('/pendencias?de=2030-01-07');
+    const dates = () => within(screen.getByRole('group', { name: 'Datas' }));
+
+    expect(await screen.findByText('A partir de 07 de janeiro de 2030.')).toBeInTheDocument();
+    // O calendário é recriado a cada leitura que chega: clicar só com a tela parada.
+    await waitFor(() => {
+      expect(queryClient.isFetching()).toBe(0);
+    });
+    await user.click(dates().getByRole('button', { name: /(^|\D)9 de janeiro de 2030/ }));
+
+    await waitFor(() => {
+      expect(router.state.location.search).toEqual({ de: '2030-01-07', ate: '2030-01-09' });
+    });
+    expect(
+      screen.getByText('De 07 de janeiro de 2030 até 09 de janeiro de 2030.'),
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(calls.map((call) => call.path).join()).toContain('to=2030-01-09');
+    });
+  });
+
+  it('RF90: só com o fim na URL, mostra até quando', async () => {
+    fakeApi({ '/pending': pending });
+    await renderRoute('/pendencias?ate=2030-01-09');
+
+    expect(await screen.findByText('Até 09 de janeiro de 2030.')).toBeInTheDocument();
   });
 });
 

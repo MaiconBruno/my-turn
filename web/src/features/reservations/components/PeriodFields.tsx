@@ -1,6 +1,14 @@
-import { Controller, type Control, type FieldErrors, type UseFormRegister } from 'react-hook-form';
-import { DateField } from '@/components/shared/DateField';
+import {
+  useController,
+  type Control,
+  type FieldErrors,
+  type UseFormRegister,
+} from 'react-hook-form';
+import { AgendaCalendar } from '@/components/shared/agenda/AgendaCalendar';
+import { AgendaRangeCalendar } from '@/components/shared/agenda/AgendaRangeCalendar';
+import { AlertText } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
+import { formatLongDay } from '@/lib/date';
 import type { BookingValues } from '../schemas';
 
 interface Props {
@@ -11,66 +19,66 @@ interface Props {
   errors: FieldErrors<BookingValues>;
 }
 
-/** RF23: por dia, primeiro e último dia; por horário, data, início e fim. */
+/** RF23, RF91: o dia é escolhido no calendário; por horário, com início e fim ao lado. */
 export function PeriodFields({ daily, equipment, register, control, errors }: Props) {
+  const { field: first } = useController({ control, name: 'startDate' });
+  const { field: last } = useController({ control, name: 'endDate' });
+  const dayError = errors.startDate?.message ?? errors.endDate?.message;
+
   return (
-    <div className="grid gap-3 sm:grid-cols-3">
-      <Controller
-        control={control}
-        name="startDate"
-        render={({ field }) => (
-          <DateField
-            id="startDate"
-            label={daily ? 'Primeiro dia' : 'Data'}
-            value={field.value}
-            onChange={field.onChange}
-            buttonRef={field.ref}
-            error={errors.startDate?.message}
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+      <div role="group" aria-label={daily ? 'Dias' : 'Data'} className="flex flex-col gap-2">
+        <span className="text-sm font-medium">{daily ? 'Dias' : 'Data'}</span>
+        {daily ? (
+          <AgendaRangeCalendar
+            from={first.value || undefined}
+            to={last.value || undefined}
+            onSelect={(from, to) => {
+              first.onChange(from);
+              last.onChange(to ?? '');
+            }}
+          />
+        ) : (
+          <AgendaCalendar date={first.value} onSelect={first.onChange} />
+        )}
+        {daily && (
+          <p aria-live="polite" className="max-w-64 text-sm text-muted-foreground">
+            {last.value
+              ? `Primeiro dia: ${formatLongDay(first.value)}. Último dia: ${formatLongDay(last.value)}.`
+              : 'Escolha o último dia; clique no mesmo para um dia só.'}
+          </p>
+        )}
+        {dayError && <AlertText>{dayError}</AlertText>}
+      </div>
+      <div className="grid flex-1 content-start gap-3 sm:max-w-xs">
+        {!daily && (
+          <>
+            <Field
+              id="startTime"
+              label="Início"
+              type="time"
+              error={errors.startTime?.message}
+              {...register('startTime')}
+            />
+            <Field
+              id="endTime"
+              label="Fim"
+              type="time"
+              error={errors.endTime?.message}
+              {...register('endTime')}
+            />
+          </>
+        )}
+        {equipment && (
+          <Field
+            id="quantity"
+            label="Unidades"
+            inputMode="numeric"
+            error={errors.quantity?.message}
+            {...register('quantity')}
           />
         )}
-      />
-      {daily ? (
-        <Controller
-          control={control}
-          name="endDate"
-          render={({ field }) => (
-            <DateField
-              id="endDate"
-              label="Último dia"
-              value={field.value}
-              onChange={field.onChange}
-              buttonRef={field.ref}
-              error={errors.endDate?.message}
-            />
-          )}
-        />
-      ) : (
-        <>
-          <Field
-            id="startTime"
-            label="Início"
-            type="time"
-            error={errors.startTime?.message}
-            {...register('startTime')}
-          />
-          <Field
-            id="endTime"
-            label="Fim"
-            type="time"
-            error={errors.endTime?.message}
-            {...register('endTime')}
-          />
-        </>
-      )}
-      {equipment && (
-        <Field
-          id="quantity"
-          label="Unidades"
-          inputMode="numeric"
-          error={errors.quantity?.message}
-          {...register('quantity')}
-        />
-      )}
+      </div>
     </div>
   );
 }

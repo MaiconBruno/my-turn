@@ -136,7 +136,9 @@ describe('detalhe da reserva', () => {
     const calls = fakeApi({ ...reads(daily), '/resources': [room] }, {}, manager);
     const { user } = await renderRoute('/reservas/r1');
 
-    expect(await screen.findByLabelText('Último dia')).toHaveTextContent('08 de janeiro de 2030');
+    // RF91: o período atual vem marcado no calendário.
+    const days = within(await screen.findByRole('group', { name: 'Dias' }));
+    expect(days.getByText(/Último dia: 08 de janeiro de 2030/)).toBeInTheDocument();
     expect(screen.getByText('07 de janeiro de 2030 até 08 de janeiro de 2030')).toBeInTheDocument();
     const section = screen.getByRole('region', { name: 'Alterar reserva' });
     expect(within(section).getByText('Veículo')).toBeInTheDocument();
@@ -145,6 +147,35 @@ describe('detalhe da reserva', () => {
       expect(writesOf(calls)[0]?.body).toMatchObject({
         startDate: '2030-01-07',
         endDate: '2030-01-08',
+      });
+    });
+  });
+
+  it('RF91: na alteração por dia, o período novo é escolhido no calendário', async () => {
+    const daily = booking({
+      resource: { id: 'v1', name: 'Gol', category: 'vehicle', bookingMode: 'daily' },
+      startAt: '2030-01-07T03:00:00Z',
+      endAt: '2030-01-09T03:00:00Z',
+    });
+    const calls = fakeApi({ ...reads(daily), '/resources': [room] }, {}, manager);
+    const { user, queryClient } = await renderRoute('/reservas/r1');
+    const days = () => within(screen.getByRole('group', { name: 'Dias' }));
+
+    await screen.findByRole('group', { name: 'Dias' });
+    // O calendário é recriado a cada leitura que chega: clicar só com a tela parada.
+    await waitFor(() => {
+      expect(queryClient.isFetching()).toBe(0);
+    });
+    await user.click(days().getByRole('button', { name: /(^|\D)14 de janeiro de 2030/ }));
+    await user.click(screen.getByRole('button', { name: 'Salvar alteração' }));
+    expect(await screen.findByText('Informe o último dia.')).toBeInTheDocument();
+    await user.click(days().getByRole('button', { name: /(^|\D)15 de janeiro de 2030/ }));
+    await user.click(screen.getByRole('button', { name: 'Salvar alteração' }));
+
+    await waitFor(() => {
+      expect(writesOf(calls)[0]?.body).toMatchObject({
+        startDate: '2030-01-14',
+        endDate: '2030-01-15',
       });
     });
   });

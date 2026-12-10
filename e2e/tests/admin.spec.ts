@@ -60,7 +60,10 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
     await open(page, 'Usuários');
     const row = page.getByRole('listitem').filter({ hasText: target });
     const confirm = page.getByRole('alertdialog').getByRole('button', { name: 'Confirmar' });
-    // O outro projeto cria contas ao mesmo tempo: a linha pode mudar de página entre as ações.
+    // RF50: a busca por nome deixa só as contas do seed; o outro projeto cria contas ao mesmo
+    // tempo, e sem ela a linha mudava de página no meio da ação.
+    await page.getByLabel('Buscar por nome').fill('Pessoa do E2E');
+    await expect(page).toHaveURL(/busca=/);
     const act = async (name: string) => {
       const button = row.getByRole('button', { name });
       await findInPages(page, 'Usuários', button);
@@ -69,7 +72,7 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
     await act('Bloquear');
     await confirm.click();
     await act('Desbloquear');
-    await act('Anonimizar');
+    await act('Excluir');
     await confirm.click();
     await expect(row).toHaveCount(0);
   });

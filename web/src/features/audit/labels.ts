@@ -54,7 +54,7 @@ export const ACTION_LABELS: Record<string, string> = {
   transfer_canceled: 'Transferência cancelada',
   transfer_refused: 'Transferência recusada',
   transfer_requested: 'Transferência solicitada',
-  user_anonymized: 'Usuário anonimizado',
+  user_anonymized: 'Usuário excluído',
   user_blocked: 'Usuário bloqueado',
   user_unblocked: 'Usuário desbloqueado',
 };

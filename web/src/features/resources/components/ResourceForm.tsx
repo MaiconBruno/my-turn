@@ -13,6 +13,7 @@ import {
   type ResourceValues,
 } from '../schemas';
 import type { Resource } from '../types';
+import { CategoryIcon } from './CategoryIcon';
 
 const LABELS = {
   location: 'Localização',
@@ -43,7 +44,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
     <form
       noValidate
       onChange={onChange}
-      className="grid items-end gap-3 sm:grid-cols-2"
+      className="flex flex-col gap-4 md:flex-row md:items-start"
       onSubmit={(event) =>
         void handleSubmit((values) => {
           onSubmit(values, () => {
@@ -52,63 +53,76 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
         })(event)
       }
     >
-      <SelectField
-        id="category"
-        label="Categoria"
-        // A categoria não muda depois do cadastro.
-        disabled={resource !== undefined}
-        options={Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label }))}
-        {...register('category')}
-      />
-      <Field id="name" label="Nome" error={formState.errors.name?.message} {...register('name')} />
-      <Textarea
-        id="description"
-        label="Descrição (opcional)"
-        error={formState.errors.description?.message}
-        {...register('description')}
-      />
-      {category === 'workstation' && (
+      <div className="flex flex-col items-center gap-2 rounded-md bg-muted p-4 md:w-44">
+        <CategoryIcon category={category} large />
+        <span className="text-center text-sm font-medium">{CATEGORY_LABELS[category]}</span>
+      </div>
+      <div className="grid min-w-0 flex-1 items-start gap-3 sm:grid-cols-2">
         <SelectField
-          id="layout"
-          label="Tipo de estação"
-          // RF87: como a categoria, não muda depois do cadastro.
+          id="category"
+          label="Categoria"
+          // A categoria não muda depois do cadastro.
           disabled={resource !== undefined}
-          options={Object.entries(STATION_LABELS).map(([value, label]) => ({ value, label }))}
-          {...register('layout')}
+          options={Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label }))}
+          {...register('category')}
         />
-      )}
-      {fieldsOf(category, layout).map((field) =>
-        field === 'bookingMode' ? (
+        <Field
+          id="name"
+          label="Nome"
+          error={formState.errors.name?.message}
+          {...register('name')}
+        />
+        <div className="sm:col-span-2">
+          <Textarea
+            id="description"
+            label="Descrição (opcional)"
+            error={formState.errors.description?.message}
+            {...register('description')}
+          />
+        </div>
+        {category === 'workstation' && (
           <SelectField
-            key={field}
-            id={field}
-            label="Modo de reserva"
-            options={[
-              { value: 'hourly', label: 'Por horário (até 8 horas)' },
-              { value: 'daily', label: 'Por dia' },
-            ]}
-            {...register(field)}
+            id="layout"
+            label="Tipo de estação"
+            // RF87: como a categoria, não muda depois do cadastro.
+            disabled={resource !== undefined}
+            options={Object.entries(STATION_LABELS).map(([value, label]) => ({ value, label }))}
+            {...register('layout')}
           />
-        ) : (
-          <Field
-            key={field}
-            id={field}
-            label={field === 'capacity' && category === 'workstation' ? 'Lugares' : LABELS[field]}
-            inputMode={field === 'capacity' || field === 'quantity' ? 'numeric' : undefined}
-            error={formState.errors[field]?.message}
-            {...register(field)}
-          />
-        ),
-      )}
-      <div className="flex gap-2">
-        <Button type="submit" disabled={pending}>
-          {resource ? 'Salvar alterações' : 'Cadastrar recurso'}
-        </Button>
-        {onCancel && (
-          <Button type="button" variant="outline" onClick={onCancel}>
-            Cancelar edição
-          </Button>
         )}
+        {fieldsOf(category, layout).map((field) =>
+          field === 'bookingMode' ? (
+            <SelectField
+              key={field}
+              id={field}
+              label="Modo de reserva"
+              options={[
+                { value: 'hourly', label: 'Por horário (até 8 horas)' },
+                { value: 'daily', label: 'Por dia' },
+              ]}
+              {...register(field)}
+            />
+          ) : (
+            <Field
+              key={field}
+              id={field}
+              label={field === 'capacity' && category === 'workstation' ? 'Lugares' : LABELS[field]}
+              inputMode={field === 'capacity' || field === 'quantity' ? 'numeric' : undefined}
+              error={formState.errors[field]?.message}
+              {...register(field)}
+            />
+          ),
+        )}
+        <div className="flex flex-wrap gap-2 sm:col-span-2">
+          <Button type="submit" disabled={pending}>
+            {resource ? 'Salvar alterações' : 'Cadastrar recurso'}
+          </Button>
+          {onCancel && (
+            <Button type="button" variant="outline" onClick={onCancel}>
+              Cancelar edição
+            </Button>
+          )}
+        </div>
       </div>
     </form>
   );

@@ -51,8 +51,8 @@ Formato da resposta, sempre:
 | `USER_NOT_FOUND` | 404 | Usuário não encontrado. | — |
 | `LAST_TEAM_MANAGER` | 422 | Esta equipe ficaria sem gerente. Indique outro gerente ou transfira os colaboradores antes. | RF79 |
 | `CANNOT_ACT_ON_SELF` | 422 | Você não pode fazer isso na sua própria conta. | RF07, RF08 |
-| `ADMIN_PROTECTED` | 422 | A conta do administrador não pode ser rebaixada, bloqueada nem anonimizada. | RF07 |
-| `USER_ALREADY_ANONYMIZED` | 409 | Este usuário já foi anonimizado. | RF81 |
+| `ADMIN_PROTECTED` | 422 | A conta do administrador não pode ser rebaixada, bloqueada nem excluída. | RF07 |
+| `USER_ALREADY_ANONYMIZED` | 409 | Este usuário já foi excluído. | RF81 |
 | `USER_ALREADY_BLOCKED` | 409 | Este usuário já está bloqueado. | RF08 |
 
 ## 4. Equipes

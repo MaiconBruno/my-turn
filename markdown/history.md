@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Pequenos ajustes de tela: Excluir, busca por nome, calendário visível e cadastro de recurso (RF16, RF50, RF81, RF90, RF91)
+
+**O que foi feito** — a pedido da pessoa responsável: em Usuários e nas mensagens, "anonimizar" aparece como "Excluir" (só o texto; o comportamento é o mesmo); o campo de nível se chama "Nível de acesso"; a lista de usuários ganhou busca por nome ao lado do filtro de equipe; as datas dos filtros de Pendências e Reservas e da alteração de reserva usam o calendário sempre visível; o cadastro de recurso mostra o ícone da categoria escolhida. O `DateField` saiu. O log do Nginx mascara o nome buscado.
+
+**Decisões e ADRs** — nenhuma ADR nova. Nos filtros, um único calendário de intervalo substitui "De" e "Até" (escolha da pessoa responsável). A busca não ignora acentos.
+
+**Arquivos principais** — `ReservationFilters.tsx`, `PeriodFields.tsx`, `UsersPage.tsx`, `ResourceForm.tsx`, `users.service.ts`, `web/nginx.conf`.
+
+**Documentação** — RF50, RF81, RF90, glossário, códigos de erro, roadmap do R.10.
+
+**Pendente** — revisão do PR.
+
 ## 2026-12-10 — PR #71 em `develop`
 
 **O que foi feito** — a pedido da pessoa responsável, que informou ter revisado e testado, as entregas da fase 10 e o ajuste do cancelamento entraram em `develop`.

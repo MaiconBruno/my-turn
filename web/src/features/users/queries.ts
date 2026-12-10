@@ -4,15 +4,16 @@ import { fetchInvitations, fetchUserOptions, fetchUsers } from './api';
 
 export const userKeys = {
   all: ['users'] as const,
-  list: (teamId?: string, page = 1) => [...userKeys.all, 'list', teamId ?? 'all', page] as const,
+  list: (teamId?: string, page = 1, name = '') =>
+    [...userKeys.all, 'list', teamId ?? 'all', page, name] as const,
   options: (teamId?: string) => [...userKeys.all, 'options', teamId ?? 'all'] as const,
   invitations: ['invitations'] as const,
 };
 
-export const useUsers = (teamId?: string, page = 1) =>
+export const useUsers = (teamId?: string, page = 1, name?: string) =>
   useQuery({
-    queryKey: userKeys.list(teamId, page),
-    queryFn: () => fetchUsers(teamId, page),
+    queryKey: userKeys.list(teamId, page, name),
+    queryFn: () => fetchUsers(teamId, page, name),
     placeholderData: keepPreviousData,
     ...LIVE,
   });
