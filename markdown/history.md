@@ -6,13 +6,13 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
-## 2026-12-10 — Subtítulos sem negrito (RNF14)
+## 2026-12-10 — Rótulos de adicionar pessoa sem negrito (RNF14)
 
-**O que foi feito** — a pedido da pessoa responsável, os subtítulos dentro dos cartões (Equipes, categorias de Recursos e da Nova reserva) perderam o negrito. Os títulos dos cartões e das telas seguem como estavam. Só lint.
+**O que foi feito** — a pessoa responsável pediu para tirar o negrito dos rótulos "Adicionar gerente" e "Adicionar ou mover colaborador" nos cartões de equipe. A primeira leitura tirou o dos títulos; isso foi desfeito e os títulos seguem com negrito. Só lint.
 
 **Decisões e ADRs** — nenhuma.
 
-**Arquivos principais** — `TeamCard.tsx`, `ManagerTeamCard.tsx`, `CategoryHeader.tsx`, `ResourcePicker.tsx`.
+**Arquivos principais** — `TeamCard.tsx`, `ManagerTeamCard.tsx`.
 
 **Documentação** — nada mais precisou mudar.
 

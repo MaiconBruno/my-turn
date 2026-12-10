@@ -70,7 +70,7 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
         <ErrorAlert errors={[rename.error, add.error, send.error]} />
 
         <div className="flex flex-col gap-3">
-          <h3 className="text-sm">Gerentes</h3>
+          <h3 className="text-sm font-medium">Gerentes</h3>
           <TeamPeople
             teamId={team.id}
             kind="managers"
@@ -82,7 +82,7 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
         </div>
 
         <div className="flex flex-col gap-3">
-          <h3 className="text-sm">Colaboradores</h3>
+          <h3 className="text-sm font-medium">Colaboradores</h3>
           <TeamPeople
             teamId={team.id}
             kind="members"
@@ -98,7 +98,7 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
         </div>
 
         <form
-          className="flex items-end gap-2"
+          className="flex items-end gap-2 [&_label]:font-normal"
           onSubmit={(event) => {
             event.preventDefault();
             clear();
@@ -129,7 +129,7 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
         </form>
 
         <div className="flex flex-col gap-3">
-          <h3 className="text-sm">Passar ou integrar gerente</h3>
+          <h3 className="text-sm font-medium">Passar ou integrar gerente</h3>
           <form
             className="grid items-end gap-7.5 sm:grid-cols-3"
             onSubmit={(event) => {

@@ -20,7 +20,9 @@ export function ResourcePicker({ resources, value, onChange }: Props) {
       {groups.map((group) => (
         <div key={group.category} className="flex flex-col gap-3">
           {/* Com uma categoria só, quem diz o nome dela é o cabeçalho da tela. */}
-          {groups.length > 1 && <h3 className="text-sm text-muted-foreground">{group.label}</h3>}
+          {groups.length > 1 && (
+            <h3 className="text-sm font-semibold text-muted-foreground">{group.label}</h3>
+          )}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {group.items.map((resource) => (
               <Button
