@@ -34,7 +34,7 @@ export function ReservationsPage({ filters, onChange }: Props) {
   const showTeam = staff && filters.team;
   const { team, scope, teamId, page, ...common } = filters;
   // RF58: com mais de uma equipe, dá para filtrar por ela.
-  const teams = useTeamOptions();
+  const teams = useTeamOptions(showTeam);
   const options = showTeam ? (teams.data ?? []) : [];
   // Equipe na URL que deixou de ser do gerente é ignorada.
   const selected = options.some((item) => item.id === teamId) ? teamId : undefined;

@@ -86,6 +86,23 @@ describe('tela de equipes do gerente', () => {
     });
   });
 
+  it('UC28, RNF32: ao salvar ou cancelar o nome, o foco volta ao lápis', async () => {
+    const { user } = await open();
+    const product = await region('Produto');
+    const pencil = () => product.getByRole('button', { name: 'Editar nome da equipe' });
+
+    await user.click(pencil());
+    await user.keyboard('{Escape}');
+    expect(pencil()).toHaveFocus();
+
+    await user.click(pencil());
+    await user.type(product.getByLabelText('Nome da equipe'), ' Digital');
+    await user.click(product.getByRole('button', { name: 'Salvar' }));
+    await waitFor(() => {
+      expect(pencil()).toHaveFocus();
+    });
+  });
+
   it('UC26, RF56: pede para integrar ou passar a equipe', async () => {
     const { user, calls } = await open();
     const product = await region('Produto');

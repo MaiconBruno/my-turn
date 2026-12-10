@@ -1,6 +1,6 @@
 # Plano das pendências documentadas
 
-> Plano de 2026-12-09, já executado salvo a INF-06. O que está em aberto hoje fica em [pendencias.md](pendencias.md).
+> Plano de 2026-12-09, já executado salvo a INF-06. O que está em aberto hoje fica no [roadmap](roadmap.md) e no topo do [histórico](history.md).
 
 Criado em 2026-12-09. Cobre só o que já está escrito em `tasks/` e no roadmap; tarefas novas serão estruturadas em outra sessão. Um PR por tarefa, cada um saindo de `develop`.
 

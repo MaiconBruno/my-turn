@@ -77,7 +77,7 @@ export function ManagerTeamsPage({
         <ErrorAlert errors={[opened.error, teamless.error, managers.error]} />
         {opened.data && !opened.error && (
           <ManagerTeamDetail
-            key={`${opened.data.id}-${opened.data.name}`}
+            key={opened.data.id}
             team={opened.data}
             teamless={teamless.data ?? []}
             managers={managers.data ?? []}
