@@ -1,8 +1,10 @@
-# Falqon
+# Falqon My Turn
 
 Sistema web interno para **gerenciamento e reserva de recursos compartilhados** de uma empresa: salas de reunião, estações de trabalho, veículos e equipamentos.
 
 O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *quem pode reservar o quê* e *quem precisa aprovar*. Tudo com histórico, e sem apagar nada.
+
+**Versão 1.0.0** — veja o [CHANGELOG](CHANGELOG.md).
 
 ## O sistema em imagens
 

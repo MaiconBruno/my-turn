@@ -50,6 +50,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [R.6](ui/R6-telas-em-bento/roadmap.md) | Telas em bento | redesenho | feito | R.5, R.9, R.7 |
 | [R.10](ui/R10-aplicar-componentes-da-vitrine/roadmap.md) | Aplicar os componentes da vitrine em todos os fluxos | redesenho | feito | R.5, R.9, R.7, R.6 |
 | [FE-25](ui/FE-25-sininho-icones/roadmap.md) | Sininho, ícone de equipamentos e ícone do Sair | 10 | feito | — |
+| [FE-29](ui/FE-29-login-animado/roadmap.md) | Login com apresentação animada das categorias | 10 | feito | — |
 
 ## Acesso e autenticação (`acesso`)
 

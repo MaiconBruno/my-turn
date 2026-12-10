@@ -47,17 +47,17 @@ describe('moldura da área logada (AppShell)', () => {
     await renderRoute('/perfil');
 
     expect(await screen.findByText('Olá, Marina')).toBeInTheDocument();
-    const brand = screen.getByRole('link', { name: 'Falqon' });
+    const brand = screen.getByRole('link', { name: 'Falqon My Turn' });
     expect(brand.querySelector('img')).toHaveAttribute('src', '/favicon.svg');
   });
 
-  it('RNF14: tocar no nome Falqon dentro da folha fecha o menu', async () => {
+  it('RNF14: tocar no nome Falqon My Turn dentro da folha fecha o menu', async () => {
     fakeApi({}, {}, manager);
     const { user } = await renderRoute('/perfil');
 
     await user.click(await screen.findByRole('button', { name: 'Abrir menu' }));
     const dialog = await screen.findByRole('dialog');
-    await user.click(within(dialog).getByRole('link', { name: 'Falqon' }));
+    await user.click(within(dialog).getByRole('link', { name: 'Falqon My Turn' }));
 
     await waitFor(() => {
       expect(screen.queryByRole('dialog')).not.toBeInTheDocument();

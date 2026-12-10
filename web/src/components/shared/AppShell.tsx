@@ -58,7 +58,7 @@ function Brand({ onNavigate }: { onNavigate?: () => void }) {
     >
       {/* A mesma marca do ícone da aba; decorativa, o nome vem em texto. */}
       <img src="/favicon.svg" alt="" className="size-7 shrink-0" />
-      Falqon
+      Falqon My Turn
     </Link>
   );
 }

@@ -27,6 +27,14 @@ describe('recuperação de senha', () => {
     expect(sent).toEqual([{ email: 'ana@falqon.test' }]);
   });
 
+  it('RNF33: mostra o painel de segurança ao lado do formulário', async () => {
+    await renderRoute('/esqueci-senha');
+
+    expect(await screen.findByRole('region', { name: 'Recuperação de acesso' })).toHaveTextContent(
+      'Acesso protegido',
+    );
+  });
+
   it('arquitetura 6.1: mostra o limite de pedidos', async () => {
     server.use(http.post('/api/auth/forgot-password', () => refuse('RATE_LIMITED', 429)));
     const { user } = await renderRoute('/esqueci-senha');

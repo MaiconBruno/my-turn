@@ -11,6 +11,6 @@ describe('layout raiz', () => {
 
     await user.click(screen.getByRole('link', { name: 'Voltar para o início' }));
 
-    expect(await screen.findByRole('heading', { name: 'Falqon' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Falqon My Turn' })).toBeInTheDocument();
   });
 });

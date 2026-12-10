@@ -1,4 +1,4 @@
-# CLAUDE.md — Falqon (raiz)
+# CLAUDE.md — Falqon My Turn (raiz)
 
 Sistema web interno de gerenciamento e reserva de recursos compartilhados (salas, estações de trabalho, veículos e equipamentos), com equipes, aprovação por gerente, notificações internas e auditoria.
 

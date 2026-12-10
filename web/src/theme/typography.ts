@@ -1,4 +1,6 @@
 import '@fontsource-variable/inter';
+// Só o título do login e do "Esqueci minha senha" (`font-title`, em src/index.css).
+import '@fontsource-variable/space-grotesk';
 
 /**
  * Tipografia do Falqon. É o único lugar onde a fonte é definida: troque `family` aqui para trocar a

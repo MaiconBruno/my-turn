@@ -16,7 +16,7 @@ describe('main', () => {
     await import('./main');
 
     expect(
-      await screen.findByRole('heading', { name: 'Falqon' }, { timeout: 15000 }),
+      await screen.findByRole('heading', { name: 'Falqon My Turn' }, { timeout: 15000 }),
     ).toBeInTheDocument();
   }, 20000);
 
