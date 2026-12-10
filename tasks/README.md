@@ -91,7 +91,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [FE-20](recursos/FE-20-mapa-sala-reuniao/roadmap.md) | Mapa da sala de reunião | 9 | feito | FE-18 |
 | [FE-21](recursos/FE-21-caixa-perifericos/roadmap.md) | Caixa de periféricos | 9 | em revisão | R.9 |
 | [FE-22](recursos/FE-22-lista-veiculos/roadmap.md) | Lista de veículos | 9 | em revisão | R.9 |
-| [FE-24](recursos/FE-24-e2e-mapas/roadmap.md) | E2E dos mapas e listas de reserva | 9 | a fazer | FE-18, FE-19, FE-20, FE-21, FE-22, FE-23 |
+| [FE-24](recursos/FE-24-e2e-mapas/roadmap.md) | E2E dos mapas e listas de reserva | 9 | em revisão | FE-18, FE-19, FE-20, FE-21, FE-22, FE-23 |
 
 ## Reservas e pendências (`reservas`)
 

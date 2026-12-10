@@ -6,6 +6,22 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — FE-24: E2E dos mapas e listas de reserva (UC10, UC13, UC14, ADR 0009)
+
+**O que foi feito** — um percurso de ponta a ponta, em desktop e celular: o admin cadastra mesa compartilhada, sala individual, sala de reunião, equipamento e veículo, e uma pessoa reserva cada um. `pickDate` passa a esperar o calendário fechar, o que falhava no celular com dois campos de data seguidos.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `e2e/tests/maps.spec.ts`, `e2e/tests/steps.ts`.
+
+**Documentação** — roadmaps da FE-24.
+
+**Revisão do PR #68** — por subagente; o percurso passa a conferir a unidade e o veículo já reservados no mesmo período.
+
+**Pendente** — merge; empilhado sobre o #67 e o #66.
+
+---
+
 ## 2026-12-10 — FE-21 e FE-22: periféricos e veículos na nova reserva (UC13, UC14, RF88, RF89)
 
 **O que foi feito** — a lista de veículos mostra modelo e placa; a de equipamentos já mostrava as unidades. Escolhido o período, a tela diz quantas unidades estão livres ou se o veículo já está reservado (leitura da agenda; a API segue decidindo e o pedido não é bloqueado). Categoria sem recurso avisa que está vazia.
