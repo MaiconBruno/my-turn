@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Ajustes da revisão do PR #78
+
+**O que foi feito** — corrigidas as três citações apontadas na revisão: texto do RNF36 (a recuperação de senha mostra cadeado e chave), total de requisitos não funcionais no README e comentário do `SecurityShowcase`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `docs/requisitos.md`, `README.md`.
+
+**Documentação** — a própria alteração.
+
+**Pendente** — merge do PR #78.
+
+---
+
 ## 2026-12-10 — Pendências resolvidas e `markdown/pendencias.md` removido
 
 **O que foi feito** — a pedido da pessoa responsável, resolvido o que dava e apagado o arquivo.
