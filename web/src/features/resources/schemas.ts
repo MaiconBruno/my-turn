@@ -8,6 +8,10 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   equipment: 'Equipamento',
 };
 
+/** Categoria vinda da URL; valor inválido vira nenhum. */
+export const toCategory = (value: unknown): Category | undefined =>
+  Object.hasOwn(CATEGORY_LABELS, String(value)) ? (value as Category) : undefined;
+
 /** RF16: campos que cada categoria pede, na ordem do formulário. */
 export const CATEGORY_FIELDS = {
   room: ['location', 'capacity'],

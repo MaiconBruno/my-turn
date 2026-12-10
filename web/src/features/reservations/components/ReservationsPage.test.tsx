@@ -78,15 +78,20 @@ describe('minhas reservas e reservas da equipe', () => {
       {},
       me,
     );
-    const { user } = await renderRoute('/recursos');
+    const { user, router } = await renderRoute('/recursos');
 
+    await user.click(await screen.findByRole('button', { name: 'Salas: 1 recurso' }));
     expect(await screen.findByText('Com projetor')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ver agenda de Câmera' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver agenda de Sala Aurora' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Cadastrar recurso' })).not.toBeInTheDocument();
-    await user.selectOptions(screen.getByLabelText('Filtrar por categoria'), 'room');
     await waitFor(() => {
       expect(calls.map((call) => call.path)).toContain('/resources?category=room');
     });
+    expect(router.state.location.search).toEqual({ categoria: 'room' });
+    await user.click(screen.getByRole('button', { name: '‹ Voltar às categorias' }));
+    expect(
+      await screen.findByRole('button', { name: 'Equipamentos: 1 recurso' }),
+    ).toBeInTheDocument();
   });
 });
 
@@ -175,6 +180,26 @@ describe('agenda do recurso', () => {
       expect(screen.queryByRole('group', { name: 'Mapa do espaço' })).not.toBeInTheDocument();
       unmount();
     }
+  });
+
+  it('UC13: o catálogo mostra os recursos em cartões, com singular e plural certos', async () => {
+    fakeApi(
+      {
+        '/resources': [
+          { ...room, capacity: 1 },
+          { ...camera, quantity: 1 },
+        ],
+      },
+      {},
+      me,
+    );
+    const { user } = await renderRoute('/recursos');
+
+    await user.click(await screen.findByRole('button', { name: 'Salas: 1 recurso' }));
+    expect(await screen.findByText('Até 1 pessoa')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '‹ Voltar às categorias' }));
+    await user.click(await screen.findByRole('button', { name: 'Equipamentos: 1 recurso' }));
+    expect(await screen.findByText('1 unidade')).toBeInTheDocument();
   });
 
   it('UC13: mostra o recurso que não existe', async () => {

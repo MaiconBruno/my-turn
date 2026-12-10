@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
@@ -29,7 +30,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
   return (
     <AuthCard title="Redefinir senha">
       {reset.isSuccess && <p role="status">Senha alterada. Entre com a senha nova.</p>}
-      {!reset.isSuccess && !link.data && !link.error && <p>Carregando…</p>}
+      {!reset.isSuccess && !link.data && !link.error && <Loading />}
       {!reset.isSuccess && <ErrorAlert errors={[link.error, reset.error]} />}
       {!reset.isSuccess && link.data && (
         <form

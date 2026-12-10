@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
@@ -60,7 +61,7 @@ export function ManagerTeamsPage() {
           {teams.data ? (
             <p className="text-muted-foreground">Você ainda não gerencia nenhuma equipe.</p>
           ) : (
-            <p className="text-muted-foreground">Carregando…</p>
+            <Loading />
           )}
         </Section>
       )}

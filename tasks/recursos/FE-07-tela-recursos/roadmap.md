@@ -9,3 +9,4 @@
 
 - [x] Lista com filtro por categoria
 - [x] Cadastro e edição com campos por categoria
+- [x] Cartões de categoria que abrem os recursos dela em grade, com ícone por categoria; escolha do recurso em cartões na nova reserva e na alteração (2026-12-09)

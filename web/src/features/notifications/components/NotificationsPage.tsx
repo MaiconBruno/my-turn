@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { BENTO_GRID_GAP, BentoCard } from '@/components/shared/bento/BentoCard';
 import { Page, Section } from '@/components/shared/Page';
@@ -38,7 +39,7 @@ export function NotificationsPage() {
           Marcar todas como lidas
         </Button>
         <ErrorAlert errors={[list.error, read.error, readAll.error]} />
-        {!list.data && !list.error && <p className="text-muted-foreground">Carregando…</p>}
+        {!list.data && !list.error && <Loading />}
         {list.data?.length === 0 && <p className="text-muted-foreground">Nenhuma notificação.</p>}
       </Section>
       <div className={`flex flex-col ${BENTO_GRID_GAP}`}>

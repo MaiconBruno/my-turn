@@ -14,6 +14,8 @@ Reorganizar `NewReservationForm` e `PeriodFields` em passos curtos, como no Koal
 
 Para sala e estação, a ordem "data e horário, depois o mapa, depois reservar" já está pronta na tela do recurso (FE-18, ADR 0018). Aqui fica o mesmo padrão para veículo e equipamento e para `/reservas/nova`.
 
+Pedido da pessoa responsável (2026-12-09): o fluxo começa por cartões de categoria; ao clicar, lista os recursos dela; os passos aparecem do início ao fim, também no catálogo (`/recursos`) e na tela do recurso. Os mapas de equipamento e veículo (FE-21, FE-22) continuam à parte.
+
 ## Fora do escopo
 
 Regra nova, recusa nova, passo que a API não valide.

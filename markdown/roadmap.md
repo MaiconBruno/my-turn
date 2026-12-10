@@ -206,7 +206,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 9.5 | Mapa da sala de reunião ([FE-20](../tasks/recursos/FE-20-mapa-sala-reuniao/card.md)) | a fazer | RF32, RF86 |
 | 9.6 | Caixa de periféricos ([FE-21](../tasks/recursos/FE-21-caixa-perifericos/card.md)) | a fazer | RF88 |
 | 9.7 | Lista de veículos ([FE-22](../tasks/recursos/FE-22-lista-veiculos/card.md)) | a fazer | RF72, RF89 |
-| 9.8 | Fluxo de reserva em passos ([FE-23](../tasks/reservas/FE-23-fluxo-reserva-passos/card.md)) | a fazer | RF23, RNF33 |
+| 9.8 | Fluxo de reserva em passos ([FE-23](../tasks/reservas/FE-23-fluxo-reserva-passos/card.md)) | em revisão | RF23, RNF33 |
 | 9.9 | E2E dos mapas ([FE-24](../tasks/recursos/FE-24-e2e-mapas/card.md)) | a fazer | ADR 0009 |
 
 ---

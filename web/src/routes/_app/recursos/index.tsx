@@ -3,15 +3,13 @@ import { createFileRoute } from '@tanstack/react-router';
 import { sessionQuery } from '@/features/auth/queries';
 import { CatalogPage } from '@/features/resources/components/CatalogPage';
 import { ResourcesPage } from '@/features/resources/components/ResourcesPage';
-import { CATEGORY_LABELS } from '@/features/resources/schemas';
+import { toCategory } from '@/features/resources/schemas';
 import type { Category } from '@/features/resources/types';
 
 export const Route = createFileRoute('/_app/recursos/')({
   // Chave sempre presente: sem isso o valor inválido da URL passaria adiante.
   validateSearch: ({ categoria }: Record<string, unknown>): { categoria?: Category } => ({
-    categoria: Object.hasOwn(CATEGORY_LABELS, String(categoria))
-      ? (categoria as Category)
-      : undefined,
+    categoria: toCategory(categoria),
   }),
   component: ResourcesRoute,
 });
@@ -25,7 +23,9 @@ function ResourcesRoute() {
   return (
     <Screen
       category={categoria}
-      onCategoryChange={(value) => void navigate({ search: value ? { categoria: value } : {} })}
+      onCategoryChange={(value) =>
+        void navigate({ search: value ? { categoria: value } : {}, resetScroll: false })
+      }
     />
   );
 }

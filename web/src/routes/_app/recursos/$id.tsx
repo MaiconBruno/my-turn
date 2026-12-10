@@ -41,10 +41,17 @@ function AgendaRoute() {
       start={inicio}
       end={fim}
       onChange={(view, date) =>
-        void navigate({ search: (prev) => ({ ...prev, visao: slug(view), data: date }) })
+        void navigate({
+          search: (prev) => ({ ...prev, visao: slug(view), data: date }),
+          resetScroll: false,
+        })
       }
       onPeriodChange={(start, end) =>
-        void navigate({ search: (prev) => ({ ...prev, inicio: start, fim: end }), replace: true })
+        void navigate({
+          search: (prev) => ({ ...prev, inicio: start, fim: end }),
+          replace: true,
+          resetScroll: false,
+        })
       }
     />
   );

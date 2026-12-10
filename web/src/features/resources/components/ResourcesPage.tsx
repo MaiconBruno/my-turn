@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
 import { Page, Section } from '@/components/shared/Page';
-import { QueryList } from '@/components/shared/QueryList';
 import { Button } from '@/components/ui/button';
 import { Link } from '@tanstack/react-router';
 import { useAction } from '@/lib/use-action';
@@ -15,14 +14,14 @@ import {
   updateResource,
 } from '../api';
 import { resourceKeys, useResources } from '../queries';
-import { resourceDetails } from '../details';
 import type { ResourceValues } from '../schemas';
 import type { Resource } from '../types';
-import { CategoryFilter, type CategoryFilterProps } from './CategoryFilter';
+import { ResourceCard } from './ResourceCard';
+import { ResourceBrowser, type CategoryProps } from './ResourceBrowser';
 import { ResourceForm } from './ResourceForm';
 
 /** UC10, UC11, UC30. */
-export function ResourcesPage({ category, onCategoryChange }: CategoryFilterProps) {
+export function ResourcesPage({ category, onCategoryChange }: CategoryProps) {
   const resources = useResources(category);
   const [editing, setEditing] = useState<Resource>();
   const [saving, setSaving] = useState<{ resource: Resource; values: ResourceValues }>();
@@ -84,20 +83,29 @@ export function ResourcesPage({ category, onCategoryChange }: CategoryFilterProp
         />
       )}
       <Section title="Recursos cadastrados">
-        <CategoryFilter category={category} onCategoryChange={onCategoryChange} />
         <ErrorAlert errors={[create.error, activate.error]} />
-        <QueryList
-          label="Recursos"
+        {category && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="self-start"
+            onClick={() => {
+              onCategoryChange(undefined);
+            }}
+          >
+            ‹ Voltar às categorias
+          </Button>
+        )}
+        <ResourceBrowser
+          category={category}
+          onCategoryChange={onCategoryChange}
           query={resources}
-          items={resources.data}
+          resources={resources.data}
           empty="Nenhum recurso. Cadastre o primeiro acima."
         >
           {(resource) => (
             <>
-              <span className="flex flex-col text-sm">
-                <strong>{resource.name}</strong>
-                <span className="text-muted-foreground">{resourceDetails(resource)}</span>
-              </span>
+              <ResourceCard resource={resource} />
               <span className="flex flex-wrap gap-2">
                 <Button asChild variant="outline" size="sm">
                   <Link
@@ -133,7 +141,7 @@ export function ResourcesPage({ category, onCategoryChange }: CategoryFilterProp
               </span>
             </>
           )}
-        </QueryList>
+        </ResourceBrowser>
       </Section>
     </Page>
   );

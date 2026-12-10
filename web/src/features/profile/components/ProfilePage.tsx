@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
@@ -19,7 +20,7 @@ export function ProfilePage() {
   return (
     <Page title="Meu perfil">
       <ErrorAlert errors={[profile.error]} />
-      {!profile.data && !profile.error && <p className="text-muted-foreground">Carregando…</p>}
+      {!profile.data && !profile.error && <Loading />}
       {profile.data && (
         <>
           <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">

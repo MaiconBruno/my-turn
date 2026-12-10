@@ -9,6 +9,8 @@
 - **Progresso:** [roadmap.md](roadmap.md)
 
 > Cadastro em `develop` (PR #12); lista para todos os perfis na `feat/colaborador`.
+>
+> Pedido da pessoa responsável (2026-12-09): toda lista de recursos em cartões em grade, com ícone por categoria; no catálogo, no cadastro do administrador e na nova reserva, primeiro os cartões de categoria (o filtro por categoria deixou de ser um campo de seleção e continua na URL).
 
 ## Pronto quando
 

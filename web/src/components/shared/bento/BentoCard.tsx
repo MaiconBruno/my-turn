@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { cn } from 'cn';
+import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { Card } from '@/components/ui/card';
 
 /**
@@ -75,7 +76,7 @@ export function BentoCard({
       <div className={cn('flex h-full flex-col', BENTO_PADDING, BENTO_GAP)}>
         <div
           className={cn(
-            'flex items-start gap-3',
+            'flex items-center gap-3',
             centerTitle ? 'justify-center text-center' : 'justify-between',
           )}
         >
@@ -84,7 +85,9 @@ export function BentoCard({
           </h2>
           {action ? <div className="shrink-0 text-sm">{action}</div> : null}
         </div>
-        <div className="flex flex-1 flex-col gap-3">{children}</div>
+        <div className="flex flex-1 flex-col gap-3">
+          <ErrorBoundary>{children}</ErrorBoundary>
+        </div>
       </div>
     </Card>
   );

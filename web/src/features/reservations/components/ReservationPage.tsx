@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
@@ -29,9 +30,7 @@ export function ReservationPage({ id }: { id: string }) {
         Voltar para as reservas
       </Link>
       <ErrorAlert errors={[reservation.error]} />
-      {!reservation.data && !reservation.error && (
-        <p className="text-muted-foreground">Carregando…</p>
-      )}
+      {!reservation.data && !reservation.error && <Loading />}
       {reservation.data && user && <Details reservation={reservation.data} user={user} />}
     </Page>
   );
@@ -148,7 +147,7 @@ function Change({ reservation }: { reservation: Reservation }) {
   return (
     <Section title="Alterar reserva">
       <ErrorAlert errors={[resources.error]} />
-      {!active && !resources.error && <p className="text-muted-foreground">Carregando…</p>}
+      {!active && !resources.error && <Loading />}
       {active && (
         <ChangeReservationForm
           key={reservation.version}

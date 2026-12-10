@@ -24,7 +24,10 @@ function AuditRoute() {
     <AuditPage
       filters={{ type: tipo, area, page: pagina }}
       onChange={(next) =>
-        void navigate({ search: { tipo: next.type, area: next.area, pagina: next.page } })
+        void navigate({
+          search: { tipo: next.type, area: next.area, pagina: next.page },
+          resetScroll: false,
+        })
       }
     />
   );

@@ -15,7 +15,9 @@ function UsersRoute() {
   return (
     <UsersPage
       teamId={equipe}
-      onTeamChange={(value) => void navigate({ search: value ? { equipe: value } : {} })}
+      onTeamChange={(value) =>
+        void navigate({ search: value ? { equipe: value } : {}, resetScroll: false })
+      }
     />
   );
 }
