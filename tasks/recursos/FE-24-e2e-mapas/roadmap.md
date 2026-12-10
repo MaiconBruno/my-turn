@@ -1,6 +1,6 @@
 # FE-24 · E2E dos mapas e listas de reserva — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 9 (Mapas de reserva)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 9.9
 - **Card:** [card.md](card.md)

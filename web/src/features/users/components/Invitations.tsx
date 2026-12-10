@@ -91,7 +91,7 @@ export function Invitations({ teams }: { teams: Named[] }) {
       >
         {(one) => (
           <>
-            <span className="text-sm">
+            <span className="min-w-0 text-sm wrap-anywhere">
               {one.email} · {ROLE_LABELS[one.role]}
               {one.teamName && ` · ${one.teamName}`} ·{' '}
               {one.isExpired ? 'vencido' : `vale até ${formatDateTime(one.expiresAt)}`}

@@ -74,7 +74,7 @@ export function ManagerTeamCard({ team, teamless, managers }: Props) {
       )}
       <ul aria-label={`Colaboradores de ${team.name}`} className="flex flex-col gap-1 text-sm">
         {team.members.map((member) => (
-          <li key={member.id}>
+          <li key={member.id} className="wrap-anywhere">
             {member.name} <span className="text-muted-foreground">{member.email}</span>
           </li>
         ))}

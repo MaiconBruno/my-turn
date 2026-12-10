@@ -70,7 +70,7 @@ export function MapBooking({
           <BentoCard title="Escolher data" className="flex-1">
             <AgendaCalendar
               date={date}
-              className="w-full! p-0 [--cell-size:--spacing(10)] [&_td]:aspect-auto [&_td_button]:aspect-auto [&_td_button]:h-(--cell-size)"
+              className="w-full! p-0 [--cell-size:--spacing(8.5)] sm:[--cell-size:--spacing(10)] [&_td]:aspect-auto [&_td_button]:aspect-auto [&_td_button]:h-(--cell-size)"
               onSelect={onDateChange}
             />
             {agenda.data && (

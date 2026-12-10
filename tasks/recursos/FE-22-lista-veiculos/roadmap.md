@@ -1,6 +1,6 @@
 # FE-22 · Lista de veículos — roadmap
 
-- **Status:** em revisão
+- **Status:** feito
 - **Fase:** 9 (Mapas de reserva)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 9.7
 - **Card:** [card.md](card.md)

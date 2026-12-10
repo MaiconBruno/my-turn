@@ -1,6 +1,6 @@
 # FE-21 · Caixa de periféricos — roadmap
 
-- **Status:** em revisão
+- **Status:** em revisão (decisões D2 e D3 em [pendências](../../../markdown/pendencias.md))
 - **Fase:** 9 (Mapas de reserva)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 9.6
 - **Card:** [card.md](card.md)
