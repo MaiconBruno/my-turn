@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Espaçamento dos campos em Equipes (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, em `/equipes` os campos ficam a 30 px um do outro, também lado a lado, e os blocos dentro do cartão de equipe usam o mesmo espaço. Só lint e os testes de equipes.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/src/features/teams/components/`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
 ## 2026-12-10 — Desenho 3D da categoria no cadastro de recurso (RF16, RNF14)
 
 **O que foi feito** — a pedido da pessoa responsável, o cadastro de recurso mostra à direita, em 40% do cartão, uma ilustração isométrica em SVG que muda com a categoria (sala, estação, veículo e caixa de equipamentos). No celular ela não aparece. Só lint e tipos, sem suíte. Em veículo, placa, modelo e capacidade ficam lado a lado. Os quatro desenhos têm a mesma altura e tamanho.
