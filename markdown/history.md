@@ -16,7 +16,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — RF50, RF81, RF90, glossário, códigos de erro, roadmap do R.10.
 
-**Pendente** — revisão do PR.
+**Pendente** — revisão do PR #72.
 
 ## 2026-12-10 — PR #71 em `develop`
 
