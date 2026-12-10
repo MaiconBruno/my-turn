@@ -17,7 +17,7 @@ O #65 entrou em `develop`. Os demais ficaram abertos: o modo automático do Clau
 for n in 66 67 68 69; do gh pr edit $n --base develop && gh pr merge $n --merge || break; done
 ```
 
-Os status "feito" gravados nos roadmaps valem depois desses merges. A promoção de `develop` para `main` continua só com a sua validação.
+A FE-21 fica "em revisão" até D2 e D3. Os status "feito" gravados nos roadmaps valem depois desses merges. A promoção de `develop` para `main` continua só com a sua validação.
 
 ## 2. Decisões em aberto
 

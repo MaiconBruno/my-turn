@@ -68,7 +68,7 @@ branch da entrega ──PR──▶ develop ──(validado pela pessoa respons�
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
-| [#17](https://github.com/MaiconBruno/my-turn/pull/17) | `feat/colaborador` | `develop` | painel do colaborador: 3.6, 3.8, 3.10, 3.12, 3.13, 5.1, 5.3, 5.5 a 5.16, 7.1, 7.4 | em develop | atravessa as fases 3, 5 e 7; revisado por subagente, pontos corrigidos; aguarda a pessoa responsável |
+| [#17](https://github.com/MaiconBruno/my-turn/pull/17) | `feat/colaborador` | `develop` | painel do colaborador: 3.6, 3.8, 3.10, 3.12, 3.13, 5.1, 5.3, 5.5 a 5.16, 7.1, 7.4 | em develop | atravessa as fases 3, 5 e 7; revisado por subagente, pontos corrigidos; mergeado |
 
 ## Trabalho fora de fase
 
@@ -100,7 +100,7 @@ Nenhum PR ainda.
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
 | [#18](https://github.com/MaiconBruno/my-turn/pull/18) | `app-v1` | `develop` | 8.7 | fechado | sem merge: a branch foi renomeada e o PR reaberto como #19 |
-| [#19](https://github.com/MaiconBruno/my-turn/pull/19) | `feat/versao-piloto` | `develop` | 8.7 | aberto | versão piloto: `make get-account`, log do limite de requisições e `.env.example`; revisão por subagente corrigida no mesmo PR |
+| [#19](https://github.com/MaiconBruno/my-turn/pull/19) | `feat/versao-piloto` | `develop` | 8.7 | em develop | versão piloto: `make get-account`, log do limite de requisições e `.env.example`; revisão por subagente corrigida no mesmo PR |
 | [#56](https://github.com/MaiconBruno/my-turn/pull/56) | `chore/infra-make-dev` | `feat/fe18-mapa-sala-individual` (empilhado; retargetar para `develop` quando o #55 for mergeado) | `make dev` | em develop | mergeado na branch do #55 e levado a `develop` com ele em 2026-12-09 |
 
 ---
@@ -125,8 +125,8 @@ Nenhum PR ainda.
 |---|---|---|---|---|
 | [#11](https://github.com/MaiconBruno/my-turn/pull/11) | `develop` → `main` | fases 0 a 2 e login (#1 a #8 e #10); mergeado | pessoa responsável (pediu a abertura) | 2026-12-08 |
 | [#14](https://github.com/MaiconBruno/my-turn/pull/14) | `develop` → `main` | painel do administrador (#12, #13); mergeado | pessoa responsável | 2026-12-08 |
-| [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-09 |
-| [#63](https://github.com/MaiconBruno/my-turn/pull/63) | `develop` → `main` | #41 a #62; aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-10 |
+| [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); mergeado | pessoa responsável (pediu a abertura) | 2026-12-09 |
+| [#63](https://github.com/MaiconBruno/my-turn/pull/63) | `develop` → `main` | #41 a #62; mergeado | pessoa responsável (pediu a abertura) | 2026-12-10 |
 
 ## Plano das pendências (`markdown/plano-pendencias.md`)
 

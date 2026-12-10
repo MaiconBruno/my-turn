@@ -1,6 +1,6 @@
 # FE-18 · Mapa do espaço (`SpaceMap`) e sala individual — roadmap
 
-- **Status:** em revisão
+- **Status:** em revisão (em `develop`; falta conferir com leitor de tela)
 - **Fase:** 9 (Mapas de reserva)
 - **Roadmap geral:** [markdown/roadmap.md](../../../markdown/roadmap.md), item 9.3
 - **Card:** [card.md](card.md)

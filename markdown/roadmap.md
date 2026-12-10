@@ -204,7 +204,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 9.3 | `SpaceMap` em SVG: cabine, mesa e sala de reunião ([FE-18](../tasks/recursos/FE-18-mapa-sala-individual/card.md)) | em revisão | RF86 |
 | 9.4 | Mapa da mesa compartilhada ([FE-19](../tasks/recursos/FE-19-mapa-mesa-compartilhada/card.md)) | feito | RF86, RF87 |
 | 9.5 | Mapa da sala de reunião ([FE-20](../tasks/recursos/FE-20-mapa-sala-reuniao/card.md)) | feito | RF32, RF86 |
-| 9.6 | Caixa de periféricos ([FE-21](../tasks/recursos/FE-21-caixa-perifericos/card.md)) | feito | RF88 |
+| 9.6 | Caixa de periféricos ([FE-21](../tasks/recursos/FE-21-caixa-perifericos/card.md)) | em revisão | RF88 |
 | 9.7 | Lista de veículos ([FE-22](../tasks/recursos/FE-22-lista-veiculos/card.md)) | feito | RF72, RF89 |
 | 9.8 | Fluxo de reserva em passos ([FE-23](../tasks/reservas/FE-23-fluxo-reserva-passos/card.md)) | feito | RF23, RNF33 |
 | 9.9 | E2E dos mapas ([FE-24](../tasks/recursos/FE-24-e2e-mapas/card.md)) | feito | ADR 0009 |

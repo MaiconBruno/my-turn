@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { adminAccount } from './accounts';
-import { open, pickDay, signIn } from './steps';
+import { acceptInvitation, invitationLink, open, pickDay, signIn } from './steps';
 
 /** A menor largura da conferência (RNF14). */
 const NARROW = { width: 320, height: 700 };
@@ -20,7 +20,11 @@ async function expectFits(page: Page, screen: string): Promise<void> {
   expect(extra, `${screen} passa da largura em ${String(extra)} px`).toBeLessThanOrEqual(0);
 }
 
-test('RNF14: as telas cabem em 320 px, sem rolagem horizontal', async ({ page }, testInfo) => {
+test('RNF14: as telas cabem em 320 px, sem rolagem horizontal', async ({
+  page,
+  browser,
+  request,
+}, testInfo) => {
   test.setTimeout(120_000);
   await page.setViewportSize(NARROW);
   const suffix = `${testInfo.project.name} ${String(process.env.E2E_RUN_ID)}`;
@@ -32,6 +36,54 @@ test('RNF14: as telas cabem em 320 px, sem rolagem horizontal', async ({ page },
   }
 
   await signIn(page, adminAccount());
+  // Os dados que alargam as telas são criados aqui, sem depender dos outros testes: e-mails
+  // longos num convite pendente, num gerente e num membro de equipe.
+  const run = `${testInfo.project.name}.${String(process.env.E2E_RUN_ID)}`;
+  const { password } = adminAccount();
+  const email = (who: string) => `${who}.com.um.endereco.bem.comprido.${run}@falqon.test`;
+  /** `shown`: o que a lista mostra; o gerente vê o e-mail mascarado (RNF30). */
+  const invite = async (from: Page, address: string, shown = address) => {
+    await from.getByLabel('E-mail do convidado').fill(address);
+    await from.getByRole('button', { name: 'Enviar convite' }).click();
+    await expect(from.getByRole('list', { name: 'Convites pendentes' })).toContainText(shown);
+  };
+  await open(page, 'Usuários');
+  await invite(page, email('pendente'));
+  await expectFits(page, 'Usuários: convite pendente');
+  await page.getByLabel('Nível', { exact: true }).selectOption('manager');
+  await invite(page, email('gerencia'));
+  const manager = await acceptInvitation(
+    browser,
+    await invitationLink(request, email('gerencia')),
+    `Gerência estreita ${suffix}`,
+    password,
+  );
+  await manager.setViewportSize(NARROW);
+  const team = `Equipe estreita ${suffix}`;
+  await open(manager, 'Equipes');
+  await manager.getByLabel('Nome da equipe').fill(team);
+  await manager.getByRole('button', { name: 'Criar equipe' }).click();
+  await expect(manager.getByRole('region', { name: team })).toBeVisible();
+  await open(manager, 'Usuários');
+  await manager.getByLabel('Equipe do convidado').selectOption({ label: team });
+  await invite(manager, email('membro'), team);
+  await expectFits(manager, 'Gerente: usuários');
+  const member = await acceptInvitation(
+    browser,
+    await invitationLink(request, email('membro')),
+    `Membro estreito ${suffix}`,
+    password,
+  );
+  await member.context().close();
+  await open(manager, 'Equipes');
+  await manager.reload();
+  await expect(manager.getByText(email('membro'), { exact: false })).toHaveCount(0);
+  await expect(
+    manager.getByRole('list', { name: `Colaboradores de ${team}`, exact: true }),
+  ).toContainText('Membro estreito');
+  await expectFits(manager, 'Gerente: equipe');
+  await manager.context().close();
+
   for (const screen of [
     'Recursos',
     'Reservas',
