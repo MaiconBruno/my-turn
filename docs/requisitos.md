@@ -100,7 +100,7 @@ Histórico:
 | RF74 | O dono adiciona e remove participantes até 1 hora antes do início, respeitando capacidade, conflito de pessoa e regra de equipe. A mudança de participantes não exige nova aprovação. | UC15, 3.7 |
 | RF33 | Participante de sala coletiva fica impedido de ter outra reserva de sala, estação ou veículo no mesmo horário, a menos que saia da participação. | 3.5 |
 | RF34 | Participante sai de reserva coletiva somente com no mínimo 1 hora de antecedência. | UC19, 3.8 |
-| RF35 | Alterações (data, horário, recurso, participantes) só podem ser feitas até 1 hora antes do início, por qualquer pessoa, e passam pelas mesmas validações da criação. | UC17, 3.8 |
+| RF35 | Alterações (data, horário, recurso, participantes) só podem ser feitas até 1 hora antes do início, por qualquer pessoa, e passam pelas mesmas validações da criação. Pela tela, a alteração muda só o período; recurso e unidades ficam como na reserva, e participantes têm bloco próprio (decisão de 2026-12-10). A API não mudou. | UC17, 3.8 |
 | RF36 | O colaborador altera só as próprias reservas que não exigem aprovação. Reservas que exigem aprovação só são alteradas pelo gerente (nas equipes dele) ou pelo administrador, e continuam aprovadas depois da alteração. | UC17, 3.8 |
 | RF75 | O dono cancela a própria reserva até o início. Gerente (nas equipes dele) e administrador cancelam a qualquer momento, inclusive com a reserva em andamento. | UC18, 3.8 |
 | RF37 | Alteração ou cancelamento feito por outra pessoa gera notificação ao dono e aos participantes. | 3.8, 3.11 |

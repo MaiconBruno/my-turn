@@ -54,7 +54,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - **UC14** Criar reserva. Colaborador, gerente e admin criam a própria. O gerente também cria em nome de colaborador das próprias equipes, e o admin em nome de qualquer usuário.
 - **UC15** Adicionar e remover participantes em sala coletiva, na criação ou até 1 hora antes do início.
 - **UC16** Aprovar ou recusar reserva de sala com capacidade maior que 1 ou de veículo (gerente da equipe do solicitante; admin em todas e nas de quem não tem gerente).
-- **UC17** Alterar reserva até 1 hora antes do início. O colaborador altera as próprias reservas que não exigem aprovação. O gerente altera as das equipes dele, e o admin qualquer uma.
+- **UC17** Alterar reserva até 1 hora antes do início. O colaborador altera as próprias reservas que não exigem aprovação. O gerente altera as das equipes dele, e o admin qualquer uma. Pela tela, a alteração muda só o período; para trocar de recurso ou de unidades, cancela-se e reserva-se de novo.
 - **UC18** Cancelar reserva. O dono cancela até o início. Gerente (nas equipes dele) e admin cancelam a qualquer momento.
 - **UC19** Sair de uma reserva coletiva, com no mínimo 1 hora de antecedência.
 - **UC20** Consultar minhas reservas, incluindo as participações.

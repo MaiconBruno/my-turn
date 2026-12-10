@@ -1,9 +1,10 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import type { UseMutationResult } from '@tanstack/react-query';
-import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
-import { ResourcePicker } from '@/features/resources/components/ResourcePicker';
+import { CategoryIcon } from '@/features/resources/components/CategoryIcon';
+import { resourceDetails } from '@/features/resources/details';
+import { CATEGORY_LABELS } from '@/features/resources/schemas';
 import type { Resource } from '@/features/resources/types';
 import { bookingSchema, bookingValues, toPeriod, type BookingValues } from '../schemas';
 import type { Reservation, ReservationChange } from '../types';
@@ -11,19 +12,16 @@ import { PeriodFields } from './PeriodFields';
 
 interface Props {
   reservation: Reservation;
-  resources: Resource[];
+  /** Dados do recurso reservado para o cartão; sem eles, o cartão mostra só o nome. */
+  resource?: Resource;
   change: UseMutationResult<unknown, Error, ReservationChange>;
 }
 
-/** UC17: recurso, período e unidades. Participantes têm bloco próprio (RF74). */
-export function ChangeReservationForm({ reservation, resources, change }: Props) {
-  const [resourceId, setResourceId] = useState(reservation.resource.id);
-  const resource = resources.find((item) => item.id === resourceId);
-  const daily = (resource ?? reservation.resource).bookingMode === 'daily';
-  const equipment = (resource ?? reservation.resource).category === 'equipment';
-  const collective = resource?.category === 'room' && (resource.capacity ?? 1) > 1;
+/** UC17: só o período muda; recurso e unidades ficam como na reserva. */
+export function ChangeReservationForm({ reservation, resource, change }: Props) {
+  const daily = reservation.resource.bookingMode === 'daily';
   const { register, control, handleSubmit, formState } = useForm<BookingValues>({
-    resolver: zodResolver(bookingSchema(daily, equipment)),
+    resolver: zodResolver(bookingSchema(daily, false)),
     defaultValues: bookingValues(undefined, reservation),
   });
 
@@ -35,19 +33,25 @@ export function ChangeReservationForm({ reservation, resources, change }: Props)
         void handleSubmit((values) => {
           change.mutate({
             version: reservation.version,
-            resourceId,
+            resourceId: reservation.resource.id,
             ...toPeriod(values, daily),
-            quantity: equipment ? Number(values.quantity) : undefined,
-            // Fora de sala coletiva não há participantes: a troca de recurso os retira.
-            participantIds: resource && !collective ? [] : undefined,
+            quantity: reservation.quantity ?? undefined,
           });
         })(event)
       }
     >
-      <ResourcePicker resources={resources} value={resourceId} onChange={setResourceId} />
+      <div className="flex items-center gap-3 rounded-md border border-primary bg-primary/10 p-3 sm:max-w-sm">
+        <CategoryIcon category={reservation.resource.category} />
+        <span className="flex min-w-0 flex-col text-sm">
+          <strong>{reservation.resource.name}</strong>
+          <span className="text-xs text-muted-foreground">
+            {resource ? resourceDetails(resource) : CATEGORY_LABELS[reservation.resource.category]}
+          </span>
+        </span>
+      </div>
       <PeriodFields
         daily={daily}
-        equipment={equipment}
+        equipment={false}
         register={register}
         control={control}
         errors={formState.errors}

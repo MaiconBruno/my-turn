@@ -11,3 +11,4 @@
 - [x] Reservas da equipe com filtro
 - [x] Cancelar e sair
 - [x] Lista em cartões compactos em grade (1, 2 ou 3 colunas), com o ícone da categoria; o cartão inteiro abre a reserva
+- [x] Alterar reserva muda só o período, com o cartão do recurso reservado (2026-12-10)
