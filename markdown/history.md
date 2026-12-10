@@ -16,7 +16,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — ADR 0019, 0018 e índice; requisitos (RF86); casos de uso (UC13); roadmaps de FE-11, FE-18 e FE-23; `tasks/README.md`. `README.md` e os `CLAUDE.md` não precisaram mudar.
 
-**Pendente** — revisão do PR; leitor de tela no popup e nos cartões.
+**Pendente** — revisão do PR #59 (registrado em `pull-requests.md`); leitor de tela no popup e nos cartões.
 
 ---
 
