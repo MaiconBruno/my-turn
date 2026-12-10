@@ -100,7 +100,6 @@ export function ResourceSpaceMap({ resource, date, businessHours }: Props) {
       state: mine ? 'mine' : over ? 'closed' : free ? 'free' : 'occupied',
       details: [...details, ...notes],
       people: group.people,
-      action: opens ? reserve : undefined,
       onOpen: opens ? () => void navigate({ to: '/reservas/nova', search }) : undefined,
     };
   });

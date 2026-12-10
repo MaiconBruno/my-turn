@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-18: planta vista de cima e mapa sem a lista abaixo (RF86, RNF14, RNF32)
+
+**O que foi feito** — a pedido da pessoa responsável, o `SpaceMap` virou uma planta vista de cima: piso de tábuas, paredes, janela, porta com arco de abertura, plantas, cadeiras com encosto viradas para a mesa e sombra leve nos móveis. A cabine ganhou mesa com monitor, teclado e luminária e painéis acústicos; a mesa compartilhada mostra um notebook em cada lugar tomado; a sala de reunião tem mesa oval, viva-voz e tela na parede. A lista abaixo do desenho saiu (repetia o desenho). Para não perder teclado e leitor de tela, cada cadeira tem nome acessível (lugar, estado e horários) e, quando abre a reserva, é botão focável (Enter ou espaço); uma linha abaixo descreve o lugar sob o mouse ou o foco, ou resume os lugares livres; a legenda mostra os estados com ícone. O "+" só aparece onde o clique abre a reserva (não na sala de reunião). O tamanho máximo do desenho acompanha a planta, para a cabine não ocupar a tela toda. A vitrine ganhou a sala de reunião.
+
+**Decisões e ADRs** — decisões da pessoa responsável, tomadas na análise de impacto dos mapas: **4.1** equipamento segue confirmado na hora quando há unidade (RF28 sem mudança; "requisição" é só o formulário); **4.2** sem planta geral com todas as salas, fica o mapa de cada recurso, sem a lista abaixo. Referências consultadas: Robin (planta simples, com entradas), Accessible Buildings (SVG simplificado e de alto contraste), OfficeRnD e Flux (estado por cor no lugar clicável). Sem ADR nova: a ADR 0016 já pede estado com ícone e texto, aqui garantido pelo nome acessível, pela linha do lugar e pela legenda.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`, `features/reservations/components/ResourceSpaceMap.tsx` e o teste dele, `features/preview/components/ComponentesPage.tsx`.
+
+**Documentação** — card e roadmap do FE-18 e painel de PRs. `README.md`, `CLAUDE.md`, requisitos e ADRs não precisaram mudar.
+
+**Pendente** — conferência com leitor de tela; mesa com muitos lugares fica pequena no celular (o desenho encolhe para caber); FE-21 e FE-22 seguem com o desenho do carrinho e a leitura em lote a definir.
+
+---
+
 ## 2026-12-09 — `make dev`: ajustes da revisão do PR #56
 
 **O que foi feito** — API e Vite escutam só em 127.0.0.1 no `make dev` (variável nova `API_HOST`, padrão `0.0.0.0` no Docker); porta do front passa a 47090 (`DEV_WEB_PORT`), fora do padrão como pede a ADR 0008; o `.env` é lido depois de criado; o Prisma Client é gerado e o seed do primeiro admin roda antes de subir; se um processo cair, o outro é encerrado; o proxy do Vite segue `API_PORT`.
