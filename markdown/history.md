@@ -16,7 +16,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — roadmaps da FE-24.
 
-**Pendente** — revisão do PR #68; empilhado sobre o #67 e o #66.
+**Revisão do PR #68** — por subagente; o percurso passa a conferir a unidade e o veículo já reservados no mesmo período.
+
+**Pendente** — merge; empilhado sobre o #67 e o #66.
 
 ---
 

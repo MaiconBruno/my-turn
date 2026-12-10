@@ -114,7 +114,6 @@ test('UC10, UC13, UC14: do cadastro à reserva em cada visualização', async ({
       person.getByRole('img', { name: /^Lugar 1\. Nesta reserva, a confirmar\./ }),
     ).toBeVisible();
     await book(person, '14:00', '15:00');
-    // A reserva do próprio gerente já sai confirmada (RF28 vale para o colaborador).
     await expect(person.getByRole('img', { name: /^Lugar 1\. Sua reserva\./ })).toBeVisible();
   });
 
@@ -127,6 +126,13 @@ test('UC10, UC13, UC14: do cadastro à reserva em cada visualização', async ({
     await person.getByRole('button', { name: 'Continuar' }).click();
     await person.getByRole('button', { name: 'Reservar' }).click();
     await expect(person.getByText('Confirmada', { exact: true })).toBeVisible();
+
+    // A unidade reservada sai da conta no mesmo período.
+    await newReservation(person, /^Equipamentos:/, `${camera} (Equipamento)`);
+    await pickDate(person, 'Data', date);
+    await person.getByLabel('Início').fill('09:00');
+    await person.getByLabel('Fim').fill('10:00');
+    await expect(person.getByText('1 de 2 unidades livres no período escolhido.')).toBeVisible();
   });
 
   await test.step('UC13, UC14: veículo, por dia', async () => {
@@ -137,5 +143,10 @@ test('UC10, UC13, UC14: do cadastro à reserva em cada visualização', async ({
     await person.getByRole('button', { name: 'Continuar' }).click();
     await person.getByRole('button', { name: 'Reservar' }).click();
     await expect(person.getByText('Confirmada', { exact: true })).toBeVisible();
+
+    await newReservation(person, /^Veículos:/, `${car} (Veículo)`);
+    await pickDate(person, 'Primeiro dia', trip);
+    await pickDate(person, 'Último dia', trip);
+    await expect(person.getByText('Veículo já reservado nesse período.')).toBeVisible();
   });
 });
