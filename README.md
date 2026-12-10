@@ -85,11 +85,12 @@ Pré-requisitos: Docker com Compose (ou Podman com um provedor de compose) e Nod
 
 ```bash
 npm install        # na raiz: hooks de commit (commitlint e histórico)
-make up            # cria o .env a partir do .env.example, se faltar, e sobe tudo
-make seed-dev      # opcional: dados de exemplo (preencha antes SEED_DEV_PASSWORD no .env)
+make env           # cria o .env a partir do .env.example, se faltar
+make up            # sobe tudo
+make seed-dev      # opcional: dados de exemplo
 ```
 
-A API aplica as migrações e cria o primeiro administrador sozinha ao subir.
+Para o `make seed-dev`, preencha `SEED_DEV_PASSWORD` no `.env` **antes** do `make up` (o container só lê o `.env` ao ser criado; se editar depois, rode `make up` de novo). A API aplica as migrações e cria o primeiro administrador sozinha ao subir.
 
 - Aplicação: <http://localhost:47080>
 - Caixa de entrada de teste (Mailpit): <http://localhost:47025>
@@ -157,7 +158,7 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 ├── docker-compose.yml
 ├── Makefile         # comandos únicos
 ├── .env.example     # variáveis do ambiente local (copie para .env)
-├── docker/          # apoio ao compose (criação do banco)
+├── docker/          # apoio ao compose: criação do banco, make dev e E2E
 ├── api/             # back-end Nest.js
 ├── web/             # front-end React
 └── e2e/             # testes de ponta a ponta (Playwright)

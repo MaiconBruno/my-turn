@@ -15,7 +15,7 @@ markdown/    acompanhamento (roadmap, histórico e controle de PRs)
 api/         back-end Nest.js      → leia api/CLAUDE.md
 web/         front-end React       → leia web/CLAUDE.md
 e2e/         testes de ponta a ponta com Playwright (ADR 0009)
-docker/      arquivos de apoio ao docker-compose.yml (script de criação do banco)
+docker/      arquivos de apoio ao docker-compose.yml (criação do banco, make dev e E2E)
 ```
 
 Na raiz há um `package.json` **só com ferramentas de repositório** (husky, commitlint). Depois de clonar: `npm install` na raiz.

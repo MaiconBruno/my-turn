@@ -96,8 +96,11 @@ falqon/
 ├── README.md                 # para pessoas: o que é, como subir, portas, credenciais do seed, Mailpit, publicação
 ├── CLAUDE.md                 # contexto raiz para a IA (seção 3.4.1)
 ├── docker-compose.yml
+├── package.json              # só ferramentas do repositório (husky, commitlint)
+├── commitlint.config.mjs
+├── .husky/                   # hooks de commit
 ├── .env.example              # portas, credenciais do seed, SMTP, limites de requisição (sem segredos reais)
-├── Makefile                  # comandos únicos: up, down, logs, migrate, seed, test, lint, check
+├── Makefile                  # comandos únicos (`make` sozinho lista todos)
 ├── .editorconfig
 ├── .gitignore
 ├── .claude/
@@ -122,14 +125,15 @@ falqon/
 ├── markdown/                 # acompanhamento do trabalho
 │   ├── roadmap.md            # o que falta, por fase, com status e ligação a UC/RF
 │   ├── history.md            # o que já foi feito, uma entrada por alteração ou definição
-│   └── pull-requests.md      # PRs abertos, em develop e em main
+│   ├── pull-requests.md      # PRs abertos, em develop e em main
+│   └── pendencias.md         # o que depende da pessoa responsável e limites conhecidos
 ├── docker/                   # apoio ao compose, inclusive o ambiente do E2E (ADR 0014)
 ├── e2e/                      # testes de ponta a ponta (ADR 0009)
 ├── api/
 └── web/
 ```
 
-O `Makefile` dá à IA e às pessoas os mesmos comandos. O principal é `make check`, que roda lint, verificação de tipos e testes das duas pastas: é o critério objetivo de "terminei" para a IA.
+O `Makefile` dá à IA e às pessoas os mesmos comandos. O principal é `make check`, que roda lint e verificação de tipos (`api/`, `web/`, `e2e/`), testes com cobertura e os de integração: é o critério objetivo de "terminei" para a IA.
 
 ### 3.2 API (`api/`)
 
@@ -139,7 +143,7 @@ Organizada por módulo de domínio. Cada módulo tem controller (HTTP), service 
 api/
 ├── CLAUDE.md                # contexto da IA para a API (seção 3.4.1)
 ├── Dockerfile
-├── package.json             # scripts: dev, build, lint, typecheck, test, test:integration
+├── package.json             # scripts: dev, build, lint, typecheck, test, test:cov, test:integration
 ├── tsconfig.json            # strict
 ├── eslint.config.mjs
 ├── .prettierrc
@@ -204,17 +208,21 @@ web/
 ├── CLAUDE.md                # contexto da IA para o front (seção 3.4.1)
 ├── Dockerfile               # build do Vite + Nginx (ambiente local)
 ├── nginx.conf               # serve o build, devolve index.html nas rotas da SPA e repassa /api para a API
-├── package.json             # scripts: dev, build, lint, typecheck, test
+├── package.json             # scripts: dev, build, lint, typecheck, test, test:cov
 ├── tsconfig.json            # strict
 ├── eslint.config.mjs
 ├── .prettierrc
 ├── components.json          # configuração do Shadcn
 └── src/
-    ├── main.tsx
+    ├── main.tsx, app.tsx, router.tsx
+    ├── theme/               # cores e fonte, com teste de contraste (ADR 0015)
+    ├── test/                # setup do Vitest, render com providers, MSW
     ├── routes/              # TanStack Router por arquivos
     │   ├── __root.tsx       # layout raiz, providers
     │   ├── login.tsx, convite.$token.tsx, redefinir-senha.$token.tsx, esqueci-senha.tsx
+    │   ├── componentes.tsx  # vitrine, só em desenvolvimento
     │   └── _app/            # área logada: guarda de sessão, troca obrigatória e menu por perfil
+    │       ├── index.tsx, trocar-senha.tsx
     │       ├── recursos/, reservas/, notificacoes.tsx, perfil.tsx   # todos os perfis
     │       ├── _staff/      # gerente e admin: usuários, equipes, pendências
     │       └── _admin/      # só admin: auditoria, configurações
@@ -312,7 +320,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 
 #### 3.4.3 `markdown/roadmap.md` e `markdown/history.md`
 
-**`roadmap.md`:** fases com tarefas, status (`a fazer`, `em andamento`, `feito`) e os UC/RF de cada tarefa. A IA pega a próxima tarefa daqui. O conteúdo das fases será definido numa etapa própria, depois do `schema.prisma`.
+**`roadmap.md`:** fases com tarefas, status (`a fazer`, `em andamento`, `feito`) e os UC/RF de cada tarefa. A IA pega a próxima tarefa daqui.
 
 **`history.md`:** uma entrada por alteração ou definição, a mais recente no topo:
 - data;
@@ -603,4 +611,4 @@ Lista original, mantida para referência:
 8. Itens de apoio à IA da seção 3.4.4 (glossário, catálogo de erros, `modelagem.md`, ADRs, Swagger, `make check`, `settings.json`, `seed-dev.ts`).
 9. Convenção de idioma (código em inglês, interface e documentação em português) e formato de commit.
 
-Depois da validação, os próximos passos são: o `schema.prisma` definitivo (a partir da seção 10) e o conteúdo das fases do `roadmap.md`.
+Na época, os próximos passos eram: o `schema.prisma` definitivo (a partir da seção 10) e o conteúdo das fases do `roadmap.md`.

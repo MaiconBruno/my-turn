@@ -102,7 +102,7 @@ Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipam
 | escopo de equipe | `teamScope` | o que o gerente alcança |
 | máscara de e-mail | `maskEmail` | `jo***@empresa.com` |
 | calendário da agenda | `Agenda` | `components/shared/agenda/` |
-| desenho 3D da categoria e da equipe | `CategoryArt`, `TeamArt` | ilustração decorativa (RF16) |
+| desenho 3D da categoria e da equipe | `CategoryArt`, `TeamArt` | ilustração decorativa, sem requisito próprio |
 | reservar em nome de | `onBehalf` | gerente e admin (RF24) |
 | próximas / anteriores | `upcoming` / `past` | filtro das listas de reservas |
 

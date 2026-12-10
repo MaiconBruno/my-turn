@@ -16,7 +16,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — é a própria entrega. `CLAUDE.md` da raiz, requisitos, fluxos, matriz e códigos de erro não precisaram mudar.
 
-**Pendente** — revisão e merge do PR #73; capturas de tela novas para o README; ADR 0014 ainda como "proposta".
+**Revisão do PR #73** — por subagente, sem bloqueios; corrigidos a ordem para preencher `SEED_DEV_PASSWORD`, o que faltava nas árvores e comandos da arquitetura, a descrição de `docker/` e dois detalhes do glossário e do `api/CLAUDE.md`.
+
+**Pendente** — merge do PR #73; capturas de tela novas para o README; ADR 0014 ainda como "proposta".
 
 ## 2026-12-10 — Revisão e merge do PR #72 (UC26, RF56)
 
