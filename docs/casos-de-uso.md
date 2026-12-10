@@ -165,7 +165,7 @@ Os IDs são estáveis: casos de uso novos recebem o próximo número livre, mesm
 - As reservas futuras do usuário são canceladas, e as participações dele em reservas de outras pessoas são removidas.
 - A reserva em andamento segue até o horário de término. Uma sala coletiva organizada por ele é cancelada para todos.
 - Os envolvidos são avisados.
-- **Anonimização:** o admin anonimiza um usuário que saiu da empresa. Nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, e o histórico de reservas e a auditoria continuam íntegros. As reservas futuras seguem a regra do bloqueio, e os convites que a pessoa enviou e ninguém aceitou são cancelados. A anonimização não pode ser desfeita.
+- **Anonimização:** o admin anonimiza um usuário que saiu da empresa. Nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, e o histórico de reservas e a auditoria continuam íntegros; nome e e-mail também saem dos textos de motivo digitados por qualquer pessoa. As reservas futuras seguem a regra do bloqueio, e os convites que a pessoa enviou e ninguém aceitou são cancelados. A anonimização não pode ser desfeita.
 
 ### 3.10 Visibilidade
 - Colaborador: vê a disponibilidade, "minhas reservas" (com as participações) e o filtro por tipo. Nas reservas dos outros, só aparece "ocupado".

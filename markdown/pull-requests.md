@@ -159,3 +159,4 @@ Nenhum PR ainda.
 | [#67](https://github.com/MaiconBruno/my-turn/pull/67) | `feat/fe21-fe22-perifericos-veiculos` | `feat/fe20-sala-reuniao` (empilhado sobre o #66) | FE-21, FE-22 (9.6, 9.7) | aberto | modelo e placa na lista, disponibilidade no período |
 | [#68](https://github.com/MaiconBruno/my-turn/pull/68) | `test/fe24-e2e-mapas` | `feat/fe21-fe22-perifericos-veiculos` (empilhado sobre o #67) | FE-24 (9.9) | aberto | E2E das cinco visualizações |
 | [#69](https://github.com/MaiconBruno/my-turn/pull/69) | `docs/fechamento-fases-8-9` | `test/fe24-e2e-mapas` (empilhado sobre o #68) | 8.1, 8.2, 8.4, R.10, FE-23; pendências | aberto | E2E em 320 px, ajustes de celular e documento de pendências |
+| [#70](https://github.com/MaiconBruno/my-turn/pull/70) | `feat/decisoes-pendencias` | `docs/fechamento-fases-8-9` (empilhado sobre o #69) | FE-18, FE-21, RF81 | aberto | mesa em pé, caixa de equipamentos, nome nos motivos |

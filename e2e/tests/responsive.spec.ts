@@ -111,6 +111,8 @@ test('RNF14: as telas cabem em 320 px, sem rolagem horizontal', async ({
   await page.getByRole('button', { name: 'Cadastrar recurso' }).click();
   await expect(page.getByLabel('Nome', { exact: true })).toHaveValue('');
   await page.goto('/reservas/nova');
+  await expect(page.getByRole('button', { name: /^Estações de trabalho:/ })).toBeVisible();
+  await expectFits(page, 'Nova reserva: categorias');
   await page.getByRole('button', { name: /^Estações de trabalho:/ }).click();
   await expectFits(page, 'Nova reserva: recursos');
   await page.getByRole('button', { name: `${table} (Estação de trabalho)` }).click();

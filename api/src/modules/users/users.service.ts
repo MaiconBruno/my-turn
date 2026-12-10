@@ -18,6 +18,7 @@ import {
 import { lockMembership, lockPeople, lockResources } from '../reservations/locking/locks';
 import { assertNotLastManager, cancelRequestsOf, moveCollaborator } from '../teams/membership';
 import { forgetName } from '../notifications/notify';
+import { forgetInReasons } from './forget-reasons';
 
 export const REMOVED_NAME = 'Usuário removido';
 
@@ -168,6 +169,7 @@ export class UsersService {
         data: { ownerName: REMOVED_NAME },
       });
       await forgetName(tx, userId, REMOVED_NAME);
+      await forgetInReasons(tx, user, REMOVED_NAME);
       await this.record(tx, actorId, 'user_anonymized', userId);
       return impact;
     });

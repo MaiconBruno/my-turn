@@ -61,8 +61,9 @@ const describe = (seat: Seat) => [seat.name, STATE_TEXT[seat.state], ...seat.det
 interface Place {
   x: number;
   y: number;
-  /** Rotação da cadeira: 0 olha para cima, 180 para baixo. */
+  /** Rotação da cadeira: 0 olha para cima, 180 para baixo, 90 para a direita. */
   rotate: number;
+  labelX: number;
   labelY: number;
 }
 
@@ -72,17 +73,25 @@ interface Plan {
   places: Place[];
   /** Onde começa o vão da porta, na parede de baixo. */
   doorX: number;
+  /** Mesa em pé, com as cadeiras nas laterais. */
+  vertical: boolean;
 }
 
 /** Largura entre lugares vizinhos na mesa e na sala de reunião. */
 const STEP = 84;
 /** Margem lateral entre a parede e a mesa (cabe a tela da sala de reunião). */
 const SIDE = 85;
+/** Acima disso a mesa fica em pé: deitada, as cadeiras encolhem demais no celular (RNF14). */
+const MAX_HORIZONTAL = 8;
+/** Largura da planta em pé e distância entre lugares vizinhos nela. */
+const TALL_WIDTH = 290;
+const TALL_STEP = 70;
 
 /**
  * A planta de cada tipo de espaço, vista de cima. A cabine tem uma cadeira virada para a mesa
  * encostada na parede; a mesa compartilhada e a sala de reunião dividem as cadeiras em duas
- * fileiras, uma de cada lado da mesa, e a sala cresce com o número de lugares.
+ * fileiras, uma de cada lado da mesa, e a sala cresce com o número de lugares. Com mais de
+ * `MAX_HORIZONTAL` lugares a mesma planta fica em pé: A1 em diante na esquerda, o resto na direita.
  */
 function planOf(layout: SpaceLayout, count: number): Plan {
   if (layout === 'single') {
@@ -90,21 +99,49 @@ function planOf(layout: SpaceLayout, count: number): Plan {
       width: 280,
       height: 200,
       doorX: 200,
-      places: [{ x: 140, y: 98, rotate: 0, labelY: 0 }],
+      vertical: false,
+      places: [{ x: 140, y: 98, rotate: 0, labelX: 140, labelY: 0 }],
     };
   }
   const cols = Math.max(2, Math.ceil(count / 2));
+  if (count > MAX_HORIZONTAL) {
+    return {
+      width: TALL_WIDTH,
+      height: cols * TALL_STEP + SIDE * 2,
+      doorX: TALL_WIDTH - 70,
+      vertical: true,
+      places: Array.from({ length: count }, (_, index) => {
+        const left = index < cols;
+        const y = SIDE + TALL_STEP * ((left ? index : index - cols) + 0.5);
+        const labelY = y + 4;
+        return left
+          ? { x: 92, y, rotate: 90, labelX: 48, labelY }
+          : { x: 198, y, rotate: 270, labelX: 242, labelY };
+      }),
+    };
+  }
   const width = cols * STEP + SIDE * 2;
   return {
     width,
     height: 290,
     doorX: width - 70,
+    vertical: false,
     places: Array.from({ length: count }, (_, index) => {
       const top = index < cols;
       const x = SIDE + STEP * ((top ? index : index - cols) + 0.5);
-      return top ? { x, y: 92, rotate: 180, labelY: 50 } : { x, y: 198, rotate: 0, labelY: 252 };
+      return top
+        ? { x, y: 92, rotate: 180, labelX: x, labelY: 50 }
+        : { x, y: 198, rotate: 0, labelX: x, labelY: 252 };
     }),
   };
+}
+
+/** O tampo da mesa: deitado entre as fileiras ou em pé entre as colunas. */
+function tableOf(plan: Plan, thickness: number) {
+  const offset = (50 - thickness) / 2;
+  return plan.vertical
+    ? { x: 120 + offset, y: SIDE, width: thickness, height: plan.height - SIDE * 2 }
+    : { x: SIDE, y: 120 + offset, width: plan.width - SIDE * 2, height: thickness };
 }
 
 /** Cadeira vista de cima, desenhada olhando para cima: o encosto fica embaixo. */
@@ -256,30 +293,43 @@ function Cabin({ shadow }: { shadow: string }) {
 
 /** Mesa compartilhada: tampo de madeira, notebook em cada lugar tomado e plantas nos cantos. */
 function SharedTable({ plan, seats, shadow }: { plan: Plan; seats: Seat[]; shadow: string }) {
-  const tableWidth = plan.width - SIDE * 2;
+  const table = tableOf(plan, 50);
+  const middle = plan.vertical
+    ? { x1: 145, y1: table.y + 10, x2: 145, y2: table.y + table.height - 10 }
+    : { x1: table.x + 10, y1: 145, x2: table.x + table.width - 10, y2: 145 };
   return (
     <g>
       <Window width={plan.width} />
       <rect
-        x={SIDE}
-        y={120}
-        width={tableWidth}
-        height={50}
+        {...table}
         rx={6}
         fill={WOOD.fill}
         stroke={WOOD.stroke}
         strokeWidth={1.5}
         filter={shadow}
       />
-      <line x1={SIDE + 10} y1={145} x2={SIDE + tableWidth - 10} y2={145} stroke={WOOD.grain} />
+      <line {...middle} stroke={WOOD.grain} />
       {plan.places.map((place, index) => {
         const seat = seats[index];
         if (seat?.state !== 'occupied' && seat?.state !== 'mine') return null;
-        const top = place.rotate === 180;
+        // O notebook fica na beira do tampo, de frente para a cadeira.
+        const [x, y, turn] = plan.vertical
+          ? [place.rotate === 90 ? 125 : 165, place.y, place.rotate === 90 ? 270 : 90]
+          : [place.x, place.rotate === 180 ? 131.5 : 158.5, place.rotate === 180 ? 180 : 0];
         return (
-          <g key={seat.id} transform={`translate(${String(place.x)} ${String(top ? 125 : 152)})`}>
-            <rect x={-13} width={26} height={13} rx={2} className="fill-zinc-300 stroke-zinc-400" />
-            <rect x={-11} y={top ? 1.5 : 10} width={22} height={1.5} className="fill-zinc-500" />
+          <g
+            key={seat.id}
+            transform={`translate(${String(x)} ${String(y)}) rotate(${String(turn)})`}
+          >
+            <rect
+              x={-13}
+              y={-6.5}
+              width={26}
+              height={13}
+              rx={2}
+              className="fill-zinc-300 stroke-zinc-400"
+            />
+            <rect x={-11} y={3.5} width={22} height={1.5} className="fill-zinc-500" />
           </g>
         );
       })}
@@ -289,18 +339,19 @@ function SharedTable({ plan, seats, shadow }: { plan: Plan; seats: Seat[]; shado
   );
 }
 
-/** Sala de reunião: mesa oval com viva-voz no centro e tela na parede da esquerda. */
+/** Sala de reunião: mesa oval com viva-voz no centro e tela na parede. */
 function MeetingRoom({ plan, shadow }: { plan: Plan; shadow: string }) {
-  const tableWidth = plan.width - SIDE * 2;
-  const center = SIDE + tableWidth / 2;
+  const table = tableOf(plan, 56);
+  const center = { x: table.x + table.width / 2, y: table.y + table.height / 2 };
+  // Em pé, a tela vai para a parede de cima, no lugar da janela.
+  const screen = plan.vertical
+    ? { x: center.x - 40, y: 16, width: 80, height: 8 }
+    : { x: 16, y: 106, width: 8, height: 80 };
   return (
     <g>
-      <Window width={plan.width} />
+      {!plan.vertical && <Window width={plan.width} />}
       <rect
-        x={SIDE}
-        y={118}
-        width={tableWidth}
-        height={56}
+        {...table}
         rx={28}
         fill={WOOD.fill}
         stroke={WOOD.stroke}
@@ -308,16 +359,16 @@ function MeetingRoom({ plan, shadow }: { plan: Plan; shadow: string }) {
         filter={shadow}
       />
       <ellipse
-        cx={center}
-        cy={146}
-        rx={tableWidth / 2 - 26}
-        ry={13}
+        cx={center.x}
+        cy={center.y}
+        rx={plan.vertical ? 13 : table.width / 2 - 26}
+        ry={plan.vertical ? table.height / 2 - 26 : 13}
         fill="none"
         stroke={WOOD.grain}
       />
-      <circle cx={center} cy={146} r={9} fill={DARK} />
-      <circle cx={center} cy={146} r={3} fill="#71717a" />
-      <rect x={16} y={106} width={8} height={80} rx={2} fill={DARK} />
+      <circle cx={center.x} cy={center.y} r={9} fill={DARK} />
+      <circle cx={center.x} cy={center.y} r={3} fill="#71717a" />
+      <rect {...screen} rx={2} fill={DARK} />
       <Plant x={plan.width - 40} y={40} />
     </g>
   );
@@ -335,7 +386,8 @@ function Drawing({ label, layout, seats }: { label: string; layout: SpaceLayout;
       role="group"
       aria-label={label}
       viewBox={`0 0 ${String(width)} ${String(height)}`}
-      style={{ maxWidth: width * 1.5 }}
+      // Em pé a planta já é alta: ampliar menos, para caber na tela grande.
+      style={{ maxWidth: width * (plan.vertical ? 1.2 : 1.5) }}
       className="mx-auto w-full select-none"
     >
       <defs>
@@ -382,7 +434,7 @@ function Drawing({ label, layout, seats }: { label: string; layout: SpaceLayout;
             </g>
             {seat.label && (
               <text
-                x={place.x}
+                x={place.labelX}
                 y={place.labelY}
                 textAnchor="middle"
                 aria-hidden

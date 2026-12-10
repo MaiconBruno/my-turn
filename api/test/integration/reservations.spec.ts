@@ -688,4 +688,27 @@ describe('reservas', () => {
     await who.ada.post(`/users/${eva.id}/anonymize`, {}).expect(200);
     expect(await mentioned()).toBe(0);
   });
+
+  it('RF81: a anonimização apaga o nome digitado por outra pessoa no motivo', async () => {
+    await reset();
+    const eva = await app.user('Eva Souza', 'collaborator', ids.produto);
+    const created = await book(who.caio, rooms.big, slot(7, '09:00', '10:00')).expect(201);
+    const { id } = created.body as { id: string };
+    await who.marina
+      .post(`/reservations/${id}/refuse`, { reason: 'Sala reservada para eva souza' })
+      .expect(204);
+
+    await who.ada.post(`/users/${eva.id}/anonymize`, {}).expect(200);
+
+    const left = [
+      await app.db.prisma.reservationStatusControl.findMany(),
+      await app.db.prisma.notification.findMany(),
+      await app.db.prisma.auditLog.findMany(),
+    ];
+    expect(JSON.stringify(left).toLowerCase()).not.toContain('eva souza');
+    const control = await app.db.prisma.reservationStatusControl.findUniqueOrThrow({
+      where: { reservationId: id },
+    });
+    expect(control.statusReason).toBe('Sala reservada para Usuário removido');
+  });
 });
