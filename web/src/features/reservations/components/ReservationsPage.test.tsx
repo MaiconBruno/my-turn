@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { fakeApi, manager, refuse } from '@/test/admin';
 import { renderRoute } from '@/test/render';
-import { booking, camera, car, me, meeting, room } from '@/test/reservations';
+import { booking, camera, car, me, meeting, room, resource } from '@/test/reservations';
 
 const teams = [
   { id: 't1', name: 'Dados', managers: [], members: [] },
@@ -135,6 +135,24 @@ describe('agenda do recurso', () => {
     await waitFor(() => {
       expect(router.state.location.search).toEqual({ visao: 'dia', data: '2030-01-07' });
     });
+  });
+
+  it('RF87: a agenda da mesa compartilhada conta os lugares livres', async () => {
+    const table = resource('m1', 'Mesa', {
+      category: 'workstation',
+      occupancyMode: 'shared_seats',
+      capacity: 4,
+    });
+    // Reserva de mesa não tem quantidade: cada uma conta um lugar.
+    const taken = { quantity: null, reservation: null };
+    const entries = [
+      { startAt: '2030-01-07T12:00:00Z', endAt: '2030-01-07T14:00:00Z', ...taken },
+      { startAt: '2030-01-07T13:00:00Z', endAt: '2030-01-07T15:00:00Z', ...taken },
+    ];
+    fakeApi({ '/resources/m1/agenda': { ...agenda, resource: table, entries } }, {}, me);
+    await renderRoute('/recursos/m1?data=2030-01-07&visao=dia');
+
+    expect(await screen.findByText('2 de 4 livres')).toBeInTheDocument();
   });
 
   it('ADR 0019: a tela do recurso mostra só a agenda', async () => {

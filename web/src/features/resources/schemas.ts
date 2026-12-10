@@ -22,11 +22,20 @@ export const CATEGORY_FIELDS = {
 
 const NUMERIC = ['capacity', 'quantity'];
 
+/** RF87: o tipo da estação, escolhido na criação e fixo depois. */
+export type StationLayout = 'single' | 'shared_table';
+
+export const STATION_LABELS: Record<StationLayout, string> = {
+  single: 'Individual',
+  shared_table: 'Mesa compartilhada',
+};
+
+const isTable = (category: Category, layout: StationLayout) =>
+  category === 'workstation' && layout === 'shared_table';
+
 /** RF87: a mesa compartilhada é a estação que também pede o total de lugares. */
-export const fieldsOf = (category: Category, sharedSeats: boolean) =>
-  category === 'workstation' && sharedSeats
-    ? (['location', 'capacity'] as const)
-    : CATEGORY_FIELDS[category];
+export const fieldsOf = (category: Category, layout: StationLayout) =>
+  isTable(category, layout) ? (['location', 'capacity'] as const) : CATEGORY_FIELDS[category];
 
 export const resourceSchema = z
   .object({
@@ -39,18 +48,25 @@ export const resourceSchema = z
     model: z.string(),
     quantity: z.string(),
     bookingMode: z.enum(['hourly', 'daily']),
-    sharedSeats: z.boolean(),
+    layout: z.enum(['single', 'shared_table']),
   })
   .superRefine((values, context) => {
-    for (const field of fieldsOf(values.category, values.sharedSeats)) {
+    for (const field of fieldsOf(values.category, values.layout)) {
       const value = values[field].trim();
       const valid = NUMERIC.includes(field) ? /^[1-9]\d{0,3}$/.test(value) : value !== '';
-      if (!valid) {
+      // RF87: a mesa começa em 2 lugares, e a mensagem dela é tratada abaixo.
+      const table = field === 'capacity' && isTable(values.category, values.layout);
+      if (!valid && !table) {
         const message = NUMERIC.includes(field)
           ? 'Informe um número a partir de 1.'
           : 'Campo obrigatório.';
         context.addIssue({ code: 'custom', path: [field], message });
       }
+    }
+    const seats = values.capacity.trim();
+    if (isTable(values.category, values.layout) && !/^([2-9]|[1-9]\d{1,3})$/.test(seats)) {
+      const message = 'Informe um número a partir de 2.';
+      context.addIssue({ code: 'custom', path: ['capacity'], message });
     }
   });
 
@@ -66,13 +82,13 @@ export const toValues = (resource?: Resource): ResourceValues => ({
   model: resource?.model ?? '',
   quantity: String(resource?.quantity ?? ''),
   bookingMode: resource?.bookingMode ?? 'hourly',
-  sharedSeats: resource?.occupancyMode === 'shared_seats',
+  layout: resource?.occupancyMode === 'shared_seats' ? 'shared_table' : 'single',
 });
 
 /** Só os campos da categoria vão para a API, com os números convertidos. */
 export function toPayload(values: ResourceValues) {
   const { name, description, category } = values;
-  const own = fieldsOf(category, values.sharedSeats).map((field) => [
+  const own = fieldsOf(category, values.layout).map((field) => [
     field,
     NUMERIC.includes(field) ? Number(values[field]) : values[field],
   ]);
@@ -80,5 +96,6 @@ export function toPayload(values: ResourceValues) {
     name,
     description,
     ...(Object.fromEntries(own) as Record<string, string | number>),
+    ...(isTable(category, values.layout) && { layout: values.layout }),
   };
 }

@@ -6,6 +6,22 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — FE-19: mesa compartilhada criada pela tela (UC10, UC13, RF87)
+
+**O que foi feito** — no cadastro de recurso, estação de trabalho ganhou "Tipo de estação" (individual ou mesa compartilhada) e, na mesa, "Lugares" (mínimo 2); o tipo não muda na edição. A agenda do recurso mostra os lugares livres da mesa. E2E novo do cadastro à reserva no mapa.
+
+**Decisões e ADRs** — nenhuma ADR nova. O lugar não é clicável (ADR 0018).
+
+**Arquivos principais** — `ResourceForm.tsx`, `features/resources/schemas.ts`, `ResourceAgendaPage.tsx`, `e2e/tests/maps.spec.ts`.
+
+**Documentação** — RF86, RF87, seção 9 de `codigos-de-erro.md`, card e roadmaps da FE-19.
+
+**Revisão do PR #65** — por subagente, sem bloqueios; corrigidos o teste dos lugares livres, a mensagem de mínimo da mesa, o teste de mesa vazia e dois trechos de documentação.
+
+**Pendente** — nada.
+
+---
+
 ## 2026-12-10 — Promoção de develop para main (PR #63)
 
 **O que foi feito** — a pedido da pessoa responsável: validada a `develop` (`make check` e `make test-e2e` passaram) e aberto o PR #63 para `main`, com os PRs #41 a #62.
