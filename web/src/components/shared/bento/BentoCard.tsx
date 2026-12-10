@@ -1,5 +1,6 @@
 import { useId, type ReactNode } from 'react';
 import { cn } from 'cn';
+import { ErrorBoundary } from '@/components/shared/ErrorBoundary';
 import { Card } from '@/components/ui/card';
 
 /**
@@ -46,6 +47,8 @@ interface Props {
   surface?: BentoSurface;
   /** Ação no canto do cabeçalho (ex.: um link "Ver todas"). */
   action?: ReactNode;
+  /** Título centralizado no cartão; o padrão é à esquerda. */
+  centerTitle?: boolean;
   children: ReactNode;
   className?: string;
 }
@@ -56,6 +59,7 @@ export function BentoCard({
   span = 'sm',
   surface = 'default',
   action,
+  centerTitle = false,
   children,
   className,
 }: Props) {
@@ -70,13 +74,20 @@ export function BentoCard({
       className={cn('rounded-lg border-0 py-0', SURFACE[surface], SPAN[span], className)}
     >
       <div className={cn('flex h-full flex-col', BENTO_PADDING, BENTO_GAP)}>
-        <div className="flex items-start justify-between gap-3">
+        <div
+          className={cn(
+            'flex items-center gap-3',
+            centerTitle ? 'justify-center text-center' : 'justify-between',
+          )}
+        >
           <h2 id={titleId} className="text-base font-semibold">
             {title}
           </h2>
           {action ? <div className="shrink-0 text-sm">{action}</div> : null}
         </div>
-        <div className="flex flex-1 flex-col gap-3">{children}</div>
+        <div className="flex flex-1 flex-col gap-3">
+          <ErrorBoundary>{children}</ErrorBoundary>
+        </div>
       </div>
     </Card>
   );

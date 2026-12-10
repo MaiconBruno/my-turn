@@ -30,6 +30,7 @@ const RESOURCES: Prisma.ResourceCreateInput[] = [
     category: 'room',
     location: 'Térreo',
     capacity: 12,
+    layout: 'meeting',
     description: 'Espaço de trabalho compartilhado',
   },
   {
@@ -37,6 +38,7 @@ const RESOURCES: Prisma.ResourceCreateInput[] = [
     category: 'room',
     location: '2º andar',
     capacity: 8,
+    layout: 'meeting',
     description: 'Reuniões com TV e videoconferência',
   },
   {
@@ -45,6 +47,16 @@ const RESOURCES: Prisma.ResourceCreateInput[] = [
     location: '1º andar',
     capacity: 1,
     description: 'Cabine para chamadas e concentração',
+  },
+  {
+    // RF87: mesa compartilhada, várias reservas no mesmo horário até o total de lugares.
+    name: 'Mesa Compartilhada Ala Leste',
+    category: 'workstation',
+    location: '2º andar',
+    capacity: 6,
+    layout: 'shared_table',
+    occupancyMode: 'shared_seats',
+    description: 'Mesa comprida com seis lugares',
   },
   {
     name: 'Estação 01 Ala Norte',

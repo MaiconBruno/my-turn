@@ -42,20 +42,20 @@ Na raiz há um `package.json` **só com ferramentas de repositório** (husky, co
 
 ## Stack e portas
 
-React + TypeScript + Vite (SPA), TanStack Router e Query, Shadcn/ui, react-hook-form + zod · Nest.js + Prisma, PostgreSQL 16 (`btree_gist`), Mailpit · Docker Compose.
+React + TypeScript + Vite (SPA), TanStack Router e Query, Shadcn/ui, sonner (toast), react-hook-form + zod · Nest.js + Prisma, PostgreSQL 16 (`btree_gist`), Mailpit · Docker Compose.
 
-`web` 47080 · `api` 47300 · `db` 47432 · Mailpit web 47025, SMTP 47125. Todas no `.env`.
+`web` 47080 (hot-reload do `make dev`: 47090) · `api` 47300 · `db` 47432 · Mailpit web 47025, SMTP 47125. Todas no `.env`.
 
 ## Comandos
 
 Um comando único para cada coisa, no `Makefile` da raiz (`make` sozinho lista todos):
 
 ```
-make install | env | up | down | logs | migrate | seed | seed-dev
+make install | env | up | dev | down | logs | migrate | seed | seed-dev
 make lint | typecheck | test | test-cov | test-integration | test-e2e | check
 ```
 
-`make check` roda lint e verificação de tipos (`api/`, `web/`, `e2e/`) e testes **com cobertura** em `api/` e `web/` (falha abaixo de 95%) e os testes de integração da API. Roda no host; a integração precisa do Postgres no ar (`docker compose up -d db`) e do `.env`. **É o critério objetivo de "terminei".** `make test-e2e` sobe um ambiente próprio, roda o Playwright e apaga tudo ao final, sem tocar no banco do `make up` (ADR 0014; o Chromium do Playwright se instala uma vez com `npm --prefix e2e run browsers`). O motor do compose é configurável: `make up COMPOSE="podman compose"`.
+`make check` roda lint e verificação de tipos (`api/`, `web/`, `e2e/`) e testes **com cobertura** em `api/` e `web/` (falha abaixo de 95%) e os testes de integração da API. Roda no host; a integração precisa do Postgres no ar (`docker compose up -d db`) e do `.env`. **É o critério objetivo de "terminei".** `make test-e2e` sobe um ambiente próprio, roda o Playwright e apaga tudo ao final, sem tocar no banco do `make up` (ADR 0014; o Chromium do Playwright se instala uma vez com `npm --prefix e2e run browsers`). `make dev` roda API e front no host com hot-reload (banco e Mailpit no Docker). O motor do compose é configurável: `make up COMPOSE="podman compose"`.
 
 ## Regras de trabalho
 

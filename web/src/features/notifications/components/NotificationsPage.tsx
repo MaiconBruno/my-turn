@@ -1,6 +1,7 @@
+import { Loading } from '@/components/shared/Loading';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { BENTO_GRID_GAP, BentoCard } from '@/components/shared/bento/BentoCard';
-import { Page } from '@/components/shared/Page';
+import { Page, Section } from '@/components/shared/Page';
 import { Button } from '@/components/ui/button';
 import { formatLongDay, toDate } from '@/lib/date';
 import { useAction } from '@/lib/use-action';
@@ -26,19 +27,21 @@ export function NotificationsPage() {
 
   return (
     <Page title="Notificações">
-      <Button
-        variant="outline"
-        className="self-start"
-        disabled={readAll.isPending}
-        onClick={() => {
-          readAll.mutate();
-        }}
-      >
-        Marcar todas como lidas
-      </Button>
-      <ErrorAlert errors={[list.error, read.error, readAll.error]} />
-      {!list.data && !list.error && <p className="text-muted-foreground">Carregando…</p>}
-      {list.data?.length === 0 && <p className="text-muted-foreground">Nenhuma notificação.</p>}
+      <Section title="Avisos">
+        <Button
+          variant="outline"
+          className="self-start"
+          disabled={readAll.isPending}
+          onClick={() => {
+            readAll.mutate();
+          }}
+        >
+          Marcar todas como lidas
+        </Button>
+        <ErrorAlert errors={[list.error, read.error, readAll.error]} />
+        {!list.data && !list.error && <Loading />}
+        {list.data?.length === 0 && <p className="text-muted-foreground">Nenhuma notificação.</p>}
+      </Section>
       <div className={`flex flex-col ${BENTO_GRID_GAP}`}>
         {[...days].map(([day, notifications]) => (
           <BentoCard key={day} title={formatLongDay(day)}>

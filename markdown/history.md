@@ -6,6 +6,652 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Promoção de develop para main (PR #63)
+
+**O que foi feito** — a pedido da pessoa responsável: validada a `develop` (`make check` e `make test-e2e` passaram) e aberto o PR #63 para `main`, com os PRs #41 a #62.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o controle de PRs; o resto não precisou mudar.
+
+**Pendente** — revisão e merge do #63.
+
+## 2026-12-10 — Preview visual das telas para o README
+
+**O que foi feito** — a pedido da pessoa responsável: capturas das telas do ambiente de desenvolvimento, com dados de teste, em `docs/preview/`. `PREVIEW.md` traz o percurso em ordem de fluxo e `DESTAQUES.md` só as telas selecionadas.
+
+**Decisões e ADRs** — o preview entrou no `README.md`, logo após a apresentação, a pedido da pessoa responsável. Nenhuma ADR.
+
+**Arquivos principais** — `docs/preview/PREVIEW.md`, `docs/preview/DESTAQUES.md` e as imagens.
+
+**Documentação** — `README.md` (seção "O sistema em imagens").
+
+**Pendente** — telas de admin (a conta local exige troca de senha); dados de exemplo no mapa, na agenda e nas pendências.
+
+## 2026-12-10 — Alterar reserva muda só o período (UC17, RF35)
+
+**O que foi feito** — a pedido da pessoa responsável: em "Alterar reserva" saiu a lista de categorias e recursos e o campo de unidades; ficam o cartão do recurso reservado, o período e "Salvar alteração". Vale para todos os papéis. O cancelamento e o bloco de participantes não mudaram.
+
+**Decisões e ADRs** — pela tela, recurso e unidades não se alteram; a API continua aceitando (RF35). Nenhuma ADR nova.
+
+**Arquivos principais** — `ChangeReservationForm.tsx`, `ReservationPage.tsx` e teste.
+
+**Documentação** — RF35, UC17 e roadmaps da FE-10 e FE-11; os demais não precisaram mudar.
+
+**Revisão do PR #61** — por subagente, sem bloqueios; acrescentados o teste de alteração por dia e a categoria em texto no cartão sem dados.
+
+**Pendente** — nada.
+
+---
+
+## 2026-12-10 — Tela de perfil redesenhada (UC33, RF66, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável: cartão "Conta" com iniciais, nome, nível, e-mail e equipe; "Nome" e "Senha" lado a lado no desktop. Só aparência, igual para todos os papéis; campos, regras e chamadas não mudaram.
+
+**Decisões e ADRs** — nenhuma ADR nova.
+
+**Arquivos principais** — `ProfilePage.tsx`, `lib/initials.ts` (saiu do `SpaceMap.tsx`); `collaborator.spec.ts` (o passo do UC17 passou a esperar o detalhe abrir, que falhava de forma intermitente).
+
+**Documentação** — histórico e `pull-requests.md`; nada mais precisou mudar.
+
+**Revisão do PR #60** — por subagente, sem bloqueios; corrigidos o nome sem espaços que estourava a tela, a quebra no meio da palavra, os testes do cartão e o roadmap da R.6.
+
+**Pendente** — a equipe aparece só com o ícone, sem rótulo visível; o selo de nível usa a exceção de contraste do tema.
+
+---
+
+## 2026-12-10 — Conta bloqueada consulta só a agenda (ADR 0019, RF80)
+
+**O que foi feito** — decisão da pessoa responsável: a conta bloqueada não precisa ver o mapa de ocupação; a agenda do recurso basta. Só registro, sem mudança de código.
+
+**Decisões e ADRs** — consequência acrescentada à ADR 0019.
+
+**Arquivos principais** — `docs/adr/0019-nova-reserva-no-mapa-e-catalogo-sem-passos.md`.
+
+**Documentação** — a ADR 0019; nada mais precisou mudar.
+
+**Pendente** — o trecho do mapa para conta bloqueada segue no código, sem ser alcançado.
+
+---
+
+## 2026-12-10 — Reserva no mapa em "Nova reserva", agenda só consulta e lista em cartões (ADR 0019)
+
+**O que foi feito** — a pedido da pessoa responsável: "minhas reservas" e "reservas da equipe" em cartões compactos, clicáveis por inteiro (UC20, UC21); a reserva de sala e estação no mapa passou para `/reservas/nova`, sem a agenda (UC14, RF86); `/recursos/$id` mostra só a agenda (UC13, RF22) e o catálogo não tem passos; popup de confirmação antes de reservar pelo mapa. `make check` e `make test-e2e` (desktop e celular) passaram.
+
+**Decisões e ADRs** — **ADR 0019** (aceita pela pessoa responsável): substitui da 0018 o lugar da reserva no mapa.
+
+**Arquivos principais** — `MapBooking.tsx`, `ResourceAgendaPage.tsx`, `NewReservationPage.tsx`, `ResourceSpaceMap.tsx`, `ReservationsPage.tsx`, `QueryList.tsx`, `CatalogPage.tsx`, `collaborator.spec.ts`.
+
+**Documentação** — ADR 0019, 0018 e índice; requisitos (RF86); casos de uso (UC13); roadmaps de FE-11, FE-18 e FE-23; `tasks/README.md`. `README.md` e os `CLAUDE.md` não precisaram mudar.
+
+**Revisão do PR #59** — por subagente, sem bloqueios; corrigidos os cards de FE-18, FE-20 e FE-23 e repostos os testes de limite de participantes e das mensagens de horário.
+
+**Pendente** — conta bloqueada não vê mais o mapa de ocupação (só a agenda), a confirmar; código do mapa para bloqueado e inativo ficou inalcançável; leitor de tela no popup e nos cartões.
+
+---
+
+## 2026-12-09 — FE-23: passos centralizados com voltar e "Reservar" no cabeçalho (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável: a linha de passos ficou centralizada e todo passo depois do primeiro tem um botão para voltar um ("Voltar às categorias", "Voltar aos recursos", "Voltar à data e horário"; na sala e na estação, voltar do passo 4 limpa o horário). Os botões "Trocar recurso" e "Voltar" da nova reserva saíram, substituídos por esse. Na tela de veículo e equipamento, "Reservar" foi para o cabeçalho do cartão "Escolher data", à direita do título. PR #58 aberto e registrado em `pull-requests.md`.
+
+**Decisões e ADRs** — nenhuma ADR nova.
+
+**Arquivos principais** — `Steps.tsx`, `BentoCard.tsx`, `ResourceAgendaPage.tsx`, `NewReservationForm.tsx`, `NewReservationPage.tsx`, `CatalogPage.tsx` e testes.
+
+**Documentação** — histórico e `pull-requests.md`; nada mais precisou mudar.
+
+**Pendente** — revisão do PR #58, E2E dos passos no celular (FE-23) e leitor de tela.
+
+---
+
+## 2026-12-09 — FE-23: mesma disposição das salas nos outros fluxos (UC13, UC14, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável: na tela de veículo e de equipamento, o recurso fica à esquerda (40%) e o calendário à direita (60%), com "Reservar" abaixo do calendário (saiu do cartão do recurso). Na nova reserva, passos 3 e 4, o recurso fica num cartão à esquerda (com "Trocar recurso" no passo 3) e data, horário ou confirmação à direita, com o botão embaixo, centralizado. Sala e estação não mudaram; no celular as colunas empilham, o recurso primeiro.
+
+**Decisões e ADRs** — nenhuma ADR nova.
+
+**Arquivos principais** — `ResourceAgendaPage.tsx`, `NewReservationForm.tsx`.
+
+**Documentação** — só este histórico; nada mais precisou mudar.
+
+**Pendente** — na nova reserva a data segue num campo que abre o calendário; commit e PR desta branch.
+
+---
+
+## 2026-12-09 — FE-23: linha de progresso, tela sem pulo ao filtrar, carregamento e erros (RNF16, UC13)
+
+**O que foi feito** — a pedido da pessoa responsável: os passos viraram uma linha de progresso que se preenche, com os concluídos marcados. Corrigido o pulo ao clicar no calendário e nos filtros: a navegação por filtro não volta mais ao topo (`resetScroll: false`) e a agenda mantém o período anterior, esmaecido, enquanto o novo chega (`placeholderData`), sem sumir com os cartões. Carregamento com esqueleto num componente só (`Loading`), nas telas e dentro dos cartões. Error boundary por cartão (`ErrorBoundary`, dentro do `BentoCard`) e por rota (`defaultErrorComponent`), com a mensagem `INTERNAL_ERROR` do catálogo e "Tentar novamente"; nenhum log novo. E2E: o passo de cancelamento espera o aviso sair, porque no celular ele cobria o botão.
+
+**Decisões e ADRs** — nenhuma ADR nova.
+
+**Arquivos principais** — `Steps.tsx`, `Loading.tsx`, `ErrorBoundary.tsx`, `ErrorFallback.tsx`, `RouteFallback.tsx` e testes, `router.tsx`, `BentoCard.tsx`, `QueryList.tsx`, `features/reservations/queries.ts`, rotas com filtro, `e2e/tests/collaborator.spec.ts`.
+
+**Documentação** — só este histórico; `README.md`, `CLAUDE.md`, `docs/` e roadmaps não precisaram mudar (o FE-23 segue em revisão).
+
+**Pendente** — E2E próprio no celular para os passos (FE-23), leitor de tela, commit e PR desta branch.
+
+---
+
+## 2026-12-09 — FE-23: categorias, recursos e passos do início ao fim (UC13, UC14, UC17, RF21)
+
+**O que foi feito** — a pedido da pessoa responsável (cartões em grade em todas as listas de recursos; depois, cartões de categoria com passos até o fim). Em `/recursos` (catálogo e administrador) e em `/reservas/nova`, primeiro aparecem os cartões de categoria com a quantidade de recursos; ao clicar, os recursos dela em cartões, com "Voltar às categorias". A categoria fica na URL (`categoria`) e substitui o campo "Filtrar por categoria". Passos visíveis: Categoria, Recurso, Data e horário, Confirmar (`components/shared/Steps.tsx`), no catálogo, na nova reserva e na tela do recurso (onde o mapa com período marca o passo 4). A nova reserva é um formulário só em duas etapas (data e horário; confirmação com resumo, participantes e "em nome de"), para os valores e a chave do pedido (RNF07) sobreviverem ao "Voltar". Na alteração de reserva, o campo "Recurso" virou cartões agrupados por categoria. Resumo do recurso saiu para `ResourceSummary.tsx`, com singular corrigido ("Até 1 pessoa"). PR #57 mergeado, registrado em `pull-requests.md`.
+
+**Decisões e ADRs** — nenhuma ADR nova; só tela, sem regra nem chamada nova à API.
+
+**Arquivos principais** — `CategoryCards.tsx`, `ResourceBrowser.tsx`, `ResourcePicker.tsx`, `ResourceCard.tsx`, `Steps.tsx`, `NewReservationPage.tsx`, `NewReservationForm.tsx`, rotas de `/recursos` e `/reservas/nova`; `CategoryFilter.tsx` removido. Testes de componente e E2E ajustados.
+
+**Documentação** — cards e roadmaps do FE-23 e FE-07, `markdown/roadmap.md` (9.8) e `pull-requests.md`. `README.md`, `CLAUDE.md`, `docs/` e ADRs não precisaram mudar.
+
+**Pendente** — E2E no celular (FE-23), leitor de tela, commit e PR desta branch.
+
+---
+
+## 2026-12-09 — FE-18: calendário e recurso ao lado do mapa, e horários da agenda mais legíveis (RF22, RF86)
+
+**O que foi feito** — a pedido da pessoa responsável, para caber mais sem rolar: à esquerda (40%), o cartão do recurso e, embaixo, o cartão "Escolher data" com o calendário ocupando a largura do cartão (células mais baixas) e, na sala e na estação, o início e o fim abaixo dele; à direita (60%), só o mapa da sala. As duas colunas terminam na mesma altura (o cartão do calendário estica e o mapa fica centralizado no dele), sem vão. No celular vêm o recurso, a data e o horário, e depois o mapa. (A disposição foi acertada com a pessoa responsável em três rodadas no mesmo dia.) O cartão do recurso ficou melhor: selo do tipo (e "Inativo"), local, capacidade (lugares na mesa, pessoas na sala), modelo, placa e unidades com ícone, e a descrição. Na agenda (`components/shared/agenda/Agenda.tsx`, vale também para a vitrine `/componentes`): no mês, o horário fica em cima e quem reservou embaixo (lado a lado, a célula estreita deixava o nome com largura zero e só o horário aparecia); na semana e no dia, cada ocupação é uma faixa translúcida com barra à esquerda e o horário em negrito, com as linhas das horas aparecendo por trás para mostrar de onde a onde vai; com detalhes, cor da marca, e só "ocupado" (RF40), cinza.
+
+**Decisões e ADRs** — pedidos de layout da pessoa responsável; nenhuma ADR nova; na 0018, "no cartão do recurso" virou "abaixo do calendário".
+
+**Arquivos principais** — `ResourceAgendaPage.tsx` (`ResourceSummary` e o layout), `components/shared/agenda/Agenda.tsx`, `ReservationsPage.test.tsx` (resumo do recurso de sala, veículo e equipamento).
+
+**Documentação** — card e roadmap do FE-18. `README.md`, `CLAUDE.md`, `docs/` e ADRs não precisaram mudar.
+
+**Pendente** — leitor de tela e E2E completo do FE-24. PR #57 para `develop` (`markdown/pull-requests.md` atualizado: #55 e #56 em `develop`, #57 aberto).
+
+---
+
+## 2026-12-09 — FE-18: layout da tela do recurso e mapa sem hover (ADR 0018, RF86)
+
+**O que foi feito** — a pedido da pessoa responsável: as cadeiras do SVG não têm mais efeito de mouse (anel, dica nativa e a linha que mudava com o cursor saíram; ficam o nome acessível de cada cadeira e o resumo fixo abaixo do desenho). Início e fim passaram para o cartão do recurso, com o funcionamento do dia (dia fechado diz "escolha outra data"). Primeira linha da tela: recurso à esquerda (35%) e calendário maior à direita (65%, células maiores). O cartão do mapa tem como título só a data e o horário escolhidos ("10 de dezembro de 2026 · 10:00 às 12:00", ou só a data antes do horário), centralizado. `BentoCard` ganhou `centerTitle`; `AgendaCalendar` aceita `className`; o período válido saiu para `features/reservations/period.ts`.
+
+**Decisões e ADRs** — pedidos de layout da pessoa responsável; a ADR 0018 só ganhou "no cartão do recurso" no texto da decisão.
+
+**Arquivos principais** — `ResourceAgendaPage.tsx`, `ResourceSpaceMap.tsx` (`MapPeriodFields` e o mapa) e o teste dele, `features/reservations/period.ts`, `components/shared/agenda/SpaceMap.tsx`, `AgendaCalendar.tsx`, `bento/BentoCard.tsx`.
+
+**Documentação** — ADR 0018, card e roadmap do FE-18. `README.md`, `CLAUDE.md` e requisitos não precisaram mudar.
+
+**Pendente** — o mesmo de antes: leitor de tela, E2E completo do FE-24 e o PR desta branch.
+
+---
+
+## 2026-12-09 — FE-18: período antes do mapa e reserva no próprio mapa (ADR 0018, RF86, UC14)
+
+**O que foi feito** — a pedido da pessoa responsável, a tela do recurso (sala e estação) pede primeiro a data (no calendário da tela) e o início e o fim; só então o mapa aparece, mostrando o que está ocupado **nesse período**. O período vai para a URL (`inicio`, `fim`), e trocar a data mantém o horário. A reserva é feita no próprio mapa, pelo botão "Reservar das HH:MM às HH:MM", sem ir para `/reservas/nova`: mesma chamada `POST /reservations` e mesma chave de pedido (RNF07, agora no hook `useCommandId`, usado também pela nova reserva). Na sala de reunião os participantes (RF31) e, para gerente e admin, o "em nome de" (RF24) ficam no mapa. Depois de reservar: toast ("Reserva confirmada." ou "Reserva enviada para aprovação.", RF28) e o mapa já mostra a reserva. Horário passado (RF25), recurso inativo (RF19), conta bloqueada (RF80) e recusa da API aparecem no mapa. Nenhum lugar é clicável: na mesa a reserva ocupa um dos livres e a tela diz que o lugar não é marcado. O link "Reservar" do cartão do recurso ficou só para veículo e equipamento. Saiu o `coversOpening`, que só servia ao mapa do dia.
+
+**Decisões e ADRs** — **ADR 0018** (aceita pela pessoa responsável): primeiro o período, depois o mapa, reserva no mapa, nenhum lugar clicável; substitui da 0016 o trecho do clique no lugar livre. Opção A escolhida pela pessoa responsável: na mesa **não se escolhe lugar** (no teste no navegador, o lugar clicado, A3, não era o que aparecia depois, A1, porque a mesa não grava assento). Assento nomeado fica para uma ADR própria, se pedirem.
+
+**Arquivos principais** — `features/reservations/components/ResourceSpaceMap.tsx` e o teste dele, `features/reservations/command.ts`, `NewReservationForm.tsx`, `ResourceAgendaPage.tsx`, `routes/_app/recursos/$id.tsx`, `components/shared/agenda/SpaceMap.tsx`, `occupation.ts`; no E2E, o passo de UC13 a UC15 de `collaborator.spec.ts` reserva a sala pelo mapa (helper `pickDay` em `steps.ts`).
+
+**Documentação** — ADR 0018 nova, status da 0016 e índice das ADRs; RF86 (requisitos) e UC13 (casos de uso); card e roadmap do FE-18; card do FE-23 (a ordem data, mapa e reserva já vale para sala e estação). `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — conferência com leitor de tela; E2E do fluxo (FE-24); PR desta branch (`feat/fe18-reserva-pelo-mapa`, que leva também a planta vista de cima) ainda não aberto. Ficou uma reserva de teste da conta de colaborador no banco local (mesa da Ala Leste, 10/12, 10h às 12h).
+
+---
+
+## 2026-12-09 — FE-18: planta vista de cima e mapa sem a lista abaixo (RF86, RNF14, RNF32)
+
+**O que foi feito** — a pedido da pessoa responsável, o `SpaceMap` virou uma planta vista de cima: piso de tábuas, paredes, janela, porta com arco de abertura, plantas, cadeiras com encosto viradas para a mesa e sombra leve nos móveis. A cabine ganhou mesa com monitor, teclado e luminária e painéis acústicos; a mesa compartilhada mostra um notebook em cada lugar tomado; a sala de reunião tem mesa oval, viva-voz e tela na parede. A lista abaixo do desenho saiu (repetia o desenho). Para não perder teclado e leitor de tela, cada cadeira tem nome acessível (lugar, estado e horários) e, quando abre a reserva, é botão focável (Enter ou espaço); uma linha abaixo descreve o lugar sob o mouse ou o foco, ou resume os lugares livres; a legenda mostra os estados com ícone. O "+" só aparece onde o clique abre a reserva (não na sala de reunião). O tamanho máximo do desenho acompanha a planta, para a cabine não ocupar a tela toda. A vitrine ganhou a sala de reunião.
+
+**Decisões e ADRs** — decisões da pessoa responsável, tomadas na análise de impacto dos mapas: **4.1** equipamento segue confirmado na hora quando há unidade (RF28 sem mudança; "requisição" é só o formulário); **4.2** sem planta geral com todas as salas, fica o mapa de cada recurso, sem a lista abaixo. Referências consultadas: Robin (planta simples, com entradas), Accessible Buildings (SVG simplificado e de alto contraste), OfficeRnD e Flux (estado por cor no lugar clicável). Sem ADR nova: a ADR 0016 já pede estado com ícone e texto, aqui garantido pelo nome acessível, pela linha do lugar e pela legenda.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`, `features/reservations/components/ResourceSpaceMap.tsx` e o teste dele, `features/preview/components/ComponentesPage.tsx`.
+
+**Documentação** — card e roadmap do FE-18 e painel de PRs. `README.md`, `CLAUDE.md`, requisitos e ADRs não precisaram mudar.
+
+**Pendente** — conferência com leitor de tela; mesa com muitos lugares fica pequena no celular (o desenho encolhe para caber); FE-21 e FE-22 seguem com o desenho do carrinho e a leitura em lote a definir.
+
+---
+
+## 2026-12-09 — `make dev`: ajustes da revisão do PR #56
+
+**O que foi feito** — API e Vite escutam só em 127.0.0.1 no `make dev` (variável nova `API_HOST`, padrão `0.0.0.0` no Docker); porta do front passa a 47090 (`DEV_WEB_PORT`), fora do padrão como pede a ADR 0008; o `.env` é lido depois de criado; o Prisma Client é gerado e o seed do primeiro admin roda antes de subir; se um processo cair, o outro é encerrado; o proxy do Vite segue `API_PORT`.
+
+**Arquivos principais** — `Makefile`, `api/src/config/env.validation.ts`, `api/src/main.ts`.
+
+**Documentação** — `README.md`, `CLAUDE.md`, `.env.example`, painel de PRs. **Pendente** — `make seed-dev` e `make get-account` seguem pelo container (registrado no README).
+
+---
+
+## 2026-12-09 — `make dev`: hot-reload com API e front no host
+
+**O que foi feito** — a pedido da pessoa responsável: `make dev` para `api` e `web` do Docker, sobe banco e Mailpit, aplica as migrações e roda no host a API (Nest em modo watch) e o front (Vite em 5173), que recarregam a cada mudança. `Ctrl+C` encerra os dois.
+
+**Decisões e ADRs** — sem ADR. Para o e-mail funcionar com a API no host, `docker/compose.dev.yml` publica o SMTP do Mailpit só em 127.0.0.1, e só no `make dev`; o `make up` segue sem publicar (arquitetura 1.1).
+
+**Arquivos principais** — `Makefile`, `docker/compose.dev.yml`.
+
+**Documentação** — `README.md`, `CLAUDE.md`, `docs/arquitetura.md` (tabela de portas) e `.env.example`.
+
+**Pendente** — nada.
+
+---
+
+## 2026-12-09 — FE-18: teste do seed conta a mesa compartilhada
+
+**O que foi feito** — o teste do `seed-dev` esperava 11 recursos; com a "Mesa Compartilhada Ala Leste" são 12. O commit anterior foi enviado sem o `make check` completo, e o teste falhou.
+
+**Documentação** — nada mudou. **Pendente** — nada.
+
+---
+
+## 2026-12-09 — FE-18: mapas em SVG da cabine, da mesa compartilhada e da sala de reunião (RF86, RF87, RF32)
+
+**O que foi feito** — a pedido da pessoa responsável, o mapa aparece para toda sala e estação, desenhado em SVG conforme o tipo: cabine (mesa e cadeira), mesa compartilhada (lugares A1 a An) e sala de reunião (mesa oval, uma cadeira por lugar). Círculo com as iniciais de quem reservou, "+" no lugar vazio; na cabine e na mesa, clicar no lugar livre abre a reserva; na sala de reunião há uma ação só, para a sala. A lista em texto segue abaixo do desenho.
+
+**Decisões e ADRs** — decisão da pessoa responsável: o mapa mostra o dia inteiro (não um horário escolhido). Na mesa, as reservas são distribuídas pelos lugares (quem começa depois de outra terminar reaproveita o lugar), sem lugar nomeado (ADR 0016). Na sala, só o dono tem nome; os participantes aparecem como círculo genérico (a leitura não traz os nomes). O FE-18 absorveu o desenho do FE-19 e do FE-20; os cards foram ajustados.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`, `occupation.ts` (`assignSeats`), `features/reservations/components/ResourceSpaceMap.tsx`.
+
+**Documentação** — requisitos (RF86), cards e roadmaps do FE-18, FE-19 e FE-20. O `seed-dev` ganhou a "Mesa Compartilhada Ala Leste" (6 lugares) para conferir o desenho.
+
+**Pendente** — conferência visual e em celular; reservas além do total de lugares (em andamento após reduzir a mesa) não aparecem no desenho.
+
+---
+
+## 2026-12-09 — FE-18: círculo com as iniciais de quem reservou (RF86, RF40)
+
+**O que foi feito** — o lugar reservado mostra um círculo por pessoa com as iniciais; sem permissão para o nome, um ícone genérico. O lugar vazio segue sem círculo.
+
+**Decisões e ADRs** — decisão da pessoa responsável: iniciais, não foto (o sistema não tem foto de usuário; seria requisito novo), e só no lugar reservado.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`.
+
+**Documentação** — card do FE-18; nada mais mudou. **Pendente** — conferência visual.
+
+---
+
+## 2026-12-09 — FE-18: ajustes da revisão do PR #55
+
+**O que foi feito** — o que já passou não conta como horário livre, e dia encerrado aparece como "Encerrado" sem link (RF25); "Sua reserva" diz se ainda há horário; recurso inativo é dito em texto; falha ao atualizar não apaga o mapa; teste da sala de reunião passou a provar a ausência do cartão.
+
+**Documentação** — painel de PRs; nada mais mudou. **Pendente** — conferência visual, em celular e com leitor de tela; E2E (FE-24).
+
+---
+
+## 2026-12-09 — FE-18: mapa do espaço e sala individual (RF86, RNF14, RNF32)
+
+**O que foi feito** — componente `SpaceMap` e o mapa da sala ou estação individual na tela do recurso, para o dia escolhido: livre, ocupado ou "sua reserva", com ícone e texto, os horários ocupados e quem reservou quando visível. "Abrir reserva" leva à nova reserva. Entrou na vitrine.
+
+**Decisões e ADRs** — como a ocupação é do dia, o lugar segue "livre" enquanto houver horário dentro do funcionamento e só vira "ocupado" com o dia tomado. Sem ADR nova; confirmar com a pessoa responsável.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`, `features/reservations/components/SingleSpaceMap.tsx`.
+
+**Documentação** — requisitos (RF86); `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — conferência visual, de contraste, em celular e com leitor de tela; E2E (FE-24).
+
+---
+
+## 2026-12-09 — BE-32: ajustes da revisão do PR #54
+
+**O que foi feito** — teste da visibilidade do nome para o gerente (RF39). A revisão não achou bug.
+
+**Documentação** — painel de PRs; nada mais mudou. **Pendente** — para o FE-18 em diante: a ocupação vem sem agregação por horário (o mapa calcula o pico do período escolhido), sem status nem id da reserva, e `seats` pode passar de `total` em reserva em andamento após redução de lugares; o Scalar mostra a rota sem o formato da resposta.
+
+---
+
+## 2026-12-09 — BE-32: leitura de ocupação do recurso no dia (RF86, RNF12)
+
+**O que foi feito** — `GET /resources/:id/occupancy?date=AAAA-MM-DD` devolve o total de lugares e cada ocupação do dia (período, lugares tomados, "meu" e o nome de quem reservou só para quem pode ver, RF40). Lê da `RESERVATION_AGENDA_VIEW` (ADR 0004), compartilhando a consulta com a agenda. Testes unitários, de integração e de volume.
+
+**Decisões e ADRs** — ADR 0016; nenhuma nova.
+
+**Arquivos principais** — `reservations/queries/occupancy.ts` e `agenda.ts`.
+
+**Documentação** — arquitetura (rota) e glossário; o contrato no Scalar é gerado da rota. `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — o teste "UC16, UC29" de `admin-resources.spec.ts` falhou uma vez e passou ao repetir; hipótese: o job de cancelamento automático rodou no meio dele.
+
+---
+
+## 2026-12-09 — BE-31: ajustes da revisão do PR #53
+
+**O que foi feito** — as restrições `CHECK` passam a recusar `capacity` nula (RF87); o formulário de recurso mantém e edita os lugares da mesa compartilhada, que antes não podia ser salva pela tela.
+
+**Arquivos principais** — migração do BE-31, `web/src/features/resources/`.
+
+**Documentação** — `docs/modelagem.md` e card do FE-19. **Pendente** — criar mesa pela tela e lugares livres na agenda (FE-19); quem já tinha aplicado a migração localmente precisa recriar o banco.
+
+---
+
+## 2026-12-09 — BE-31: tipo de espaço e modo de ocupação do recurso (ADR 0016, RF87)
+
+**O que foi feito** — `RESOURCES.layout` e `occupancy_mode`, com migração e duas restrições `CHECK`. A mesa compartilhada (estação com 2 lugares ou mais) soma lugares por período e recusa acima do total com `NO_SEATS_AVAILABLE`; cada pessoa segue com um lugar por vez (RF26). A edição que reduz lugares cancela o excedente (RF69). O `seed-dev` cria as salas coletivas como `meeting`. Testes unitários e de integração, inclusive pedidos simultâneos.
+
+**Decisões e ADRs** — ADR 0016. A sala deriva o tipo da capacidade; a estação escolhe na criação e não muda depois.
+
+**Arquivos principais** — `api/prisma/`, `reservations/commands/checks.ts`, `reservations/rules/reservation-rules.ts`, `resources/category-fields.ts`.
+
+**Documentação** — casos de uso, requisitos, modelagem, glossário, códigos de erro, arquitetura e a skill `comando-de-reserva`; `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — o formulário de recurso do front não envia `layout` nem os lugares da estação: não cria mesa compartilhada, e editar uma por ele é recusado (resolver no FE-19 ou antes). `seed-dev` e E2E não rodaram.
+
+---
+
+## 2026-12-09 — Testes limitados a 4 processos para não estourar a RAM
+
+**O que foi feito** — o `make check` congelava a máquina (12 núcleos, 15 GB). Jest e Vitest abriam um processo por núcleo; agora `maxWorkers: 4`, e o Jest recicla o processo acima de 768 MB. Com o limite, a rotina consumiu no máximo cerca de 4,3 GB. A causa é inferida: o consumo sem limite não foi medido.
+
+**Decisões e ADRs** — nenhuma ADR; cobertura e testes não mudam.
+
+**Arquivos principais** — `api/jest.config.mjs`, `web/vitest.config.ts`.
+
+**Documentação** — nada precisou mudar. **Pendente** — `make test-e2e` não foi medido.
+
+---
+
+## 2026-12-09 — FE-17: ajustes da revisão do PR #52
+
+**O que foi feito** — o teste de `schemas.ts` só ignora a falta do arquivo (`ENOENT`) e relança qualquer outra falha de leitura; a linha dos 72 caracteres na seção 9 do catálogo diz que o limite é do algoritmo de hash e que a regra de força é o RF78.
+
+**Documentação** — `docs/codigos-de-erro.md`; nada mais mudou. **Pendente** — merge do #52.
+
+---
+
+## 2026-12-09 — FE-17: status nos itens 8.2 e 8.4 do roadmap geral
+
+**O que foi feito** — os itens 8.2 e 8.4 de `markdown/roadmap.md` diziam "em andamento" e passam a "em revisão (PR #52)", como o resto do registro do FE-17.
+
+**Documentação** — só o roadmap geral; nada mais precisou mudar. **Pendente** — merge do #52.
+
+---
+
+## 2026-12-09 — FE-17: revisão de mensagens e privacidade (RNF15, RNF16, RNF20, RNF30)
+
+**O que foi feito** — conferência das mensagens em tela contra `docs/codigos-de-erro.md`: os 68 códigos da API batem com `lib/errors.ts`. Achado: as ~20 mensagens de validação dos formulários (`schemas.ts`, só no front) não estavam no catálogo, apesar da regra "erros só pelo catálogo". Criada a seção 9 do catálogo com elas, cada uma com a origem (RF/UC), e um teste em `lib/errors.test.ts` que falha se um `schemas.ts` ganhar mensagem fora da tabela (conferido removendo uma linha: o teste falha). Privacidade: nenhuma tela desmascara e-mail, o front exibe o que a API devolve; teste novo na auditoria (RNF30). Nenhuma mudança de comportamento em tela.
+
+**Decisões e ADRs** — nenhuma ADR; a seção 9 só documenta o que já existia. **Limite:** não comparei as mensagens de notificação e de mudança de equipe, que vêm da API, com o código da API.
+
+**Arquivos principais** — `docs/codigos-de-erro.md`, `web/src/lib/errors.test.ts`, `web/src/features/audit/components/AuditPage.test.tsx`, roadmap da tarefa.
+
+**Documentação** — `docs/codigos-de-erro.md` (seção 9), roadmap, `tasks/README.md`, painel de PRs (#51 mergeado, #52 aberto); `CLAUDE.md` não precisou mudar.
+
+**Pendente** — E2E dos UCs do card não rodou aqui.
+
+---
+
+## 2026-12-09 — FE-16: revisão de responsividade (RNF14)
+
+**O que foi feito** — varredura de código em todas as telas atrás de largura fixa, grade sem quebra e overflow. Também: nomes longos nas listas de gerentes e colaboradores da equipe (`TeamCard`) passam a quebrar (`min-w-0 break-words`) em vez de empurrar o botão "Remover". Só um problema real: a linha de horários de funcionamento (`BusinessHoursForm`) somava ~392 px (mais que os 248 px úteis em 320 px) e estourava um celular de 320 px; agora quebra linha (`flex-wrap`, rótulo `w-full sm:w-28`). O resto já era responsivo (formulários `sm:grid-cols-*`, agenda com rolagem horizontal, sino e diálogos com largura máxima).
+
+**Decisões e ADRs** — nenhuma. **Limite honesto:** conferência por leitura de código, não por tela aberta; o E2E em viewport de celular e a conferência visual ficam com a pessoa responsável.
+
+**Arquivos principais** — `web/src/features/settings/components/BusinessHoursForm.tsx`, roadmap da tarefa, `markdown/roadmap.md`, `tasks/README.md`, painel de PRs (#50 mergeado, #51 aberto).
+
+**Documentação** — `docs/` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — conferência visual em celular; depois FE-17.
+
+---
+
+## 2026-12-09 — R.10: ajustes da revisão do seletor de data (RNF14, RNF32)
+
+**O que foi feito** — `DateField`: o dia escolhido entra na descrição acessível do botão (o nome continua o rótulo, para `getByLabel` achar o campo), o erro ganhou `role="alert"`, `ref` do react-hook-form chega ao botão (foco no campo com erro) e clicar de novo no dia já escolhido fecha o calendário (`required` no `AgendaCalendar`). Teste novo para o mesmo dia.
+
+**Documentação** — nada além do roadmap já atualizado; `docs/` e `CLAUDE.md` não mudaram. **Pendente** — E2E (`pickDate`) não rodou aqui.
+
+---
+
+## 2026-12-09 — R.10: seletor de data da reserva com calendário (RF23, RNF19, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, o `<input type="date">` da nova reserva e da alteração virou `DateField`: um botão com o dia por extenso que abre o `AgendaCalendar` (ADR 0011) num popover. O valor continua `AAAA-MM-DD` (`lib/date.ts`), então o payload e o schema não mudam. `PeriodFields` usa `Controller`; `AgendaCalendar` aceita data vazia. Teste novo `DateField.test.tsx`; testes de reserva ajustados (helper `pickDay`, prazo de 30 s no teste do veículo, que anda ~38 meses até 2030); E2E do colaborador usa o helper `pickDate` em `e2e/tests/steps.ts`.
+
+**Decisões e ADRs** — sem ADR nova (o calendário próprio é a ADR 0011). Hora de início e fim seguem `type="time"` nativo. **Risco:** o E2E não rodou aqui, então `pickDate` está conferido só por leitura, `tsc` e lint.
+
+**Arquivos principais** — `web/src/components/shared/DateField.tsx`, `agenda/AgendaCalendar.tsx`, `features/reservations/components/{PeriodFields,NewReservationForm,ChangeReservationForm}.tsx`, `e2e/tests/{steps,collaborator.spec}.ts`.
+
+**Documentação** — roadmap do R.10; `docs/` e `CLAUDE.md` não precisaram mudar (o calendário já está na ADR 0011 e na arquitetura).
+
+**Pendente** — rodar o E2E (`make test-e2e`); conferência em celular do calendário no popover (RNF14).
+
+---
+
+## 2026-12-09 — R.10: componentes da vitrine aplicados nas telas (RNF16, RNF33)
+
+**O que foi feito** — varredura por busca de código: o que restava de marcação à mão eram três mensagens de erro (`LoginForm`, `ChangePasswordForm`, `BusinessHoursForm`) e o texto de estado de reserva das listas e do detalhe. Criado `AlertText` (usado pelo `ErrorAlert`); `ReservationSummary` passou a mostrar `StatusBadge`; `STATUS_LABELS` saiu. Sem funcionalidade nova.
+
+**Decisões e ADRs** — decisão da pessoa responsável: o selo pendente diz "Aguardando aprovação" em todo o sistema (a agenda dizia "Pendente"). **Bug encontrado:** `StatusBadge` conhecia só `cancelled`, e a API escreve `canceled`, então reserva cancelada apareceria como "Status desconhecido"; agora aceita as duas grafias. Ficou de fora, por ser mudança de interação: trocar o `<input type="date">` da nova reserva pelo `AgendaCalendar`. Exceções justificadas (`<select>` e `<textarea>` dos próprios campos, `<details>` da auditoria, `<h3>` dos cartões de equipe) estão no roadmap da tarefa.
+
+**Arquivos principais** — `web/src/components/shared/{ErrorAlert,StatusBadge}.tsx`, `features/reservations/components/ReservationSummary.tsx`, `features/reservations/labels.ts`, `features/auth/components/{LoginForm,ChangePasswordForm}.tsx`, `features/settings/components/BusinessHoursForm.tsx`.
+
+**Documentação** — roadmap do R.10, `markdown/roadmap.md`, `tasks/README.md`, painel de PRs; `docs/` e `CLAUDE.md` não precisaram mudar. Este PR leva também o registro do R.6 concluído (commit `35a8d79`).
+
+**Pendente** — decidir o seletor de data da reserva; E2E não rodou aqui (o E2E do colaborador confere "Aguardando aprovação", "Confirmada" e "Cancelada", que seguem iguais); conferência em celular.
+
+---
+
+## 2026-12-09 — R.6 concluído: #47, #48 e #49 mergeados na `develop` (RNF33)
+
+**O que foi feito** — por autorização da pessoa responsável (merge automático em ordem, já que todo PR passa por revisão de subagente), mergeei o #47 e retargetei o #48 e o #49 para `develop` antes de mergear cada um. As três revisões não acharam nada importante. `tsc`, lint e testes do `web` seguem verdes na `develop`. R.6 passa a `feito`; o que resta é a conferência em celular (RNF14) e o E2E, que não rodam aqui.
+
+**Decisões e ADRs** — sem ADR. A correção do build do `web` (`errors.test.ts`) entrou na `develop` pelo #47.
+
+**Arquivos principais** — `tasks/ui/R6-telas-em-bento/roadmap.md`, `markdown/roadmap.md`, `tasks/README.md`, `markdown/pull-requests.md`.
+
+**Documentação** — os arquivos acima; `docs/` não precisou mudar.
+
+**Pendente** — R.10 (varredura dos componentes nos três perfis); depois FE-16 e FE-17; fase 9.
+
+---
+
+## 2026-12-09 — R.6, parte 4: autenticação em bento (RNF33, RNF14)
+
+**O que foi feito** — as cinco telas sem sessão (login, esqueci a senha, redefinir, aceitar convite e troca de senha) passam todas pelo `AuthCard`, que agora tem fundo `canvas` e põe o formulário num cartão bento (sem borda, `shadow-card`, mesmo respiro). Sem funcionalidade nova. `AuthCard.test.tsx`. Com isso, as quatro partes do R.6 estão entregues em PRs. No painel de PRs, o #48 ganhou o link.
+
+**Decisões e ADRs** — sem ADR. Branch empilhada sobre a da parte 3 (#48 ainda aberto). A revisão do #48 não achou nada importante.
+
+**Arquivos principais** — `web/src/features/auth/components/AuthCard.tsx`, `AuthCard.test.tsx`.
+
+**Documentação** — roadmap do R.6, `markdown/roadmap.md`, painel de PRs; `docs/` e `CLAUDE.md` não precisaram mudar (já citam o layout em cartões).
+
+**Pendente** — merge dos #47, #48 e #49; conferência em celular; E2E não rodou aqui; depois R.10.
+
+---
+
+## 2026-12-09 — Documentação do redesenho em dia: arquitetura, CLAUDE.md e skill (ADR 0017, R.7)
+
+**O que foi feito** — revisão da documentação depois de R.5, R.9, R.7 e R.6 (partes 1 a 3). `docs/arquitetura.md` descreve `Page`/`Section`, os campos padronizados e o toast; o `CLAUDE.md` da raiz inclui o `sonner` na stack; o `web/CLAUDE.md` ganha as regras de usar os componentes de `shared/` e de toast para sucesso; a skill `nova-tela-web` aponta para os campos de `shared/` e para o toast. Faltavam esses quatro pontos.
+
+**Decisões e ADRs** — sem ADR nova.
+
+**Arquivos principais** — `docs/arquitetura.md`, `CLAUDE.md`, `web/CLAUDE.md`, `.claude/skills/nova-tela-web/SKILL.md`.
+
+**Documentação** — os próprios arquivos acima; `README.md` não cita nada disso e não precisou mudar.
+
+**Pendente** — parte 4 do R.6.
+
+---
+
+## 2026-12-09 — R.6, parte 3: notificações, auditoria e configurações em bento (RNF33, RNF14)
+
+**O que foi feito** — notificações com cartão "Avisos" (marcar todas como lidas, erro, carregando e vazio) acima dos cartões por dia; auditoria com cartões "Filtros" e "Registros da auditoria" (lista e paginação); configurações com cartão de carregamento "Funcionamento e limites". O perfil já tinha dois cartões, então não mudou. Sem funcionalidade nova. Três testes novos em `bento.test.tsx`.
+
+**Decisões e ADRs** — sem ADR. O erro das configurações continua fora do cartão, como antes. Branch empilhada sobre a da parte 2, porque o #47 ainda não foi mergeado.
+
+**Arquivos principais** — `web/src/features/notifications/components/NotificationsPage.tsx`, `features/audit/components/AuditPage.tsx`, `features/settings/components/SettingsPage.tsx`, `routes/_app/bento.test.tsx`.
+
+**Documentação** — roadmap do R.6, `markdown/roadmap.md`, painel de PRs; `README.md` e `docs/` não precisaram mudar.
+
+**Pendente** — parte 4 do R.6 (autenticação); conferência em celular; E2E não rodou aqui.
+
+---
+
+## 2026-12-09 — R.6, parte 2: ajustes de texto após a revisão do #47 (RNF33)
+
+**O que foi feito** — revisão por subagente sem achado importante. Corrigida só a redação do status do R.6 no roadmap da tarefa e em `markdown/roadmap.md` ("parte 1 de 4 feita; parte 2 em revisão").
+
+**Documentação** — os dois arquivos acima; o resto não precisou mudar.
+
+**Pendente** — partes 3 e 4 do R.6.
+
+---
+
+## 2026-12-09 — R.6, parte 2: pendências, equipes e usuários em bento (RNF33, RNF14)
+
+**O que foi feito** — pendências com cartão "Filtros"; usuários com cartão "Lista de usuários" (filtro por equipe, erro e lista; a confirmação de impacto fica acima dele); as duas telas de equipes com cartão "Equipes" para os estados carregando e vazio. Os cartões de equipe, convites, transferências e pedidos já eram `Section`. Sem funcionalidade nova. Quatro testes novos em `bento.test.tsx`.
+
+**Decisões e ADRs** — sem ADR. O #46 foi mergeado antes de a correção do build do `web` (`errors.test.ts`, commit `9002bc9`) subir; este PR a leva por `cherry-pick`, porque a `develop` ficou sem conseguir gerar a imagem do `web`. Título "Lista de usuários" (e não "Usuários") para não repetir o `h1`.
+
+**Arquivos principais** — `web/src/features/pending/components/PendingPage.tsx`, `features/users/components/UsersPage.tsx`, `features/teams/components/{TeamsPage,ManagerTeamsPage}.tsx`, `routes/_app/bento.test.tsx`, `lib/errors.test.ts`.
+
+**Documentação** — roadmap do R.6, `markdown/roadmap.md`, painel de PRs; `README.md` e `docs/` não precisaram mudar.
+
+**Pendente** — partes 3 e 4 do R.6; conferência em celular; E2E não rodou aqui.
+
+---
+
+## 2026-12-09 — Correção: build do `web` falhava por erro de tipo em `errors.test.ts` (RNF16)
+
+**O que foi feito** — `make up` não gerava a imagem do `web`: o `npm run build` roda `tsc`, que acusava `errors.test.ts(29,42)` (`code` do `matchAll` é `string | undefined`). A imagem antiga seguia no ar, e as telas novas não apareciam. O desestruturador passou a ter valor padrão (`code = ''`). Era o erro de tipo antigo que as entradas do R.5 e do R.9 registravam como pendência. Depois da correção, `make up` reconstruiu e subiu `web`, `api`, `db` e `mailpit`, todos saudáveis.
+
+**Decisões e ADRs** — sem ADR. O teste continua sem baixar nada de cobertura.
+
+**Arquivos principais** — `web/src/lib/errors.test.ts`.
+
+**Documentação** — roadmaps do R.5 e do R.9 deixam de citar a pendência; o resto não precisou mudar.
+
+**Pendente** — conferir as telas na porta 47080; parte 2 do R.6.
+
+---
+
+## 2026-12-09 — R.6, parte 1: Home, recursos e reservas em bento (RNF33, RNF14)
+
+**O que foi feito** — a Home virou grade bento (cartões Reservar, em destaque, e Próximas reservas); o catálogo e a gestão de recursos ganharam cartões "Catálogo" e "Recursos cadastrados"; as reservas, cartões "Filtros" e de lista; a nova reserva, "Escolher recurso" e "Dados da reserva". Só organização e aparência, sem funcionalidade nova. `bento.test.tsx` confere os cartões. O R.6 foi dividido em quatro PRs (esta é a parte 1); as partes 2 a 4 ficam pendentes no roadmap da tarefa.
+
+**Decisões e ADRs** — sem ADR nova. Verificado que #42, #44 e #45 estão na `develop` (R.5, R.9 e R.7 feitos), então a branch saiu da `develop`.
+
+**Arquivos principais** — `web/src/features/auth/components/Home.tsx`, `features/resources/components/{CatalogPage,ResourcesPage}.tsx`, `features/reservations/components/{ReservationsPage,NewReservationPage}.tsx`, `routes/_app/bento.test.tsx`.
+
+**Documentação** — roadmap do R.6, `markdown/roadmap.md`, `tasks/README.md` (R.5, R.7 e R.9 como feitos), painel de PRs; `README.md` e `docs/` não precisaram mudar.
+
+**Revisão do #46 (subagente)** — corrigido: `getByLabel('Recurso')` do E2E do colaborador passou a `exact`, porque casaria também com a região "Escolher recurso" (modo estrito do Playwright); erro de digitação; teste confirma que "Dados da reserva" só aparece com recurso escolhido. Região e lista com o mesmo nome (Home, reservas) ficam: papéis diferentes, só redundância para leitor de tela.
+
+**Pendente** — partes 2 a 4 do R.6; conferência em celular; E2E não rodou aqui.
+
+---
+
+## 2026-12-09 — R.7: toast de sucesso com sonner (RNF16, RNF33)
+
+**O que foi feito** — `sonner` instalado (o bloqueio `EALLOWSCRIPTS` não se repetiu). `Toaster` em `App` (cartão sem borda, `rounded-sm`, sombra de cartão), `lib/notify.ts` e `useAction` com mensagem de sucesso opcional. Trocadas por toast as mensagens soltas de limites salvos, nome salvo, senha alterada (perfil) e reserva alterada. Vitrine `/componentes` ganhou o aviso. Sem funcionalidade nova.
+
+**Decisões e ADRs** — erro de regra fica no `ErrorAlert` junto do campo (sem duplicar em toast); o aviso de convite com e-mail que não saiu e as mensagens de recuperação de senha ficam inline. ADR 0015 anota que o sonner foi resolvido. `toast.dismiss()` no `afterEach` do Vitest, porque o estado do sonner é global. Branch derivada da do R.5, que contém o R.9, porque o #43 foi mergeado nela e não na `develop`; o #44 leva o R.9 à `develop`.
+
+**Arquivos principais** — `web/src/components/shared/Toaster.tsx`, `lib/notify.ts`, `lib/use-action.ts`, `app.tsx`, `test/setup.ts`, `e2e/tests/admin.spec.ts`, `web/package.json`.
+
+**Documentação** — ADR 0015, `web/CLAUDE.md` (tratamento de 409/422), roadmaps de R.5, R.7 e R.9, `markdown/roadmap.md`, `tasks/README.md`, painel de PRs; `README.md` e `docs/` não precisaram mudar.
+
+**Revisão do #45 (subagente)** — corrigido: as asserções de UC24 no E2E do colaborador usavam `getByRole('status')` e podiam achar o toast "Senha alterada." junto do aviso inline (modo estrito do Playwright); agora leem o texto. Registrado que o toast não tem ícone nem cor de sucesso e que o de senha no perfil some em 4 s.
+
+**Pendente** — E2E não rodou aqui; decidir se a pessoa responsável quer erro de regra em toast; merge do #44 e do #45; depois R.6.
+
+---
+
+## 2026-12-09 — R.9: campos de formulário sem borda (RNF34, RNF32)
+
+**O que foi feito** — `Field`, `SelectField` e o novo `Textarea` passam a usar o padrão dos cartões (`field-style.ts`): sem borda, sombra de cartão (`shadow-(--shadow-card)`, que o tailwind-merge resolve sobre o `shadow-xs` do Shadcn), `rounded-sm`, fundo `field`, anel de foco e de erro. `FieldInput` cobre os campos sem rótulo próprio (horários da configuração, motivo da recusa). A descrição do recurso virou `Textarea`. Token `field` na paleta e no `@theme`; vitrine e testes (`Fields.test.tsx`) atualizados.
+
+**Decisões e ADRs** — ADR 0017: o fundo do campo não chega a 3:1 contra o cartão, então ficou como exceção registrada em `contrast.test.ts`; texto sobre o campo passa de 4.5:1 e o anel, de 3:1. Status da ADR 0015 aponta para a 0017. RNF34 deixou de ser "planejado". Branch empilhada sobre a do R.5 (PR #42).
+
+**Arquivos principais** — `web/src/components/shared/{Field,FieldInput,SelectField,Textarea,field-style}`, `theme/palette.ts`, `index.css`, `theme/contrast.test.ts`, `features/resources/components/ResourceForm.tsx`.
+
+**Documentação** — `docs/requisitos.md` (RNF34), ADRs 0015 e 0017, roadmap da tarefa, `markdown/roadmap.md`, `tasks/README.md`; `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Revisão do #43 (subagente)** — corrigidos: sombra que não valia nos campos com `Input`; `SelectField` sem `aria-describedby`; texto da exceção de contraste, agora explícito (campo em repouso ~1,1:1, abaixo do 3:1 do WCAG 1.4.11). PR registrado no painel.
+
+**Pendente** — borda do `ui/checkbox`; conferência em celular; merge do #42 e do #43.
+
+---
+
+## 2026-12-09 — R.5: ajustes da revisão do #42 (RNF32, RNF14)
+
+**O que foi feito** — revisão por subagente, sem achado grave. Corrigido: `InfoTip` mantém contorno (`outline`, `border-muted-foreground`) para o 3:1 do RNF32; `ImpactConfirm` perdeu o anel de 1px (a ADR 0015 pede cartão sem borda; ficam fundo e sombra); formatação do `NotificationBell` e ordem de import do `BusinessHoursForm`; nota no roadmap da tarefa sobre testes e vitrine.
+
+**Decisões e ADRs** — o contraste da borda do `ui/checkbox` gerado fica para o R.9 (ADR 0017).
+
+**Documentação** — roadmap da R.5 atualizado; o resto não precisou mudar.
+
+**Pendente** — merge do #42; R.9.
+
+---
+
+## 2026-12-09 — Painel de PRs: #41 em develop e #42 aberto (RNF33)
+
+**O que foi feito** — `markdown/pull-requests.md`: #41 passou a `em develop` (estava "a abrir"); #42 (R.5) registrado como `aberto`.
+
+**Documentação** — nada além do painel precisou mudar.
+
+**Pendente** — merge do #42 pela pessoa responsável; depois R.9.
+
+---
+
+## 2026-12-09 — R.5: wrappers Shadcn nos painéis feitos à mão (RNF14, RNF33)
+
+**O que foi feito** — `InfoTip` passa a usar `Tooltip` e `Button` do Shadcn; `NotificationBell`, `Popover`; `TeamChangeDialog`, `AlertDialog`; `ImpactConfirm` ganhou superfície sem borda com sombra de cartão. Os `<button>` do `PeoplePicker`, do `NotificationItem` e do sininho viraram `Button`, e o checkbox do horário de funcionamento virou `ui/checkbox` (adicionado pela CLI do Shadcn). Sem funcionalidade nova.
+
+**Decisões e ADRs** — o `<select>` nativo do `SelectField` fica (ADR 0015); o estilo dos campos é do R.9. `ResizeObserver` simulado no setup do Vitest porque o jsdom não o tem.
+
+**Arquivos principais** — `web/src/components/shared/InfoTip.tsx`, `ImpactConfirm.tsx`, `features/notifications/components/*`, `features/reservations/components/PeoplePicker.tsx`, `features/settings/components/BusinessHoursForm.tsx`, `components/ui/checkbox.tsx`, `src/test/setup.ts`.
+
+**Documentação** — roadmap da tarefa, `markdown/roadmap.md` e `tasks/README.md` atualizados; `docs/` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — erro de tipo antigo em `errors.test.ts`; PR e merge; seguir para R.9.
+
+---
+
+## 2026-12-09 — Card R.10: aplicar os componentes da vitrine em todos os fluxos (RNF33, RNF34)
+
+**O que foi feito** — novo card [R.10](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md), a pedido da pessoa responsável: varredura de conformidade para que toda peça da vitrine `/componentes` seja usada nas telas de administrador, gerente, colaborador e sem sessão. Vem depois de R.6 e antes de FE-16 e FE-17. Sem funcionalidade nova.
+
+**Decisões e ADRs** — sem ADR nova. R.6 organiza o layout; R.10 confere a conformidade, com critério por busca de marcação feita à mão.
+
+**Arquivos principais** — `tasks/ui/R10-*`, `tasks/README.md`, `markdown/roadmap.md`, `markdown/plano-pendencias.md`, `tasks/ui/FE-16-responsividade/card.md`.
+
+**Documentação** — ajustados os arquivos acima; `docs/` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — executar R.10 depois de R.5, R.9, R.7 e R.6.
+
+---
+
+## 2026-12-09 — Painel de PRs: #41 aberto com o planejamento dos mapas (RNF33)
+
+**O que foi feito** — `markdown/pull-requests.md` registra o #41 (`docs/planejamento-mapas-e-redesenho` para `develop`) como `aberto`.
+
+**Documentação** — nada além do painel precisou mudar.
+
+**Pendente** — merge do #41 pela pessoa responsável.
+
+---
+
+## 2026-12-09 — ADRs 0016 e 0017 aceitas e numeração confirmada (RF86 a RF89, RNF34)
+
+**O que foi feito** — decisão da pessoa responsável em conversa: as ADRs 0016 (mapa de espaço e ocupação compartilhada) e 0017 (campos sem borda) passam a `aceita`; a numeração proposta (BE-31, BE-32, FE-18 a FE-24, R.9, RF86 a RF89, RNF34) fica confirmada; a pesquisa de referências e a imagem do Koalendar são dispensadas.
+
+**Decisões e ADRs** — ADR 0016 e ADR 0017 aceitas. A 0017 substitui a parte da 0015 sobre a borda escura do campo. Os itens "ADR aceita" saíram das entregas de BE-31 e R.9.
+
+**Arquivos principais** — `docs/adr/0016-*`, `docs/adr/0017-*`, `docs/adr/README.md`, `markdown/roadmap.md`, `markdown/pull-requests.md`, `docs/requisitos.md`, roadmaps de BE-31 e R.9.
+
+**Documentação** — ajustados os arquivos acima; os demais não precisaram mudar.
+
+**Pendente** — abrir o PR e registrar o número no painel; conferir o 3:1 do campo sem borda no R.9 (RNF32).
+
+---
+
+## 2026-12-09 — Planejamento: cards R.5, R.6, R.7, R.9 e fase 9 de mapas de reserva (RF86 a RF89, RNF34)
+
+**O que foi feito** — estruturação, sem código, de duas frentes. (1) Redesenho: cards de R.5, R.6 e R.7, que não tinham pasta em `tasks/`, e de **R.9** (campos sem borda, sombra leve, cantos quase retos), com ordem R.5, R.9, R.7, R.6, antes de FE-16 e FE-17. (2) **Fase 9, mapas de reserva** (referência de UX: Koalendar): BE-31 (tipo de espaço e modo de ocupação), BE-32 (leitura de ocupação), FE-18 (`SpaceMap` e sala individual), FE-19 (mesa compartilhada), FE-20 (sala de reunião), FE-21 (caixa de periféricos), FE-22 (lista de veículos), FE-23 (fluxo em passos) e FE-24 (E2E). Requisitos novos como **planejados**: RF86 a RF89 e RNF34.
+
+**Decisões e ADRs** — decisão da pessoa responsável: sem assento nomeado, o mapa é só visual. **ADR 0016** (mapa e ocupação compartilhada; mesa reaproveita a soma do equipamento, RF27) e **ADR 0017** (campos sem borda; substitui a parte da 0015 sobre a borda escura do campo), ambas `proposta`. R.4 passou a `feito`, porque o #24 já está em `develop`.
+
+**Arquivos principais** — `docs/adr/0016-*`, `docs/adr/0017-*`, `tasks/ui/R5-*`, `R6-*`, `R7-*`, `R9-*`, `tasks/recursos/BE-31-*` a `FE-24-*`, `tasks/reservas/FE-23-*`, `markdown/roadmap.md`, `tasks/README.md`.
+
+**Documentação** — atualizados `docs/requisitos.md` (RF86 a RF89, RNF34), `docs/casos-de-uso.md` (UC13, 3.4), `docs/modelagem.md` (2.6, como planejado), `docs/glossario.md`, `docs/adr/README.md`, `markdown/plano-pendencias.md`, `markdown/pull-requests.md`. Não precisaram mudar: `README.md`, `arquitetura.md`, `fluxos.md`, `matriz-permissoes.md` e os `CLAUDE.md`, porque nada foi implementado.
+
+**Pendente** — a pessoa responsável aceitar as ADRs 0016 e 0017; pesquisar referências (Koalendar e ferramentas de mapa de piso) ao aceitar a 0016, porque a imagem enviada não foi aberta; confirmar a numeração BE-31, FE-18 a FE-24 e RF86 a RF89; conferir o RNF32 (3:1 do campo) sem borda; abrir o PR e registrar o número no painel.
+
+---
+
 ## 2026-12-09 — Painel de PRs: #37 e #38 em develop e situação do plano (RNF33)
 
 **O que foi feito** — `markdown/pull-requests.md` ganhou o #37 e o #38 como `em develop`; `markdown/plano-pendencias.md` ganhou a situação atual. Todos os PRs do plano, de #30 a #38, estão em `develop`.

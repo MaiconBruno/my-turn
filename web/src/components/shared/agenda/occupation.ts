@@ -26,7 +26,7 @@ export function freeUnits(entries: AgendaEntry[], total: number): number {
 }
 
 /** Horário da ocupação dentro do dia: o que atravessa a meia-noite é cortado nele. */
-export function hoursOn(entry: AgendaEntry, day: string): string {
+export function hoursOn(entry: Pick<AgendaEntry, 'startAt' | 'endAt'>, day: string): string {
   const from = startOf(day);
   const to = startOf(addDays(day, 1));
   const starts = Date.parse(entry.startAt) <= from;
@@ -92,4 +92,25 @@ export function placeOn(entries: AgendaEntry[], day: string): Placed[] {
   }
   close();
   return placed;
+}
+
+/**
+ * Mesa compartilhada (RF87): distribui as ocupações pelos lugares, sem lugar nomeado. Quem começa
+ * depois de outra terminar reaproveita o lugar; as ocupações vêm em qualquer ordem.
+ */
+export function assignSeats<T extends Pick<AgendaEntry, 'startAt' | 'endAt'>>(periods: T[]): T[][] {
+  const seats: T[][] = [];
+  const ends: number[] = [];
+  const sorted = [...periods].sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt));
+  for (const period of sorted) {
+    const index = ends.findIndex((end) => end <= Date.parse(period.startAt));
+    if (index === -1) {
+      seats.push([period]);
+      ends.push(Date.parse(period.endAt));
+    } else {
+      seats[index]?.push(period);
+      ends[index] = Date.parse(period.endAt);
+    }
+  }
+  return seats;
 }

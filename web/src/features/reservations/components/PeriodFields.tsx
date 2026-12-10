@@ -1,4 +1,5 @@
-import type { FieldErrors, UseFormRegister } from 'react-hook-form';
+import { Controller, type Control, type FieldErrors, type UseFormRegister } from 'react-hook-form';
+import { DateField } from '@/components/shared/DateField';
 import { Field } from '@/components/shared/Field';
 import type { BookingValues } from '../schemas';
 
@@ -6,27 +7,42 @@ interface Props {
   daily: boolean;
   equipment: boolean;
   register: UseFormRegister<BookingValues>;
+  control: Control<BookingValues>;
   errors: FieldErrors<BookingValues>;
 }
 
 /** RF23: por dia, primeiro e último dia; por horário, data, início e fim. */
-export function PeriodFields({ daily, equipment, register, errors }: Props) {
+export function PeriodFields({ daily, equipment, register, control, errors }: Props) {
   return (
     <div className="grid gap-3 sm:grid-cols-3">
-      <Field
-        id="startDate"
-        label={daily ? 'Primeiro dia' : 'Data'}
-        type="date"
-        error={errors.startDate?.message}
-        {...register('startDate')}
+      <Controller
+        control={control}
+        name="startDate"
+        render={({ field }) => (
+          <DateField
+            id="startDate"
+            label={daily ? 'Primeiro dia' : 'Data'}
+            value={field.value}
+            onChange={field.onChange}
+            buttonRef={field.ref}
+            error={errors.startDate?.message}
+          />
+        )}
       />
       {daily ? (
-        <Field
-          id="endDate"
-          label="Último dia"
-          type="date"
-          error={errors.endDate?.message}
-          {...register('endDate')}
+        <Controller
+          control={control}
+          name="endDate"
+          render={({ field }) => (
+            <DateField
+              id="endDate"
+              label="Último dia"
+              value={field.value}
+              onChange={field.onChange}
+              buttonRef={field.ref}
+              error={errors.endDate?.message}
+            />
+          )}
         />
       ) : (
         <>

@@ -6,6 +6,7 @@ import { errorMessage, messageFor } from '@/lib/errors';
 import { useLogin } from '../queries';
 import { loginSchema, type LoginValues } from '../schemas';
 import { AuthCard } from './AuthCard';
+import { AlertText } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
 
 export function LoginForm({ rateLimited }: { rateLimited: boolean }) {
@@ -30,11 +31,7 @@ export function LoginForm({ rateLimited }: { rateLimited: boolean }) {
           })(event)
         }
       >
-        {alert && (
-          <p role="alert" className="text-sm text-destructive">
-            {alert}
-          </p>
-        )}
+        {alert && <AlertText>{alert}</AlertText>}
         <Field
           id="email"
           label="E-mail"

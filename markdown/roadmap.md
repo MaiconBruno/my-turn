@@ -164,10 +164,10 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
-| 8.1 | Revisão de responsividade em celular | a fazer | RNF14 |
-| 8.2 | Revisão das mensagens de erro contra o catálogo | em andamento (API feita, telas na FE-17) | RNF16 |
+| 8.1 | Revisão de responsividade em celular | em revisão | RNF14 |
+| 8.2 | Revisão das mensagens de erro contra o catálogo | em revisão (API feita; telas na FE-17, PR #52) | RNF16 |
 | 8.3 | Conferência de desempenho das consultas principais | feito | RNF12 |
-| 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | em andamento (API feita, telas na FE-17) | RNF20, RNF30 |
+| 8.4 | Revisão de privacidade: máscara em tela, log e auditoria | em revisão (API feita; telas na FE-17, PR #52) | RNF20, RNF30 |
 | 8.5 | Contrato da API em `/api/docs` com Scalar (só em desenvolvimento) | feito | arquitetura 3.4.4, ADR 0012 |
 | 8.6 | Publicação no Cloudflare Pages | a fazer (pessoa responsável executa; a IA não) | ADR 0008 |
 | 8.7 | `make get-account` (contas de teste do `seed-dev`) e log técnico do limite de requisições excedido | feito | RF46, RNF29, RNF30 |
@@ -183,14 +183,34 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | R.1 | Tema em TypeScript, Inter self-hosted, tokens de estado e status de reserva, teste de contraste WCAG AA | feito (PR #21) | ADR 0015, RNF32 |
 | R.2 | Componentes Shadcn, `BentoGrid` e `BentoCard`, favicon e vitrine `/componentes` | feito (PR #21) | ADR 0015, RNF14 |
 | R.3 | Cartão sem borda, sombra de camada, título como heading, respiro padrão | feito (PR #21) | ADR 0015, RNF33 |
-| R.4 | Sidebar fixa e folha no celular; `Page`/`Section` em cartão; `QueryList` e campos sem borda | em revisão (PR #24) | ADR 0015, RNF14, RNF33 |
-| R.5 | Wrappers Shadcn nos painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) e troca de `<button>`/`<input>` crus | pendente | ADR 0015 |
-| R.6 | Telas em bento: Home, recursos e agenda, reservas, pendências, equipes, usuários, notificações, perfil, auditoria, configurações e autenticação | pendente | ADR 0015, RNF33 |
-| R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | pendente | ADR 0015 |
+| R.4 | Sidebar fixa e folha no celular; `Page`/`Section` em cartão; `QueryList` e campos sem borda | feito (PR #24 em `develop`) | ADR 0015, RNF14, RNF33 |
+| R.5 | Wrappers Shadcn nos painéis feitos à mão (`InfoTip`, `NotificationBell`, `TeamChangeDialog`, `ImpactConfirm`) e troca de `<button>`/`<input>` crus | feito (PR #42 em `develop`) | ADR 0015 |
+| R.6 | Telas em bento: Home, recursos e agenda, reservas, pendências, equipes, usuários, notificações, perfil, auditoria, configurações e autenticação | feito, 4 partes em `develop` (#46 a #49) ([card](../tasks/ui/R6-telas-em-bento/card.md)) | ADR 0015, RNF33 |
+| R.7 | Toast (`sonner`) quando o npm do ambiente permitir a instalação | feito (#45, entregue na `develop` pelo #44) | ADR 0015 |
 | R.8 | Calendário, agenda do recurso e timeline de notificações no bento: cartões, cores de status e respiro padrão | feito (PRs #25 e #26 em `develop`; celular conferido pela pessoa responsável, ver [roadmap da tarefa](../tasks/ui/R8-calendario-agenda-timeline/roadmap.md)) | ADR 0015, RNF14, RNF33 |
+| R.9 | Campos de formulário sem borda, sombra leve e cantos quase retos (`Field`, `SelectField`, `Textarea`); entra antes de R.6 | feito (#43; entrega na `develop` pelo #44) | ADR 0017, RNF34 |
+| R.10 | Aplicar todos os componentes da vitrine `/componentes` nas telas de administrador, gerente e colaborador; varredura depois de R.6 | em revisão ([card](../tasks/ui/R10-aplicar-componentes-da-vitrine/card.md)) | ADR 0015, ADR 0017, RNF33, RNF34 |
+
+---
+
+## Fase 9 — Mapas de reserva (ADR 0016)
+
+**Objetivo:** reservar por visualização do espaço: mapa da sala individual, da mesa compartilhada e da sala de reunião, caixa de periféricos e lista de veículos, com o fluxo em passos como no Koalendar. Sem assento nomeado. **Depende** do redesenho R.5, R.9, R.7, R.6 e R.10 (ADRs 0016 e 0017 já aceitas).
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 9.1 | Tipo de espaço e modo de ocupação do recurso ([BE-31](../tasks/recursos/BE-31-modo-ocupacao-espaco/card.md)) | feito | ADR 0016, RF87 |
+| 9.2 | Leitura de ocupação do recurso no dia ([BE-32](../tasks/recursos/BE-32-ocupacao-do-dia/card.md)) | feito | ADR 0016, RF86, RNF12 |
+| 9.3 | `SpaceMap` em SVG: cabine, mesa e sala de reunião ([FE-18](../tasks/recursos/FE-18-mapa-sala-individual/card.md)) | em revisão | RF86 |
+| 9.4 | Mapa da mesa compartilhada ([FE-19](../tasks/recursos/FE-19-mapa-mesa-compartilhada/card.md)) | a fazer | RF86, RF87 |
+| 9.5 | Mapa da sala de reunião ([FE-20](../tasks/recursos/FE-20-mapa-sala-reuniao/card.md)) | a fazer | RF32, RF86 |
+| 9.6 | Caixa de periféricos ([FE-21](../tasks/recursos/FE-21-caixa-perifericos/card.md)) | a fazer | RF88 |
+| 9.7 | Lista de veículos ([FE-22](../tasks/recursos/FE-22-lista-veiculos/card.md)) | a fazer | RF72, RF89 |
+| 9.8 | Fluxo de reserva em passos ([FE-23](../tasks/reservas/FE-23-fluxo-reserva-passos/card.md)) | em revisão | RF23, RNF33 |
+| 9.9 | E2E dos mapas ([FE-24](../tasks/recursos/FE-24-e2e-mapas/card.md)) | a fazer | ADR 0009 |
 
 ---
 
 ## Fora do MVP
 
-Não entram no roadmap: notificação por e-mail, calendários externos, app nativo, check-in, relatórios, cobrança, recriação de reservas na reativação, exportação de dados pelo usuário, fuso configurável, múltiplas instâncias, balanceador, Redis, filas e WebSocket.
+Não entram no roadmap: notificação por e-mail, calendários externos, app nativo, check-in, relatórios, cobrança, recriação de reservas na reativação, assento nomeado e reserva de vários itens numa só reserva, exportação de dados pelo usuário, fuso configurável, múltiplas instâncias, balanceador, Redis, filas e WebSocket.

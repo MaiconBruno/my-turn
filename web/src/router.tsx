@@ -1,5 +1,6 @@
 import type { QueryClient } from '@tanstack/react-query';
 import { createRouter, type RouterHistory } from '@tanstack/react-router';
+import { RouteError, RoutePending } from './components/shared/RouteFallback';
 import { authKeys } from './features/auth/queries';
 import { onUnauthorized } from './lib/http';
 import { routeTree } from './routeTree.gen';
@@ -16,6 +17,8 @@ export function createAppRouter(queryClient: QueryClient, history?: RouterHistor
     history,
     defaultPreload: 'intent',
     scrollRestoration: true,
+    defaultErrorComponent: RouteError,
+    defaultPendingComponent: RoutePending,
   });
 
   onUnauthorized(() => {

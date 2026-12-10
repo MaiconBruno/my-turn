@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { ImpactConfirm } from '@/components/shared/ImpactConfirm';
 import { Section } from '@/components/shared/Page';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
+import { Checkbox } from '@/components/ui/checkbox';
+import { AlertText } from '@/components/shared/ErrorAlert';
+import { FieldInput } from '@/components/shared/FieldInput';
 import { messageFor } from '@/lib/errors';
 import { previewHours, saveHours } from '../api';
 import { settingsKeys } from '../queries';
@@ -46,18 +48,17 @@ export function BusinessHoursForm({ initial }: { initial: Opening[] }) {
         {days.map((day) => {
           const name = WEEKDAYS[day.weekday] ?? '';
           return (
-            <div key={day.weekday} className="flex items-center gap-3">
-              <label className="flex w-28 items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
+            <div key={day.weekday} className="flex flex-wrap items-center gap-3">
+              <label className="flex w-full items-center gap-2 text-sm sm:w-28">
+                <Checkbox
                   checked={day.open}
-                  onChange={(event) => {
-                    change(day.weekday, { open: event.target.checked });
+                  onCheckedChange={(checked) => {
+                    change(day.weekday, { open: checked === true });
                   }}
                 />
                 {name}
               </label>
-              <Input
+              <FieldInput
                 type="time"
                 className="w-32"
                 aria-label={`Abertura ${name}`}
@@ -67,7 +68,7 @@ export function BusinessHoursForm({ initial }: { initial: Opening[] }) {
                   change(day.weekday, { opensAt: event.target.value });
                 }}
               />
-              <Input
+              <FieldInput
                 type="time"
                 className="w-32"
                 aria-label={`Fechamento ${name}`}
@@ -80,11 +81,7 @@ export function BusinessHoursForm({ initial }: { initial: Opening[] }) {
             </div>
           );
         })}
-        {invalid && (
-          <p role="alert" className="text-sm text-destructive">
-            {messageFor('INVALID_BUSINESS_HOURS')}
-          </p>
-        )}
+        {invalid && <AlertText>{messageFor('INVALID_BUSINESS_HOURS')}</AlertText>}
         <Button type="submit" className="self-start" disabled={invalid}>
           Salvar horários
         </Button>

@@ -11,3 +11,4 @@
 - [x] Formulário de criar e alterar, com `command_id` e `version`
 - [x] Seleção de participantes
 - [x] Redesenho R.8: agenda do recurso em cartões bento, seletor de data `AgendaCalendar` e selo de estado ([R.8](../../ui/R8-calendario-agenda-timeline/roadmap.md))
+- [x] Alterar reserva muda só o período, com o cartão do recurso reservado (UC17, 2026-12-10)

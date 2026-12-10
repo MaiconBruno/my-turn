@@ -52,6 +52,7 @@ const MESSAGES: Record<string, string> = {
   SLOT_UNAVAILABLE: 'Este horário não está mais disponível.',
   PERSON_CONFLICT: 'Uma das pessoas já tem outra reserva neste horário.',
   NO_UNITS_AVAILABLE: 'Não há unidades suficientes deste equipamento no período.',
+  NO_SEATS_AVAILABLE: 'Todos os lugares desta mesa já estão ocupados no período.',
   VERSION_CONFLICT: 'Esta reserva foi alterada por outra pessoa. Recarregue e tente de novo.',
   OUTSIDE_BUSINESS_HOURS: 'O horário escolhido está fora do funcionamento da empresa.',
   ADVANCE_LIMIT_EXCEEDED: 'Esta categoria só aceita reservas com até {dias} dias de antecedência.',

@@ -24,8 +24,12 @@ function PendingRoute() {
     <PendingPage
       type={tipo}
       teamId={equipe}
-      onTypeChange={(value) => void navigate({ search: { tipo: value, equipe } })}
-      onTeamChange={(value) => void navigate({ search: { tipo, equipe: value } })}
+      onTypeChange={(value) =>
+        void navigate({ search: { tipo: value, equipe }, resetScroll: false })
+      }
+      onTeamChange={(value) =>
+        void navigate({ search: { tipo, equipe: value }, resetScroll: false })
+      }
     />
   );
 }

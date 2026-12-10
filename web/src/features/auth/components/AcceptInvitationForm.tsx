@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
@@ -28,7 +29,7 @@ export function AcceptInvitationForm({ token }: { token: string }) {
   if (!invitation.data) {
     return (
       <AuthCard title="Convite">
-        {invitation.error ? <ErrorAlert errors={[invitation.error]} /> : <p>Carregando…</p>}
+        {invitation.error ? <ErrorAlert errors={[invitation.error]} /> : <Loading />}
         <Link to="/login" className="text-sm underline">
           Ir para o login
         </Link>

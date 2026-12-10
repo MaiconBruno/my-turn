@@ -34,6 +34,8 @@ features/<nome>/
 - **Formulários:** react-hook-form + zod. A mensagem de erro vem de `lib/errors.ts`, que espelha `docs/codigos-de-erro.md`.
 - **Datas sempre por `lib/date.ts`** (horário de Brasília). Nunca formatar data à mão no componente.
 - **Componentes do Shadcn entram pela CLI.** `components/ui/` não é editado à mão.
+- **Tela nova usa os componentes de `components/shared/`** (vitrine em `/componentes`): `Page` e `Section` para o layout em cartões, `Field`, `SelectField`, `Textarea` e `FieldInput` nos campos (sem borda, ADR 0017), `QueryList`, `ErrorAlert`, `StatusBadge`, `ImpactConfirm`. Nada de `<input>`, `<select>`, `<textarea>` ou `<button>` crus.
+- **Sucesso de ação é toast:** passe a mensagem como 3º argumento do `useAction` (`lib/notify.ts`, `sonner`). Erro de regra continua no `ErrorAlert` do formulário.
 - **Agenda é nossa** (ADR 0011): calendário próprio em `components/shared/agenda/`, feito com Shadcn e `lib/date.ts`. Nada de FullCalendar ou similar.
 - **Visibilidade e permissão vêm da API.** O front não decide quem vê o nome de quem reservou nem quem pode aprovar: ele exibe o que a API devolveu. Esconder menu e rota por perfil é só conforto de navegação (RNF02, RNF03).
 - **Filtros ficam na URL**, em parâmetros tipados do TanStack Router (categoria, equipe, período, tipo de pendência, tipo e área da auditoria), para a tela filtrada poder ser recarregada e compartilhada.
@@ -50,7 +52,7 @@ features/<nome>/
 |---|---|
 | 401 | limpa a sessão e manda para `/login` |
 | 403 `USER_BLOCKED` | mostra o aviso de conta bloqueada para reservas |
-| 409 / 422 | mostra a mensagem do catálogo de erros no formulário ou em toast |
+| 409 / 422 | mostra a mensagem do catálogo de erros no formulário (`ErrorAlert`); o sucesso de uma ação usa toast (`useAction` com mensagem, `lib/notify.ts`) |
 | 429 `RATE_LIMITED` | mostra "muitas tentativas, tente novamente em alguns minutos" |
 | 500 | mensagem genérica; nada de detalhe técnico na tela |
 

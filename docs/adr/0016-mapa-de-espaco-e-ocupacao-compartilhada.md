@@ -1,0 +1,23 @@
+# 0016 — Mapa de espaço e ocupação compartilhada
+
+- **Status:** aceita (2026-12-09, pela pessoa responsável); o trecho do clique no lugar livre foi substituído pela [0018](0018-reserva-no-mapa-pelo-periodo.md)
+- **Data:** 2026-12-09
+- **Contexto:** a pessoa responsável quer que a reserva seja visual: sala individual com mapa próprio, mesa compartilhada com lugares (A1, A2, A3) e sala de reunião com slots que acompanham o número de participantes. Periféricos aparecem numa "caixa" com lista, e veículos numa lista que abre o formulário de datas. Hoje o banco não tem assento: `RESOURCES.capacity` é um número, sala e estação são individuais (`is_exclusive = true`, restrição de exclusão da modelagem 4.2) e a visualização é só a agenda por recurso (RF22). Nenhum RF cobre mapa. A ambiguidade "estação compartilhada" em `casos-de-uso.md` 3.6 também precisa fechar.
+- **Decisão:**
+  - **Sem entidade de assento.** O mapa é só visual: mostra N lugares, os ocupados em cinza (pela contagem, ou pelo nome de quem reservou quando a visibilidade permitir, RNF21) e os livres como botão. Ninguém escolhe o lugar; clicar num livre inicia a reserva do recurso.
+  - **Tipo de espaço (`layout`)** no recurso: `single` (sala ou estação individual), `shared_table` (mesa com vários lugares) e `meeting` (sala de reunião). Só muda a apresentação, exceto na mesa.
+  - **Mesa compartilhada** usa o modelo do equipamento (RF27): `capacity` vira o total de lugares, cada reserva ocupa 1, e o comando soma as ocupações no período com o recurso travado (ADR 0003), fora da restrição de exclusão. Isso exige um **modo de ocupação** no recurso (`exclusive` ou `shared_seats`). A aprovação segue RF28: não exige, porque cada reserva ocupa um lugar só.
+  - **Sala de reunião:** os slots ocupados são o dono mais os participantes ativos (RF32). É leitura pura; nenhuma regra muda.
+  - **Leitura de ocupação** por recurso e data sai do lado de leitura (`RESERVATION_AGENDA_VIEW`, ADR 0004), em até 1 s (RNF12).
+  - **Periféricos e veículos** não mudam de modelo. Periféricos: lista dos equipamentos numa "caixa", uma reserva por item. Veículos: lista com ícone, clique abre as datas (RF72).
+  - **Acessibilidade:** o estado do lugar (livre, ocupado, meu) nunca depende só da cor: ícone e texto para leitor de tela (RNF14, RNF32).
+- **Alternativas descartadas:**
+  - *Entidade `SEAT` por recurso (A1, A2…):* dá nome ao lugar, mas troca a trava por assento, muda reserva, participante e agenda. Descartada pela pessoa responsável nesta fase; revisitar se pedirem escolha de lugar.
+  - *Cada lugar como `Resource` filho:* reaproveita trava e agenda, mas cria recursos para listar e inativar, polui o catálogo e quebra RF21.
+  - *Mapa só desenhado, sem regra de compartilhamento:* a mesa continuaria exclusiva, e o mapa mentiria sobre a disponibilidade.
+  - *Reserva de vários periféricos numa só reserva:* é regra nova (transação com vários recursos, ordem de travas); fica fora do MVP.
+- **Consequências:**
+  - Mesa compartilhada pede migração (enum e colunas), comando de reserva ajustado e teste de concorrência (skills `migracao-prisma`, `comando-de-reserva`, `teste-de-concorrencia`). Muda RF16, RF28, RF32 e `modelagem.md` 2.6 e 4.2.
+  - Sem assento nomeado, duas pessoas não "combinam" lugar pelo sistema.
+  - **Referências:** a pessoa responsável dispensou a pesquisa externa e a imagem do Koalendar; vale o desenho descrito aqui e o fluxo em passos do FE-23.
+  - Revisitar se pedirem assento nomeado, planta desenhada pelo admin ou reserva multi-item.

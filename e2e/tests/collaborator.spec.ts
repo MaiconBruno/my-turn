@@ -1,6 +1,6 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
 import { adminAccount } from './accounts';
-import { emailLink, invitationLink, open, signIn, signOut } from './steps';
+import { emailLink, invitationLink, open, pickDay, signIn, signOut } from './steps';
 
 /** Próximo dia útil a partir de depois de amanhã, no formato `AAAA-MM-DD`. */
 function workday(): string {
@@ -45,7 +45,14 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await admin.getByLabel('Localização').fill('3º andar');
     if (category === 'room') await admin.getByLabel('Capacidade').fill('3');
     await admin.getByRole('button', { name: 'Cadastrar recurso' }).click();
+    // A lista do administrador abre pelos cartões de categoria.
+    await admin
+      .getByRole('button', {
+        name: category === 'room' ? /^Salas:/ : /^Estações de trabalho:/,
+      })
+      .click();
     await expect(admin.getByRole('button', { name: `Inativar ${name}` })).toBeVisible();
+    await admin.getByRole('button', { name: '‹ Voltar às categorias' }).click();
   }
   await open(admin, 'Usuários');
   const gestor = await invite(admin, 'gestor', 'manager');
@@ -73,16 +80,22 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await expect(dialog).toHaveCount(0);
   });
 
-  await test.step('UC13, UC14, UC15: reserva a sala pela agenda, com participante', async () => {
-    await open(caio, 'Recursos');
-    await caio.getByRole('link', { name: `Ver agenda de ${room}` }).click();
-    await caio.getByRole('link', { name: 'Reservar' }).click();
-    await caio.getByLabel('Data', { exact: true }).fill(date);
+  await test.step('UC13, UC14, UC15: reserva a sala no mapa, com data, horário e participante', async () => {
+    await open(caio, 'Reservas');
+    await caio.getByRole('link', { name: 'Nova reserva' }).click();
+    await caio.getByRole('button', { name: /^Salas:/ }).click();
+    await caio.getByRole('button', { name: `${room} (Sala)` }).click();
+    // ADR 0018: primeiro a data e o horário; o mapa aparece e a reserva sai dali mesmo.
+    await pickDay(caio, date);
     await caio.getByLabel('Início').fill('10:00');
     await caio.getByLabel('Fim').fill('11:00');
+    await expect(caio.getByRole('group', { name: 'Mapa do espaço' })).toBeVisible();
     await caio.getByRole('searchbox', { name: 'Participantes' }).fill(names.lia);
     await caio.getByRole('button', { name: `Adicionar ${names.lia} (${team})` }).click();
-    await caio.getByRole('button', { name: 'Reservar' }).click();
+    await caio.getByRole('button', { name: 'Reservar das 10:00 às 11:00' }).click();
+    await caio.getByRole('button', { name: 'Confirmar reserva' }).click();
+    await expect(caio.getByText('Reserva enviada para aprovação.')).toBeVisible();
+    await open(caio, 'Reservas');
     await expect(caio.getByText('Aguardando aprovação')).toBeVisible();
   });
 
@@ -115,6 +128,7 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
 
   await test.step('UC13: quem não está na reserva vê só "Ocupado"', async () => {
     await open(lia, 'Recursos');
+    await lia.getByRole('button', { name: /^Salas:/ }).click();
     await lia.getByRole('link', { name: `Ver agenda de ${room}` }).click();
     await lia.goto(`${lia.url()}?visao=dia&data=${date}`);
     await expect(lia.getByText('Ocupado')).toBeVisible();
@@ -124,17 +138,27 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
   await test.step('UC17, UC18: altera e cancela a mesa', async () => {
     await open(caio, 'Reservas');
     await caio.getByRole('link', { name: 'Nova reserva' }).click();
-    await caio.getByLabel('Recurso').selectOption({ label: `${desk} (Estação de trabalho)` });
-    await caio.getByLabel('Data', { exact: true }).fill(date);
+    await caio.getByRole('button', { name: /^Estações de trabalho:/ }).click();
+    await caio.getByRole('button', { name: `${desk} (Estação de trabalho)` }).click();
+    await pickDay(caio, date);
     await caio.getByLabel('Início').fill('14:00');
     await caio.getByLabel('Fim').fill('15:00');
-    await caio.getByRole('button', { name: 'Reservar' }).click();
-    await expect(caio.getByText('Confirmada')).toBeVisible();
+    await caio.getByRole('button', { name: 'Reservar das 14:00 às 15:00' }).click();
+    await caio.getByRole('button', { name: 'Confirmar reserva' }).click();
+    await expect(caio.getByText('Reserva confirmada.')).toBeVisible();
+    await open(caio, 'Reservas');
+    await caio.getByRole('link', { name: `Abrir ${desk}` }).click();
+    // Espera o detalhe abrir: a lista também mostra "Confirmada".
+    await expect(caio.getByRole('button', { name: 'Salvar alteração' })).toBeVisible();
+    await expect(caio.getByText('Confirmada', { exact: true })).toBeVisible();
 
     await caio.getByLabel('Fim').fill('16:00');
     await caio.getByRole('button', { name: 'Salvar alteração' }).click();
     await expect(caio.getByText(/16:00/)).toBeVisible();
 
+    // No celular o aviso cobre o rodapé; com o ponteiro em cima ele não some sozinho.
+    await caio.mouse.move(0, 0);
+    await expect(caio.getByText('Reserva alterada.')).toHaveCount(0);
     await caio.getByRole('button', { name: 'Cancelar reserva' }).click();
     await caio.getByRole('button', { name: 'Confirmar cancelamento' }).click();
     await expect(caio.getByText('Cancelada')).toBeVisible();
@@ -168,12 +192,13 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await expect(caio.getByRole('button', { name: 'Enviar link' })).toBeVisible();
     await caio.getByLabel('E-mail').fill(email('caio'));
     await caio.getByRole('button', { name: 'Enviar link' }).click();
-    await expect(caio.getByRole('status')).toContainText('Se o e-mail estiver cadastrado');
+    await expect(caio.getByText('Se o e-mail estiver cadastrado')).toBeVisible();
     await caio.goto(await emailLink(request, email('caio'), /\/redefinir-senha\/[\w-]+/));
     await caio.getByLabel('Nova senha', { exact: true }).fill(`${password}b`);
     await caio.getByLabel('Repita a nova senha').fill(`${password}b`);
     await caio.getByRole('button', { name: 'Salvar senha' }).click();
-    await expect(caio.getByRole('status')).toContainText('Senha alterada');
+    // O texto inteiro, para não casar com o toast "Senha alterada." do passo anterior.
+    await expect(caio.getByText('Senha alterada. Entre com a senha nova.')).toBeVisible();
     await signIn(caio, { email: email('caio'), password: `${password}b` });
   });
 });

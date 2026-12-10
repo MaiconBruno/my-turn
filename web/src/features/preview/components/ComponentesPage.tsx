@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { AppShell } from '@/components/shared/AppShell';
 import { Agenda } from '@/components/shared/agenda/Agenda';
 import { AgendaCalendar } from '@/components/shared/agenda/AgendaCalendar';
+import { SpaceMap } from '@/components/shared/agenda/SpaceMap';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { NotificationItem } from '@/features/notifications/components/NotificationItem';
 import type { Notification } from '@/features/notifications/types';
@@ -11,15 +12,17 @@ import { BentoGrid } from '@/components/shared/bento/BentoGrid';
 import type { AgendaEntry, AgendaViewMode, Opening } from '@/components/shared/agenda/types';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
+import { FieldInput } from '@/components/shared/FieldInput';
 import { ImpactConfirm, type ImpactItem } from '@/components/shared/ImpactConfirm';
 import { InfoTip } from '@/components/shared/InfoTip';
 import { Page, Section } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
+import { Textarea } from '@/components/shared/Textarea';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { addDays, toInstant, today } from '@/lib/date';
+import { notifySuccess } from '@/lib/notify';
 
 /**
  * Vitrine dos componentes de uso global (components/ui e components/shared), com dados de exemplo.
@@ -92,10 +95,22 @@ export function ComponentesPage() {
           error="Escolha um papel."
           options={[{ value: 'colaborador', label: 'Colaborador' }]}
         />
+        <Textarea id="preview-descricao" label="Descrição" placeholder="Campo de várias linhas" />
         <div className="flex flex-col gap-2">
-          <Label htmlFor="preview-bruto">Input direto (ui)</Label>
-          <Input id="preview-bruto" placeholder="Campo sem wrapper" />
+          <Label htmlFor="preview-bruto">Campo sem rótulo próprio (FieldInput)</Label>
+          <FieldInput id="preview-bruto" placeholder="Campo sem wrapper" />
         </div>
+      </Section>
+
+      <Section title="Aviso de sucesso (toast)">
+        <Button
+          variant="outline"
+          onClick={() => {
+            notifySuccess('Ação concluída.');
+          }}
+        >
+          Mostrar aviso
+        </Button>
       </Section>
 
       <Section title="Mensagem de erro">
@@ -124,6 +139,71 @@ export function ComponentesPage() {
         <AgendaDemo />
       </Section>
 
+      <Section title="Mapa do espaço (SpaceMap)">
+        <div className="grid gap-6 lg:grid-cols-2">
+          <SpaceMap
+            label="Cabine"
+            layout="single"
+            seats={[
+              {
+                id: '1',
+                name: 'Cabine',
+                state: 'occupied',
+                details: ['09:00–10:00 · Lia'],
+                people: ['Lia'],
+              },
+            ]}
+          />
+          <SpaceMap
+            label="Mesa compartilhada"
+            layout="shared_table"
+            seats={[
+              {
+                id: '1',
+                name: 'Lugar A1',
+                label: 'A1',
+                state: 'occupied',
+                details: ['09:00–10:00 · Lia'],
+                people: ['Lia'],
+              },
+              {
+                id: '2',
+                name: 'Lugar A2',
+                label: 'A2',
+                state: 'mine',
+                details: ['14:00–15:00'],
+                people: ['Caio Souza'],
+              },
+              {
+                id: '3',
+                name: 'Lugar A3',
+                label: 'A3',
+                state: 'free',
+                details: ['Livre o dia todo'],
+              },
+              {
+                id: '4',
+                name: 'Lugar A4',
+                label: 'A4',
+                state: 'free',
+                details: ['Livre o dia todo'],
+              },
+            ]}
+          />
+          <SpaceMap
+            label="Sala de reunião"
+            layout="meeting"
+            seats={[1, 2, 3, 4, 5, 6].map((place) => ({
+              id: String(place),
+              name: `Lugar ${String(place)}`,
+              state: place <= 3 ? 'occupied' : 'free',
+              details: place <= 3 ? ['10:00–11:00'] : ['Livre o dia todo'],
+              people: place === 1 ? ['Lia Souza'] : place <= 3 ? [null] : undefined,
+            }))}
+            footer={<Button className="self-center">Abrir reserva</Button>}
+          />
+        </div>
+      </Section>
       <Section title="Selo de estado (StatusBadge)">
         <div className="flex flex-wrap items-center gap-2">
           {['pending', 'confirmed', 'refused', 'cancelled', 'outro'].map((status) => (

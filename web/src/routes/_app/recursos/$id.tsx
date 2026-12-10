@@ -30,7 +30,12 @@ function AgendaRoute() {
       resourceId={id}
       view={VIEWS[visao]}
       date={data}
-      onChange={(view, date) => void navigate({ search: { visao: slug(view), data: date } })}
+      onChange={(view, date) =>
+        void navigate({
+          search: (prev) => ({ ...prev, visao: slug(view), data: date }),
+          resetScroll: false,
+        })
+      }
     />
   );
 }

@@ -101,8 +101,23 @@ Nenhum PR ainda.
 |---|---|---|---|---|---|
 | [#18](https://github.com/MaiconBruno/my-turn/pull/18) | `app-v1` | `develop` | 8.7 | fechado | sem merge: a branch foi renomeada e o PR reaberto como #19 |
 | [#19](https://github.com/MaiconBruno/my-turn/pull/19) | `feat/versao-piloto` | `develop` | 8.7 | aberto | versão piloto: `make get-account`, log do limite de requisições e `.env.example`; revisão por subagente corrigida no mesmo PR |
+| [#56](https://github.com/MaiconBruno/my-turn/pull/56) | `chore/infra-make-dev` | `feat/fe18-mapa-sala-individual` (empilhado; retargetar para `develop` quando o #55 for mergeado) | `make dev` | em develop | mergeado na branch do #55 e levado a `develop` com ele em 2026-12-09 |
 
 ---
+
+## Fase 9 — Mapas de reserva
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| [#53](https://github.com/MaiconBruno/my-turn/pull/53) | `feat/be31-modo-ocupacao-espaco` | `develop` | BE-31 (ADR 0016, RF87) | em develop | leva também o limite de processos dos testes |
+| [#54](https://github.com/MaiconBruno/my-turn/pull/54) | `feat/be32-ocupacao-do-dia` | `develop` | BE-32 (ADR 0016, RF86, RNF12) | em develop | leitura de ocupação do recurso no dia |
+| [#55](https://github.com/MaiconBruno/my-turn/pull/55) | `feat/fe18-mapa-sala-individual` | `develop` | FE-18 (ADR 0016, RF86) | em develop | mergeado em 2026-12-09; `SpaceMap` e mapa da sala individual, com o `make dev` do #56; a planta vista de cima chegou depois do merge e vai no #57 |
+| [#57](https://github.com/MaiconBruno/my-turn/pull/57) | `feat/fe18-reserva-pelo-mapa` | `develop` | FE-18 (ADR 0018, RF86, RF22, UC13, UC14) | em develop | planta vista de cima sem a lista; período antes do mapa e reserva no próprio mapa, sem lugar clicável; layout da tela do recurso e horários da agenda |
+| [#58](https://github.com/MaiconBruno/my-turn/pull/58) | `feat/ui-ajustes-recursos` | `develop` | FE-23, FE-07 (UC13, UC14, RF21, RNF14, RNF16) | em develop | categorias em cartões, passos com linha de progresso e voltar, mesma disposição das salas nos outros fluxos, carregamento e error boundary |
+| [#59](https://github.com/MaiconBruno/my-turn/pull/59) | `feat/reservas-nova-reserva-no-mapa` | `develop` | FE-11, FE-18, FE-23 (ADR 0019, UC13, UC14, UC20, UC21, RF86) | em develop | lista de reservas em cartões, reserva no mapa em "Nova reserva" com popup de confirmação, tela do recurso só com a agenda |
+| [#60](https://github.com/MaiconBruno/my-turn/pull/60) | `feat/ui-perfil` | `develop` | tela de perfil (UC33, RF66) | em develop | cartão de conta e formulários lado a lado; leva o registro da ADR 0019 e a correção do E2E do UC17 |
+| [#61](https://github.com/MaiconBruno/my-turn/pull/61) | `fix/reservas-alterar-so-horario` | `develop` | FE-10, FE-11 (UC17, RF35) | em develop | alterar reserva muda só o período, com o cartão do recurso reservado |
+| [#62](https://github.com/MaiconBruno/my-turn/pull/62) | `docs/preview-visual-readme` | `develop` | preview visual das telas no README | em develop | só documentação e imagens |
 
 ## Promoções para `main`
 
@@ -111,6 +126,7 @@ Nenhum PR ainda.
 | [#11](https://github.com/MaiconBruno/my-turn/pull/11) | `develop` → `main` | fases 0 a 2 e login (#1 a #8 e #10); mergeado | pessoa responsável (pediu a abertura) | 2026-12-08 |
 | [#14](https://github.com/MaiconBruno/my-turn/pull/14) | `develop` → `main` | painel do administrador (#12, #13); mergeado | pessoa responsável | 2026-12-08 |
 | [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-09 |
+| [#63](https://github.com/MaiconBruno/my-turn/pull/63) | `develop` → `main` | #41 a #62; aberto, aguardando merge | pessoa responsável (pediu a abertura) | 2026-12-10 |
 
 ## Plano das pendências (`markdown/plano-pendencias.md`)
 
@@ -125,4 +141,16 @@ Nenhum PR ainda.
 | [#36](https://github.com/MaiconBruno/my-turn/pull/36) | `docs/regra-atualizar-documentacao` | `develop` | regra de processo | em develop | atualizar a documentação ao fechar toda rotina |
 | [#37](https://github.com/MaiconBruno/my-turn/pull/37) | `docs/painel-prs-34-35-36` | `develop` | painel de PRs | em develop | corrige as linhas "a abrir" |
 | [#38](https://github.com/MaiconBruno/my-turn/pull/38) | `feat/infra-be-29-revisao-final-api` | `develop` | documentação da BE-29 e do Scalar | em develop | commit que ficou fora do #35 |
-| [#39](https://github.com/MaiconBruno/my-turn/pull/39) | `docs/painel-pr-38` | `develop` | painel de PRs e situação do plano | aberto | registra o #37 e o #38 |
+| [#39](https://github.com/MaiconBruno/my-turn/pull/39) | `docs/painel-pr-38` | `develop` | painel de PRs e situação do plano | em develop | registra o #37 e o #38 |
+| [#41](https://github.com/MaiconBruno/my-turn/pull/41) | `docs/planejamento-mapas-e-redesenho` | `develop` | cards R.5, R.6, R.7, R.9 e fase 9 (BE-31, BE-32, FE-18 a FE-24), ADR 0016 e 0017 | em develop | só documentação; ADRs 0016 e 0017 aceitas pela pessoa responsável |
+| [#42](https://github.com/MaiconBruno/my-turn/pull/42) | `refactor/ui-r5-wrappers-shadcn` | `develop` | R.5 | em develop | wrappers Shadcn nos painéis feitos à mão |
+| [#43](https://github.com/MaiconBruno/my-turn/pull/43) | `refactor/ui-r9-campos-padronizados` | `refactor/ui-r5-wrappers-shadcn` (empilhado; retargetar para `develop` quando o #42 for mergeado) | R.9 | em develop (pelo #44) | campos sem borda e `Textarea` (ADR 0017); chega à `develop` pelo #44 |
+| [#44](https://github.com/MaiconBruno/my-turn/pull/44) | `refactor/ui-r5-wrappers-shadcn` | `develop` | R.9 | em develop | leva o R.9 (#43) à `develop`; o #43 foi mergeado na branch do R.5 depois do #42 |
+| [#45](https://github.com/MaiconBruno/my-turn/pull/45) | `feat/ui-r7-toast-sonner` | `refactor/ui-r5-wrappers-shadcn` (empilhado; retargetar para `develop` quando o #44 for mergeado) | R.7 | em develop (pelo #44) | toast de sucesso com `sonner` |
+| [#46](https://github.com/MaiconBruno/my-turn/pull/46) | `refactor/ui-r6-1-recursos-e-reservas` | `develop` | R.6, parte 1 | em develop | Home, recursos e reservas em bento |
+| [#47](https://github.com/MaiconBruno/my-turn/pull/47) | `refactor/ui-r6-2-pendencias-equipes-usuarios` | `develop` | R.6, parte 2 | em develop | pendências, equipes e usuários em bento; leva também a correção do build do `web` (`errors.test.ts`), que ficou fora do #46 |
+| [#48](https://github.com/MaiconBruno/my-turn/pull/48) | `refactor/ui-r6-3-notificacoes-perfil-auditoria-config` | `refactor/ui-r6-2-pendencias-equipes-usuarios` (empilhado sobre o #47; retargetado e mergeado) | R.6, parte 3 | em develop | notificações, auditoria e configurações em bento |
+| [#49](https://github.com/MaiconBruno/my-turn/pull/49) | `refactor/ui-r6-4-autenticacao` | `refactor/ui-r6-3-notificacoes-perfil-auditoria-config` (empilhado sobre o #48; retargetado e mergeado) | R.6, parte 4 | em develop | telas de autenticação em bento |
+| #50 | `refactor/ui-r10-aplicar-componentes-vitrine` | `develop` | R.10; leva também o registro do R.6 concluído | mergeado | erros por `AlertText`, `StatusBadge` nas listas, correção `canceled`, `DateField` com calendário |
+| #51 | `refactor/ui-fe16-responsividade` | `develop` | FE-16 (RNF14) | mergeado | horários de funcionamento e nomes longos de equipe quebram linha no celular |
+| #52 | `refactor/ui-fe17-mensagens-privacidade` | `develop` | FE-17 (RNF15, RNF16, RNF20, RNF30) | mergeado | seção 9 do catálogo e teste que a cobra |

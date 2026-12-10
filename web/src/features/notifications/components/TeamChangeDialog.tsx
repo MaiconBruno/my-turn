@@ -1,4 +1,11 @@
-import { AlertDialog } from 'radix-ui';
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Button } from '@/components/ui/button';
 import { useAction } from '@/lib/use-action';
@@ -12,19 +19,20 @@ export function TeamChangeDialog() {
   if (!change) return null;
 
   return (
-    <AlertDialog.Root open>
-      <AlertDialog.Portal>
-        <AlertDialog.Overlay className="fixed inset-0 z-50 bg-black/50" />
-        <AlertDialog.Content
-          // Esc não dispensa o aviso.
-          onEscapeKeyDown={(event) => {
-            event.preventDefault();
-          }}
-          className="fixed top-1/2 left-1/2 z-50 flex w-[calc(100vw-2rem)] max-w-sm -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-lg border bg-background p-4"
-        >
-          <AlertDialog.Title className="text-lg font-medium">Mudança de equipe</AlertDialog.Title>
-          <AlertDialog.Description>{change.message}</AlertDialog.Description>
-          <ErrorAlert errors={[confirm.error]} />
+    <AlertDialog open>
+      <AlertDialogContent
+        // Esc não dispensa o aviso.
+        onEscapeKeyDown={(event) => {
+          event.preventDefault();
+        }}
+        className="max-w-sm border-0 shadow-card"
+      >
+        <AlertDialogHeader>
+          <AlertDialogTitle>Mudança de equipe</AlertDialogTitle>
+          <AlertDialogDescription>{change.message}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <ErrorAlert errors={[confirm.error]} />
+        <AlertDialogFooter>
           <Button
             disabled={confirm.isPending}
             onClick={() => {
@@ -33,8 +41,8 @@ export function TeamChangeDialog() {
           >
             Confirmar leitura
           </Button>
-        </AlertDialog.Content>
-      </AlertDialog.Portal>
-    </AlertDialog.Root>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   );
 }

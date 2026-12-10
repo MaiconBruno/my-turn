@@ -1,6 +1,7 @@
-import { Link } from '@tanstack/react-router';
+import { Loading } from '@/components/shared/Loading';
+import { cn } from 'cn';
+import { Link, useNavigate } from '@tanstack/react-router';
 import { Agenda } from '@/components/shared/agenda/Agenda';
-import { AgendaCalendar } from '@/components/shared/agenda/AgendaCalendar';
 import { daysOf } from '@/components/shared/agenda/range';
 import type { AgendaEntry, AgendaViewMode } from '@/components/shared/agenda/types';
 import { BentoCard } from '@/components/shared/bento/BentoCard';
@@ -9,7 +10,6 @@ import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Page } from '@/components/shared/Page';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Button } from '@/components/ui/button';
-import { CATEGORY_LABELS } from '@/features/resources/schemas';
 import { useAgenda } from '../queries';
 
 interface Props {
@@ -38,8 +38,9 @@ function entry({ reservation, quantity }: AgendaEntry) {
   );
 }
 
-/** UC13, RF22: agenda do recurso, em cartões bento: recurso, escolha de data e agenda. */
+/** UC13, RF22: só a agenda do recurso; a reserva é feita em "Nova reserva" (ADR 0019). */
 export function ResourceAgendaPage({ resourceId, view, date, onChange }: Props) {
+  const navigate = useNavigate();
   const days = daysOf(view, date);
   const agenda = useAgenda(resourceId, days[0] ?? date, days.at(-1) ?? date);
   const resource = agenda.data?.resource;
@@ -47,45 +48,37 @@ export function ResourceAgendaPage({ resourceId, view, date, onChange }: Props) 
   return (
     <Page title={resource?.name ?? 'Agenda'}>
       <ErrorAlert errors={[agenda.error]} />
+      {resource && (
+        <Button
+          variant="outline"
+          size="sm"
+          className="self-start"
+          onClick={() =>
+            void navigate({ to: '/recursos', search: { categoria: resource.category } })
+          }
+        >
+          ‹ Voltar aos recursos
+        </Button>
+      )}
       <BentoGrid>
-        <BentoCard title="Recurso">
-          {resource && (
-            <p className="text-sm text-muted-foreground">
-              {[CATEGORY_LABELS[resource.category], resource.location, resource.description]
-                .filter(Boolean)
-                .join(' · ')}
-            </p>
-          )}
-          {resource?.isActive && (
-            <Button asChild className="self-start">
-              <Link to="/reservas/nova" search={{ recurso: resourceId, data: date }}>
-                Reservar
-              </Link>
-            </Button>
-          )}
-        </BentoCard>
-
-        <BentoCard title="Escolher data">
-          <AgendaCalendar
-            date={date}
-            onSelect={(day) => {
-              onChange(view, day);
-            }}
-          />
-        </BentoCard>
-
         <BentoCard title="Agenda" span="wide" className="lg:col-span-4">
-          {!agenda.data && !agenda.error && <p className="text-muted-foreground">Carregando…</p>}
+          {!agenda.data && !agenda.error && <Loading className="min-h-96" />}
           {agenda.data && (
-            <Agenda
-              view={view}
-              date={date}
-              entries={agenda.data.entries}
-              businessHours={agenda.data.businessHours}
-              units={resource?.quantity}
-              onChange={onChange}
-              renderEntry={entry}
-            />
+            // Enquanto o outro período chega, o anterior fica esmaecido no lugar.
+            <div
+              aria-busy={agenda.isPlaceholderData}
+              className={cn('transition-opacity', agenda.isPlaceholderData && 'opacity-50')}
+            >
+              <Agenda
+                view={view}
+                date={date}
+                entries={agenda.data.entries}
+                businessHours={agenda.data.businessHours}
+                units={resource?.quantity}
+                onChange={onChange}
+                renderEntry={entry}
+              />
+            </div>
           )}
         </BentoCard>
       </BentoGrid>

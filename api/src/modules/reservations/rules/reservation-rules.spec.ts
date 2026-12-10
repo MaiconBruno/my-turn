@@ -48,8 +48,10 @@ describe('regras de reserva', () => {
     expect(requiresApproval({ ...room, capacity: 1 })).toBe(false);
     expect(requiresApproval({ ...room, capacity: null })).toBe(false);
     expect(requiresApproval(equipment)).toBe(false);
-    expect(isExclusive('room')).toBe(true);
-    expect(isExclusive('equipment')).toBe(false);
+    expect(isExclusive({ category: 'room', occupancyMode: 'exclusive' })).toBe(true);
+    expect(isExclusive({ category: 'equipment', occupancyMode: 'exclusive' })).toBe(false);
+    // RF87: a mesa compartilhada soma lugares e fica fora da restrição de exclusão.
+    expect(isExclusive({ category: 'workstation', occupancyMode: 'shared_seats' })).toBe(false);
   });
 
   it('RF35: a última hora começa quando falta menos de 1 hora', () => {

@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { http, HttpResponse } from 'msw';
 import { describe, expect, it } from 'vitest';
 import { server } from '@/test/msw/server';
@@ -34,23 +34,27 @@ describe('detalhe da reserva', () => {
           resourceId: 'e1',
           startAt: '2030-01-07T08:30:00-03:00',
           endAt: '2030-01-07T10:00:00-03:00',
-          participantIds: [],
         },
       },
     ]);
   });
 
-  it('UC17: trocar o recurso muda os campos e mostra a recusa', async () => {
+  it('UC17: só o período muda; o recurso e as unidades ficam, e a recusa aparece', async () => {
+    const equipment = booking({
+      resource: { id: 'q1', name: 'Câmera', category: 'equipment', bookingMode: 'hourly' },
+      quantity: 3,
+    });
     const calls = fakeApi(
-      reads(booking()),
+      reads(equipment),
       { 'PATCH /reservations/r1': () => refuse('VERSION_CONFLICT', 409) },
-      me,
+      manager,
     );
     const { user } = await renderRoute('/reservas/r1');
 
-    await user.selectOptions(await screen.findByLabelText('Recurso'), 'q1');
-    await user.clear(screen.getByLabelText('Unidades'));
-    await user.type(screen.getByLabelText('Unidades'), '3');
+    const section = await screen.findByRole('region', { name: 'Alterar reserva' });
+    expect(await within(section).findByText(/Equipamento ·/)).toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Recurso' })).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Unidades')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Salvar alteração' }));
 
     expect(await screen.findByRole('alert')).toHaveTextContent('alterada por outra pessoa');
@@ -128,11 +132,21 @@ describe('detalhe da reserva', () => {
       startAt: '2030-01-07T03:00:00Z',
       endAt: '2030-01-09T03:00:00Z',
     });
-    fakeApi(reads(daily), {}, manager);
-    await renderRoute('/reservas/r1');
+    // Sem o recurso na lista, o cartão ainda diz a categoria e dá para salvar.
+    const calls = fakeApi({ ...reads(daily), '/resources': [room] }, {}, manager);
+    const { user } = await renderRoute('/reservas/r1');
 
-    expect(await screen.findByLabelText('Último dia')).toHaveValue('2030-01-08');
+    expect(await screen.findByLabelText('Último dia')).toHaveTextContent('08 de janeiro de 2030');
     expect(screen.getByText('07 de janeiro de 2030 até 08 de janeiro de 2030')).toBeInTheDocument();
+    const section = screen.getByRole('region', { name: 'Alterar reserva' });
+    expect(within(section).getByText('Veículo')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Salvar alteração' }));
+    await waitFor(() => {
+      expect(writesOf(calls)[0]?.body).toMatchObject({
+        startDate: '2030-01-07',
+        endDate: '2030-01-08',
+      });
+    });
   });
 
   it('reserva encerrada não oferece ações', async () => {

@@ -106,6 +106,13 @@ describe('desempenho das consultas principais', () => {
     );
   });
 
+  it('RNF12: ocupação de um recurso no dia responde em até 1 segundo', async () => {
+    const date = new Date(Date.now() + 2 * 86400000).toISOString().slice(0, 10);
+    await timed('ocupação do dia', () =>
+      client.get(`/resources/${ids.resource}/occupancy?date=${date}`),
+    );
+  });
+
   it('RNF12: minhas reservas respondem em até 1 segundo', async () => {
     await timed('minhas reservas', () => client.get('/reservations/mine'));
   });

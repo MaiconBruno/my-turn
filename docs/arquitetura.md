@@ -34,7 +34,7 @@ flowchart LR
 | `api` | Regras de negócio, autenticação, agendador, envio de e-mail, limite de requisições | 47300 | não |
 | `db` | PostgreSQL 16 | 47432 | sim (só para desenvolvimento) |
 | `mailpit` (caixa de entrada web) | Leitura dos e-mails de teste (RNF25) | 47025 | sim |
-| `mailpit` (SMTP) | Recebe os e-mails enviados pela API | 47125 | não |
+| `mailpit` (SMTP) | Recebe os e-mails enviados pela API | 47125 | não; no `make dev` (API no host), só em 127.0.0.1 |
 
 Todas as portas são **validadas**, fora do padrão e configuráveis no `.env`.
 
@@ -284,7 +284,7 @@ O Claude Code carrega o `CLAUDE.md` da raiz em toda sessão e o da pasta em que 
 - Convenção de chaves do Query e invalidação depois de mutações.
 - Formulários com react-hook-form + zod; mensagens do catálogo de erros.
 - Componentes do Shadcn adicionados pela CLI; `components/ui/` não é editado à mão.
-- Tema em `src/theme/` (cores e fonte, com teste de contraste); layout em `AppShell` (sidebar no desktop, folha no celular) e conteúdo em cartões do `components/shared/bento/` (ADR 0015).
+- Tema em `src/theme/` (cores e fonte, com teste de contraste); layout em `AppShell` (sidebar no desktop, folha no celular) e conteúdo em cartões do `components/shared/bento/` (ADR 0015). Telas montam `Page` e `Section` (cartão). Campos de formulário são `Field`, `SelectField`, `Textarea` e `FieldInput`, de `components/shared/`, no padrão sem borda de `field-style.ts` (ADR 0017). Aviso de sucesso de uma ação é toast com `sonner` (`Toaster` em `App`, `lib/notify.ts`, mensagem opcional no `useAction`); erro de regra fica no `ErrorAlert` do formulário.
 - Datas exibidas sempre por `lib/date.ts` (horário de Brasília).
 - Visibilidade e permissão vêm da API; o front não decide.
 - Textos da interface em português do Brasil, telas responsivas (RNF14, RNF15).
@@ -357,6 +357,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `team-manager-requests` | enviados, candidatos (`candidates`), passar ou integrar; aceitar e recusar em `pending` | UC26 |
 | `resources` | listar (filtro por categoria), detalhar, criar, editar (com prévia de impacto), inativar (com prévia), reativar | UC10, UC11, UC13, UC30 |
 | `resources/:id/agenda` | ocupação do recurso num período | UC13 |
+| `resources/:id/occupancy` | lugares do recurso num dia, para o mapa (ADR 0016) | UC13, RF86 |
 | `settings` | funcionamento (com prévia de impacto), antecedência, limites | UC12 |
 | `reservations` | criar, alterar, cancelar, participantes (com a versão lida), sair, detalhar, minhas, da equipe, busca de pessoas (`people`); aprovar e recusar ficam no módulo `pending` | UC14 a UC21 |
 | `pending` | lista única com filtro por tipo | UC29 |
@@ -381,7 +382,7 @@ Comandos que mudam papel, bloqueio, gerentes ou membros pegam, antes de tudo, um
 
 As travas ficam no banco, e não na memória da API, porque são elas que garantem a regra mesmo com várias requisições simultâneas na mesma instância.
 
-**Ajuste de modelagem proposto:** a restrição de exclusão precisa saber se o recurso é individual. Proposta: incluir em `RESERVATION_STATUS_CONTROL` o campo `is_exclusive` (verdadeiro para sala, estação e veículo; falso para equipamento), preenchido pelo comando.
+**Ajuste de modelagem proposto:** a restrição de exclusão precisa saber se o recurso é individual. Proposta: incluir em `RESERVATION_STATUS_CONTROL` o campo `is_exclusive` (verdadeiro para sala, estação e veículo; falso para equipamento e, pela ADR 0016, para mesa compartilhada), preenchido pelo comando.
 
 ### 5.2 Rotina de cancelamento automático (RNF27)
 

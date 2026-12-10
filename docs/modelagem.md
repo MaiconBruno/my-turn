@@ -7,6 +7,7 @@ Os ajustes propostos na seção 10 da arquitetura **já estão aplicados aqui**:
 Histórico:
 - v1.0 primeira versão consolidada, antes do `schema.prisma`.
 - v1.1 `schema.prisma` e migrações criados (fase 2): nulidade, chaves estrangeiras e horário de funcionamento padrão (seção 2.14).
+- v1.2 `RESOURCES.layout` e `RESOURCES.occupancy_mode` (ADR 0016, BE-31): tipo de espaço e modo de ocupação, com duas restrições `CHECK` (seções 2.6 e 4.4).
 
 ## 1. Diagrama de entidades
 
@@ -93,6 +94,8 @@ erDiagram
     string name
     string description
     enum category "room, workstation, vehicle, equipment"
+    enum layout "single, shared_table, meeting"
+    enum occupancy_mode "exclusive, shared_seats"
     boolean is_active
     string location
     int capacity "sala: pessoas; veiculo: lugares"
@@ -231,6 +234,18 @@ Tabela única para as quatro categorias. Campos específicos ficam nulos nas cat
 
 `is_active = false` é a inativação (RF18, RF19). Nada é excluído.
 
+**Tipo de espaço e modo de ocupação (ADR 0016, RF87).** `layout` é `single` (padrão), `shared_table` ou `meeting`; `occupancy_mode` é `exclusive` (padrão) ou `shared_seats`. Os dois andam juntos: `shared_seats` só existe com `shared_table`.
+
+| Tipo | Categoria | `capacity` | Ocupação |
+|---|---|---|---|
+| `single` | qualquer | sala: 1; estação: vazio; veículo: lugares (informativo) | `exclusive`: uma reserva por período, pela restrição de exclusão (4.2) |
+| `meeting` | sala | maior que 1 | `exclusive`; o dono e os participantes ocupam os lugares (RF32) |
+| `shared_table` | estação | total de lugares, **2 ou mais** | `shared_seats`: `is_exclusive = false` na reserva, fora da restrição de exclusão; o comando soma as ocupações do período (1 por reserva) com o recurso travado, como no equipamento (RF27), e recusa acima de `capacity` com `NO_SEATS_AVAILABLE` |
+
+- A sala deriva o tipo da capacidade (RF31): mais de um lugar é `meeting`. A estação escolhe `single` ou `shared_table` **na criação, e não muda depois**, porque trocar com reservas feitas mudaria a ocupação delas. Veículo e equipamento são sempre `single`.
+- Não há tabela de assento: o lugar é só contado, nunca escolhido.
+- A migração converte as salas que já tinham `capacity` maior que 1 em `meeting`; o resto fica `single` e `exclusive`.
+
 ### 2.7 `RESERVATIONS`
 
 Os dados da reserva, **sem status**: o estado vive só em `RESERVATION_STATUS_CONTROL`, para não haver duas fontes de verdade (RNF09).
@@ -258,7 +273,7 @@ PK composta (`reservation_id`, `user_id`). `added_at` e `left_at` registram entr
 | `status` | `pending`, `confirmed`, `refused`, `canceled` |
 | `status_reason` | motivo da recusa ou do cancelamento ("não aprovada a tempo", "recurso inativado") |
 | `occupies_slot` | se o estado atual bloqueia o horário: `true` para `pending` e `confirmed`, `false` para `canceled` e `refused` (RF29) |
-| `is_exclusive` | `true` para sala, estação e veículo; `false` para equipamento. Preenchido pelo comando, alimenta a restrição de exclusão |
+| `is_exclusive` | `true` para sala, estação e veículo; `false` para equipamento e mesa compartilhada. Preenchido pelo comando, alimenta a restrição de exclusão |
 | `command_id` **único** | chave idempotente enviada pelo front: o mesmo pedido repetido devolve o primeiro resultado (RNF07) |
 | `version` | controle otimista: a segunda alteração simultânea é recusada (RNF08) |
 | `updated_at` | data da última mudança de estado |
@@ -365,7 +380,8 @@ ALTER TABLE reservation_status_control
 ```
 
 - `[)` deixa uma reserva começar exatamente quando a outra termina.
-- O `WHERE` é o que permite equipamento por quantidade: ele tem `is_exclusive = false` e não entra na restrição — o controle dele é a soma de unidades, feita com o recurso travado.
+- O `WHERE` é o que permite equipamento por quantidade e mesa compartilhada por lugares: eles têm `is_exclusive = false` e não entram na restrição — o controle deles é a soma de unidades ou de lugares, feita com o recurso travado.
+- `is_exclusive` da reserva é `false` para equipamento **e** para recurso em `shared_seats`. A regra de conflito de pessoa (RF26) não depende dele: olha a categoria do recurso, então um lugar na mesa conta como estação.
 - Essa restrição **não** substitui as travas da aplicação (arquitetura 5.1). Ela é a última linha de defesa: se ela disparar, a API devolve `SLOT_UNAVAILABLE`.
 
 ### 4.3 Índices de leitura (RNF12)
@@ -386,6 +402,8 @@ ALTER TABLE reservation_status_control
 | `RESERVATION_STATUS_CONTROL` | `period_end > period_start` | período vazio escaparia da exclusão (RNF06) |
 | `RESERVATION_STATUS_CONTROL` | `occupies_slot = (status IN ('pending', 'confirmed'))` | RF29 |
 | `BUSINESS_HOURS` | `weekday BETWEEN 0 AND 6` | RF20 |
+| `RESOURCES` | `(layout = 'shared_table') = (occupancy_mode = 'shared_seats')` e, se `shared_table`, `category = 'workstation'` e `capacity >= 2` | RF87, ADR 0016 |
+| `RESOURCES` | `layout = 'meeting'` só para `category = 'room'` com `capacity > 1` | RF31, ADR 0016 |
 
 Também entram como SQL manual na migração.
 

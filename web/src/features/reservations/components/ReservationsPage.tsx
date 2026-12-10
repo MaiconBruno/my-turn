@@ -1,11 +1,12 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
-import { Page } from '@/components/shared/Page';
+import { Page, Section } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
 import { sessionQuery } from '@/features/auth/queries';
+import { CategoryIcon } from '@/features/resources/components/CategoryIcon';
 import { useTeams } from '@/features/teams/queries';
 import { useMine, useTeamReservations } from '../queries';
 import type { Reservation, Scope } from '../types';
@@ -35,34 +36,36 @@ export function ReservationsPage({ team, scope, teamId, onChange }: Props) {
       <Button asChild className="self-start">
         <Link to="/reservas/nova">Nova reserva</Link>
       </Button>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {staff && (
+      <Section title="Filtros">
+        <div className="grid gap-3 sm:grid-cols-3">
+          {staff && (
+            <SelectField
+              id="lista"
+              label="Mostrar"
+              value={showTeam ? 'team' : 'mine'}
+              onChange={(event) => {
+                onChange({ team: event.target.value === 'team', scope });
+              }}
+              options={[
+                { value: 'mine', label: 'Minhas reservas' },
+                { value: 'team', label: 'Reservas da equipe' },
+              ]}
+            />
+          )}
           <SelectField
-            id="lista"
-            label="Mostrar"
-            value={showTeam ? 'team' : 'mine'}
+            id="periodo"
+            label="Período"
+            value={scope}
             onChange={(event) => {
-              onChange({ team: event.target.value === 'team', scope });
+              onChange({ team, scope: event.target.value as Scope, teamId });
             }}
             options={[
-              { value: 'mine', label: 'Minhas reservas' },
-              { value: 'team', label: 'Reservas da equipe' },
+              { value: 'upcoming', label: 'Próximas e em andamento' },
+              { value: 'past', label: 'Anteriores' },
             ]}
           />
-        )}
-        <SelectField
-          id="periodo"
-          label="Período"
-          value={scope}
-          onChange={(event) => {
-            onChange({ team, scope: event.target.value as Scope, teamId });
-          }}
-          options={[
-            { value: 'upcoming', label: 'Próximas e em andamento' },
-            { value: 'past', label: 'Anteriores' },
-          ]}
-        />
-      </div>
+        </div>
+      </Section>
       {showTeam ? (
         <TeamList
           scope={scope}
@@ -90,29 +93,36 @@ function List({
   showOwner: boolean;
 }) {
   return (
-    <>
+    <Section title={label}>
       {items?.length === PAGE_LIMIT && (
         <p role="status" className="text-sm text-muted-foreground">
           Mostrando só as {PAGE_LIMIT} primeiras reservas.
         </p>
       )}
-      <QueryList label={label} query={query} items={items} empty="Nenhuma reserva neste período.">
+      <QueryList
+        label={label}
+        query={query}
+        items={items}
+        empty="Nenhuma reserva neste período."
+        grid
+        subtle
+      >
         {(reservation) => (
           <>
-            <ReservationSummary reservation={reservation} showOwner={showOwner} />
-            <Button asChild variant="outline" size="sm">
-              <Link
-                to="/reservas/$id"
-                params={{ id: reservation.id }}
-                aria-label={`Abrir ${reservation.resource.name}`}
-              >
-                Abrir
-              </Link>
-            </Button>
+            <CategoryIcon category={reservation.resource.category} />
+            <div className="min-w-0">
+              <ReservationSummary reservation={reservation} showOwner={showOwner} compact />
+            </div>
+            <Link
+              to="/reservas/$id"
+              params={{ id: reservation.id }}
+              aria-label={`Abrir ${reservation.resource.name}`}
+              className="absolute inset-0 rounded-md outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+            />
           </>
         )}
       </QueryList>
-    </>
+    </Section>
   );
 }
 

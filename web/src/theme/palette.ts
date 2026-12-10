@@ -45,6 +45,7 @@ export const COLOR_TOKENS = [
   'status-cancelled-foreground',
   'border',
   'input',
+  'field',
   'ring',
 ] as const;
 
@@ -92,6 +93,8 @@ export const PALETTE: Palette = {
     'status-cancelled-foreground': '#ffffff',
     border: '#e5e5e5',
     input: '#8f8f8f',
+    // Fundo dos campos sem borda (ADR 0017): um tom abaixo do cartão, com texto de 4.5:1.
+    field: '#efeff1',
     ring: '#a1a1a1',
   },
 };

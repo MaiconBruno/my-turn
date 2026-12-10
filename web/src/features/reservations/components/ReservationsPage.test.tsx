@@ -1,8 +1,8 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { fakeApi, manager, refuse } from '@/test/admin';
 import { renderRoute } from '@/test/render';
-import { booking, camera, me, meeting, room } from '@/test/reservations';
+import { booking, camera, car, me, meeting, room } from '@/test/reservations';
 
 const teams = [
   { id: 't1', name: 'Dados', managers: [], members: [] },
@@ -37,7 +37,8 @@ describe('minhas reservas e reservas da equipe', () => {
     expect(await screen.findByText('Nenhuma reserva neste período.')).toBeInTheDocument();
 
     await user.selectOptions(screen.getByLabelText('Mostrar'), 'team');
-    expect(await screen.findByText(/Confirmada · Caio/)).toBeInTheDocument();
+    expect(await screen.findByText('Confirmada')).toBeInTheDocument();
+    expect(screen.getByText('Caio')).toBeInTheDocument();
     await user.selectOptions(await screen.findByLabelText('Filtrar por equipe'), 't2');
 
     await waitFor(() => {
@@ -77,15 +78,20 @@ describe('minhas reservas e reservas da equipe', () => {
       {},
       me,
     );
-    const { user } = await renderRoute('/recursos');
+    const { user, router } = await renderRoute('/recursos');
 
+    await user.click(await screen.findByRole('button', { name: 'Salas: 1 recurso' }));
     expect(await screen.findByText('Com projetor')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ver agenda de Câmera' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Ver agenda de Sala Aurora' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Cadastrar recurso' })).not.toBeInTheDocument();
-    await user.selectOptions(screen.getByLabelText('Filtrar por categoria'), 'room');
     await waitFor(() => {
       expect(calls.map((call) => call.path)).toContain('/resources?category=room');
     });
+    expect(router.state.location.search).toEqual({ categoria: 'room' });
+    await user.click(screen.getByRole('button', { name: '‹ Voltar às categorias' }));
+    expect(
+      await screen.findByRole('button', { name: 'Equipamentos: 1 recurso' }),
+    ).toBeInTheDocument();
   });
 });
 
@@ -118,11 +124,9 @@ describe('agenda do recurso', () => {
     expect(await screen.findByText('Ocupado')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Caio (você participa) · 2 un.' })).toBeInTheDocument();
     // O estado da reserva aparece num selo ao lado do nome (StatusBadge), não no nome do link.
-    expect(screen.getByText('Pendente')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Reservar' })).toHaveAttribute(
-      'href',
-      '/reservas/nova?recurso=s1&data=2030-01-07',
-    );
+    expect(screen.getByText('Aguardando aprovação')).toBeInTheDocument();
+    // RF86: sala se reserva no mapa, com data e horário; o cartão não leva a outra tela.
+    expect(screen.queryByRole('link', { name: 'Reservar' })).not.toBeInTheDocument();
     expect(calls.map((call) => call.path)).toContain(
       '/resources/s1/agenda?from=2030-01-06&to=2030-01-12',
     );
@@ -131,6 +135,69 @@ describe('agenda do recurso', () => {
     await waitFor(() => {
       expect(router.state.location.search).toEqual({ visao: 'dia', data: '2030-01-07' });
     });
+  });
+
+  it('ADR 0019: a tela do recurso mostra só a agenda', async () => {
+    fakeApi({ '/resources/s1/agenda': agenda }, {}, me);
+    await renderRoute('/recursos/s1?data=2030-01-07');
+
+    expect(await screen.findByRole('region', { name: 'Agenda' })).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Recurso' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Escolher data' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('group', { name: 'Mapa do espaço' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Reservar' })).not.toBeInTheDocument();
+  });
+
+  it('UC14: o cartão do recurso resume tipo, local, capacidade e descrição, com o calendário', async () => {
+    const resource = { ...room, location: '2º andar', capacity: 6, description: 'Com TV' };
+    fakeApi({ '/resources': [resource], '/resources/s1/agenda': { ...agenda, resource } }, {}, me);
+    await renderRoute('/reservas/nova?recurso=s1&data=2030-01-07');
+
+    const card = await screen.findByRole('region', { name: 'Recurso' });
+    expect(within(card).getByText('Sala')).toBeInTheDocument();
+    expect(within(card).getByText('2º andar')).toBeInTheDocument();
+    expect(within(card).getByText('Até 6 pessoas')).toBeInTheDocument();
+    expect(within(card).getByText('Com TV')).toBeInTheDocument();
+    expect(
+      within(screen.getByRole('region', { name: 'Escolher data' })).getByRole('grid', {
+        name: 'janeiro 2030',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('UC14: veículo e equipamento mostram placa, modelo e unidades, sem mapa', async () => {
+    const resources = [
+      ['v1', { ...car, plate: 'ABC1D23', model: 'Gol 1.0' }, ['Placa ABC1D23', 'Gol 1.0']],
+      ['q1', camera, ['4 unidades']],
+    ] as const;
+    for (const [id, resource, texts] of resources) {
+      fakeApi({ '/resources': [resource] }, {}, me);
+      const { unmount } = await renderRoute(`/reservas/nova?recurso=${id}`);
+      const card = await screen.findByRole('region', { name: 'Recurso' });
+      for (const text of texts) expect(within(card).getByText(text)).toBeInTheDocument();
+      expect(screen.queryByRole('group', { name: 'Mapa do espaço' })).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('UC13: o catálogo mostra os recursos em cartões, com singular e plural certos', async () => {
+    fakeApi(
+      {
+        '/resources': [
+          { ...room, capacity: 1 },
+          { ...camera, quantity: 1 },
+        ],
+      },
+      {},
+      me,
+    );
+    const { user } = await renderRoute('/recursos');
+
+    await user.click(await screen.findByRole('button', { name: 'Salas: 1 recurso' }));
+    expect(await screen.findByText('Até 1 pessoa')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: '‹ Voltar às categorias' }));
+    await user.click(await screen.findByRole('button', { name: 'Equipamentos: 1 recurso' }));
+    expect(await screen.findByText('1 unidade')).toBeInTheDocument();
   });
 
   it('UC13: mostra o recurso que não existe', async () => {

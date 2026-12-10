@@ -37,6 +37,19 @@ export interface ResourceAgenda {
   entries: AgendaEntry[];
 }
 
+/** Lugares do recurso num dia (BE-32). */
+export interface Occupancy {
+  total: number;
+  entries: {
+    startAt: string;
+    endAt: string;
+    seats: number;
+    mine: boolean;
+    /** Nulo quando quem consulta não pode ver quem reservou (RF40). */
+    ownerName: string | null;
+  }[];
+}
+
 export interface PeriodPayload {
   startAt?: string;
   endAt?: string;

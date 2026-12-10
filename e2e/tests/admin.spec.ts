@@ -46,6 +46,7 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
     await page.getByLabel('Localização').fill('1º andar');
     await page.getByLabel('Capacidade').fill('4');
     await page.getByRole('button', { name: 'Cadastrar recurso' }).click();
+    await page.getByRole('button', { name: /^Salas:/ }).click();
     await page.getByRole('button', { name: `Inativar Sala ${suffix}` }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Confirmar' }).click();
     await page.getByRole('button', { name: `Reativar Sala ${suffix}` }).click();
@@ -68,7 +69,7 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
   await test.step('UC12, UC29: abre configurações e pendências', async () => {
     await open(page, 'Configurações');
     await page.getByRole('button', { name: 'Salvar limites' }).click();
-    await expect(page.getByRole('status')).toHaveText('Limites salvos.');
+    await expect(page.getByText('Limites salvos.')).toBeVisible();
     await open(page, 'Pendências');
     await expect(page.getByRole('heading', { name: 'Reservas para aprovar' })).toBeVisible();
   });
@@ -76,9 +77,7 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
   await test.step('UC23: a auditoria mostra o que foi feito', async () => {
     await open(page, 'Auditoria');
     await page.getByLabel('Área').selectOption('resources');
-    await expect(page.getByRole('list', { name: 'Registros' })).toContainText(
-      'Recurso inativado',
-    );
+    await expect(page.getByRole('list', { name: 'Registros' })).toContainText('Recurso inativado');
     await expect(page).toHaveURL(/area=resources/);
   });
 });

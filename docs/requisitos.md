@@ -73,6 +73,10 @@ Histórico:
 | RF71 | Ao mudar o horário de funcionamento, o sistema mostra as reservas futuras que ficam fora do novo horário, e o administrador confirma o cancelamento (com aviso aos envolvidos) ou desiste. Mudanças de antecedência e de limite valem só para reservas novas. | UC12, 3.5 |
 | RF21 | Lista de recursos com filtro por categoria. | UC13, 3.10 |
 | RF22 | Agenda em calendário por recurso, mostrando horários livres e ocupados. | UC13, 3.10 |
+| RF86 | **Em andamento (ADR 0016, 0018 e 0019): mapas da cabine, da mesa e da sala de reunião em SVG prontos (FE-18), no período escolhido e com a reserva feita no mapa; faltam criar mesa pela tela (FE-19) e o que sobrar do FE-20.** Em "Nova reserva", escolhido o recurso, a pessoa escolhe a data e o início e o fim; então o mapa do espaço mostra, conforme o tipo, o que está ocupado nesse período: sala ou estação individual, mesa compartilhada (lugares A1 a An) e sala de reunião (slots que acompanham o número de participantes). Ocupado, livre e meu aparecem com ícone e texto, não só com cor. A reserva é feita ali, por um botão com o período e um popup de confirmação, sem trocar de tela; nenhum lugar é clicável e o lugar da mesa não é marcado. | UC13, UC14, 3.4 |
+| RF87 | **Feito no back-end (BE-31, ADR 0016); telas nos FE-18 a FE-20.** Mesa compartilhada é uma estação de trabalho com tipo de espaço `shared_table`, escolhido na criação. É um recurso com total de lugares (`capacity`) e modo de ocupação compartilhado: várias reservas no mesmo período, cada uma ocupando um lugar, até o total, com a soma feita como no equipamento (RF27). Mínimo de 2 lugares; acima do total, a API recusa com `NO_SEATS_AVAILABLE`. Cada pessoa ocupa um lugar por vez (RF26). Não exige aprovação. | UC10, UC14, 3.4, 3.5 |
+| RF88 | **Planejado (ADR 0016).** Os equipamentos aparecem numa "caixa" (ícone genérico) com a lista dos itens e das unidades disponíveis; escolher um item abre o formulário de reserva. Uma reserva por item. | UC13, UC14, 3.4 |
+| RF89 | **Planejado (ADR 0016).** Os veículos aparecem numa lista com ícone de carro (placa, modelo, lugares); escolher um veículo abre o preenchimento das datas. | UC13, UC14, 3.4 |
 
 ### 1.4 Reservas
 
@@ -96,7 +100,7 @@ Histórico:
 | RF74 | O dono adiciona e remove participantes até 1 hora antes do início, respeitando capacidade, conflito de pessoa e regra de equipe. A mudança de participantes não exige nova aprovação. | UC15, 3.7 |
 | RF33 | Participante de sala coletiva fica impedido de ter outra reserva de sala, estação ou veículo no mesmo horário, a menos que saia da participação. | 3.5 |
 | RF34 | Participante sai de reserva coletiva somente com no mínimo 1 hora de antecedência. | UC19, 3.8 |
-| RF35 | Alterações (data, horário, recurso, participantes) só podem ser feitas até 1 hora antes do início, por qualquer pessoa, e passam pelas mesmas validações da criação. | UC17, 3.8 |
+| RF35 | Alterações (data, horário, recurso, participantes) só podem ser feitas até 1 hora antes do início, por qualquer pessoa, e passam pelas mesmas validações da criação. Pela tela, a alteração muda só o período; recurso e unidades ficam como na reserva, e participantes têm bloco próprio (decisão de 2026-12-10). A API não mudou. | UC17, 3.8 |
 | RF36 | O colaborador altera só as próprias reservas que não exigem aprovação. Reservas que exigem aprovação só são alteradas pelo gerente (nas equipes dele) ou pelo administrador, e continuam aprovadas depois da alteração. | UC17, 3.8 |
 | RF75 | O dono cancela a própria reserva até o início. Gerente (nas equipes dele) e administrador cancelam a qualquer momento, inclusive com a reserva em andamento. | UC18, 3.8 |
 | RF37 | Alteração ou cancelamento feito por outra pessoa gera notificação ao dono e aos participantes. | 3.8, 3.11 |
@@ -163,6 +167,7 @@ Histórico:
 | RNF15 | Interface em português do Brasil. |
 | RNF32 | Contraste: texto sobre superfície com pelo menos 4.5:1 (WCAG AA) e contorno de campo com pelo menos 3:1 (WCAG 1.4.11), com exceções explícitas e registradas no teste de contraste (ADR 0015). |
 | RNF33 | Layout consistente entre as telas da área logada: navegação lateral no desktop e menu em folha no celular; conteúdo em cartões de mesmo respiro interno e mesma sombra (ADR 0015). |
+| RNF34 | Campos de formulário no mesmo padrão dos cartões: sem borda, sombra leve e cantos quase retos (ADR 0017). O campo tem fundo próprio (`field`), e o anel de foco e o de erro passam de 3:1 (RNF32). O preenchimento contra o cartão fica em cerca de 1,1:1, **abaixo do 3:1 do WCAG 1.4.11 para identificar o campo em repouso**: é uma exceção aceita pela pessoa responsável (ADR 0017), registrada no teste de contraste; o campo se destaca pela sombra e pelo anel de foco. |
 | RNF16 | Mensagens de erro de regra de negócio claras para o usuário, por exemplo "horário não está mais disponível", "limite de reservas ativas atingido", "este gerente já atingiu o limite de equipes", "este e-mail já está cadastrado" e "já existe uma transferência pendente para este colaborador". |
 
 ### 2.5 Operação e implantação

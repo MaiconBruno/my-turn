@@ -17,6 +17,7 @@ describe('vitrine de componentes globais (/componentes)', () => {
       'Grade bento (BentoGrid e BentoCard)',
       'Botões',
       'Campos de formulário',
+      'Aviso de sucesso (toast)',
       'Mensagem de erro',
       'Ajuda (InfoTip)',
       'Lista com os quatro estados (QueryList)',
@@ -29,6 +30,14 @@ describe('vitrine de componentes globais (/componentes)', () => {
     ]) {
       expect(screen.getByRole('region', { name: title })).toBeInTheDocument();
     }
+  });
+
+  it('R.7: o botão da vitrine mostra o toast de sucesso', async () => {
+    const { user } = await renderRoute('/componentes');
+
+    await user.click(await screen.findByRole('button', { name: 'Mostrar aviso' }));
+
+    expect(await screen.findByText('Ação concluída.')).toBeInTheDocument();
   });
 
   it('mostra os quatro estados da lista: carregando, erro, vazia e com dados', async () => {
@@ -66,7 +75,7 @@ describe('vitrine de componentes globais (/componentes)', () => {
     const region = await screen.findByRole('region', { name: 'Selo de estado (StatusBadge)' });
 
     for (const label of [
-      'Pendente',
+      'Aguardando aprovação',
       'Confirmada',
       'Recusada',
       'Cancelada',

@@ -5,6 +5,7 @@ import { LIVE } from '@/lib/query';
 import {
   fetchAgenda,
   fetchMine,
+  fetchOccupancy,
   fetchReservation,
   fetchTeamReservations,
   leaveReservation,
@@ -17,6 +18,8 @@ export const reservationKeys = {
   all: ['reservations'] as const,
   agenda: (resourceId: string, from: string, to: string) =>
     ['reservations', 'agenda', resourceId, from, to] as const,
+  occupancy: (resourceId: string, date: string) =>
+    ['reservations', 'occupancy', resourceId, date] as const,
   mine: (scope: Scope) => ['reservations', 'mine', scope] as const,
   team: (scope: Scope, teamId?: string) =>
     ['reservations', 'team', scope, teamId ?? 'all'] as const,
@@ -31,6 +34,16 @@ export const useAgenda = (resourceId: string, from: string, to: string) =>
   useQuery({
     queryKey: reservationKeys.agenda(resourceId, from, to),
     queryFn: () => fetchAgenda(resourceId, from, to),
+    // Trocar de dia ou de visão não esvazia a tela; de outro recurso, nada é aproveitado.
+    placeholderData: (previous, query) =>
+      query?.queryKey[2] === resourceId ? previous : undefined,
+    ...LIVE,
+  });
+
+export const useOccupancy = (resourceId: string, date: string) =>
+  useQuery({
+    queryKey: reservationKeys.occupancy(resourceId, date),
+    queryFn: () => fetchOccupancy(resourceId, date),
     ...LIVE,
   });
 

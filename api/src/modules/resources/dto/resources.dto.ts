@@ -57,6 +57,11 @@ export class ResourceFieldsDto {
   @IsOptional()
   @IsIn(['hourly', 'daily'])
   bookingMode?: 'hourly' | 'daily';
+
+  /** ADR 0016: tipo de espaço. Só vale na criação; omitido, a categoria decide. */
+  @IsOptional()
+  @IsIn(['single', 'shared_table', 'meeting'])
+  layout?: 'single' | 'shared_table' | 'meeting';
 }
 
 export class CreateResourceDto extends ResourceFieldsDto {

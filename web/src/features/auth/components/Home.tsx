@@ -1,6 +1,8 @@
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
-import { Page, Section } from '@/components/shared/Page';
+import { BentoCard } from '@/components/shared/bento/BentoCard';
+import { BentoGrid } from '@/components/shared/bento/BentoGrid';
+import { Page } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { Button } from '@/components/ui/button';
 import { ReservationSummary } from '@/features/reservations/components/ReservationSummary';
@@ -19,37 +21,41 @@ export function Home() {
 
   return (
     <Page title={`Olá, ${user?.name ?? ''}`}>
-      <p className="text-muted-foreground">{user && ROLE_LABELS[user.role]}</p>
-      {user?.isBlocked ? (
-        <BlockedNotice />
-      ) : (
-        <Button asChild className="self-start">
-          <Link to="/reservas/nova">Nova reserva</Link>
-        </Button>
-      )}
-      <Section title="Próximas reservas">
-        <QueryList
-          label="Próximas reservas"
-          query={mine}
-          items={next}
-          empty="Você não tem reservas marcadas."
-        >
-          {(reservation) => (
-            <>
-              <ReservationSummary reservation={reservation} showOwner={false} />
-              <Button asChild variant="outline" size="sm">
-                <Link
-                  to="/reservas/$id"
-                  params={{ id: reservation.id }}
-                  aria-label={`Abrir ${reservation.resource.name}`}
-                >
-                  Abrir
-                </Link>
-              </Button>
-            </>
+      <BentoGrid>
+        <BentoCard title="Reservar" surface="highlight">
+          <p className="text-muted-foreground">{user && ROLE_LABELS[user.role]}</p>
+          {user?.isBlocked ? (
+            <BlockedNotice />
+          ) : (
+            <Button asChild className="self-start">
+              <Link to="/reservas/nova">Nova reserva</Link>
+            </Button>
           )}
-        </QueryList>
-      </Section>
+        </BentoCard>
+        <BentoCard title="Próximas reservas" span="wide">
+          <QueryList
+            label="Próximas reservas"
+            query={mine}
+            items={next}
+            empty="Você não tem reservas marcadas."
+          >
+            {(reservation) => (
+              <>
+                <ReservationSummary reservation={reservation} showOwner={false} />
+                <Button asChild variant="outline" size="sm">
+                  <Link
+                    to="/reservas/$id"
+                    params={{ id: reservation.id }}
+                    aria-label={`Abrir ${reservation.resource.name}`}
+                  >
+                    Abrir
+                  </Link>
+                </Button>
+              </>
+            )}
+          </QueryList>
+        </BentoCard>
+      </BentoGrid>
     </Page>
   );
 }

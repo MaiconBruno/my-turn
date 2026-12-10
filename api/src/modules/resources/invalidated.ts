@@ -1,10 +1,15 @@
 import type { Resource } from '@prisma/client';
 import type { AffectedReservation } from '../reservation-impact/reservation-impact';
+import { capacityOf } from '../reservations/rules/reservation-rules';
 
-type Limits = Pick<Resource, 'category' | 'capacity' | 'quantity' | 'bookingMode'>;
+type Limits = Pick<
+  Resource,
+  'category' | 'capacity' | 'quantity' | 'bookingMode' | 'occupancyMode'
+>;
 
 /**
- * RF69: quais reservas futuras a edição deixa inválidas. Na redução de unidades, fica quem
+ * RF69: quais reservas futuras a edição deixa inválidas. Na redução de unidades (ou de lugares da
+ * mesa compartilhada, RF87), fica quem
  * reservou primeiro; sai o que passa da nova quantidade em algum instante. As em andamento ocupam
  * unidades, mas nunca entram na lista.
  */
@@ -22,7 +27,8 @@ export function invalidatedBy(
       return 1 + guests > Number(after.capacity);
     });
   }
-  if (after.category !== 'equipment') return [];
+  // Equipamento (unidades) e mesa compartilhada (lugares) se contam por soma (RF27, RF87).
+  if (after.category !== 'equipment' && after.occupancyMode !== 'shared_seats') return [];
 
   const kept: AffectedReservation[] = [...ongoing];
   const canceled: AffectedReservation[] = [];
@@ -37,7 +43,7 @@ export function invalidatedBy(
           .filter((k) => k.startAt <= at && at < k.endAt)
           .reduce((sum, k) => sum + (k.quantity ?? 1), one.quantity ?? 1),
       );
-    (Math.max(...peaks) > Number(after.quantity) ? canceled : kept).push(one);
+    (Math.max(...peaks) > capacityOf(after) ? canceled : kept).push(one);
   }
   return canceled;
 }

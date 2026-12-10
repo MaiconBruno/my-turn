@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
@@ -29,9 +30,7 @@ export function ReservationPage({ id }: { id: string }) {
         Voltar para as reservas
       </Link>
       <ErrorAlert errors={[reservation.error]} />
-      {!reservation.data && !reservation.error && (
-        <p className="text-muted-foreground">Carregando…</p>
-      )}
+      {!reservation.data && !reservation.error && <Loading />}
       {reservation.data && user && <Details reservation={reservation.data} user={user} />}
     </Page>
   );
@@ -138,23 +137,22 @@ function Participants({ reservation }: { reservation: Reservation }) {
 
 function Change({ reservation }: { reservation: Reservation }) {
   const resources = useResources();
-  const active = resources.data?.filter((item) => item.isActive);
   // A escrita fica fora do formulário, que recomeça a cada versão nova: o aviso não se perde.
-  const change = useAction(updateReservation(reservation.id), RESERVATION_WRITES);
+  const change = useAction(
+    updateReservation(reservation.id),
+    RESERVATION_WRITES,
+    'Reserva alterada.',
+  );
   return (
     <Section title="Alterar reserva">
       <ErrorAlert errors={[resources.error]} />
-      {!active && !resources.error && <p className="text-muted-foreground">Carregando…</p>}
-      {active && (
-        <ChangeReservationForm
-          key={reservation.version}
-          reservation={reservation}
-          resources={active}
-          change={change}
-        />
-      )}
+      <ChangeReservationForm
+        key={reservation.version}
+        reservation={reservation}
+        resource={resources.data?.find((item) => item.id === reservation.resource.id)}
+        change={change}
+      />
       <ErrorAlert errors={[change.error]} />
-      {change.isSuccess && <p role="status">Reserva alterada.</p>}
     </Section>
   );
 }

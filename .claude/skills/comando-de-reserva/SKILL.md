@@ -42,7 +42,7 @@ Regra violada em qualquer ponto: `ROLLBACK`, auditoria `type: 'refusal'` com o `
 - Nasce `confirmed` se não exige aprovação, ou se quem pede é gerente ou admin (RF28, RF30).
 - Nasce `pending` nos demais casos, e notifica os gerentes da equipe do dono — ou o admin, se não houver equipe (RF84).
 - `occupies_slot` é `true` em `pending` e `confirmed`; `false` em `refused` e `canceled`.
-- `is_exclusive` é `true` para sala, estação e veículo; `false` para equipamento.
+- `is_exclusive` é `true` para sala, estação e veículo; `false` para equipamento e para mesa compartilhada (`shared_seats`, ADR 0016).
 - Alteração usa `version`: se não bateu, `VERSION_CONFLICT` (RNF08).
 - Transição condicionada ao status atual: se já foi decidida, 409 com o estado atual.
 

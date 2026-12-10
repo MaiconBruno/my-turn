@@ -1,25 +1,47 @@
+import { Loading } from '@/components/shared/Loading';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
-import { Page } from '@/components/shared/Page';
-import { SelectField } from '@/components/shared/SelectField';
+import { Page, Section } from '@/components/shared/Page';
 import { sessionQuery } from '@/features/auth/queries';
+import { CategoryCards } from '@/features/resources/components/CategoryCards';
+import { CategoryHeader } from '@/features/resources/components/CategoryHeader';
 import { useResources } from '@/features/resources/queries';
-import { CATEGORY_LABELS } from '@/features/resources/schemas';
+import type { Category } from '@/features/resources/types';
+import { ResourcePicker } from '@/features/resources/components/ResourcePicker';
+import { today } from '@/lib/date';
+import { MapBooking } from './MapBooking';
 import { NewReservationForm } from './NewReservationForm';
+import { Steps } from '@/components/shared/Steps';
 import { BlockedNotice } from '@/components/shared/BlockedNotice';
 
 interface Props {
   resourceId?: string;
+  category?: Category;
   date?: string;
-  onResourceChange: (resourceId?: string) => void;
+  start?: string;
+  end?: string;
+  onDateChange: (date: string) => void;
+  onPeriodChange: (start?: string, end?: string) => void;
+  onChoose: (choice: { categoria?: Category; recurso?: string }) => void;
 }
 
-export function NewReservationPage({ resourceId, date, onResourceChange }: Props) {
+/** UC14 em passos (FE-23): categoria, recurso, data e horário, confirmação. */
+export function NewReservationPage({
+  resourceId,
+  category,
+  date,
+  start,
+  end,
+  onDateChange,
+  onPeriodChange,
+  onChoose,
+}: Props) {
   const { data: user } = useSuspenseQuery(sessionQuery);
   const resources = useResources();
   // O administrador também enxerga os inativos, que não aceitam reserva.
   const active = resources.data?.filter((resource) => resource.isActive) ?? [];
   const chosen = active.find((resource) => resource.id === resourceId);
+  const inCategory = active.filter((resource) => resource.category === category);
 
   if (user?.isBlocked) {
     return (
@@ -29,36 +51,81 @@ export function NewReservationPage({ resourceId, date, onResourceChange }: Props
     );
   }
 
-  return (
-    <Page title="Nova reserva">
-      <ErrorAlert errors={[resources.error]} />
-      {!resources.data && !resources.error && <p className="text-muted-foreground">Carregando…</p>}
-      {resources.data && active.length === 0 && <p>Nenhum recurso disponível para reserva.</p>}
-      {active.length > 0 && (
-        <SelectField
-          id="resource"
-          label="Recurso"
-          value={chosen?.id ?? ''}
-          onChange={(event) => {
-            onResourceChange(event.target.value || undefined);
+  // ADR 0019: sala e estação se reservam no mapa, sem sair de "Nova reserva".
+  if (chosen && (chosen.category === 'room' || chosen.category === 'workstation')) {
+    return (
+      <Page title="Nova reserva">
+        <MapBooking
+          key={chosen.id}
+          resource={chosen}
+          date={date ?? today()}
+          start={start}
+          end={end}
+          onDateChange={onDateChange}
+          onPeriodChange={onPeriodChange}
+          onChangeResource={() => {
+            onChoose({ categoria: chosen.category });
           }}
-          options={[
-            { value: '', label: 'Escolha um recurso' },
-            ...active.map((resource) => ({
-              value: resource.id,
-              label: `${resource.name} (${CATEGORY_LABELS[resource.category]})`,
-            })),
-          ]}
         />
-      )}
-      {chosen && (
+      </Page>
+    );
+  }
+
+  if (chosen) {
+    return (
+      <Page title="Nova reserva">
         <NewReservationForm
           key={chosen.id}
           resource={chosen}
           date={date}
           onBehalf={user?.role !== 'collaborator'}
+          onChangeResource={() => {
+            onChoose({ categoria: chosen.category });
+          }}
         />
-      )}
+      </Page>
+    );
+  }
+
+  return (
+    <Page title="Nova reserva">
+      <Steps
+        current={category ? 2 : 1}
+        back={
+          category
+            ? {
+                label: 'Voltar às categorias',
+                onClick: () => {
+                  onChoose({});
+                },
+              }
+            : undefined
+        }
+      />
+      <Section title={category ? 'Escolher recurso' : 'Escolher categoria'}>
+        <ErrorAlert errors={[resources.error]} />
+        {!resources.data && !resources.error && <Loading />}
+        {resources.data && active.length === 0 && <p>Nenhum recurso disponível para reserva.</p>}
+        {!category && active.length > 0 && (
+          <CategoryCards
+            resources={active}
+            onSelect={(categoria) => {
+              onChoose({ categoria });
+            }}
+          />
+        )}
+        {category && (
+          <>
+            <CategoryHeader category={category} />
+            <ResourcePicker
+              resources={inCategory}
+              onChange={(recurso) => {
+                onChoose({ categoria: category, recurso });
+              }}
+            />
+          </>
+        )}
+      </Section>
     </Page>
   );
 }

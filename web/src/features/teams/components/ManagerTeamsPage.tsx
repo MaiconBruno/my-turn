@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
@@ -55,9 +56,14 @@ export function ManagerTeamsPage() {
         </form>
       </Section>
       <ErrorAlert errors={[create.error, teams.error, teamless.error, managers.error]} />
-      {!teams.data && !teams.error && <p className="text-muted-foreground">Carregando…</p>}
-      {teams.data?.length === 0 && (
-        <p className="text-muted-foreground">Você ainda não gerencia nenhuma equipe.</p>
+      {(!teams.data || teams.data.length === 0) && !teams.error && (
+        <Section title="Equipes">
+          {teams.data ? (
+            <p className="text-muted-foreground">Você ainda não gerencia nenhuma equipe.</p>
+          ) : (
+            <Loading />
+          )}
+        </Section>
       )}
       {teams.data?.map((team) => (
         <ManagerTeamCard

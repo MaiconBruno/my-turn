@@ -1,42 +1,50 @@
 import { Link } from '@tanstack/react-router';
-import { Page } from '@/components/shared/Page';
-import { QueryList } from '@/components/shared/QueryList';
+import { Page, Section } from '@/components/shared/Page';
 import { Button } from '@/components/ui/button';
-import { resourceDetails } from '../details';
 import { useResources } from '../queries';
-import { CategoryFilter, type CategoryFilterProps } from './CategoryFilter';
+import { ResourceCard } from './ResourceCard';
+import { ResourceBrowser, type CategoryProps } from './ResourceBrowser';
 
-/** UC13: lista de recursos com filtro por categoria; cada um leva à sua agenda. */
-export function CatalogPage(props: CategoryFilterProps) {
+/** UC13: categorias, depois os recursos da categoria; cada um leva à sua agenda. */
+export function CatalogPage(props: CategoryProps) {
   const resources = useResources(props.category);
   return (
     <Page title="Recursos">
-      <CategoryFilter {...props} />
-      <QueryList
-        label="Recursos"
-        query={resources}
-        items={resources.data}
-        empty="Nenhum recurso disponível."
-      >
-        {(resource) => (
-          <>
-            <span className="flex flex-col text-sm">
-              <strong>{resource.name}</strong>
-              <span className="text-muted-foreground">{resourceDetails(resource)}</span>
-              {resource.description && <span>{resource.description}</span>}
-            </span>
-            <Button asChild variant="outline" size="sm">
-              <Link
-                to="/recursos/$id"
-                params={{ id: resource.id }}
-                aria-label={`Ver agenda de ${resource.name}`}
-              >
-                Ver agenda
-              </Link>
-            </Button>
-          </>
+      <Section title="Catálogo">
+        {props.category && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="self-start"
+            onClick={() => {
+              props.onCategoryChange(undefined);
+            }}
+          >
+            ‹ Voltar às categorias
+          </Button>
         )}
-      </QueryList>
+        <ResourceBrowser
+          {...props}
+          query={resources}
+          resources={resources.data}
+          empty="Nenhum recurso disponível."
+        >
+          {(resource) => (
+            <>
+              <ResourceCard resource={resource} />
+              <Button asChild variant="outline" size="sm" className="self-start">
+                <Link
+                  to="/recursos/$id"
+                  params={{ id: resource.id }}
+                  aria-label={`Ver agenda de ${resource.name}`}
+                >
+                  Ver agenda
+                </Link>
+              </Button>
+            </>
+          )}
+        </ResourceBrowser>
+      </Section>
     </Page>
   );
 }
