@@ -36,7 +36,7 @@ export function ReservationFilters({ value, onChange, withStatus = false, childr
   return (
     <>
       <ErrorAlert errors={[resources.error]} />
-      <div className="grid gap-4 lg:grid-cols-2 lg:items-start">
+      <div className="grid gap-4 lg:grid-cols-[3fr_2fr] lg:items-start">
         <div className="flex min-w-0 flex-col gap-3">
           {children}
           {withStatus && (
@@ -85,7 +85,7 @@ export function ReservationFilters({ value, onChange, withStatus = false, childr
           <AgendaRangeCalendar
             from={value.from}
             to={value.to}
-            // Ocupa a metade direita do cartão; os dias esticam junto.
+            // Ocupa a coluna da direita (40% do cartão); os dias esticam junto.
             className="w-full"
             onSelect={(from, to) => {
               onChange({ ...value, from, to });

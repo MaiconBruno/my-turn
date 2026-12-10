@@ -6,9 +6,9 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
-## 2026-12-10 — Filtros em coluna e calendário na metade direita (RF90)
+## 2026-12-10 — Filtros em coluna (60%) e calendário à direita (40%) (RF90)
 
-**O que foi feito** — a pedido da pessoa responsável, nos filtros de Reservas e Pendências os campos ficam um embaixo do outro, na metade esquerda do cartão, e o calendário ocupa a metade direita. No celular, o calendário vem abaixo dos campos. Sem testes novos nem execução da suíte, também a pedido; só o lint.
+**O que foi feito** — a pedido da pessoa responsável, nos filtros de Reservas e Pendências os campos ficam um embaixo do outro, em 60% do cartão, à esquerda, e o calendário ocupa os 40% da direita (ajustado de 50/50 a pedido). No celular, o calendário vem abaixo dos campos. Sem testes novos nem execução da suíte, também a pedido; só o lint.
 
 **Decisões e ADRs** — nenhuma.
 
