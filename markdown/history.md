@@ -16,7 +16,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — histórico e `pull-requests.md`; nada mais precisou mudar.
 
-**Pendente** — revisão do PR.
+**Pendente** — revisão do PR #60 (registrado em `pull-requests.md`).
 
 ---
 

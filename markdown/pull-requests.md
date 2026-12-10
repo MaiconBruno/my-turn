@@ -115,6 +115,7 @@ Nenhum PR ainda.
 | [#57](https://github.com/MaiconBruno/my-turn/pull/57) | `feat/fe18-reserva-pelo-mapa` | `develop` | FE-18 (ADR 0018, RF86, RF22, UC13, UC14) | em develop | planta vista de cima sem a lista; período antes do mapa e reserva no próprio mapa, sem lugar clicável; layout da tela do recurso e horários da agenda |
 | [#58](https://github.com/MaiconBruno/my-turn/pull/58) | `feat/ui-ajustes-recursos` | `develop` | FE-23, FE-07 (UC13, UC14, RF21, RNF14, RNF16) | em develop | categorias em cartões, passos com linha de progresso e voltar, mesma disposição das salas nos outros fluxos, carregamento e error boundary |
 | [#59](https://github.com/MaiconBruno/my-turn/pull/59) | `feat/reservas-nova-reserva-no-mapa` | `develop` | FE-11, FE-18, FE-23 (ADR 0019, UC13, UC14, UC20, UC21, RF86) | em develop | lista de reservas em cartões, reserva no mapa em "Nova reserva" com popup de confirmação, tela do recurso só com a agenda |
+| [#60](https://github.com/MaiconBruno/my-turn/pull/60) | `feat/ui-perfil` | `develop` | tela de perfil (UC33, RF66) | aberto | cartão de conta e formulários lado a lado; leva o registro da ADR 0019 e a correção do E2E do UC17 |
 
 ## Promoções para `main`
 
