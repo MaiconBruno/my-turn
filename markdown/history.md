@@ -16,6 +16,8 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — README e PREVIEW alinhados à nova divisão por perfil.
 
+**Ajuste** — no bloco do colaborador, "Alterar reserva" saiu do README e entrou "Nova reserva" (`06-nova-reserva.png`, categorias com os desenhos grandes). A alteração segue no PREVIEW.
+
 **Pendente** — seis capturas do administrador (15 a 17 e mais três), com senha de teste atual do admin.
 
 ## 2026-12-10 — Celular conferido e INF-06 (Cloudflare) finalizada

@@ -15,8 +15,8 @@ Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horár
 | Início | Catálogo de salas | Mapa de sala compartilhada |
 | :---: | :---: | :---: |
 | ![Início com as próximas reservas](docs/preview/03-inicio-colaborador.png) | ![Salas com andar, capacidade e descrição](docs/preview/04b-catalogo-salas.png) | ![Mapa da sala com 12 lugares](docs/preview/06d-mapa-de-lugares.png) |
-| **Mapa de sala individual** | **Minhas reservas** | **Alterar reserva** |
-| ![Mapa da cabine de uma pessoa](docs/preview/06e-mapa-sala-individual.png) | ![Reservas confirmadas e aguardando aprovação](docs/preview/07-minhas-reservas.png) | ![Alteração e cancelamento de reserva](docs/preview/08-detalhe-reserva.png) |
+| **Mapa de sala individual** | **Minhas reservas** | **Nova reserva** |
+| ![Mapa da cabine de uma pessoa](docs/preview/06e-mapa-sala-individual.png) | ![Reservas confirmadas e aguardando aprovação](docs/preview/07-minhas-reservas.png) | ![Categorias para escolher o tipo de reserva](docs/preview/06-nova-reserva.png) |
 
 ### Gerente
 
