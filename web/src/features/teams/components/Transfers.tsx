@@ -7,13 +7,21 @@ import { Button } from '@/components/ui/button';
 import { clearErrors, useAction } from '@/lib/use-action';
 import { cancelTransfer, requestTransfer } from '../api';
 import { teamKeys, useSentTransfers, useTeamDirectory, useTransferCandidates } from '../queries';
-import type { Team } from '../types';
+import type { Named } from '../types';
 
 /** UC07, UC32: o gerente pede pela origem ou pelo destino e cancela o que pediu (RF11, RF67). */
-export function Transfers({ teams }: { teams?: Team[] }) {
+export function Transfers({
+  teams,
+  page,
+  onPageChange,
+}: {
+  teams?: Named[];
+  page: number;
+  onPageChange: (page: number) => void;
+}) {
   const candidates = useTransferCandidates();
   const directory = useTeamDirectory();
-  const sent = useSentTransfers();
+  const sent = useSentTransfers(page);
   const [userId, setUserId] = useState('');
   const [toTeamId, setToTeamId] = useState('');
   const request = useAction(requestTransfer, [teamKeys.transfers]);
@@ -86,8 +94,9 @@ export function Transfers({ teams }: { teams?: Team[] }) {
       <QueryList
         label="Transferências que você pediu"
         query={sent}
-        items={sent.data}
+        items={sent.data?.items}
         empty="Nenhuma transferência aguardando resposta."
+        pagination={{ page, data: sent.data, onPageChange }}
       >
         {(one) => (
           <>

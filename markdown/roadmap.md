@@ -211,6 +211,20 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 
 ---
 
+## Fase 10 — Listas, filtros e ajustes de tela
+
+**Objetivo:** listas paginadas na API, filtros de reservas, calendário também para equipamento e veículo e ajustes visuais pedidos pela pessoa responsável.
+
+| # | Tarefa | Status | Origem |
+|---|---|---|---|
+| 10.1 | Sininho, ícone de equipamentos e ícone do Sair ([FE-25](../tasks/ui/FE-25-sininho-icones/card.md)) | feito | RNF33 |
+| 10.2 | Paginação das listas na API e no front ([BE-33](../tasks/infra/BE-33-paginacao-listas/card.md)) | feito | RNF35 |
+| 10.3 | Filtros e paginação de reservas e pendências ([FE-26](../tasks/reservas/FE-26-filtros-reservas/card.md)) | feito | RF90, RNF35 |
+| 10.4 | Nova apresentação da aba Equipes ([FE-27](../tasks/equipes/FE-27-tela-equipes/card.md)) | feito | RNF33, RNF35 |
+| 10.5 | Equipamento e veículo no calendário ([FE-28](../tasks/reservas/FE-28-calendario-equipamento-veiculo/card.md)) | feito | RF91, ADR 0020 |
+
+---
+
 ## Fora do MVP
 
 Não entram no roadmap: notificação por e-mail, calendários externos, app nativo, check-in, relatórios, cobrança, recriação de reservas na reativação, assento nomeado e reserva de vários itens numa só reserva, exportação de dados pelo usuário, fuso configurável, múltiplas instâncias, balanceador, Redis, filas e WebSocket.

@@ -166,3 +166,7 @@ export async function reserve(
 export const statusOf = async (app: TestApp, reservationId: string) =>
   (await app.db.prisma.reservationStatusControl.findUniqueOrThrow({ where: { reservationId } }))
     .status;
+
+/** Os itens de uma resposta paginada (RNF35). */
+export const itemsOf = <T = Record<string, unknown>>(response: { body: unknown }) =>
+  (response.body as { items: T[] }).items;

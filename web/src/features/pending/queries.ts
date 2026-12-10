@@ -1,17 +1,41 @@
-import { useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
 import { LIVE } from '@/lib/query';
-import { fetchPending } from './api';
-import type { PendingType } from './types';
+import {
+  fetchPendingManagerRequests,
+  fetchPendingReservations,
+  fetchPendingTransfers,
+  type PendingReservationParams,
+} from './api';
 
 export const pendingKeys = {
   all: ['pending'] as const,
-  list: (type?: PendingType, teamId?: string) =>
-    [...pendingKeys.all, type ?? 'all', teamId ?? 'all'] as const,
+  reservations: (params: PendingReservationParams) =>
+    [...pendingKeys.all, 'reservations', params] as const,
+  transfers: (teamId: string | undefined, page: number) =>
+    [...pendingKeys.all, 'transfers', teamId ?? 'all', page] as const,
+  managerRequests: (teamId: string | undefined, page: number) =>
+    [...pendingKeys.all, 'managerRequests', teamId ?? 'all', page] as const,
 };
 
-export const usePending = (type?: PendingType, teamId?: string) =>
+const OPTIONS = { placeholderData: keepPreviousData, ...LIVE };
+
+export const usePendingReservations = (params: PendingReservationParams) =>
   useQuery({
-    queryKey: pendingKeys.list(type, teamId),
-    queryFn: () => fetchPending(type, teamId),
-    ...LIVE,
+    queryKey: pendingKeys.reservations(params),
+    queryFn: () => fetchPendingReservations(params),
+    ...OPTIONS,
+  });
+
+export const usePendingTransfers = (teamId: string | undefined, page: number) =>
+  useQuery({
+    queryKey: pendingKeys.transfers(teamId, page),
+    queryFn: () => fetchPendingTransfers({ teamId, page }),
+    ...OPTIONS,
+  });
+
+export const usePendingManagerRequests = (teamId: string | undefined, page: number) =>
+  useQuery({
+    queryKey: pendingKeys.managerRequests(teamId, page),
+    queryFn: () => fetchPendingManagerRequests({ teamId, page }),
+    ...OPTIONS,
   });

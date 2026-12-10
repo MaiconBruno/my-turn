@@ -7,29 +7,44 @@ import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
 import { sessionQuery } from '@/features/auth/queries';
 import { CategoryIcon } from '@/features/resources/components/CategoryIcon';
-import { useTeams } from '@/features/teams/queries';
+import { useTeamOptions } from '@/features/teams/queries';
+import type { Paged } from '@/lib/pagination';
+import type { ReservationFilterValues } from '../filters';
 import { useMine, useTeamReservations } from '../queries';
 import type { Reservation, Scope } from '../types';
+import { ReservationFilters } from './ReservationFilters';
 import { ReservationSummary } from './ReservationSummary';
 
-/** A API devolve no máximo isto por lista. */
-const PAGE_LIMIT = 100;
-
-export interface ListFilters {
+export interface ListFilters extends ReservationFilterValues {
   team: boolean;
   scope: Scope;
   teamId?: string;
+  page: number;
 }
 
-interface Props extends ListFilters {
+interface Props {
+  filters: ListFilters;
   onChange: (filters: ListFilters) => void;
 }
 
 /** UC20, UC21: minhas reservas e, para gerente e administrador, as da equipe. */
-export function ReservationsPage({ team, scope, teamId, onChange }: Props) {
+export function ReservationsPage({ filters, onChange }: Props) {
   const { data: user } = useSuspenseQuery(sessionQuery);
   const staff = user?.role !== 'collaborator';
-  const showTeam = staff && team;
+  const showTeam = staff && filters.team;
+  const { team, scope, teamId, page, ...common } = filters;
+  // RF58: com mais de uma equipe, dá para filtrar por ela.
+  const teams = useTeamOptions();
+  const options = showTeam ? (teams.data ?? []) : [];
+  // Equipe na URL que deixou de ser do gerente é ignorada.
+  const selected = options.some((item) => item.id === teamId) ? teamId : undefined;
+  /** Filtro novo volta para a primeira página. */
+  const change = (patch: Partial<ListFilters>) => {
+    onChange({ ...filters, page: 1, ...patch });
+  };
+  const goTo = (next: number) => {
+    onChange({ ...filters, page: next });
+  };
 
   return (
     <Page title="Reservas">
@@ -37,14 +52,21 @@ export function ReservationsPage({ team, scope, teamId, onChange }: Props) {
         <Link to="/reservas/nova">Nova reserva</Link>
       </Button>
       <Section title="Filtros">
-        <div className="grid gap-3 sm:grid-cols-3">
+        {showTeam && <ErrorAlert errors={[teams.error]} />}
+        <ReservationFilters
+          value={common}
+          withStatus
+          onChange={(value) => {
+            onChange({ team, scope, teamId, page: 1, ...value });
+          }}
+        >
           {staff && (
             <SelectField
               id="lista"
               label="Mostrar"
               value={showTeam ? 'team' : 'mine'}
               onChange={(event) => {
-                onChange({ team: event.target.value === 'team', scope });
+                change({ team: event.target.value === 'team', teamId: undefined });
               }}
               options={[
                 { value: 'mine', label: 'Minhas reservas' },
@@ -57,25 +79,33 @@ export function ReservationsPage({ team, scope, teamId, onChange }: Props) {
             label="Período"
             value={scope}
             onChange={(event) => {
-              onChange({ team, scope: event.target.value as Scope, teamId });
+              change({ scope: event.target.value as Scope });
             }}
             options={[
               { value: 'upcoming', label: 'Próximas e em andamento' },
               { value: 'past', label: 'Anteriores' },
             ]}
           />
-        </div>
+          {options.length > 1 && (
+            <SelectField
+              id="equipe"
+              label="Filtrar por equipe"
+              value={selected ?? ''}
+              onChange={(event) => {
+                change({ teamId: event.target.value || undefined });
+              }}
+              options={[
+                { value: '', label: 'Todas' },
+                ...options.map((item) => ({ value: item.id, label: item.name })),
+              ]}
+            />
+          )}
+        </ReservationFilters>
       </Section>
       {showTeam ? (
-        <TeamList
-          scope={scope}
-          teamId={teamId}
-          onTeamChange={(value) => {
-            onChange({ team, scope, teamId: value });
-          }}
-        />
+        <TeamList params={{ ...common, scope, page, teamId: selected }} onPageChange={goTo} />
       ) : (
-        <MyList scope={scope} />
+        <MyList params={{ ...common, scope, page }} onPageChange={goTo} />
       )}
     </Page>
   );
@@ -84,26 +114,26 @@ export function ReservationsPage({ team, scope, teamId, onChange }: Props) {
 function List({
   label,
   query,
-  items,
+  data,
+  page,
+  onPageChange,
   showOwner,
 }: {
   label: string;
   query: ReturnType<typeof useMine>;
-  items: Reservation[] | undefined;
+  data: Paged<Reservation> | undefined;
+  page: number;
+  onPageChange: (page: number) => void;
   showOwner: boolean;
 }) {
   return (
     <Section title={label}>
-      {items?.length === PAGE_LIMIT && (
-        <p role="status" className="text-sm text-muted-foreground">
-          Mostrando só as {PAGE_LIMIT} primeiras reservas.
-        </p>
-      )}
       <QueryList
         label={label}
         query={query}
-        items={items}
+        items={data?.items}
         empty="Nenhuma reserva neste período."
+        pagination={{ page, data, onPageChange }}
         grid
         subtle
       >
@@ -126,41 +156,42 @@ function List({
   );
 }
 
-function MyList({ scope }: { scope: Scope }) {
-  const mine = useMine(scope);
-  return <List label="Minhas reservas" query={mine} items={mine.data} showOwner={false} />;
+function MyList({
+  params,
+  onPageChange,
+}: {
+  params: Parameters<typeof useMine>[0];
+  onPageChange: (page: number) => void;
+}) {
+  const mine = useMine(params);
+  return (
+    <List
+      label="Minhas reservas"
+      query={mine}
+      data={mine.data}
+      page={params.page}
+      onPageChange={onPageChange}
+      showOwner={false}
+    />
+  );
 }
 
-function TeamList(props: {
-  scope: Scope;
-  teamId?: string;
-  onTeamChange: (teamId?: string) => void;
+function TeamList({
+  params,
+  onPageChange,
+}: {
+  params: Parameters<typeof useTeamReservations>[0];
+  onPageChange: (page: number) => void;
 }) {
-  // RF58: com mais de uma equipe, dá para filtrar por ela.
-  const teams = useTeams();
-  const options = teams.data ?? [];
-  // Equipe na URL que deixou de ser do gerente é ignorada.
-  const selected = options.some((item) => item.id === props.teamId) ? props.teamId : undefined;
-  const reservations = useTeamReservations(props.scope, selected);
-
+  const reservations = useTeamReservations(params);
   return (
-    <>
-      <ErrorAlert errors={[teams.error]} />
-      {options.length > 1 && (
-        <SelectField
-          id="equipe"
-          label="Filtrar por equipe"
-          value={selected ?? ''}
-          onChange={(event) => {
-            props.onTeamChange(event.target.value || undefined);
-          }}
-          options={[
-            { value: '', label: 'Todas' },
-            ...options.map((item) => ({ value: item.id, label: item.name })),
-          ]}
-        />
-      )}
-      <List label="Reservas da equipe" query={reservations} items={reservations.data} showOwner />
-    </>
+    <List
+      label="Reservas da equipe"
+      query={reservations}
+      data={reservations.data}
+      page={params.page}
+      onPageChange={onPageChange}
+      showOwner
+    />
   );
 }

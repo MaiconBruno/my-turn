@@ -44,7 +44,7 @@ describe('notificações', () => {
         '/notifications/read-all',
       ]);
     });
-    expect(calls.some((call) => call.path === '/notifications?limit=5')).toBe(true);
+    expect(calls.some((call) => call.path === '/notifications?page=1')).toBe(true);
     await user.click(screen.getByRole('link', { name: 'Ver todas' }));
     expect(await screen.findByRole('heading', { name: 'Notificações' })).toBeInTheDocument();
   });

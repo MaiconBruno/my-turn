@@ -1,5 +1,5 @@
 import '../helpers/env-limits';
-import { reserve, startApp, statusOf, workday, type TestApp } from '../helpers/app';
+import { itemsOf, reserve, startApp, statusOf, workday, type TestApp } from '../helpers/app';
 
 type Client = Awaited<ReturnType<TestApp['signIn']>>;
 type Body = Record<string, unknown>;
@@ -62,7 +62,7 @@ describe('painel: recursos, configurações, pendências e auditoria', () => {
     expect(
       code(await admin.post('/resources', { name: 'X', category: 'workstation', capacity: 2 })),
     ).toBe('INVALID_CATEGORY_FIELDS');
-    expect((await admin.get('/resources?category=vehicle').expect(200)).body).toHaveLength(1);
+    expect(itemsOf(await admin.get('/resources?category=vehicle').expect(200))).toHaveLength(1);
     expect(code(await admin.get(`/resources/${MISSING}/deactivate-preview`))).toBe(
       'RESOURCE_NOT_FOUND',
     );
@@ -265,11 +265,8 @@ describe('painel: recursos, configurações, pendências e auditoria', () => {
       endAt: new Date(Date.now() + 90 * 60_000),
     });
 
-    const list = await admin.get('/pending?type=reservations').expect(200);
-    expect(list.body).toMatchObject({ transfers: [], managerRequests: [] });
-    expect((list.body as { reservations: unknown[] }).reservations).toContainEqual(
-      expect.objectContaining({ id: yes.id, teamName: null }),
-    );
+    const list = await admin.get('/pending/reservations').expect(200);
+    expect(itemsOf(list)).toContainEqual(expect.objectContaining({ id: yes.id, teamName: null }));
 
     const [a, b] = await Promise.all([
       admin.post(`/reservations/${yes.id}/approve`),
@@ -306,11 +303,12 @@ describe('painel: recursos, configurações, pendências e auditoria', () => {
 
     const first = await transfer(member.id);
     const handover = await request(from, 'handover');
-    const listed = await admin.get('/pending').expect(200);
-    expect(listed.body).toMatchObject({
-      transfers: [expect.objectContaining({ userName: 'Movida', toTeamName: 'Para' })],
-      managerRequests: [expect.objectContaining({ type: 'handover', teamName: 'De' })],
-    });
+    expect(itemsOf(await admin.get('/pending/transfers').expect(200))).toEqual([
+      expect.objectContaining({ userName: 'Movida', toTeamName: 'Para' }),
+    ]);
+    expect(itemsOf(await admin.get('/pending/manager-requests').expect(200))).toEqual([
+      expect.objectContaining({ type: 'handover', teamName: 'De' }),
+    ]);
 
     await admin.post(`/team-transfers/${first.id}/accept`).expect(204);
     await expect(

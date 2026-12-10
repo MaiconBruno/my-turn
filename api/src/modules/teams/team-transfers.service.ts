@@ -5,6 +5,7 @@ import { PrismaService, type TransactionClient } from '../../common/prisma/prism
 import { AuditService } from '../audit/audit.service';
 import { named, notify } from '../notifications/notify';
 import { lockMembership } from '../reservations/locking/locks';
+import { pageArgs, toPaged } from '../../common/pagination/pagination';
 
 const name = { select: { name: true } };
 
@@ -17,18 +18,22 @@ export class TeamTransfersService {
   ) {}
 
   /** UC32: os pedidos pendentes que a própria pessoa enviou. */
-  async sent(actorId: string) {
+  async sent(actorId: string, page?: number) {
+    const where = { status: 'pending' as const, requestedById: actorId };
+    const total = await this.prisma.teamTransfer.count({ where });
     const found = await this.prisma.teamTransfer.findMany({
-      where: { status: 'pending', requestedById: actorId },
+      where,
       orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
       include: { user: name, fromTeam: name, toTeam: name },
+      ...pageArgs(page),
     });
-    return found.map((one) => ({
+    const items = found.map((one) => ({
       id: one.id,
       userName: one.user.name,
       fromTeamName: one.fromTeam.name,
       toTeamName: one.toTeam.name,
     }));
+    return toPaged(items, total, page);
   }
 
   /**

@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router';
 import {
   CalendarCheck,
   Inbox,
+  LogOut,
   Menu,
   Package,
   ScrollText,
@@ -89,6 +90,7 @@ export function AppShell({ role, onLogout, actions, children }: Props) {
         <NavLinks role={role} />
         <div className="mt-auto">
           <Button variant="outline" size="sm" className="w-full" onClick={onLogout}>
+            <LogOut aria-hidden />
             Sair
           </Button>
         </div>
@@ -130,6 +132,7 @@ export function AppShell({ role, onLogout, actions, children }: Props) {
               />
               <div className="mt-auto">
                 <Button variant="outline" size="sm" className="w-full" onClick={onLogout}>
+                  <LogOut aria-hidden />
                   Sair
                 </Button>
               </div>

@@ -246,7 +246,13 @@ const SAMPLE_ITEMS: SampleItem[] = [
 ];
 
 /** Cada consulta reproduz um dos quatro estados: carregando, erro, vazia e com dados. */
+const SAMPLE_PAGES: SampleItem[] = Array.from({ length: 12 }, (_, index) => ({
+  id: `p${String(index)}`,
+  nome: `Item ${String(index + 1)}`,
+}));
+
 function QueryStates() {
+  const [page, setPage] = useState(1);
   const carregando = useQuery<SampleItem[]>({
     queryKey: ['preview', 'carregando'],
     queryFn: () => new Promise<SampleItem[]>(() => undefined),
@@ -302,6 +308,23 @@ function QueryStates() {
           query={comDados}
           items={comDados.data}
           empty="Nada por aqui."
+        >
+          {render}
+        </QueryList>
+      </div>
+      <div className="flex flex-col gap-1">
+        <p className="text-sm text-muted-foreground">Paginada (10 por página, RNF35)</p>
+        <QueryList
+          label="Itens paginados"
+          query={comDados}
+          // Na tela de verdade, a página vem pronta da API.
+          items={SAMPLE_PAGES.slice((page - 1) * 10, page * 10)}
+          empty="Nada por aqui."
+          pagination={{
+            page,
+            data: { total: SAMPLE_PAGES.length, pageSize: 10 },
+            onPageChange: setPage,
+          }}
         >
           {render}
         </QueryList>

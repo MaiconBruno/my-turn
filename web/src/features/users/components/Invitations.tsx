@@ -15,9 +15,17 @@ import { inviteSchema, managerInviteSchema, ROLE_LABELS, type InviteValues } fro
 import type { Named } from '../types';
 
 /** O gerente convida colaboradores para uma equipe dele (RF04). */
-export function Invitations({ teams }: { teams: Named[] }) {
+export function Invitations({
+  teams,
+  page,
+  onPageChange,
+}: {
+  teams: Named[];
+  page: number;
+  onPageChange: (page: number) => void;
+}) {
   const isManager = useIsManager();
-  const invitations = useInvitations();
+  const invitations = useInvitations(page);
   const send = useAction(invite, [userKeys.invitations]);
   const resend = useAction(resendInvitation, [userKeys.invitations]);
   const cancel = useAction(cancelInvitation, [userKeys.invitations]);
@@ -86,8 +94,9 @@ export function Invitations({ teams }: { teams: Named[] }) {
       <QueryList
         label="Convites pendentes"
         query={invitations}
-        items={invitations.data}
+        items={invitations.data?.items}
         empty="Nenhum convite pendente."
+        pagination={{ page, data: invitations.data, onPageChange }}
       >
         {(one) => (
           <>

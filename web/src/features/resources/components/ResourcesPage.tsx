@@ -13,7 +13,7 @@ import {
   reactivate,
   updateResource,
 } from '../api';
-import { resourceKeys, useResources } from '../queries';
+import { resourceKeys } from '../queries';
 import type { ResourceValues } from '../schemas';
 import type { Resource } from '../types';
 import { ResourceCard } from './ResourceCard';
@@ -21,8 +21,8 @@ import { ResourceBrowser, type CategoryProps } from './ResourceBrowser';
 import { ResourceForm } from './ResourceForm';
 
 /** UC10, UC11, UC30. */
-export function ResourcesPage({ category, onCategoryChange }: CategoryProps) {
-  const resources = useResources(category);
+export function ResourcesPage(props: CategoryProps) {
+  const { category, onCategoryChange } = props;
   const [editing, setEditing] = useState<Resource>();
   const [saving, setSaving] = useState<{ resource: Resource; values: ResourceValues }>();
   const [deactivating, setDeactivating] = useState<Resource>();
@@ -96,13 +96,7 @@ export function ResourcesPage({ category, onCategoryChange }: CategoryProps) {
             ‹ Voltar às categorias
           </Button>
         )}
-        <ResourceBrowser
-          category={category}
-          onCategoryChange={onCategoryChange}
-          query={resources}
-          resources={resources.data}
-          empty="Nenhum recurso. Cadastre o primeiro acima."
-        >
+        <ResourceBrowser {...props} empty="Nenhum recurso. Cadastre o primeiro acima.">
           {(resource) => (
             <>
               <ResourceCard resource={resource} />

@@ -6,6 +6,38 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — PR #71 em `develop`
+
+**O que foi feito** — a pedido da pessoa responsável, que informou ter revisado e testado, as entregas da fase 10 e o ajuste do cancelamento entraram em `develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o controle de PRs.
+
+**Pendente** — validação para promover `develop` para `main`.
+
+## 2026-12-10 — Detalhe da reserva: cancelar no topo (UC18)
+
+**O que foi feito** — pedido da pessoa responsável: saiu o cartão "Cancelamento"; o botão "Cancelar reserva" fica à direita do cartão do topo, com o resumo. O motivo e a confirmação abrem no mesmo cartão.
+
+**Arquivos principais** — `web/src/features/reservations/components/ReservationPage.tsx`.
+
+**Documentação** — nada mais mudou.
+
+## 2026-12-10 — Listas paginadas, filtros de reservas, calendário e ajustes de tela (RF90, RF91, RNF35)
+
+**O que foi feito** — pedido da pessoa responsável. Todas as listas visíveis passam a vir paginadas da API, em páginas de 10; reservas e pendências ganham filtros; equipamento e veículo são reservados no calendário, como as salas; a aba Equipes vira lista com detalhe; sino e ícone de equipamentos no padrão dos demais; ícone no botão "Sair".
+
+**Decisões e ADRs** — ADR 0020 (calendário para equipamento e veículo). Seletores, agenda, calendário e confirmação de impacto continuam completos, por rotas `…/options` quando preciso. As rotas de lista mudaram de formato (`{ items, total, page, pageSize }`) e `/pending` virou três rotas. A caixa de brinquedos do RF88 foi trocada por um ícone no padrão das outras categorias.
+
+**Arquivos principais** — `api/src/common/pagination/`, `reservations/queries/filters.ts`, `web/src/components/shared/Pager.tsx`, `QueryList.tsx`, `agenda/AgendaRangeCalendar.tsx`, `PeriodBooking.tsx`, `TeamsPage.tsx`, `test/integration/lists.spec.ts`.
+
+**Documentação** — requisitos, ADR 0020, arquitetura, casos de uso, glossário, `web/CLAUDE.md`, skill `nova-tela-web`, cards e roadmaps da fase 10.
+
+**Pendente** — nada; entrou em `develop` pelo PR #71.
+
 ## 2026-12-10 — PRs #66 a #70 em `develop`
 
 **O que foi feito** — a pedido da pessoa responsável, os PRs empilhados entraram em `develop`, em ordem: #66, #67, #68, #69 e #70. Antes, o E2E passou no topo da pilha (22/22). O ambiente local foi zerado e reconstruído para teste, com os dados de exemplo.

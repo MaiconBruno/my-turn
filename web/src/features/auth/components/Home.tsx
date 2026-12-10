@@ -14,10 +14,9 @@ import { BlockedNotice } from '@/components/shared/BlockedNotice';
 /** Página inicial: as próximas reservas da pessoa (UC20) e o atalho para reservar. */
 export function Home() {
   const { data: user } = useSuspenseQuery(sessionQuery);
-  const mine = useMine('upcoming');
-  const next = mine.data
-    ?.filter((item) => item.status === 'pending' || item.status === 'confirmed')
-    .slice(0, 5);
+  // O filtro é da API: cancelada não pode ocupar lugar na página.
+  const mine = useMine({ scope: 'upcoming', page: 1, status: 'pending,confirmed' });
+  const next = mine.data?.items.slice(0, 5);
 
   return (
     <Page title={`Olá, ${user?.name ?? ''}`}>

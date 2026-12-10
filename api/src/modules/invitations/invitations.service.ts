@@ -10,6 +10,7 @@ import { toSessionUser, type Authenticated } from '../auth/auth.service';
 import { assertStrongPassword, hashPassword } from '../auth/password';
 import { MailService } from '../mail/mail.service';
 import { lockMembership } from '../reservations/locking/locks';
+import { pageArgs, toPaged } from '../../common/pagination/pagination';
 
 /** RF63. */
 const VALIDITY_MS = 7 * 24 * 60 * 60 * 1000;
@@ -37,14 +38,17 @@ export class InvitationsService {
   ) {}
 
   /** O gerente vê só os convites que enviou, com o e-mail mascarado (RF64, RF82). */
-  async listPending(actor: Actor) {
+  async listPending(actor: Actor, page?: number) {
     const own = actor.role === 'admin' ? {} : { invitedById: actor.id };
+    const where = { ...PENDING, ...own };
+    const total = await this.prisma.invitation.count({ where });
     const invitations = await this.prisma.invitation.findMany({
-      where: { ...PENDING, ...own },
+      where,
       orderBy: [{ createdAt: 'desc' }, { id: 'asc' }],
       include: { team: true, invitedBy: { select: { name: true } } },
+      ...pageArgs(page),
     });
-    return invitations.map((one) => ({
+    const items = invitations.map((one) => ({
       id: one.id,
       email: actor.role === 'admin' ? one.email : maskEmail(one.email),
       role: one.role,
@@ -53,6 +57,7 @@ export class InvitationsService {
       expiresAt: one.expiresAt,
       isExpired: one.expiresAt <= new Date(),
     }));
+    return toPaged(items, total, page);
   }
 
   /** UC02, RF03, RF04, RF65. */

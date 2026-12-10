@@ -79,7 +79,7 @@ describe('tela de usuários', () => {
 
     await person.selectOptions(filter, 't1');
     await waitFor(() => {
-      expect(calls.map((c) => c.path)).toContain('/users?teamId=t1');
+      expect(calls.map((c) => c.path)).toContain('/users?teamId=t1&page=1');
     });
     expect(router.state.location.search).toEqual({ equipe: 't1' });
     await person.selectOptions(filter, '');

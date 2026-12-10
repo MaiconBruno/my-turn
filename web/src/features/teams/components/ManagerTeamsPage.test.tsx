@@ -65,7 +65,7 @@ describe('tela de equipes do gerente', () => {
     const { user, calls } = await open();
     const product = await region('Produto');
 
-    expect(product.getByText('ca***@falqon.test')).toBeInTheDocument();
+    expect(await product.findByText('ca***@falqon.test')).toBeInTheDocument();
     expect(product.queryByRole('button', { name: /Remover/ })).not.toBeInTheDocument();
     expect(product.queryByRole('option', { name: 'Presa' })).not.toBeInTheDocument();
     await user.type(product.getByLabelText('Nome de Produto'), ' Digital');
@@ -200,7 +200,7 @@ describe('tela de equipes do gerente', () => {
     const to = product.getByLabelText('Gerente que recebe o pedido de Produto');
     const send = product.getByRole('button', { name: 'Enviar pedido' });
 
-    expect(product.getByText('Nenhum colaborador.')).toBeInTheDocument();
+    expect(await product.findByText('Nenhum colaborador.')).toBeInTheDocument();
     await product.findByRole('option', { name: 'Otávio' });
     expect(within(to).queryByRole('option', { name: 'Rafa' })).not.toBeInTheDocument();
     await user.selectOptions(type, 'handover');

@@ -34,6 +34,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [INF-04](infra/INF-04-e2e-playwright/roadmap.md) | Playwright em `e2e/` | 1 | feito | INF-01, INF-02 |
 | [INF-05](infra/INF-05-seed-e2e/roadmap.md) | Seed próprio do E2E | 2 | feito | INF-04, BE-06 |
 | [INF-06](infra/INF-06-publicacao-cloudflare/roadmap.md) | Publicação no Cloudflare Pages | 8 | a fazer | FE-17, BE-29 |
+| [BE-33](infra/BE-33-paginacao-listas/roadmap.md) | Paginação das listas na API e no front | 10 | feito | — |
 
 ## Interface (design) (`ui`)
 
@@ -48,6 +49,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [R.7](ui/R7-toast-sonner/roadmap.md) | Toast de sucesso e erro com sonner | redesenho | feito | R.5 |
 | [R.6](ui/R6-telas-em-bento/roadmap.md) | Telas em bento | redesenho | feito | R.5, R.9, R.7 |
 | [R.10](ui/R10-aplicar-componentes-da-vitrine/roadmap.md) | Aplicar os componentes da vitrine em todos os fluxos | redesenho | feito | R.5, R.9, R.7, R.6 |
+| [FE-25](ui/FE-25-sininho-icones/roadmap.md) | Sininho, ícone de equipamentos e ícone do Sair | 10 | feito | — |
 
 ## Acesso e autenticação (`acesso`)
 
@@ -76,6 +78,7 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [BE-14](equipes/BE-14-equipes/roadmap.md) | Equipes e membros | 4 | feito | BE-13, BE-27 |
 | [BE-15](equipes/BE-15-transferencias-e-pedidos/roadmap.md) | Transferências e passagem de equipe | 4 | feito | BE-14 |
 | [FE-06](equipes/FE-06-telas-equipes/roadmap.md) | Telas de equipes | 4 | feito | FE-05, BE-15 |
+| [FE-27](equipes/FE-27-tela-equipes/roadmap.md) | Nova apresentação da aba Equipes | 10 | feito | — |
 
 ## Recursos (`recursos`)
 
@@ -112,6 +115,8 @@ O roadmap por fase, que é o que falta no projeto, continua em [markdown/roadmap
 | [FE-12](reservas/FE-12-telas-de-impacto/roadmap.md) | Confirmação de impacto | 6 | feito | FE-05, FE-07, FE-08, BE-26 |
 | [FE-14](reservas/FE-14-pendencias/roadmap.md) | Tela de pendências | 7 | feito | FE-02, BE-28 |
 | [FE-23](reservas/FE-23-fluxo-reserva-passos/roadmap.md) | Fluxo de reserva em passos (referência Koalendar) | 9 | feito | FE-18, FE-19, FE-20, FE-21, FE-22 |
+| [FE-26](reservas/FE-26-filtros-reservas/roadmap.md) | Filtros e paginação de reservas e pendências | 10 | feito | — |
+| [FE-28](reservas/FE-28-calendario-equipamento-veiculo/roadmap.md) | Equipamento e veículo no calendário | 10 | feito | — |
 
 ## Configurações (`configuracoes`)
 

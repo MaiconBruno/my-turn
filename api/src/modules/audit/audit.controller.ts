@@ -1,9 +1,8 @@
 import { Controller, Get, Query } from '@nestjs/common';
 import { Roles } from '../../common/auth/decorators';
+import { pageArgs, toPaged } from '../../common/pagination/pagination';
 import { PrismaService } from '../../common/prisma/prisma.service';
 import { ListAuditDto } from './dto/list-audit.dto';
-
-export const AUDIT_PAGE_SIZE = 50;
 
 /** UC23, RF45: só leitura, só para o admin. */
 @Roles('admin')
@@ -18,11 +17,10 @@ export class AuditController {
     const found = await this.prisma.auditLog.findMany({
       where,
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      skip: (page - 1) * AUDIT_PAGE_SIZE,
-      take: AUDIT_PAGE_SIZE,
+      ...pageArgs(page),
       include: { actor: { select: { name: true } } },
     });
     const items = found.map(({ actor, ...log }) => ({ ...log, actorName: actor?.name ?? null }));
-    return { items, total, page, pageSize: AUDIT_PAGE_SIZE };
+    return toPaged(items, total, page);
   }
 }

@@ -13,7 +13,14 @@ export class UsersController {
   @Roles('admin', 'manager')
   @Get()
   list(@CurrentUser() actor: SessionUser, @Query() query: ListUsersDto) {
-    return this.users.list(actor, query.teamId);
+    return this.users.list(actor, query.teamId, query.page);
+  }
+
+  /** Conjunto completo e enxuto para os seletores (RNF35). */
+  @Roles('admin', 'manager')
+  @Get('options')
+  options(@CurrentUser() actor: SessionUser, @Query() query: ListUsersDto) {
+    return this.users.options(actor, query.teamId);
   }
 
   @Patch(':id/role')

@@ -12,7 +12,7 @@ import { resourceAgenda } from './queries/agenda';
 import {
   myReservations,
   reservationDetail,
-  type ReservationScope,
+  type ListQuery,
   searchPeople,
   teamReservations,
 } from './queries/listings';
@@ -45,12 +45,12 @@ export class ReservationsService {
     return leaveReservation(this.prisma, this.audit, actor, id);
   }
 
-  mine(actor: SessionUser, scope: ReservationScope = 'upcoming') {
-    return myReservations(this.prisma, actor, scope);
+  mine(actor: SessionUser, query: ListQuery) {
+    return myReservations(this.prisma, actor, query);
   }
 
-  team(actor: SessionUser, scope: ReservationScope = 'upcoming', teamId?: string) {
-    return teamReservations(this.prisma, actor, scope, teamId);
+  team(actor: SessionUser, query: ListQuery) {
+    return teamReservations(this.prisma, actor, query);
   }
 
   detail(actor: SessionUser, id: string) {

@@ -6,7 +6,7 @@ import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
 import { useIsManager } from '@/features/auth/queries';
-import { teamKeys, useTeams } from '@/features/teams/queries';
+import { teamKeys, useTeamOptions } from '@/features/teams/queries';
 import { useAction } from '@/lib/use-action';
 import { applyImpact, changeRole, previewImpact, unblockUser } from '../api';
 import { userKeys, useUsers } from '../queries';
@@ -27,15 +27,26 @@ const WARNINGS = {
 const TITLES = { block: 'Bloquear', anonymize: 'Anonimizar' };
 
 interface Props {
+  page: number;
+  onPageChange: (page: number) => void;
+  invitationsPage: number;
+  onInvitationsPageChange: (page: number) => void;
   teamId?: string;
   onTeamChange: (teamId?: string) => void;
 }
 
 /** UC27 e convites (UC02, UC31). Nível, bloqueio e anonimização (UC04, UC05, UC34) só do admin. */
-export function UsersPage({ teamId, onTeamChange }: Props) {
+export function UsersPage({
+  teamId,
+  onTeamChange,
+  page,
+  onPageChange,
+  invitationsPage,
+  onInvitationsPageChange,
+}: Props) {
   const isManager = useIsManager();
-  const users = useUsers(teamId);
-  const teams = useTeams();
+  const users = useUsers(teamId, page);
+  const teams = useTeamOptions();
   const [pending, setPending] = useState<{ user: User; action: 'block' | 'anonymize' }>();
   const role = useAction(
     (input: { id: string; role: Role }) => changeRole(input.id, input.role),
@@ -46,7 +57,7 @@ export function UsersPage({ teamId, onTeamChange }: Props) {
 
   return (
     <Page title="Usuários">
-      <Invitations teams={teamList} />
+      <Invitations teams={teamList} page={invitationsPage} onPageChange={onInvitationsPageChange} />
       {pending && (
         <ImpactConfirm
           key={`${pending.action}-${pending.user.id}`}
@@ -78,8 +89,9 @@ export function UsersPage({ teamId, onTeamChange }: Props) {
         <QueryList
           label="Usuários"
           query={users}
-          items={users.data}
+          items={users.data?.items}
           empty="Nenhum usuário neste filtro."
+          pagination={{ page, data: users.data, onPageChange }}
         >
           {(user) => (
             <>

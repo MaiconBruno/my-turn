@@ -100,3 +100,7 @@ it('RF26: mostra o conflito de pessoa devolvido pela API', async () => {
 ## 9. Fechar
 
 `make check`, depois a skill `fechar-tarefa`.
+
+## Listas (RNF35)
+
+Toda lista vinda da API é um `QueryList` paginado pela API, no máximo 10 itens por página: `PageQueryDto` e `toPaged` em `api/src/common/pagination/`; no front, `Paged<T>` e `toPage` em `lib/pagination.ts`, `pagination={{ page, data, onPageChange }}` no `QueryList`, `placeholderData: keepPreviousData` no hook e a página na URL. Seletor não usa a lista paginada: usa a rota `…/options`.

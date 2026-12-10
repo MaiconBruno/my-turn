@@ -441,10 +441,10 @@ describe('mapa do espaço com reserva no período', () => {
     expect(await screen.findByRole('alert')).toBeInTheDocument();
   });
 
-  it('ADR 0016: veículo não tem mapa do espaço e segue no formulário', async () => {
+  it('ADR 0020: veículo não tem mapa do espaço; escolhe os dias no calendário', async () => {
     open([], { extra: { category: 'vehicle', capacity: 5 } });
 
-    expect(await screen.findByRole('button', { name: 'Continuar' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Escolher data' })).toBeInTheDocument();
     expect(screen.queryByRole('group', { name: 'Mapa do espaço' })).not.toBeInTheDocument();
   });
 });

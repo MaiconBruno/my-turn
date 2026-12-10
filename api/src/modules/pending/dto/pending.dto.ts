@@ -1,12 +1,9 @@
-import { IsIn, IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { IsOptional, IsString, IsUUID, MaxLength } from 'class-validator';
+import { PageQueryDto } from '../../../common/pagination/page-query.dto';
 import { Trim } from '../../../common/errors/request-input';
 
-export class ListPendingDto {
-  @IsOptional()
-  @IsIn(['reservations', 'transfers', 'managerRequests'])
-  type?: 'reservations' | 'transfers' | 'managerRequests';
-
-  /** RF58: filtro por equipe do gerente com mais de uma. */
+/** RF58: filtro por equipe do gerente com mais de uma. */
+export class ListPendingDto extends PageQueryDto {
   @IsOptional()
   @IsUUID()
   teamId?: string;

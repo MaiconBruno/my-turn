@@ -19,6 +19,7 @@ import { lockMembership, lockPeople, lockResources } from '../reservations/locki
 import { assertNotLastManager, cancelRequestsOf, moveCollaborator } from '../teams/membership';
 import { forgetName } from '../notifications/notify';
 import { forgetInReasons } from './forget-reasons';
+import { pageArgs, toPaged } from '../../common/pagination/pagination';
 
 export const REMOVED_NAME = 'Usuário removido';
 
@@ -39,14 +40,16 @@ export class UsersService {
    * UC27: o admin vê todos, com filtro por equipe (membros e gerentes) e o e-mail completo. O
    * gerente vê os membros das equipes dele e quem está sem equipe (RF51), com o e-mail mascarado.
    */
-  async list(actor: Actor, teamId?: string) {
+  async list(actor: Actor, teamId?: string, page?: number) {
     const where = await this.listFilter(actor, teamId);
+    const total = await this.prisma.user.count({ where });
     const users = await this.prisma.user.findMany({
       where,
       orderBy: [{ name: 'asc' }, { id: 'asc' }],
       include: { team: true, managedTeams: { include: { team: true } } },
+      ...pageArgs(page),
     });
-    return users.map((user) => ({
+    const items = users.map((user) => ({
       id: user.id,
       name: user.name,
       email: emailFor(actor, user),
@@ -55,6 +58,24 @@ export class UsersService {
       isAnonymized: user.anonymizedAt !== null,
       team: user.team && { id: user.team.id, name: user.team.name },
       managedTeams: user.managedTeams.map(({ team }) => ({ id: team.id, name: team.name })),
+    }));
+    return toPaged(items, total, page);
+  }
+
+  /** Mesmo escopo da lista, inteiro e sem e-mail: alimenta os seletores (RNF35). */
+  async options(actor: Actor, teamId?: string) {
+    const users = await this.prisma.user.findMany({
+      where: await this.listFilter(actor, teamId),
+      orderBy: [{ name: 'asc' }, { id: 'asc' }],
+      include: { team: true },
+    });
+    return users.map((user) => ({
+      id: user.id,
+      name: user.name,
+      role: user.role,
+      isBlocked: user.isBlocked,
+      isAnonymized: user.anonymizedAt !== null,
+      team: user.team && { id: user.team.id, name: user.team.name },
     }));
   }
 

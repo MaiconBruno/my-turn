@@ -1,4 +1,6 @@
 import { http } from '@/lib/http';
+import type { Paged } from '@/lib/pagination';
+import type { ReservationFilterValues } from './filters';
 import type {
   Occupancy,
   NewReservation,
@@ -14,11 +16,15 @@ export const fetchAgenda = async (resourceId: string, from: string, to: string) 
   (await http.get<ResourceAgenda>(`/resources/${resourceId}/agenda`, { params: { from, to } }))
     .data;
 
-export const fetchMine = async (scope: Scope) =>
-  (await http.get<Reservation[]>('/reservations/mine', { params: { scope } })).data;
+export type ListParams = ReservationFilterValues & { scope: Scope; page: number };
 
-export const fetchTeamReservations = async (scope: Scope, teamId?: string) =>
-  (await http.get<Reservation[]>('/reservations/team', { params: { scope, teamId } })).data;
+export const fetchMine = async (
+  params: Omit<ListParams, 'status'> & { status?: string },
+): Promise<Paged<Reservation>> =>
+  (await http.get<Paged<Reservation>>('/reservations/mine', { params })).data;
+
+export const fetchTeamReservations = async (params: ListParams & { teamId?: string }) =>
+  (await http.get<Paged<Reservation>>('/reservations/team', { params })).data;
 
 export const fetchReservation = async (id: string) =>
   (await http.get<Reservation>(`/reservations/${id}`)).data;

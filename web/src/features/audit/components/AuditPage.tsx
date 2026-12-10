@@ -1,7 +1,6 @@
 import { Page, Section } from '@/components/shared/Page';
 import { QueryList } from '@/components/shared/QueryList';
 import { SelectField } from '@/components/shared/SelectField';
-import { Button } from '@/components/ui/button';
 import { formatDateTime } from '@/lib/date';
 import { messageFor } from '@/lib/errors';
 import { AREA_LABELS, TYPE_LABELS, actionLabel } from '../labels';
@@ -22,7 +21,6 @@ interface Props {
 export function AuditPage({ filters, onChange }: Props) {
   const audit = useAudit(filters);
   const page = filters.page ?? 1;
-  const pages = audit.data ? Math.max(1, Math.ceil(audit.data.total / audit.data.pageSize)) : 1;
 
   return (
     <Page title="Auditoria">
@@ -54,6 +52,13 @@ export function AuditPage({ filters, onChange }: Props) {
           query={audit}
           items={audit.data?.items}
           empty="Nenhum registro com estes filtros."
+          pagination={{
+            page,
+            data: audit.data,
+            onPageChange: (next) => {
+              onChange({ ...filters, page: next > 1 ? next : undefined });
+            },
+          }}
         >
           {(log) => (
             <span className="flex w-full flex-col gap-1 text-sm">
@@ -77,31 +82,6 @@ export function AuditPage({ filters, onChange }: Props) {
             </span>
           )}
         </QueryList>
-        <nav aria-label="Paginação" className="flex items-center gap-3 text-sm">
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={page <= 1}
-            onClick={() => {
-              onChange({ ...filters, page: page - 1 });
-            }}
-          >
-            Anterior
-          </Button>
-          <span>
-            Página {page} de {pages}
-          </span>
-          <Button
-            variant="outline"
-            size="sm"
-            disabled={page >= pages}
-            onClick={() => {
-              onChange({ ...filters, page: page + 1 });
-            }}
-          >
-            Próxima
-          </Button>
-        </nav>
       </Section>
     </Page>
   );

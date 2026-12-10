@@ -2,8 +2,8 @@ import { Controller, Get, HttpCode, Post, Query } from '@nestjs/common';
 import { CurrentUser } from '../../common/auth/decorators';
 import type { SessionUser } from '../../common/auth/types';
 import { IdParam } from '../../common/errors/request-input';
-import { ListNotificationsDto } from './dto/notifications.dto';
 import { NotificationsService } from './notifications.service';
+import { PageQueryDto } from '../../common/pagination/page-query.dto';
 
 /** UC22: cada pessoa só enxerga e marca os próprios avisos. */
 @Controller('notifications')
@@ -11,8 +11,8 @@ export class NotificationsController {
   constructor(private readonly notifications: NotificationsService) {}
 
   @Get()
-  list(@CurrentUser() actor: SessionUser, @Query() query: ListNotificationsDto) {
-    return this.notifications.list(actor.id, query.limit);
+  list(@CurrentUser() actor: SessionUser, @Query() query: PageQueryDto) {
+    return this.notifications.list(actor.id, query.page);
   }
 
   @Get('summary')

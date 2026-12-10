@@ -16,7 +16,13 @@ export class ResourcesController {
 
   @Get()
   list(@CurrentUser() actor: SessionUser, @Query() query: ListResourcesDto) {
-    return this.resources.list(actor, query.category);
+    return this.resources.list(actor, query.category, query.page);
+  }
+
+  /** Conjunto completo para seletores e cartões de categoria (RNF35). */
+  @Get('options')
+  options(@CurrentUser() actor: SessionUser) {
+    return this.resources.options(actor);
   }
 
   @Get(':id')

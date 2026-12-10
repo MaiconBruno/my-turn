@@ -4,11 +4,11 @@ export interface Person {
   email: string;
 }
 
-export interface Team {
+export interface TeamSummary {
   id: string;
   name: string;
-  managers: Person[];
-  members: Person[];
+  managerIds: string[];
+  memberCount: number;
 }
 
 export interface Named {

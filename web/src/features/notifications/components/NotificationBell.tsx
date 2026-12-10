@@ -1,4 +1,5 @@
 import { Link } from '@tanstack/react-router';
+import { Bell } from 'lucide-react';
 import { useState } from 'react';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Button } from '@/components/ui/button';
@@ -17,12 +18,20 @@ export function NotificationBell() {
     <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <Button
-          variant="outline"
-          size="sm"
+          variant="ghost"
+          size="icon"
+          className="relative"
           aria-label={`Notificações: ${String(unread)} não lida(s)`}
         >
-          <span aria-hidden>🔔</span>
-          {unread > 0 && <span aria-hidden>{unread}</span>}
+          <Bell aria-hidden className="size-5" />
+          {unread > 0 && (
+            <span
+              aria-hidden
+              className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-destructive px-1 text-[10px] leading-none font-semibold text-white"
+            >
+              {unread > 99 ? '99+' : unread}
+            </span>
+          )}
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -43,7 +52,9 @@ export function NotificationBell() {
 }
 
 function Latest({ onNavigate }: { onNavigate: () => void }) {
-  const latest = useNotifications(5);
+  const latest = useNotifications();
+  // RF43: o resumo mostra até 5.
+  const items = latest.data?.items.slice(0, 5);
   const read = useAction(markRead, [notificationKeys.all]);
   const readAll = useAction(markAllRead, [notificationKeys.all]);
 
@@ -51,9 +62,9 @@ function Latest({ onNavigate }: { onNavigate: () => void }) {
     <>
       <ErrorAlert errors={[latest.error, read.error, readAll.error]} />
       {!latest.data && !latest.error && <p className="text-sm">Carregando…</p>}
-      {latest.data?.length === 0 && <p className="text-sm">Nenhuma notificação.</p>}
+      {items?.length === 0 && <p className="text-sm">Nenhuma notificação.</p>}
       <ul className="flex flex-col gap-3">
-        {latest.data?.map((notification) => (
+        {items?.map((notification) => (
           <li key={notification.id}>
             <NotificationItem
               notification={notification}
