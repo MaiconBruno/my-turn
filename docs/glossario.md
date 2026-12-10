@@ -46,7 +46,7 @@ Nunca `employee`, `member` nem `user` para colaborador: `user` é qualquer pesso
 
 Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipamento é por quantidade de unidades.
 
-**Planejado (ADR 0016):**
+**Mapas de reserva e listas (ADR 0016, RNF35):**
 
 | Português | Código | Significado |
 |---|---|---|
@@ -102,6 +102,7 @@ Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipam
 | escopo de equipe | `teamScope` | o que o gerente alcança |
 | máscara de e-mail | `maskEmail` | `jo***@empresa.com` |
 | calendário da agenda | `Agenda` | `components/shared/agenda/` |
+| desenho 3D da categoria e da equipe | `CategoryArt`, `TeamArt` | ilustração decorativa, sem requisito próprio |
 | reservar em nome de | `onBehalf` | gerente e admin (RF24) |
 | próximas / anteriores | `upcoming` / `past` | filtro das listas de reservas |
 
@@ -111,6 +112,7 @@ A URL fica em português (é o que o usuário vê); a pasta da feature, em ingl�
 
 | Tela | Rota (URL) | Feature |
 |---|---|---|
+| início, com as próximas reservas | `/` | `auth` |
 | entrar | `/login` | `auth` |
 | troca obrigatória de senha | `/trocar-senha` | `auth` |
 | esqueci minha senha | `/esqueci-senha` | `auth` |
@@ -128,6 +130,7 @@ A URL fica em português (é o que o usuário vê); a pasta da feature, em ingl�
 | perfil | `/perfil` | `profile` |
 | auditoria | `/auditoria` | `audit` |
 | configurações | `/configuracoes` | `settings` |
+| vitrine dos componentes (só em desenvolvimento) | `/componentes` | `preview` |
 
 ## 7. Termos proibidos
 

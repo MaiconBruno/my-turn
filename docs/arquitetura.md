@@ -1,4 +1,4 @@
-# Falqon: arquitetura (v0.4)
+# Falqon: arquitetura (v0.5)
 
 Base: `docs/casos-de-uso.md` (v0.6) e `docs/requisitos.md` (v0.4). Este documento fecha as pendências de arquitetura (seção 6 dos casos de uso) e define a estrutura do sistema, das pastas e dos fluxos principais. Não há código de implementação aqui: o objetivo é validar as decisões antes de começar.
 
@@ -7,6 +7,7 @@ Histórico:
 - v0.2 front em TanStack Router (SPA com Vite) e TanStack Query; Cloudflare como destino do front publicado; portas fora do padrão; limite de requisições; instância única da API; Redis e balanceador registrados como fora do MVP.
 - v0.3 estrutura de contexto para desenvolvimento orientado a IA: `CLAUDE.md` por nível, skills do projeto, `docs/`, `markdown/` (roadmap e histórico), README raiz, glossário, catálogo de erros, ADRs, comando único de verificação (seções 3 e 3.4).
 - v0.4 pontos da seção 13 validados com o time: calendário próprio (ADR 0011), Scalar no lugar do Swagger UI (ADR 0012), demais itens aceitos.
+- v0.5 árvores de pastas e grupos de rotas conferidos com o código (paginação, log, rotas de equipe, prévias de impacto).
 
 Status das decisões:
 - **Validada**: aprovada na conversa.
@@ -95,8 +96,11 @@ falqon/
 ├── README.md                 # para pessoas: o que é, como subir, portas, credenciais do seed, Mailpit, publicação
 ├── CLAUDE.md                 # contexto raiz para a IA (seção 3.4.1)
 ├── docker-compose.yml
+├── package.json              # só ferramentas do repositório (husky, commitlint)
+├── commitlint.config.mjs
+├── .husky/                   # hooks de commit
 ├── .env.example              # portas, credenciais do seed, SMTP, limites de requisição (sem segredos reais)
-├── Makefile                  # comandos únicos: up, down, logs, migrate, seed, test, lint, check
+├── Makefile                  # comandos únicos (`make` sozinho lista todos)
 ├── .editorconfig
 ├── .gitignore
 ├── .claude/
@@ -109,6 +113,9 @@ falqon/
 │   ├── modelagem.md          # diagrama, tabelas, enums, índices e restrições; espelha o schema.prisma
 │   ├── glossario.md          # termo de negócio ↔ nome no código (reserva → Reservation, equipe → Team…)
 │   ├── codigos-de-erro.md    # code, HTTP, mensagem em português, regra de origem (RF/RN)
+│   ├── fluxos.md             # casos de uso, estados da reserva e sequências
+│   ├── matriz-permissoes.md  # quem pode fazer o quê
+│   ├── preview/              # capturas das telas usadas no README
 │   └── adr/                  # uma decisão por arquivo, com alternativas descartadas
 │       ├── 0001-spa-tanstack-em-vez-de-nextjs.md
 │       ├── 0002-instancia-unica-sem-redis.md
@@ -118,14 +125,15 @@ falqon/
 ├── markdown/                 # acompanhamento do trabalho
 │   ├── roadmap.md            # o que falta, por fase, com status e ligação a UC/RF
 │   ├── history.md            # o que já foi feito, uma entrada por alteração ou definição
-│   └── pull-requests.md      # PRs abertos, em develop e em main
+│   ├── pull-requests.md      # PRs abertos, em develop e em main
+│   └── pendencias.md         # o que depende da pessoa responsável e limites conhecidos
 ├── docker/                   # apoio ao compose, inclusive o ambiente do E2E (ADR 0014)
 ├── e2e/                      # testes de ponta a ponta (ADR 0009)
 ├── api/
 └── web/
 ```
 
-O `Makefile` dá à IA e às pessoas os mesmos comandos. O principal é `make check`, que roda lint, verificação de tipos e testes das duas pastas: é o critério objetivo de "terminei" para a IA.
+O `Makefile` dá à IA e às pessoas os mesmos comandos. O principal é `make check`, que roda lint e verificação de tipos (`api/`, `web/`, `e2e/`), testes com cobertura e os de integração: é o critério objetivo de "terminei" para a IA.
 
 ### 3.2 API (`api/`)
 
@@ -135,7 +143,7 @@ Organizada por módulo de domínio. Cada módulo tem controller (HTTP), service 
 api/
 ├── CLAUDE.md                # contexto da IA para a API (seção 3.4.1)
 ├── Dockerfile
-├── package.json             # scripts: dev, build, lint, typecheck, test, test:integration
+├── package.json             # scripts: dev, build, lint, typecheck, test, test:cov, test:integration
 ├── tsconfig.json            # strict
 ├── eslint.config.mjs
 ├── .prettierrc
@@ -147,6 +155,7 @@ api/
 └── src/
     ├── main.ts
     ├── app.module.ts
+    ├── health/              # verificação de saúde (GET /api/health)
     ├── config/              # leitura e validação das variáveis de ambiente
     ├── common/
     │   ├── prisma/          # PrismaService e helper de transação
@@ -155,7 +164,9 @@ api/
     │   ├── rate-limit/      # configuração do throttler, chave por IP/e-mail/usuário, leitura do IP real
     │   ├── errors/          # BusinessRuleError, catálogo de códigos (espelha docs/codigos-de-erro.md), filtro global
     │   ├── time/            # conversão UTC ↔ America/Sao_Paulo, início/fim de dia
-    │   └── privacy/         # máscara de e-mail (RF82, RNF30)
+    │   ├── logging/         # log em JSON e request_id (RNF29)
+    │   ├── pagination/      # parâmetros e formato das listas paginadas (RNF35)
+    │   └── privacy/         # máscara de e-mail e de nome, URL sem token (RF82, RNF30, RNF31)
     ├── modules/
     │   ├── auth/            # login, logout, troca obrigatória, esqueci minha senha
     │   ├── profile/         # nome e senha do próprio usuário
@@ -197,17 +208,21 @@ web/
 ├── CLAUDE.md                # contexto da IA para o front (seção 3.4.1)
 ├── Dockerfile               # build do Vite + Nginx (ambiente local)
 ├── nginx.conf               # serve o build, devolve index.html nas rotas da SPA e repassa /api para a API
-├── package.json             # scripts: dev, build, lint, typecheck, test
+├── package.json             # scripts: dev, build, lint, typecheck, test, test:cov
 ├── tsconfig.json            # strict
 ├── eslint.config.mjs
 ├── .prettierrc
 ├── components.json          # configuração do Shadcn
 └── src/
-    ├── main.tsx
+    ├── main.tsx, app.tsx, router.tsx
+    ├── theme/               # cores e fonte, com teste de contraste (ADR 0015)
+    ├── test/                # setup do Vitest, render com providers, MSW
     ├── routes/              # TanStack Router por arquivos
     │   ├── __root.tsx       # layout raiz, providers
     │   ├── login.tsx, convite.$token.tsx, redefinir-senha.$token.tsx, esqueci-senha.tsx
+    │   ├── componentes.tsx  # vitrine, só em desenvolvimento
     │   └── _app/            # área logada: guarda de sessão, troca obrigatória e menu por perfil
+    │       ├── index.tsx, trocar-senha.tsx
     │       ├── recursos/, reservas/, notificacoes.tsx, perfil.tsx   # todos os perfis
     │       ├── _staff/      # gerente e admin: usuários, equipes, pendências
     │       └── _admin/      # só admin: auditoria, configurações
@@ -229,7 +244,8 @@ web/
         ├── pending/
         ├── notifications/   # sininho, popup, timeline, popup de mudança de equipe
         ├── audit/
-        └── settings/
+        ├── settings/
+        └── preview/         # vitrine dos componentes (/componentes, só em desenvolvimento)
 ```
 
 - Rotas em português na URL (o que o usuário vê); nomes de pastas de `features/` e de código em inglês.
@@ -304,7 +320,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 
 #### 3.4.3 `markdown/roadmap.md` e `markdown/history.md`
 
-**`roadmap.md`:** fases com tarefas, status (`a fazer`, `em andamento`, `feito`) e os UC/RF de cada tarefa. A IA pega a próxima tarefa daqui. O conteúdo das fases será definido numa etapa própria, depois do `schema.prisma`.
+**`roadmap.md`:** fases com tarefas, status (`a fazer`, `em andamento`, `feito`) e os UC/RF de cada tarefa. A IA pega a próxima tarefa daqui.
 
 **`history.md`:** uma entrada por alteração ou definição, a mais recente no topo:
 - data;
@@ -351,8 +367,8 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `auth` | login, logout, sessão atual, troca obrigatória, esqueci a senha, redefinir senha | UC01, UC24 |
 | `invitations` e `invitation-links` | criar, listar pendentes, reenviar, cancelar; validar token e aceitar (sem sessão, em `invitation-links`) | UC02, UC03, UC31 |
 | `profile` | ver, editar nome, trocar senha | UC33 |
-| `users` | listar paginado (filtro por equipe e busca por nome), opções para seletor, mudar nível, bloquear, desbloquear, anonimizar | UC04, UC05, UC27, UC34 |
-| `teams` | listar, nomes de todas (`directory`), criar, editar, gerentes (admin), adicionar membro, remover (admin), mover (admin) | UC06, UC25, UC28 |
+| `users` | listar paginado (filtro por equipe e busca por nome), opções para seletor, mudar nível, desbloquear; bloquear e anonimizar (com prévia) | UC04, UC05, UC27, UC34 |
+| `teams` | listar, opções para seletor, detalhar, gerentes e membros paginados, nomes de todas (`directory`), criar, editar, gerentes (admin), adicionar membro, remover (admin), mover (admin) | UC06, UC25, UC28 |
 | `team-transfers` | enviadas, candidatos (`candidates`), solicitar, cancelar; aceitar e recusar em `pending` | UC07, UC08, UC32 |
 | `team-manager-requests` | enviados, candidatos (`candidates`), passar ou integrar; aceitar e recusar em `pending` | UC26 |
 | `resources` | listar paginado (filtro por categoria), opções para seletor, detalhar, criar, editar (com prévia de impacto), inativar (com prévia), reativar | UC10, UC11, UC13, UC30 |
@@ -363,6 +379,7 @@ Cada skill é uma pasta com um `SKILL.md`. O Claude Code só encontra skills do 
 | `pending` | três listas paginadas (`/pending/reservations`, com filtros; `/pending/transfers`; `/pending/manager-requests`) | UC29 |
 | `notifications` | listar (timeline), contador de não lidas, marcar uma, marcar todas, confirmar mudança de equipe | UC09, UC22 |
 | `audit` | listar com filtro por tipo e área | UC23 |
+| `health` | verificação de saúde da API, usada pelo Docker | — |
 
 Ações com impacto (inativar, editar recurso, mudar funcionamento, bloquear, anonimizar) têm duas chamadas: uma **prévia**, que só lista as reservas afetadas, e a **execução**, que reconfere a lista dentro da transação (RNF28).
 
@@ -594,4 +611,4 @@ Lista original, mantida para referência:
 8. Itens de apoio à IA da seção 3.4.4 (glossário, catálogo de erros, `modelagem.md`, ADRs, Swagger, `make check`, `settings.json`, `seed-dev.ts`).
 9. Convenção de idioma (código em inglês, interface e documentação em português) e formato de commit.
 
-Depois da validação, os próximos passos são: o `schema.prisma` definitivo (a partir da seção 10) e o conteúdo das fases do `roadmap.md`.
+Na época, os próximos passos eram: o `schema.prisma` definitivo (a partir da seção 10) e o conteúdo das fases do `roadmap.md`.

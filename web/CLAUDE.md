@@ -66,12 +66,15 @@ URL em português, arquivo em inglês quando for código de apoio:
 ```
 /login  /esqueci-senha  /redefinir-senha/$token  /convite/$token
 _app/
-  /recursos  /recursos/$id            lista com filtro e agenda do recurso
+  /                                   início, com as próximas reservas
+  /trocar-senha                       troca obrigatória (RF47)
+  /recursos  /recursos/$id            catálogo por categoria; agenda do recurso, só consulta (ADR 0019)
   /reservas  /reservas/nova           criar, minhas, da equipe
   /reservas/$id                       detalhe: alterar, participantes, cancelar, sair
   /pendencias                         tela única de aprovações
   /equipes   /usuarios
   /notificacoes  /perfil  /auditoria  /configuracoes
+/componentes                          vitrine, só em desenvolvimento
 ```
 
 ## Notificações
