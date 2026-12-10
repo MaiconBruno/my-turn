@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Conflito da promoção para `main` (PR #79)
+
+**O que foi feito** — o #76 entrou na `main` com squash, e o #79 passou a acusar conflito. Merge da `main` em `develop` mantendo o conteúdo de `develop` (a `main` era idêntica a `develop` no #77), sem alterar arquivo do sistema.
+
+**Decisões e ADRs** — nenhuma. O PR de sincronização e as promoções para `main` entram como merge commit, sem squash.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o histórico e o painel de PRs.
+
+**Pendente** — merge do #79 pela pessoa responsável.
+
+---
+
 ## 2026-12-10 — Ajustes da revisão do PR #78
 
 **O que foi feito** — corrigidas as três citações apontadas na revisão: texto do RNF36 (a recuperação de senha mostra cadeado e chave), total de requisitos não funcionais no README e comentário do `SecurityShowcase`.
