@@ -14,17 +14,23 @@ import {
   teamKeys,
   useManagerCandidates,
   useSentManagerRequests,
+  useTeam,
   useTeamOptions,
   useTeams,
 } from '../queries';
 import { teamSchema } from '../schemas';
-import { ManagerTeamCard } from './ManagerTeamCard';
+import { teamCounts } from '../labels';
+import { ManagerTeamDetail } from './ManagerTeamDetail';
+import { TeamArt } from './TeamArt';
 import { Transfers } from './Transfers';
 
 const nameSchema = teamSchema.pick({ name: true });
 
 /** UC25, UC28, UC26, UC07 e UC32 do ponto de vista do gerente. */
 interface Props {
+  /** Equipe aberta; sem ela, a tela lista as equipes. */
+  teamId?: string;
+  onTeamSelect: (teamId?: string) => void;
   page: number;
   onPageChange: (page: number) => void;
   transfersPage: number;
@@ -34,6 +40,8 @@ interface Props {
 }
 
 export function ManagerTeamsPage({
+  teamId,
+  onTeamSelect,
   page,
   onPageChange,
   transfersPage,
@@ -42,6 +50,7 @@ export function ManagerTeamsPage({
   onRequestsPageChange,
 }: Props) {
   const teams = useTeams(page);
+  const opened = useTeam(teamId);
   const teamOptions = useTeamOptions();
   const teamless = useUserOptions('none');
   const managers = useManagerCandidates();
@@ -52,12 +61,39 @@ export function ManagerTeamsPage({
     defaultValues: { name: '' },
   });
 
+  if (teamId) {
+    return (
+      <Page title="Equipes">
+        <Button
+          variant="outline"
+          size="sm"
+          className="self-start"
+          onClick={() => {
+            onTeamSelect(undefined);
+          }}
+        >
+          ‹ Voltar às equipes
+        </Button>
+        <ErrorAlert errors={[opened.error, teamless.error, managers.error]} />
+        {opened.data && !opened.error && (
+          <ManagerTeamDetail
+            key={`${opened.data.id}-${opened.data.name}`}
+            team={opened.data}
+            teamless={teamless.data ?? []}
+            managers={managers.data ?? []}
+          />
+        )}
+        {opened.isPending && <Loading />}
+      </Page>
+    );
+  }
+
   return (
     <Page title="Equipes">
       <Section title="Nova equipe">
         <form
           noValidate
-          className="grid items-end gap-3 sm:grid-cols-2"
+          className="grid items-end gap-7.5 sm:grid-cols-2"
           onSubmit={(event) =>
             void handleSubmit((values) => {
               create.mutate(values, {
@@ -78,32 +114,45 @@ export function ManagerTeamsPage({
             Criar equipe
           </Button>
         </form>
+        <ErrorAlert errors={[create.error]} />
       </Section>
-      <ErrorAlert errors={[create.error, teams.error, teamless.error, managers.error]} />
-      {(!teams.data || teams.data.total === 0) && !teams.error && (
-        <Section title="Equipes">
-          {teams.data ? (
-            <p className="text-muted-foreground">Você ainda não gerencia nenhuma equipe.</p>
-          ) : (
-            <Loading />
-          )}
-        </Section>
-      )}
-      {teams.data?.items.map((team) => (
-        <ManagerTeamCard
-          key={`${team.id}-${team.name}`}
-          team={team}
-          teamless={teamless.data ?? []}
-          managers={managers.data ?? []}
+      <Section title="Minhas equipes">
+        <ErrorAlert errors={[teams.error]} />
+        {!teams.data && !teams.error && <Loading />}
+        {teams.data?.total === 0 && (
+          <p className="text-muted-foreground">Você ainda não gerencia nenhuma equipe.</p>
+        )}
+        {teams.data && teams.data.total > 0 && (
+          <ul aria-label="Equipes" className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {teams.data.items.map((team) => (
+              <li key={team.id}>
+                <Button
+                  variant="outline"
+                  className="h-auto w-full justify-start gap-4 p-5 text-left whitespace-normal"
+                  onClick={() => {
+                    onTeamSelect(team.id);
+                  }}
+                >
+                  <TeamArt className="size-10 shrink-0" />
+                  <span className="flex min-w-0 flex-col gap-1">
+                    <strong className="text-base wrap-anywhere">{team.name}</strong>
+                    <span className="text-sm font-normal text-muted-foreground">
+                      {teamCounts(team)}
+                    </span>
+                  </span>
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <Pager
+          label="Equipes"
+          page={page}
+          data={teams.data}
+          onPageChange={onPageChange}
+          stale={teams.isPlaceholderData}
         />
-      ))}
-      <Pager
-        label="Equipes"
-        page={page}
-        data={teams.data}
-        onPageChange={onPageChange}
-        stale={teams.isPlaceholderData}
-      />
+      </Section>
       <Transfers
         teams={teamOptions.data}
         page={transfersPage}

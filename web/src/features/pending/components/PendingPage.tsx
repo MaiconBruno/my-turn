@@ -91,7 +91,7 @@ export function PendingPage({ filters, onChange }: Props) {
             {typeAndTeam}
           </ReservationFilters>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2">{typeAndTeam}</div>
+          <div className="grid gap-x-3 gap-y-7.5 sm:grid-cols-2">{typeAndTeam}</div>
         )}
       </Section>
       {shows('reservations') && (

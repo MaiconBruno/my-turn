@@ -4,8 +4,8 @@ import type { Paged } from '@/lib/pagination';
 import type { InviteValues } from './schemas';
 import type { Invitation, Role, SentInvitation, User, UserOption } from './types';
 
-export const fetchUsers = async (teamId?: string, page?: number) =>
-  (await http.get<Paged<User>>('/users', { params: { teamId, page } })).data;
+export const fetchUsers = async (teamId?: string, page?: number, name?: string) =>
+  (await http.get<Paged<User>>('/users', { params: { teamId, page, name } })).data;
 
 export const fetchUserOptions = async (teamId?: string) =>
   (await http.get<UserOption[]>('/users/options', { params: { teamId } })).data;

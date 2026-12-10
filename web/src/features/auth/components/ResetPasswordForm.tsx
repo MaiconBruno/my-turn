@@ -35,7 +35,7 @@ export function ResetPasswordForm({ token }: { token: string }) {
       {!reset.isSuccess && link.data && (
         <form
           noValidate
-          className="flex flex-col gap-4"
+          className="flex flex-col gap-7.5"
           onSubmit={(event) =>
             void handleSubmit(({ newPassword }) => {
               reset.mutate(newPassword);

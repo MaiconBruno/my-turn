@@ -24,7 +24,7 @@ export function LoginForm({ rateLimited }: { rateLimited: boolean }) {
     <AuthCard title="Entre para reservar salas, estações, veículos e equipamentos.">
       <form
         noValidate
-        className="flex flex-col gap-4"
+        className="flex flex-col gap-7.5"
         onSubmit={(event) =>
           void handleSubmit((values) => {
             login.mutate(values);

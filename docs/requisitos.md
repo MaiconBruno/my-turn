@@ -32,8 +32,8 @@ Histórico:
 | RF79 | O último gerente de uma equipe não pode ser rebaixado nem removido sem que o administrador indique outro gerente ou transfira os colaboradores. | UC04, UC06, 3.2 |
 | RF08 | O administrador bloqueia e desbloqueia usuários. O bloqueio impede novas reservas e dispara as regras da seção 3.9 (cancelamento de reservas futuras, remoção de participações, cancelamento de sala coletiva organizada pelo bloqueado, aviso aos envolvidos). A reserva em andamento segue até o término. | UC05, 3.9 |
 | RF80 | O usuário bloqueado continua acessando o sistema para consulta, vê um aviso de conta bloqueada para reservas e é barrado em qualquer ação de reserva, mesmo com a sessão já aberta. | UC05, 3.9 |
-| RF81 | O administrador anonimiza um usuário que saiu da empresa: nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, as reservas futuras seguem a regra do bloqueio, os convites que a pessoa enviou e ninguém aceitou são cancelados, e o histórico e a auditoria continuam íntegros. O nome e o e-mail também somem dos textos de motivo digitados por qualquer pessoa (recusa, cancelamento, transferência e pedido de gerência), dos avisos e da auditoria. A ação pede confirmação e não pode ser desfeita. | UC34, 3.9, 3.13 |
-| RF50 | O administrador consulta todos os usuários, com filtro por equipe, e vincula qualquer usuário a qualquer equipe. | UC27, UC28, 3.3 |
+| RF81 | O administrador anonimiza um usuário que saiu da empresa (na tela, a ação se chama **Excluir**; o registro não é apagado): nome e e-mail são trocados por um identificador ("usuário removido"), a conta fica bloqueada de forma definitiva, as reservas futuras seguem a regra do bloqueio, os convites que a pessoa enviou e ninguém aceitou são cancelados, e o histórico e a auditoria continuam íntegros. O nome e o e-mail também somem dos textos de motivo digitados por qualquer pessoa (recusa, cancelamento, transferência e pedido de gerência), dos avisos e da auditoria. A ação pede confirmação e não pode ser desfeita. | UC34, 3.9, 3.13 |
+| RF50 | O administrador consulta todos os usuários, com filtro por equipe e busca por nome (o gerente também busca por nome no que pode ver), e vincula qualquer usuário a qualquer equipe. | UC27, UC28, 3.3 |
 | RF51 | O gerente consulta os membros das próprias equipes e a lista de colaboradores sem equipe. | UC27, 3.3 |
 | RF82 | O e-mail aparece parcialmente oculto com asteriscos (por exemplo, `jo***@empresa.com`) para todos, exceto para o próprio usuário e para o administrador. | 3.13 |
 
@@ -107,7 +107,7 @@ Histórico:
 | RF38 | O usuário consulta as próprias reservas, incluindo as participações, identificadas como tal. | UC20, 3.7 |
 | RF39 | O gerente consulta as reservas das próprias equipes com o nome de quem reservou. O administrador consulta todas. | UC21, 3.10 |
 | RF40 | Colaborador vê apenas "ocupado" nas reservas de outras pessoas. Gerente vê apenas "ocupado" nas reservas de equipes que não gerencia. | 3.10 |
-| RF90 | As listas de reservas (minhas, da equipe e pendentes) têm filtros por categoria, recurso e período; minhas e da equipe também por situação; equipe e pendentes também por equipe. Os filtros ficam na URL e nunca ampliam o que o perfil pode ver. | UC13, UC16, 3.4 |
+| RF90 | As listas de reservas (minhas, da equipe e pendentes) têm filtros por categoria, recurso e período; minhas e da equipe também por situação; equipe e pendentes também por equipe. O período é escolhido num calendário de intervalo sempre visível. Os filtros ficam na URL e nunca ampliam o que o perfil pode ver. | UC13, UC16, 3.4 |
 | RF91 | Equipamento e veículo são reservados no mesmo padrão de sala e estação: calendário visível na tela e início e fim ao lado (horário no modo por hora; primeiro e último dia no modo por dia). | UC14, 3.4 |
 
 ### 1.5 Pendências, notificações e auditoria

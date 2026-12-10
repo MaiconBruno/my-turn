@@ -41,9 +41,9 @@ export const ERROR_CATALOG = {
   CANNOT_ACT_ON_SELF: { status: 422, message: 'Você não pode fazer isso na sua própria conta.' },
   ADMIN_PROTECTED: {
     status: 422,
-    message: 'A conta do administrador não pode ser rebaixada, bloqueada nem anonimizada.',
+    message: 'A conta do administrador não pode ser rebaixada, bloqueada nem excluída.',
   },
-  USER_ALREADY_ANONYMIZED: { status: 409, message: 'Este usuário já foi anonimizado.' },
+  USER_ALREADY_ANONYMIZED: { status: 409, message: 'Este usuário já foi excluído.' },
   USER_ALREADY_BLOCKED: { status: 409, message: 'Este usuário já está bloqueado.' },
   TEAM_NOT_FOUND: { status: 404, message: 'Equipe não encontrada.' },
   MANAGER_TEAM_LIMIT: { status: 422, message: 'Este gerente já atingiu o limite de equipes.' },

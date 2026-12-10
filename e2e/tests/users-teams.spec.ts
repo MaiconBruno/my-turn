@@ -72,7 +72,7 @@ test('UC31, UC04, UC06: o admin cuida de convite, nível e membro de equipe', as
   await test.step('UC04: promove e rebaixa o colaborador', async () => {
     await open(page, 'Usuários');
     await page.reload();
-    const level = page.getByLabel(`Nível de ${memberName}`);
+    const level = page.getByLabel(`Nível de acesso de ${memberName}`);
     await findInPages(page, 'Usuários', level);
     await level.selectOption('manager');
     await findInPages(page, 'Usuários', level);

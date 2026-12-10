@@ -41,7 +41,7 @@ export function TeamsPage({ page, onPageChange, teamId, onTeamSelect }: Props) {
       <Section title="Nova equipe">
         <form
           noValidate
-          className="grid items-end gap-3 sm:grid-cols-3"
+          className="grid items-end gap-7.5 sm:grid-cols-3"
           onSubmit={(event) =>
             void handleSubmit((values) => {
               create.mutate(values, {

@@ -64,6 +64,18 @@ describe('tela de recursos', () => {
     });
   });
 
+  it('RF16: o ícone do cadastro acompanha a categoria escolhida', async () => {
+    fakeApi(reads);
+    const { user, container } = await renderRoute('/recursos');
+    const icon = () => container.querySelector('form [data-category]');
+
+    const category = await screen.findByLabelText('Categoria');
+    expect(icon()).toHaveAttribute('data-category', 'room');
+    await user.selectOptions(category, 'vehicle');
+
+    expect(icon()).toHaveAttribute('data-category', 'vehicle');
+  });
+
   it('RF69: editar mostra o impacto antes de salvar', async () => {
     const calls = fakeApi(reads, {
       'POST /resources/r1/update-preview': () => Response.json(impact),

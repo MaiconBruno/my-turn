@@ -6,6 +6,164 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Revisão e merge do PR #72 (UC26, RF56)
+
+**O que foi feito** — revisão por subagente. Corrigido o achado importante: "Enviar pedido" agora avisa "Pedido enviado.". PR #72 registrado como mergeado em `develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ManagerTeamDetail.tsx`, `pull-requests.md`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — achados menores da revisão: requisitos e casos de uso não descrevem a lista e o detalhe de equipes, a saudação e os desenhos 3D; o filtro de período não permite filtrar só "até"; o `error_log` do Nginx não mascara o nome buscado quando a API está fora; o foco do teclado não volta ao lápis depois de editar o nome da equipe.
+
+## 2026-12-10 — Desenho 3D nos cartões de equipe (UC25, RF16)
+
+**O que foi feito** — a pedido da pessoa responsável: nos cartões de `/equipes`, o ícone de linha de grupo deu lugar a um desenho 3D em SVG, no mesmo estilo dos de categoria, com 40 px.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `TeamArt.tsx`, `ManagerTeamsPage.tsx`, `CategoryArt.tsx` (exporta o sólido usado nos desenhos).
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — revisão e merge do PR #72.
+
+## 2026-12-10 — Ícones menores em /recursos (RF16)
+
+**O que foi feito** — a pedido da pessoa responsável: em `/recursos`, os desenhos 3D dos cartões de categoria e dos cartões de recurso passaram a ter 40 px de largura. As outras telas não mudaram.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `CategoryIcon.tsx`, `CategoryCards.tsx`, `ResourceBrowser.tsx`, `ResourceCard.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — revisão e merge do PR #72.
+
+## 2026-12-10 — Saudação e marca no menu, desenhos 3D maiores (RF16, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável: o menu lateral mostra "Olá, {nome}" e a marca (o ícone da aba) ao lado de "Falqon"; os desenhos 3D das categorias ficaram maiores e centralizados. Dentro dos botões eles saíam com 16 px, pelo estilo do Shadcn; corrigido.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `AppShell.tsx`, `CategoryArt.tsx`, `CategoryIcon.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Lápis no nome da equipe, ícone nos cartões e miniaturas 3D (UC25, RF16)
+
+**O que foi feito** — a pedido da pessoa responsável: na tela do gerente, "Nova equipe" vem primeiro; o nome da equipe é editado por um lápis ao lado do título, e o cartão "Dados da equipe" saiu; os cartões de equipe têm ícone de grupo; os desenhos 3D das categorias substituem os ícones de linha no catálogo, na nova reserva, nas listas de reservas e na alteração.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ManagerTeamDetail.tsx`, `ManagerTeamsPage.tsx`, `CategoryIcon.tsx`, `CategoryCards.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Equipes do gerente: lista em cartões e detalhe por equipe (UC25, UC26, UC28)
+
+**O que foi feito** — a pedido da pessoa responsável, a tela de equipes do gerente lista as equipes como cartões; ao clicar, abre o detalhe, com os blocos "Colaboradores", "Gerentes" (com passar ou integrar) e "Dados da equipe", e rótulos curtos. A equipe aberta fica na URL. A tela do admin não mudou.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ManagerTeamsPage.tsx`, `ManagerTeamDetail.tsx` (substitui `ManagerTeamCard.tsx`), rota `equipes`, testes de componente e E2E.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Cursor de mão no que é clicável (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, links, botões e caixas de seleção habilitados mostram o cursor `pointer`. Desabilitados ficam com o cursor padrão. Só lint.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/src/index.css`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Rótulos de adicionar pessoa sem negrito (RNF14)
+
+**O que foi feito** — a pessoa responsável pediu para tirar o negrito dos rótulos "Adicionar gerente" e "Adicionar ou mover colaborador" nos cartões de equipe. A primeira leitura tirou o dos títulos; isso foi desfeito e os títulos seguem com negrito. Os rótulos usam o peso leve (`font-light`), por `labelClassName` no `SelectField`. Só lint.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `TeamCard.tsx`, `ManagerTeamCard.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Espaçamento dos campos em Equipes (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, em `/equipes` os campos ficam a 30 px um do outro, também lado a lado, e os blocos dentro do cartão de equipe usam o mesmo espaço. Só lint e os testes de equipes.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/src/features/teams/components/`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Desenho 3D da categoria no cadastro de recurso (RF16, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, o cadastro de recurso mostra à direita, em 40% do cartão, uma ilustração isométrica em SVG que muda com a categoria (sala, estação, veículo e caixa de equipamentos). No celular ela não aparece. Só lint e tipos, sem suíte. Em veículo, placa, modelo e capacidade ficam lado a lado. Os quatro desenhos têm a mesma altura e tamanho.
+
+**Decisões e ADRs** — nenhuma. Os ícones pequenos das categorias seguem os mesmos.
+
+**Arquivos principais** — `CategoryArt.tsx`, `ResourceForm.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — 30 px entre os campos nas demais telas (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável, o espaço vertical de 30 px entre campos, já usado nos filtros de Reservas e Pendências, passou aos formulários das outras telas (acesso, perfil, usuários, equipes, recursos, reserva, auditoria e configurações). Só classes de espaçamento; só o lint, sem suíte.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — os formulários em `web/src/features/`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Filtros em coluna (60%) e calendário à direita (40%) (RF90)
+
+**O que foi feito** — a pedido da pessoa responsável, nos filtros de Reservas e Pendências os campos ficam um embaixo do outro, em 60% do cartão, à esquerda, e o calendário ocupa os 40% da direita (ajustado de 50/50 a pedido), com 30 px entre um campo e outro. No celular, o calendário vem abaixo dos campos. Sem testes novos nem execução da suíte, também a pedido; só o lint.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `ReservationFilters.tsx`.
+
+**Documentação** — nada mais precisou mudar.
+
+**Pendente** — merge do PR #72.
+
+## 2026-12-10 — Pequenos ajustes de tela: Excluir, busca por nome, calendário visível e cadastro de recurso (RF16, RF50, RF81, RF90, RF91)
+
+**O que foi feito** — a pedido da pessoa responsável: em Usuários e nas mensagens, "anonimizar" aparece como "Excluir" (só o texto; o comportamento é o mesmo); o campo de nível se chama "Nível de acesso"; a lista de usuários ganhou busca por nome ao lado do filtro de equipe; as datas dos filtros de Pendências e Reservas e da alteração de reserva usam o calendário sempre visível; o cadastro de recurso mostra o ícone da categoria escolhida. O `DateField` saiu. O log do Nginx mascara o nome buscado.
+
+**Decisões e ADRs** — nenhuma ADR nova. Nos filtros, um único calendário de intervalo substitui "De" e "Até" (escolha da pessoa responsável). A busca não ignora acentos.
+
+**Arquivos principais** — `ReservationFilters.tsx`, `PeriodFields.tsx`, `UsersPage.tsx`, `ResourceForm.tsx`, `users.service.ts`, `web/nginx.conf`.
+
+**Documentação** — RF50, RF81, RF90, glossário, códigos de erro, roadmap do R.10.
+
+**Revisão do PR #72** — corrigidos: a busca não apaga o que se digita durante a navegação nem enche o histórico; o calendário de intervalo acompanha a URL; erro de data volta a receber o foco; dica de como trocar o período; teste da máscara do Nginx; casos de uso e arquitetura. O `Calendar` gerado pelo Shadcn se recria a cada renderização (anterior a este PR): ficou como está.
+
+**Pendente** — merge do PR #72.
+
 ## 2026-12-10 — PR #71 em `develop`
 
 **O que foi feito** — a pedido da pessoa responsável, que informou ter revisado e testado, as entregas da fase 10 e o ajuste do cancelamento entraram em `develop`.

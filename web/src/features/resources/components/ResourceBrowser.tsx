@@ -35,7 +35,7 @@ export function ResourceBrowser({
     if (all.error) return <ErrorAlert errors={[all.error]} />;
     if (!all.data) return <Loading />;
     if (all.data.length === 0) return <p className="text-muted-foreground">{empty}</p>;
-    return <CategoryCards resources={all.data} onSelect={onCategoryChange} />;
+    return <CategoryCards resources={all.data} onSelect={onCategoryChange} iconSize="small" />;
   }
   return (
     <>

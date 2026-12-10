@@ -25,7 +25,7 @@ export function AuditPage({ filters, onChange }: Props) {
   return (
     <Page title="Auditoria">
       <Section title="Filtros">
-        <div className="grid gap-3 sm:grid-cols-2">
+        <div className="grid gap-x-3 gap-y-7.5 sm:grid-cols-2">
           <SelectField
             id="filtro-tipo"
             label="Tipo"

@@ -17,7 +17,13 @@ interface Props {
  */
 export function AgendaRangeCalendar({ from, to, onSelect, className }: Props) {
   const first = from ? dayToDate(from) : undefined;
+  // Mês controlado: acompanha o primeiro dia quando ele muda por fora (ex.: voltar do navegador).
   const [month, setMonth] = useState(first ?? new Date());
+  const [seen, setSeen] = useState(from?.slice(0, 7));
+  if (seen !== from?.slice(0, 7)) {
+    setSeen(from?.slice(0, 7));
+    if (first) setMonth(first);
+  }
   return (
     <Calendar
       mode="range"

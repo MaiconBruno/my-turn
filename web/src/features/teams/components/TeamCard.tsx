@@ -34,107 +34,111 @@ export function TeamCard({ team, users }: { team: TeamSummary; users: UserOption
 
   return (
     <Section title={team.name}>
-      <form
-        className="flex items-end gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          rename.mutate(name);
-        }}
-      >
-        <Field
-          id={`nome-${team.id}`}
-          label={`Nome de ${team.name}`}
-          value={name}
-          onChange={(event) => {
-            setName(event.target.value);
+      <div className="flex flex-col gap-7.5">
+        <form
+          className="flex items-end gap-2"
+          onSubmit={(event) => {
+            event.preventDefault();
+            rename.mutate(name);
           }}
-        />
-        <Button type="submit" variant="outline" disabled={!name.trim() || name === team.name}>
-          Renomear
-        </Button>
-      </form>
-      <ErrorAlert errors={[rename.error, managers.error, add.error, remove.error]} />
-
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="flex min-w-0 flex-col gap-3">
-          <h3 className="text-sm font-medium">Gerentes ({team.managerIds.length})</h3>
-          <SelectField
-            id={`gerente-${team.id}`}
-            label={`Adicionar gerente a ${team.name}`}
-            value=""
-            disabled={busy}
-            options={options(
-              active.filter((u) => u.role === 'manager' && !team.managerIds.includes(u.id)),
-            )}
+        >
+          <Field
+            id={`nome-${team.id}`}
+            label={`Nome de ${team.name}`}
+            value={name}
             onChange={(event) => {
-              managers.mutate([...team.managerIds, event.target.value]);
+              setName(event.target.value);
             }}
           />
-          <TeamPeople
-            teamId={team.id}
-            kind="managers"
-            label={`Gerentes de ${team.name}`}
-            empty="Nenhum gerente."
-          >
-            {(manager) => (
-              <>
-                <span className="min-w-0 text-sm break-words">{manager.name}</span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={busy}
-                  aria-label={`Remover gerente ${manager.name}`}
-                  onClick={() => {
-                    managers.mutate(team.managerIds.filter((id) => id !== manager.id));
-                  }}
-                >
-                  Remover
-                </Button>
-              </>
-            )}
-          </TeamPeople>
-        </div>
+          <Button type="submit" variant="outline" disabled={!name.trim() || name === team.name}>
+            Renomear
+          </Button>
+        </form>
+        <ErrorAlert errors={[rename.error, managers.error, add.error, remove.error]} />
 
-        <div className="flex min-w-0 flex-col gap-3">
-          <h3 className="text-sm font-medium">Colaboradores ({team.memberCount})</h3>
-          <SelectField
-            id={`membro-${team.id}`}
-            label={`Adicionar ou mover colaborador para ${team.name}`}
-            value=""
-            disabled={busy}
-            options={options(
-              active.filter((u) => u.role === 'collaborator' && u.team?.id !== team.id),
-            )}
-            onChange={(event) => {
-              add.mutate(event.target.value);
-            }}
-          />
-          <TeamPeople
-            teamId={team.id}
-            kind="members"
-            label={`Colaboradores de ${team.name}`}
-            empty="Nenhum colaborador."
-          >
-            {(member) => (
-              <>
-                <span className="flex min-w-0 flex-col text-sm wrap-anywhere">
-                  {member.name}
-                  <span className="text-muted-foreground">{member.email}</span>
-                </span>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  disabled={busy}
-                  aria-label={`Remover ${member.name}`}
-                  onClick={() => {
-                    remove.mutate(member.id);
-                  }}
-                >
-                  Remover
-                </Button>
-              </>
-            )}
-          </TeamPeople>
+        <div className="grid gap-7.5 md:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-3">
+            <h3 className="text-sm font-medium">Gerentes ({team.managerIds.length})</h3>
+            <SelectField
+              id={`gerente-${team.id}`}
+              labelClassName="font-light"
+              label={`Adicionar gerente a ${team.name}`}
+              value=""
+              disabled={busy}
+              options={options(
+                active.filter((u) => u.role === 'manager' && !team.managerIds.includes(u.id)),
+              )}
+              onChange={(event) => {
+                managers.mutate([...team.managerIds, event.target.value]);
+              }}
+            />
+            <TeamPeople
+              teamId={team.id}
+              kind="managers"
+              label={`Gerentes de ${team.name}`}
+              empty="Nenhum gerente."
+            >
+              {(manager) => (
+                <>
+                  <span className="min-w-0 text-sm break-words">{manager.name}</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={busy}
+                    aria-label={`Remover gerente ${manager.name}`}
+                    onClick={() => {
+                      managers.mutate(team.managerIds.filter((id) => id !== manager.id));
+                    }}
+                  >
+                    Remover
+                  </Button>
+                </>
+              )}
+            </TeamPeople>
+          </div>
+
+          <div className="flex min-w-0 flex-col gap-3">
+            <h3 className="text-sm font-medium">Colaboradores ({team.memberCount})</h3>
+            <SelectField
+              id={`membro-${team.id}`}
+              labelClassName="font-light"
+              label={`Adicionar ou mover colaborador para ${team.name}`}
+              value=""
+              disabled={busy}
+              options={options(
+                active.filter((u) => u.role === 'collaborator' && u.team?.id !== team.id),
+              )}
+              onChange={(event) => {
+                add.mutate(event.target.value);
+              }}
+            />
+            <TeamPeople
+              teamId={team.id}
+              kind="members"
+              label={`Colaboradores de ${team.name}`}
+              empty="Nenhum colaborador."
+            >
+              {(member) => (
+                <>
+                  <span className="flex min-w-0 flex-col text-sm wrap-anywhere">
+                    {member.name}
+                    <span className="text-muted-foreground">{member.email}</span>
+                  </span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    disabled={busy}
+                    aria-label={`Remover ${member.name}`}
+                    onClick={() => {
+                      remove.mutate(member.id);
+                    }}
+                  >
+                    Remover
+                  </Button>
+                </>
+              )}
+            </TeamPeople>
+          </div>
         </div>
       </div>
     </Section>

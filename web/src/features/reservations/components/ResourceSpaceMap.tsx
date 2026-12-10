@@ -180,7 +180,7 @@ function PeriodMap({
           : undefined;
 
   const footer = (
-    <div className="flex flex-col gap-4">
+    <div className="flex flex-col gap-7.5">
       {hint && <p className="text-center text-muted-foreground">{hint}</p>}
       {user?.isBlocked && <BlockedNotice />}
       {bookable && free && (
@@ -267,8 +267,8 @@ export function MapPeriodFields({ opening, start = '', end = '', onPeriodChange 
     onPeriodChange(nextStart || undefined, nextEnd || undefined);
   };
   return (
-    <div className="flex flex-col gap-3">
-      <div className="grid gap-3 sm:grid-cols-2">
+    <div className="flex flex-col gap-7.5">
+      <div className="grid gap-x-3 gap-y-7.5 sm:grid-cols-2">
         <Field
           id="map-start"
           label="Início"

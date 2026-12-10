@@ -88,7 +88,7 @@ Sala, estação e veículo são **individuais** (`is_exclusive = true`); equipam
 | ocupa o horário | `occupiesSlot` | `true` em pendente e confirmada |
 | é individual | `isExclusive` | alimenta a restrição de exclusão |
 | bloqueado | `isBlocked` | bloqueia reservas, não a consulta |
-| anonimizado | `anonymizedAt` | |
+| anonimizado | `anonymizedAt` | Na interface, a ação aparece como "Excluir" e o evento como "Usuário excluído"; o comportamento é a anonimização (RF81). |
 | troca obrigatória de senha | `mustChangePassword` | |
 | chave do comando | `commandId` | idempotência da criação de reserva |
 | versão | `version` | controle otimista na alteração |

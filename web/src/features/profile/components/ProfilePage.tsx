@@ -87,7 +87,7 @@ function NameForm({ profile }: { profile: Profile }) {
     <Section title="Nome">
       <form
         noValidate
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-7.5"
         onSubmit={(event) =>
           void handleSubmit(({ name }) => {
             rename.mutate(name);
@@ -121,7 +121,7 @@ function PasswordForm() {
     <Section title="Senha">
       <form
         noValidate
-        className="flex flex-col gap-3"
+        className="flex flex-col gap-7.5"
         onSubmit={(event) =>
           void handleSubmit(({ currentPassword, newPassword }) => {
             change.mutate(

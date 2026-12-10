@@ -1,22 +1,23 @@
-import { Car, DoorOpen, Monitor, ToyBrick, type LucideIcon } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import type { Category } from '../types';
+import { CategoryArt } from './CategoryArt';
 
-const ICONS: Record<Category, LucideIcon> = {
-  room: DoorOpen,
-  workstation: Monitor,
-  vehicle: Car,
-  equipment: ToyBrick,
-};
+/**
+ * Miniatura em 3D da categoria, nos cartões e nas listas; é só reforço visual, o nome da
+ * categoria aparece em texto.
+ */
+const WIDTHS = { small: 'w-10', medium: 'w-20', large: 'w-40' };
 
-/** Ícone da categoria; é só reforço visual, o nome da categoria aparece em texto. */
-export function CategoryIcon({ category }: { category: Category }) {
-  const Icon = ICONS[category];
+export function CategoryIcon({
+  category,
+  size = 'medium',
+}: {
+  category: Category;
+  size?: keyof typeof WIDTHS;
+}) {
   return (
-    <span
-      aria-hidden="true"
-      className="flex size-10 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary"
-    >
-      <Icon className="size-5" />
+    <span aria-hidden="true" className={cn('block aspect-[11/10] shrink-0', WIDTHS[size])}>
+      <CategoryArt category={category} className="size-full" />
     </span>
   );
 }
