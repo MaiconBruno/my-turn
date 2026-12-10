@@ -1,13 +1,18 @@
 import { Loading } from '@/components/shared/Loading';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { cn } from 'cn';
+import { Mail, Users, type LucideIcon } from 'lucide-react';
 import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
+import { BentoCard, BENTO_GRID_GAP } from '@/components/shared/bento/BentoCard';
 import { Page, Section } from '@/components/shared/Page';
+import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { authKeys } from '@/features/auth/queries';
 import { ownPasswordSchema, type OwnPasswordValues } from '@/features/auth/schemas';
 import { ROLE_LABELS } from '@/features/auth/labels';
+import { initials } from '@/lib/initials';
 import { useAction } from '@/lib/use-action';
 import { changeOwnPassword, renameProfile } from '../api';
 import { profileKeys, useProfile } from '../queries';
@@ -23,19 +28,51 @@ export function ProfilePage() {
       {!profile.data && !profile.error && <Loading />}
       {profile.data && (
         <>
-          <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm">
-            <dt className="text-muted-foreground">E-mail</dt>
-            <dd className="break-all">{profile.data.email}</dd>
-            <dt className="text-muted-foreground">Nível</dt>
-            <dd>{ROLE_LABELS[profile.data.role]}</dd>
-            <dt className="text-muted-foreground">Equipe</dt>
-            <dd>{profile.data.teamName ?? 'Sem equipe'}</dd>
-          </dl>
-          <NameForm profile={profile.data} />
-          <PasswordForm />
+          <Identity profile={profile.data} />
+          <div className={cn('grid items-start lg:grid-cols-2', BENTO_GRID_GAP)}>
+            <NameForm profile={profile.data} />
+            <PasswordForm />
+          </div>
         </>
       )}
     </Page>
+  );
+}
+
+/** Quem é a pessoa: o que ela vê, mas não altera aqui, além do próprio nome. */
+function Identity({ profile }: { profile: Profile }) {
+  const facts: { icon: LucideIcon; label: string; value: string }[] = [
+    { icon: Mail, label: 'E-mail', value: profile.email },
+    { icon: Users, label: 'Equipe', value: profile.teamName ?? 'Sem equipe' },
+  ];
+  return (
+    <BentoCard title="Conta" surface="highlight">
+      <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+        <span
+          aria-hidden="true"
+          className="flex size-20 shrink-0 items-center justify-center rounded-full bg-primary text-2xl font-semibold text-primary-foreground"
+        >
+          {initials(profile.name)}
+        </span>
+        <div className="flex min-w-0 flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <strong className="text-xl break-words">{profile.name}</strong>
+            <Badge variant="secondary">{ROLE_LABELS[profile.role]}</Badge>
+          </div>
+          <dl className="flex flex-col gap-1 text-sm sm:flex-row sm:flex-wrap sm:gap-x-6">
+            {facts.map(({ icon: Icon, label, value }) => (
+              <div key={label} className="flex items-center gap-2">
+                <dt>
+                  <Icon aria-hidden="true" className="size-4 text-muted-foreground" />
+                  <span className="sr-only">{label}</span>
+                </dt>
+                <dd className="break-all">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </BentoCard>
   );
 }
 
@@ -65,7 +102,7 @@ function NameForm({ profile }: { profile: Profile }) {
           {...register('name')}
         />
         <ErrorAlert errors={[rename.error]} />
-        <Button type="submit" className="self-start" disabled={rename.isPending}>
+        <Button type="submit" className="self-end" disabled={rename.isPending}>
           Salvar nome
         </Button>
       </form>
@@ -123,7 +160,7 @@ function PasswordForm() {
           {...register('confirmation')}
         />
         <ErrorAlert errors={[change.error]} />
-        <Button type="submit" className="self-start" disabled={change.isPending}>
+        <Button type="submit" className="self-end" disabled={change.isPending}>
           Alterar senha
         </Button>
       </form>
