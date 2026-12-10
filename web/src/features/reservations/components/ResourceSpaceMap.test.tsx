@@ -157,6 +157,20 @@ describe('mapa do espaço com reserva no período', () => {
     expect(writesOf(calls)).toEqual([]);
   });
 
+  it('UC15: a sala aceita participantes só até a capacidade, e dá para remover', async () => {
+    const { rendered } = open([], { extra: { ...MEETING, capacity: 3 }, total: 3 });
+    const { user } = await rendered;
+
+    await user.type(await screen.findByLabelText('Participantes'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+    await user.type(screen.getByLabelText('Participantes'), 'bi');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Bia (sem equipe)' }));
+    expect(screen.getByText('Não há mais lugares na sala.')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Remover Bia' }));
+
+    expect(screen.getByLabelText('Participantes')).toBeInTheDocument();
+  });
+
   it('RF26: ocupada no período, a cabine mostra quem reservou e não aceita reserva', async () => {
     open([entry('10:30', '12:00', { ownerName: 'Lia Souza' })]);
     const cabinSeat = await seat('Cabine');

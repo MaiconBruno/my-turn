@@ -72,6 +72,20 @@ describe('nova reserva', () => {
     }
   });
 
+  it('UC14: o formulário por hora cobra início e fim em ordem', async () => {
+    fakeApi(reads, {}, me);
+    const { user } = await renderRoute('/reservas/nova?recurso=q1&data=2030-01-07');
+
+    await user.click(await screen.findByRole('button', { name: 'Continuar' }));
+    expect(await screen.findByText('Informe o início.')).toBeInTheDocument();
+    expect(screen.getByText('Informe o fim.')).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText('Início'), '10:00');
+    await user.type(screen.getByLabelText('Fim'), '09:00');
+    await user.click(screen.getByRole('button', { name: 'Continuar' }));
+    expect(await screen.findByText('O fim precisa ser depois do início.')).toBeInTheDocument();
+  });
+
   it('RNF07: repete a chave no mesmo pedido e troca quando ele muda', async () => {
     const calls = fakeApi(
       reads,
