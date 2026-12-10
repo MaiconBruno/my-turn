@@ -86,29 +86,40 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
             {...register('layout')}
           />
         )}
-        {fieldsOf(category, layout).map((field) =>
-          field === 'bookingMode' ? (
-            <SelectField
-              key={field}
-              id={field}
-              label="Modo de reserva"
-              options={[
-                { value: 'hourly', label: 'Por horário (até 8 horas)' },
-                { value: 'daily', label: 'Por dia' },
-              ]}
-              {...register(field)}
-            />
-          ) : (
-            <Field
-              key={field}
-              id={field}
-              label={field === 'capacity' && category === 'workstation' ? 'Lugares' : LABELS[field]}
-              inputMode={field === 'capacity' || field === 'quantity' ? 'numeric' : undefined}
-              error={formState.errors[field]?.message}
-              {...register(field)}
-            />
-          ),
-        )}
+        {/* Veículo: placa, modelo e capacidade lado a lado; nas demais, seguem a grade. */}
+        <div
+          className={
+            category === 'vehicle'
+              ? 'grid items-start gap-x-3 gap-y-7.5 sm:col-span-2 sm:grid-cols-3'
+              : 'contents'
+          }
+        >
+          {fieldsOf(category, layout).map((field) =>
+            field === 'bookingMode' ? (
+              <SelectField
+                key={field}
+                id={field}
+                label="Modo de reserva"
+                options={[
+                  { value: 'hourly', label: 'Por horário (até 8 horas)' },
+                  { value: 'daily', label: 'Por dia' },
+                ]}
+                {...register(field)}
+              />
+            ) : (
+              <Field
+                key={field}
+                id={field}
+                label={
+                  field === 'capacity' && category === 'workstation' ? 'Lugares' : LABELS[field]
+                }
+                inputMode={field === 'capacity' || field === 'quantity' ? 'numeric' : undefined}
+                error={formState.errors[field]?.message}
+                {...register(field)}
+              />
+            ),
+          )}
+        </div>
         <div className="flex flex-wrap gap-2 sm:col-span-2">
           <Button type="submit" disabled={pending}>
             {resource ? 'Salvar alterações' : 'Cadastrar recurso'}
