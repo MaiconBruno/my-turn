@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — PRs #66 a #70 em `develop`
+
+**O que foi feito** — a pedido da pessoa responsável, os PRs empilhados entraram em `develop`, em ordem: #66, #67, #68, #69 e #70. Antes, o E2E passou no topo da pilha (22/22). O ambiente local foi zerado e reconstruído para teste, com os dados de exemplo.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`, `markdown/pendencias.md`.
+
+**Documentação** — só o controle de PRs e as pendências; nada mais mudou.
+
+**Pendente** — validação da pessoa responsável para promover `develop` para `main`; itens de `pendencias.md`.
+
 ## 2026-12-10 — Decisões sobre as pendências: mesa em pé, caixa de equipamentos e nome nos motivos (RF81, RF86, RF88, RNF14)
 
 **O que foi feito** — decisões da pessoa responsável: com mais de 8 lugares, a mesa compartilhada e a sala de reunião são desenhadas na vertical; as unidades livres seguem aparecendo depois do período; a categoria "Equipamentos" ganhou uma caixa de brinquedos em SVG; a anonimização passa a apagar nome e e-mail também dos motivos, avisos e auditoria. A INF-07 (gravação de tela e link do repositório) saiu do projeto: não é instrução dele.
