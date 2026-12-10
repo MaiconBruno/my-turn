@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import { Button } from '@/components/ui/button';
 import { CategoryIcon } from '@/features/resources/components/CategoryIcon';
 import { resourceDetails } from '@/features/resources/details';
+import { CATEGORY_LABELS } from '@/features/resources/schemas';
 import type { Resource } from '@/features/resources/types';
 import { bookingSchema, bookingValues, toPeriod, type BookingValues } from '../schemas';
 import type { Reservation, ReservationChange } from '../types';
@@ -43,9 +44,9 @@ export function ChangeReservationForm({ reservation, resource, change }: Props) 
         <CategoryIcon category={reservation.resource.category} />
         <span className="flex min-w-0 flex-col text-sm">
           <strong>{reservation.resource.name}</strong>
-          {resource && (
-            <span className="text-xs text-muted-foreground">{resourceDetails(resource)}</span>
-          )}
+          <span className="text-xs text-muted-foreground">
+            {resource ? resourceDetails(resource) : CATEGORY_LABELS[reservation.resource.category]}
+          </span>
         </span>
       </div>
       <PeriodFields

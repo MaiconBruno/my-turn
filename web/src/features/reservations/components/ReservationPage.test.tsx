@@ -132,11 +132,21 @@ describe('detalhe da reserva', () => {
       startAt: '2030-01-07T03:00:00Z',
       endAt: '2030-01-09T03:00:00Z',
     });
-    fakeApi(reads(daily), {}, manager);
-    await renderRoute('/reservas/r1');
+    // Sem o recurso na lista, o cartão ainda diz a categoria e dá para salvar.
+    const calls = fakeApi({ ...reads(daily), '/resources': [room] }, {}, manager);
+    const { user } = await renderRoute('/reservas/r1');
 
     expect(await screen.findByLabelText('Último dia')).toHaveTextContent('08 de janeiro de 2030');
     expect(screen.getByText('07 de janeiro de 2030 até 08 de janeiro de 2030')).toBeInTheDocument();
+    const section = screen.getByRole('region', { name: 'Alterar reserva' });
+    expect(within(section).getByText('Veículo')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Salvar alteração' }));
+    await waitFor(() => {
+      expect(writesOf(calls)[0]?.body).toMatchObject({
+        startDate: '2030-01-07',
+        endDate: '2030-01-08',
+      });
+    });
   });
 
   it('reserva encerrada não oferece ações', async () => {

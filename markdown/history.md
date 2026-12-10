@@ -14,9 +14,11 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Arquivos principais** — `ChangeReservationForm.tsx`, `ReservationPage.tsx` e teste.
 
-**Documentação** — RF35, UC17 e roadmap da FE-11; os demais não precisaram mudar.
+**Documentação** — RF35, UC17 e roadmaps da FE-10 e FE-11; os demais não precisaram mudar.
 
-**Pendente** — revisão do PR #61 (registrado em `pull-requests.md`).
+**Revisão do PR #61** — por subagente, sem bloqueios; acrescentados o teste de alteração por dia e a categoria em texto no cartão sem dados.
+
+**Pendente** — nada.
 
 ---
 
