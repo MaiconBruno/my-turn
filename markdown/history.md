@@ -12,7 +12,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Decisões e ADRs** — ADR 0022 substitui a parte de publicação da ADR 0008 (Cloudflare Pages), a pedido da pessoa responsável. `DATABASE_URL` da Aiven com `sslmode=require&uselibpqcompat=true`.
 
-**Arquivos principais** — `web/vercel.json`, `docs/adr/0022-publicacao-em-vercel-render-e-aiven.md`.
+**Arquivos principais** — PR #81; `web/vercel.json`, `docs/adr/0022-publicacao-em-vercel-render-e-aiven.md`.
 
 **Documentação** — `README.md` (linha de publicação), `docs/arquitetura.md` (aviso na seção 1.2), índice das ADRs.
 

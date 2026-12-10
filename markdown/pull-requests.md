@@ -132,7 +132,7 @@ Nenhum PR ainda.
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
-| a abrir | `chore/deploy-vercel` | `develop` | publicação (RNF17, ADR 0022) | aberto | `web/vercel.json` e ADR 0022 |
+| [#81](https://github.com/MaiconBruno/my-turn/pull/81) | `chore/deploy-vercel` | `develop` | publicação (RNF17, ADR 0022) | aberto | `web/vercel.json` e ADR 0022 |
 
 ## Plano das pendências (`markdown/plano-pendencias.md`)
 
