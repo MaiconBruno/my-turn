@@ -46,7 +46,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — README (ressalva das capturas removida), PREVIEW reordenado pelo fluxo, com seção do administrador pendente, DESTAQUES com seis telas.
 
-**PR** — [#74](https://github.com/MaiconBruno/my-turn/pull/74), aberto para `develop`, sem merge, para revisão das imagens.
+**PR** — [#74](https://github.com/MaiconBruno/my-turn/pull/74), mergeado em `develop` a pedido da pessoa responsável.
 
 **Admin** — login feito pelo navegador da aplicação; validados `/recursos`, `/usuarios`, `/configuracoes` e `/auditoria` (texto e telas). A auditoria mostrou que cada 403 de `/api/teams/options` vira registro "Recusa por regra".
 
