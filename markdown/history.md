@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — PR #75 aberto para `develop`
+
+**O que foi feito** — a pedido da pessoa responsável, a entrega da FE-29 e da versão 1.0.0 foi publicada no PR #75. O corpo do primeiro commit passou do limite do commitlint e foi recusado; a entrega inteira ficou no commit `chore(infra): versionar o app como 1.0.0`.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o painel de PRs.
+
+**Pendente** — revisão e merge.
+
+---
+
 ## 2026-12-10 — Versão 1.0.0
 
 **O que foi feito** — a pedido da pessoa responsável, o app foi versionado como 1.0.0 (raiz, `api/`, `web/`, `e2e/` e documentação da API) e ganhou um `CHANGELOG.md`.
