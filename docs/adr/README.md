@@ -11,7 +11,7 @@ Uma decisão por arquivo, com o que foi **descartado** e por quê. Serve para n�
 | [0005](0005-enums-do-postgres.md) | Estados como enums do Postgres, não tabelas de domínio | aceita |
 | [0006](0006-sessao-em-cookie-httponly.md) | Sessão em cookie `httpOnly` com JWT, usuário relido a cada requisição | aceita |
 | [0007](0007-inativacao-em-vez-de-exclusao.md) | Nada é apagado: inativação, bloqueio e anonimização | aceita |
-| [0008](0008-cloudflare-pages-e-mailpit.md) | Cloudflare Pages para o front publicado, Mailpit no local | aceita |
+| [0008](0008-cloudflare-pages-e-mailpit.md) | Cloudflare Pages para o front publicado, Mailpit no local | aceita; publicação substituída pela 0022 |
 | [0009](0009-estrategia-de-testes-e-cobertura.md) | Unitário, integração e E2E (Playwright), RTL no front, cobertura mínima de 95% | aceita |
 | [0010](0010-conventional-commits-com-commitlint.md) | Conventional Commits validados por commitlint, cabeçalho até 100 caracteres, histórico obrigatório | aceita |
 | [0011](0011-calendario-proprio-com-shadcn.md) | Agenda com calendário próprio feito com componentes Shadcn | aceita |
@@ -25,6 +25,7 @@ Uma decisão por arquivo, com o que foi **descartado** e por quê. Serve para n�
 | [0019](0019-nova-reserva-no-mapa-e-catalogo-sem-passos.md) | Reserva no mapa em "Nova reserva"; tela do recurso só com a agenda (substitui parte da 0018) | aceita |
 | [0020](0020-calendario-para-equipamento-e-veiculo.md) | Equipamento e veículo reservados no calendário (substitui parte da 0018 e da 0019) | aceita |
 | [0021](0021-fonte-propria-no-titulo-sem-sessao.md) | Fonte própria no título do login | aceita |
+| [0022](0022-publicacao-em-vercel-render-e-aiven.md) | Publicação em Vercel (front), Render (API) e Aiven (banco) (substitui parte da 0008) | aceita |
 
 ## Como escrever uma ADR
 

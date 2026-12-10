@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Publicação em Vercel, Render e Aiven (ADR 0022)
+
+**O que foi feito** — sistema publicado: banco `falqon` criado no PostgreSQL da Aiven, API na Render (`falqon-api`, Docker da pasta `api/`, migrações e seed aplicados na subida) e `web/vercel.json` para publicar o front na Vercel, repassando `/api/*` para a Render no mesmo domínio (RNF17).
+
+**Decisões e ADRs** — ADR 0022 substitui a parte de publicação da ADR 0008 (Cloudflare Pages), a pedido da pessoa responsável. `DATABASE_URL` da Aiven com `sslmode=require&uselibpqcompat=true`.
+
+**Arquivos principais** — `web/vercel.json`, `docs/adr/0022-publicacao-em-vercel-render-e-aiven.md`.
+
+**Documentação** — `README.md` (linha de publicação), `docs/arquitetura.md` (aviso na seção 1.2), índice das ADRs.
+
+**Pendente** — SMTP real na Render; IP real atrás da Vercel para o limite por IP (6.1); máscara de token nos logs da Vercel e da Render (RNF31).
+
+---
+
 ## 2026-12-10 — Conflito da promoção para `main` (PR #79)
 
 **O que foi feito** — o #76 entrou na `main` com squash, e o #79 passou a acusar conflito. Merge da `main` em `develop` mantendo o conteúdo de `develop` (a `main` era idêntica a `develop` no #77), sem alterar arquivo do sistema.

@@ -85,7 +85,7 @@ Decisões, alternativas descartadas e fluxos: [`docs/arquitetura.md`](docs/arqui
 | Back-end | Nest.js + TypeScript, Prisma ORM, class-validator, `@nestjs/throttler`, `@nestjs/schedule`, Nodemailer |
 | Banco | PostgreSQL 16 com a extensão `btree_gist` |
 | Infra local | Docker Compose: `web`, `api`, `db`, `mailpit` |
-| Publicação | Cloudflare Pages (front) + API no mesmo domínio em `/api/*` |
+| Publicação | Vercel (front) + API na Render no mesmo domínio em `/api/*` + PostgreSQL na Aiven (ADR 0022) |
 | Qualidade | ESLint, Prettier, TypeScript estrito, `make check` |
 | Testes | Jest (API), Vitest + React Testing Library + MSW (front), Playwright (E2E), cobertura mínima de 95% |
 | Commits | Conventional Commits validados por commitlint + husky |

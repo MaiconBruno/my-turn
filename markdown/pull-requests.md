@@ -128,6 +128,12 @@ Nenhum PR ainda.
 | [#28](https://github.com/MaiconBruno/my-turn/pull/28) | `develop` → `main` | redesenho visual e R.8 (#21 a #27); mergeado | pessoa responsável (pediu a abertura) | 2026-12-09 |
 | [#63](https://github.com/MaiconBruno/my-turn/pull/63) | `develop` → `main` | #41 a #62; mergeado | pessoa responsável (pediu a abertura) | 2026-12-10 |
 
+## Publicação
+
+| PR | Branch | Destino | Tarefas | Status | Observação |
+|---|---|---|---|---|---|
+| a abrir | `chore/deploy-vercel` | `develop` | publicação (RNF17, ADR 0022) | aberto | `web/vercel.json` e ADR 0022 |
+
 ## Plano das pendências (`markdown/plano-pendencias.md`)
 
 | PR | Branch | Destino | Tarefas | Status | Observação |
