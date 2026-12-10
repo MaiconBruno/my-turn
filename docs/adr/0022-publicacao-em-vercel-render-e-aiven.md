@@ -14,3 +14,4 @@
   - A Vercel e a Render não mascaram o token de convite e de redefinição de senha nos logs de acesso, como o `web/nginx.conf` faz (RNF31).
   - Em produção, o e-mail depende de um SMTP real nas variáveis da Render; sem ele, convite e recuperação de senha não chegam.
   - A URL da API fica fixa no `web/vercel.json`: mudar o serviço na Render muda esse arquivo.
+  - No plano gratuito a API dorme após 15 minutos sem uso. O workflow `.github/workflows/manter-api-acordada.yml` chama `/api/health` a cada 10 minutos para mantê-la acordada.

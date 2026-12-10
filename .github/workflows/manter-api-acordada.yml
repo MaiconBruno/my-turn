@@ -1,0 +1,22 @@
+# Mantém a API da Render acordada (ADR 0022): no plano gratuito, o serviço dorme após 15 minutos
+# sem requisição, e o primeiro acesso depois disso demora cerca de 1 minuto.
+# O agendamento do GitHub só roda a partir da branch padrão (main) e pode atrasar alguns minutos.
+name: Manter API acordada
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Chamar /api/health
+        # Folga para a subida a frio da Render: até 3 tentativas de 90 segundos.
+        run: |
+          curl --fail --silent --show-error --max-time 90 --retry 2 --retry-delay 10 \
+            --retry-all-errors https://falqon-api.onrender.com/api/health
