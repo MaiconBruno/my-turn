@@ -117,6 +117,7 @@ Nenhum PR ainda.
 | [#59](https://github.com/MaiconBruno/my-turn/pull/59) | `feat/reservas-nova-reserva-no-mapa` | `develop` | FE-11, FE-18, FE-23 (ADR 0019, UC13, UC14, UC20, UC21, RF86) | em develop | lista de reservas em cartões, reserva no mapa em "Nova reserva" com popup de confirmação, tela do recurso só com a agenda |
 | [#60](https://github.com/MaiconBruno/my-turn/pull/60) | `feat/ui-perfil` | `develop` | tela de perfil (UC33, RF66) | em develop | cartão de conta e formulários lado a lado; leva o registro da ADR 0019 e a correção do E2E do UC17 |
 | [#61](https://github.com/MaiconBruno/my-turn/pull/61) | `fix/reservas-alterar-so-horario` | `develop` | FE-10, FE-11 (UC17, RF35) | em develop | alterar reserva muda só o período, com o cartão do recurso reservado |
+| [#62](https://github.com/MaiconBruno/my-turn/pull/62) | `docs/preview-visual-readme` | `develop` | preview visual das telas no README | aberto | só documentação e imagens |
 
 ## Promoções para `main`
 

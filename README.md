@@ -4,6 +4,18 @@ Sistema web interno para **gerenciamento e reserva de recursos compartilhados** 
 
 O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *quem pode reservar o quê* e *quem precisa aprovar*. Tudo com histórico, e sem apagar nada.
 
+## O sistema em imagens
+
+Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horário e, nas salas e estações, vê o **mapa do espaço** antes de confirmar. Depois acompanha, altera ou cancela as próprias reservas.
+
+| Sala compartilhada | Sala individual | Catálogo |
+| :---: | :---: | :---: |
+| ![Mapa da sala com 12 lugares](docs/preview/06d-mapa-de-lugares.png) | ![Mapa da cabine de uma pessoa](docs/preview/06e-mapa-sala-individual.png) | ![Salas com andar, capacidade e descrição](docs/preview/04b-catalogo-salas.png) |
+| **Próximas reservas** | **Minhas reservas** | **Alterar reserva** |
+| ![Início com as próximas reservas](docs/preview/03-inicio-colaborador.png) | ![Reservas confirmadas e canceladas](docs/preview/07-minhas-reservas.png) | ![Alteração e cancelamento de reserva](docs/preview/08-detalhe-reserva.png) |
+
+<sub>Capturas do ambiente de desenvolvimento, com dados de teste. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
+
 > **Estado atual: painéis do administrador, do gerente e do colaborador prontos (fases 1 a 7).**
 > Os painéis do administrador, do gerente e do colaborador estão em `develop`. Falta a publicação no Cloudflare Pages, a revisão de responsividade e de mensagens das telas e o restante do redesenho visual; veja o [roadmap](markdown/roadmap.md). As regras que valem estão em [`docs/`](docs/).
 

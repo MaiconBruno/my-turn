@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Preview visual das telas para o README
+
+**O que foi feito** — a pedido da pessoa responsável: capturas das telas do ambiente de desenvolvimento, com dados de teste, em `docs/preview/`. `PREVIEW.md` traz o percurso em ordem de fluxo e `DESTAQUES.md` só as telas selecionadas.
+
+**Decisões e ADRs** — o preview entrou no `README.md`, logo após a apresentação, a pedido da pessoa responsável. Nenhuma ADR.
+
+**Arquivos principais** — `docs/preview/PREVIEW.md`, `docs/preview/DESTAQUES.md` e as imagens.
+
+**Documentação** — `README.md` (seção "O sistema em imagens").
+
+**Pendente** — telas de admin (a conta local exige troca de senha); dados de exemplo no mapa, na agenda e nas pendências.
+
 ## 2026-12-10 — Alterar reserva muda só o período (UC17, RF35)
 
 **O que foi feito** — a pedido da pessoa responsável: em "Alterar reserva" saiu a lista de categorias e recursos e o campo de unidades; ficam o cartão do recurso reservado, o período e "Salvar alteração". Vale para todos os papéis. O cancelamento e o bloco de participantes não mudaram.
