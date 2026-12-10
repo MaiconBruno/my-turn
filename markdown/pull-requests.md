@@ -160,3 +160,4 @@ Nenhum PR ainda.
 | [#68](https://github.com/MaiconBruno/my-turn/pull/68) | `test/fe24-e2e-mapas` | `develop` | FE-24 (9.9) | em develop | E2E das cinco visualizações; mergeado em 2026-12-10 |
 | [#69](https://github.com/MaiconBruno/my-turn/pull/69) | `docs/fechamento-fases-8-9` | `develop` | 8.1, 8.2, 8.4, R.10, FE-23; pendências | em develop | E2E em 320 px, ajustes de celular e documento de pendências; mergeado em 2026-12-10 |
 | [#70](https://github.com/MaiconBruno/my-turn/pull/70) | `feat/decisoes-pendencias` | `develop` | FE-18, FE-21, RF81 | em develop | mesa em pé, caixa de equipamentos, nome nos motivos; mergeado em 2026-12-10 |
+| [#71](https://github.com/MaiconBruno/my-turn/pull/71) | `feat/paginacao-filtros-calendario` | `develop` | FE-25 a FE-28, BE-33 (10.1 a 10.5) | em develop | paginação no backend, filtros de reservas, calendário e ajustes de tela; mergeado em 2026-12-10 |

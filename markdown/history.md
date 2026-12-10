@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — PR #71 em `develop`
+
+**O que foi feito** — a pedido da pessoa responsável, que informou ter revisado e testado, as entregas da fase 10 e o ajuste do cancelamento entraram em `develop`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o controle de PRs.
+
+**Pendente** — validação para promover `develop` para `main`.
+
 ## 2026-12-10 — Detalhe da reserva: cancelar no topo (UC18)
 
 **O que foi feito** — pedido da pessoa responsável: saiu o cartão "Cancelamento"; o botão "Cancelar reserva" fica à direita do cartão do topo, com o resumo. O motivo e a confirmação abrem no mesmo cartão.
@@ -24,7 +36,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — requisitos, ADR 0020, arquitetura, casos de uso, glossário, `web/CLAUDE.md`, skill `nova-tela-web`, cards e roadmaps da fase 10.
 
-**Pendente** — commit e PR para `develop`.
+**Pendente** — nada; entrou em `develop` pelo PR #71.
 
 ## 2026-12-10 — PRs #66 a #70 em `develop`
 
