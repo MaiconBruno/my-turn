@@ -41,6 +41,8 @@ Todas as portas são **validadas**, fora do padrão e configuráveis no `.env`.
 
 ### 1.2 Ambiente publicado (Cloudflare)
 
+> **Substituído pela ADR 0022:** o front é publicado na Vercel, a API na Render e o banco na Aiven. O `web/vercel.json` repassa `/api/*` para a API, mantendo o mesmo domínio. O desenho abaixo fica como registro da decisão anterior.
+
 **Validada.** O Cloudflare não participa do ambiente local. Na versão publicada:
 
 ```mermaid
