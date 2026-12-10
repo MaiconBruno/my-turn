@@ -18,6 +18,8 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **PR** — [#74](https://github.com/MaiconBruno/my-turn/pull/74), aberto para `develop`, sem merge, para revisão das imagens.
 
+**Admin** — login feito pelo navegador da aplicação; validados `/recursos`, `/usuarios`, `/configuracoes` e `/auditoria` (texto e telas). A auditoria mostrou que cada 403 de `/api/teams/options` vira registro "Recusa por regra".
+
 **Pendente** — capturas 15, 16 e 17 (admin) e validação do administrador; confirmar o mapa com reserva pendente; 403 de `/api/teams/options` em `/reservas` do colaborador; `make test-e2e` passou: 22 testes, sem falhas.
 
 ## 2026-12-10 — ADR 0014 aceita e PR #73 em `develop`
