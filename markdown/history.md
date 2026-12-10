@@ -6,6 +6,16 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — `make dev`: ajustes da revisão do PR #56
+
+**O que foi feito** — API e Vite escutam só em 127.0.0.1 no `make dev` (variável nova `API_HOST`, padrão `0.0.0.0` no Docker); porta do front passa a 47090 (`DEV_WEB_PORT`), fora do padrão como pede a ADR 0008; o `.env` é lido depois de criado; o Prisma Client é gerado e o seed do primeiro admin roda antes de subir; se um processo cair, o outro é encerrado; o proxy do Vite segue `API_PORT`.
+
+**Arquivos principais** — `Makefile`, `api/src/config/env.validation.ts`, `api/src/main.ts`.
+
+**Documentação** — `README.md`, `CLAUDE.md`, `.env.example`, painel de PRs. **Pendente** — `make seed-dev` e `make get-account` seguem pelo container (registrado no README).
+
+---
+
 ## 2026-12-09 — `make dev`: hot-reload com API e front no host
 
 **O que foi feito** — a pedido da pessoa responsável: `make dev` para `api` e `web` do Docker, sobe banco e Mailpit, aplica as migrações e roda no host a API (Nest em modo watch) e o front (Vite em 5173), que recarregam a cada mudança. `Ctrl+C` encerra os dois.

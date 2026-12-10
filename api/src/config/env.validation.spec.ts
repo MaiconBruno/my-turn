@@ -16,6 +16,7 @@ describe('validateEnv', () => {
 
     expect(env.NODE_ENV).toBe(NodeEnv.Development);
     expect(env.API_PORT).toBe(47300);
+    expect(env.API_HOST).toBe('0.0.0.0');
     expect(env.LOG_LEVEL).toBe(LogLevel.Log);
     expect(env.THROTTLE_LOGIN_LIMIT).toBe(5);
     expect(env.THROTTLE_LOGIN_IP_LIMIT).toBe(100);
@@ -24,9 +25,15 @@ describe('validateEnv', () => {
   });
 
   it('RNF23: converte números vindos como texto do ambiente', () => {
-    const env = validateEnv({ ...required, API_PORT: '48000', THROTTLE_PUBLIC_LIMIT: '50' });
+    const env = validateEnv({
+      ...required,
+      API_PORT: '48000',
+      API_HOST: '127.0.0.1',
+      THROTTLE_PUBLIC_LIMIT: '50',
+    });
 
     expect(env.API_PORT).toBe(48000);
+    expect(env.API_HOST).toBe('127.0.0.1');
     expect(env.SMTP_PORT).toBe(47125);
     expect(env.THROTTLE_PUBLIC_LIMIT).toBe(50);
   });

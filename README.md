@@ -62,6 +62,7 @@ Todas fora do padrão e configuráveis no `.env`. As expostas escutam só em `12
 | `db` (PostgreSQL 16) | 47432 | sim, só em desenvolvimento |
 | `mailpit` (caixa de entrada web) | 47025 | sim |
 | `mailpit` (SMTP) | 47125 | não; só no `make dev`, em 127.0.0.1 |
+| front com hot-reload (`make dev`) | 47090 | sim, em 127.0.0.1 |
 
 ## Como rodar
 
@@ -84,12 +85,13 @@ make migrate       # aplica as migrações do banco
 O `make up` roda as imagens de produção: mudança no código só aparece depois de reconstruir. Para ver cada mudança na hora:
 
 ```bash
-make dev   # para api e web do Docker, sobe db e Mailpit, aplica migrações e roda os dois no host
+make dev   # para api e web do Docker, sobe db e Mailpit, aplica migrações e o seed, e roda os dois no host
 ```
 
-- Aplicação: <http://localhost:5173> (outra porta: `make dev DEV_WEB_PORT=5174`). O Vite repassa `/api` para a API em `localhost:47300`.
-- A API lê o `.env` da raiz (`DATABASE_URL` e `SMTP_HOST` apontando para `localhost`). Os links dos e-mails apontam para o Vite.
-- `Ctrl+C` encerra os dois. Para voltar ao ambiente completo, `make up`.
+- Aplicação: <http://localhost:47090> (`DEV_WEB_PORT` no `.env`). Abra por `localhost`, não `127.0.0.1`: as escritas conferem a origem. O Vite repassa `/api` para a API em `localhost:$API_PORT`.
+- API e Vite escutam só em 127.0.0.1. A API lê o `.env` da raiz (`DATABASE_URL` e `SMTP_HOST` apontando para `localhost`), e os links dos e-mails apontam para o Vite.
+- `Ctrl+C` encerra os dois; se um cair, o outro cai junto. Encerre o `make dev` antes de rodar `make up`, que volta ao ambiente completo.
+- `make seed-dev` e `make get-account` usam o container da API: rode-os com o `make up` no ar.
 
 ### Contas de teste (`make get-account`)
 

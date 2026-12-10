@@ -22,10 +22,11 @@ E2E_DB_PORT ?= 47433
 E2E_MAILPIT_WEB_PORT ?= 47026
 # `make dev`: hot-reload, com a API e o front no host (docker/compose.dev.yml).
 DEV_COMPOSE = $(COMPOSE) -f docker-compose.yml -f docker/compose.dev.yml
-DEV_WEB_PORT ?= 5173
+API_PORT ?= 47300
+DEV_WEB_PORT ?= 47090
 E2E_COMPOSE = $(COMPOSE) -p falqon-e2e -f docker-compose.yml -f docker/compose.e2e.yml
 
-.PHONY: help install env up dev down logs migrate seed seed-dev get-account lint typecheck test test-cov test-integration test-e2e check
+.PHONY: help install env up dev dev-start down logs migrate seed seed-dev get-account lint typecheck test test-cov test-integration test-e2e check
 
 help: ## lista os comandos
 	@grep -hE '^[a-z0-9-]+:.*## ' $(firstword $(MAKEFILE_LIST)) | awk 'BEGIN {FS = ":.*## "} {printf "  make %-10s %s\n", $$1, $$2}'
@@ -49,17 +50,31 @@ up: env ## sobe web, api, db e mailpit e espera todos ficarem prontos
 	@echo "Falqon:  http://localhost:$(WEB_PORT)"
 	@echo "Mailpit: http://localhost:$(MAILPIT_WEB_PORT)"
 
-dev: install env ## hot-reload: banco e Mailpit no Docker, API e front no host (Ctrl+C encerra)
+dev: api/node_modules/.installed web/node_modules/.installed env ## hot-reload: banco e Mailpit no Docker, API e front no host (Ctrl+C encerra)
+	@# Num make novo: o .env acabou de ser criado e este make já o tinha lido (vazio).
+	@$(MAKE) --no-print-directory dev-start
+
+# Parte do `make dev`, com o .env já lido. Não chame direto.
+dev-start:
+	@test -n "$(DATABASE_URL)" || { echo "Defina DATABASE_URL no .env."; exit 1; }
 	$(COMPOSE) stop api web
 	$(DEV_COMPOSE) up -d --wait db mailpit
+	npm --prefix api run db:generate
 	DATABASE_URL="$(DATABASE_URL)" npm --prefix api run db:migrate
+	@# Mesmo seed que a API do Docker roda na subida: o primeiro admin, se faltar (RF46).
+	@DATABASE_URL="$(DATABASE_URL)" SEED_ADMIN_NAME="$(SEED_ADMIN_NAME)" \
+	  SEED_ADMIN_EMAIL="$(SEED_ADMIN_EMAIL)" SEED_ADMIN_PASSWORD="$(SEED_ADMIN_PASSWORD)" \
+	  npm --prefix api run --silent db:seed
 	@echo "Falqon (hot-reload): http://localhost:$(DEV_WEB_PORT)"
 	@echo "Mailpit: http://localhost:$(MAILPIT_WEB_PORT)"
-	@# Os binários rodam direto, sem npm no meio, para o sinal de encerrar chegar a eles.
-	@trap 'kill $$(jobs -p) 2>/dev/null' INT TERM EXIT; \
-	(cd api && APP_URL=http://localhost:$(DEV_WEB_PORT) exec node_modules/.bin/nest start --watch) & \
-	(cd web && exec node_modules/.bin/vite --port $(DEV_WEB_PORT) --strictPort) & \
-	wait
+	@# Os binários rodam direto, sem npm no meio, para o sinal de encerrar chegar a eles. Se um
+	@# dos dois cair, o outro é encerrado junto.
+	@trap 'kill $$(jobs -p) 2>/dev/null; wait' INT TERM EXIT; \
+	(cd api && APP_URL=http://localhost:$(DEV_WEB_PORT) API_HOST=127.0.0.1 \
+	  exec node_modules/.bin/nest start --watch) & \
+	(cd web && VITE_API_PROXY=http://localhost:$(API_PORT) \
+	  exec node_modules/.bin/vite --host 127.0.0.1 --port $(DEV_WEB_PORT) --strictPort) & \
+	wait -n
 
 down: ## derruba os containers (o volume do banco fica)
 	$(COMPOSE) down
