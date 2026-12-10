@@ -1,8 +1,10 @@
-# Falqon
+# Falqon My Turn
 
 Sistema web interno para **gerenciamento e reserva de recursos compartilhados** de uma empresa: salas de reunião, estações de trabalho, veículos e equipamentos.
 
 O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *quem pode reservar o quê* e *quem precisa aprovar*. Tudo com histórico, e sem apagar nada.
+
+**Versão 1.0.0** — veja o [CHANGELOG](CHANGELOG.md).
 
 ## O sistema em imagens
 
@@ -38,7 +40,7 @@ O administrador cadastra recursos, configura o funcionamento, gerencia usuários
 | **Usuários** | **Equipes** | **Veículos cadastrados** |
 | ![Lista de usuários com nível, bloqueio e exclusão](docs/preview/22-usuarios-admin.png) | ![Equipes e membros](docs/preview/23-equipes-admin.png) | ![Recursos da categoria veículo](docs/preview/24-recursos-veiculos-admin.png) |
 
-<sub>Capturas do ambiente de desenvolvimento, com dados fictícios, feitas sobre a versão atual da interface. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
+<sub>Capturas do ambiente de desenvolvimento, com dados fictícios, as da área logada são anteriores ao nome "Falqon My Turn". Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 
 > **Estado atual: fases 1 a 10 do [roadmap](markdown/roadmap.md) implementadas, em `develop`.**
 > Falta apenas a conferência com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs`](docs/).

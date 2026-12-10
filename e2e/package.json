@@ -1,6 +1,6 @@
 {
   "name": "falqon-e2e",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "private": true,
   "description": "Testes de ponta a ponta do Falqon (Playwright), contra o ambiente do make up.",
   "type": "module",

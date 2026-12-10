@@ -1,6 +1,6 @@
 # CLAUDE.md — web/ (React + Vite)
 
-SPA estática do Falqon. TanStack Router (rotas por arquivos) + TanStack Query sobre Axios, Shadcn/ui. Leia primeiro o `CLAUDE.md` da raiz.
+SPA estática do Falqon My Turn. TanStack Router (rotas por arquivos) + TanStack Query sobre Axios, Shadcn/ui. Leia primeiro o `CLAUDE.md` da raiz.
 
 ## Divisão de responsabilidade
 

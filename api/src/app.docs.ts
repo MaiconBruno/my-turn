@@ -15,7 +15,11 @@ export function setupApiDocs(app: NestExpressApplication, nodeEnv: NodeEnv): boo
 
   const document = SwaggerModule.createDocument(
     app,
-    new DocumentBuilder().setTitle('Falqon API').setVersion('1.0').addCookieAuth('session').build(),
+    new DocumentBuilder()
+      .setTitle('Falqon My Turn API')
+      .setVersion('1.0.0')
+      .addCookieAuth('session')
+      .build(),
   );
   app.use(`${DOCS_PATH}/openapi.json`, (_req: Request, res: Response) => {
     res.json(document);

@@ -1,6 +1,6 @@
 # CLAUDE.md — api/ (Nest.js)
 
-API REST do Falqon. Monólito modular, **uma única instância**, Prisma direto nos services (sem camada de repositório). Leia primeiro o `CLAUDE.md` da raiz.
+API REST do Falqon My Turn. Monólito modular, **uma única instância**, Prisma direto nos services (sem camada de repositório). Leia primeiro o `CLAUDE.md` da raiz.
 
 ## Anatomia de um módulo
 

@@ -6,6 +6,102 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Revisão do PR #75 e merge em `develop`
+
+**O que foi feito** — a revisão apontou uma senha de exemplo local em `.env.example` (`SEED_DEV_PASSWORD`), levada junto no commit; a linha voltou a ficar vazia. Merge com squash, para o valor não entrar no histórico de `develop`. Também: nome novo no `Makefile` e nos títulos do PREVIEW e DESTAQUES, ADR 0021 (fonte do título) e pendências da animação e das capturas.
+
+**Decisões e ADRs** — ADR 0021.
+
+**Arquivos principais** — `.env.example`, `docs/adr/0021-fonte-propria-no-titulo-sem-sessao.md`, `markdown/pendencias.md`, `markdown/pull-requests.md`.
+
+**Documentação** — ADR nova, pendências, README, PREVIEW, DESTAQUES.
+
+**Pendente** — merge do PR para `main` pela pessoa responsável e a tag `v1.0.0`.
+
+---
+
+## 2026-12-10 — PR #75 aberto para `develop`
+
+**O que foi feito** — a pedido da pessoa responsável, a entrega da FE-29 e da versão 1.0.0 foi publicada no PR #75. O corpo do primeiro commit passou do limite do commitlint e foi recusado; a entrega inteira ficou no commit `chore(infra): versionar o app como 1.0.0`.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o painel de PRs.
+
+**Pendente** — revisão e merge.
+
+---
+
+## 2026-12-10 — Versão 1.0.0
+
+**O que foi feito** — a pedido da pessoa responsável, o app foi versionado como 1.0.0 (raiz, `api/`, `web/`, `e2e/` e documentação da API) e ganhou um `CHANGELOG.md`.
+
+**Decisões e ADRs** — versionamento semântico. A tag `v1.0.0` é criada no commit da `main`, depois do merge do PR de promoção.
+
+**Arquivos principais** — `CHANGELOG.md`, `package.json` (os quatro), `api/src/app.docs.ts`, `README.md`.
+
+**Documentação** — README com a versão.
+
+**Pendente** — merge do PR para `main` pela pessoa responsável e a tag.
+
+---
+
+## 2026-12-10 — Título em maiúsculas no login e no "Esqueci minha senha"
+
+**O que foi feito** — a pedido da pessoa responsável, o título dessas duas telas passou a maiúsculas na fonte Space Grotesk, hospedada no próprio app. A pessoa responsável dispensou os testes nesta alteração: `make check` e E2E não foram rodados.
+
+**Decisões e ADRs** — dependência nova: `@fontsource-variable/space-grotesk`.
+
+**Arquivos principais** — `web/src/features/auth/components/AuthCard.tsx`, `web/src/theme/typography.ts`, `web/src/index.css`, `web/package.json`.
+
+**Documentação** — capturas das duas telas refeitas depois.
+
+**Pendente** — nada: `make check` e E2E (22 testes) passaram no fechamento.
+
+---
+
+## 2026-12-10 — Nome "Falqon My Turn", ícone no título e painel até a borda
+
+**O que foi feito** — a pedido da pessoa responsável: o produto passa a se chamar **Falqon My Turn** na interface, no título da aba, nos e-mails, na documentação da API, no `.env.example` e nos títulos do README e dos `CLAUDE.md`. As telas sem sessão ganharam o ícone ao lado do nome. No desktop, o painel do login e do "Esqueci minha senha" ocupa toda a altura e encosta na borda direita.
+
+**Decisões e ADRs** — decisão de nome, sem ADR. Nomes internos (pacotes, contêineres, banco) não mudaram.
+
+**Arquivos principais** — `AuthCard.tsx`, `ShowcasePanel.tsx`, `AppShell.tsx`, `web/index.html`, `api/src/modules/mail/mail.service.ts`, `api/src/app.docs.ts`, `.env.example`.
+
+**Documentação** — título do README e dos `CLAUDE.md`; capturas do login e do "Esqueci minha senha". ADRs, histórico antigo e demais `docs/` seguem citando "Falqon".
+
+**Pendente** — as outras capturas de `docs/preview/` ainda mostram o nome antigo; aprovação do visual; commit e PR.
+
+---
+
+## 2026-12-10 — FE-29: painel de segurança em "Esqueci minha senha" (UC24, RNF33)
+
+**O que foi feito** — a pedido da pessoa responsável, a tela ganhou o mesmo layout do login, com um cadeado e uma chave em 3D flutuando (parados para quem pede redução de movimento). A moldura do painel virou um componente compartilhado entre as duas telas.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/src/features/auth/components/SecurityShowcase.tsx`, `ShowcasePanel.tsx`, `ForgotPasswordForm.tsx`, `LoginShowcase.tsx`, `docs/preview/02-esqueci-senha.png`.
+
+**Documentação** — card e roadmap da FE-29 e captura da tela; nada mais precisou mudar.
+
+**Pendente** — aprovação do visual; commit e PR.
+
+---
+
+## 2026-12-10 — FE-29: login com apresentação animada das categorias (RNF33)
+
+**O que foi feito** — a pedido da pessoa responsável, o login ganhou um painel que alterna os desenhos em 3D das categorias, com legenda e seletores. No desktop o formulário fica à esquerda e o painel à direita; no celular o painel fica abaixo. A troca automática para ao escolher uma categoria e não acontece para quem pede redução de movimento. As outras telas sem sessão não mudaram.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/src/features/auth/components/LoginShowcase.tsx`, `AuthCard.tsx`, `LoginForm.tsx`, `web/src/index.css`, `docs/preview/01-login.png`, `tasks/ui/FE-29-login-animado/`.
+
+**Documentação** — card e roadmap da FE-29, `tasks/README.md`, roadmap geral (10.6) e captura do login; nada mais precisou mudar.
+
+**Pendente** — aprovação do visual pela pessoa responsável; commit e PR.
+
+---
+
 ## 2026-12-10 — README com as imagens separadas por perfil
 
 **O que foi feito** — a pedido da pessoa responsável, a seção "O sistema em imagens" do README foi separada em colaborador, gerente e administrador, com seis imagens em cada. Colaborador e gerente estão completos. Para o gerente, foram capturadas duas telas novas: reservas da equipe (20) e detalhe da equipe (21). O administrador ainda não tem as seis capturas; falta a senha de teste atual do admin.

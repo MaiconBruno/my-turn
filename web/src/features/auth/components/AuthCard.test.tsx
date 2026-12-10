@@ -10,7 +10,7 @@ describe('R.6: moldura das telas sem sessão (RNF33)', () => {
       </AuthCard>,
     );
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Falqon' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Falqon My Turn' })).toBeInTheDocument();
     expect(screen.getByText('Entre para reservar.')).toBeInTheDocument();
     const button = screen.getByRole('button', { name: 'Entrar' });
     expect(button.closest('[data-slot="bento-card"]')).not.toBeNull();

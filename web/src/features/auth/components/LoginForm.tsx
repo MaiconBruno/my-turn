@@ -6,6 +6,7 @@ import { errorMessage, messageFor } from '@/lib/errors';
 import { useLogin } from '../queries';
 import { loginSchema, type LoginValues } from '../schemas';
 import { AuthCard } from './AuthCard';
+import { LoginShowcase } from './LoginShowcase';
 import { AlertText } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
 
@@ -21,7 +22,10 @@ export function LoginForm({ rateLimited }: { rateLimited: boolean }) {
   });
 
   return (
-    <AuthCard title="Entre para reservar salas, estações, veículos e equipamentos.">
+    <AuthCard
+      title="Entre para reservar salas, estações, veículos e equipamentos."
+      aside={<LoginShowcase />}
+    >
       <form
         noValidate
         className="flex flex-col gap-7.5"
