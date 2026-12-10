@@ -222,7 +222,7 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | 10.3 | Filtros e paginação de reservas e pendências ([FE-26](../tasks/reservas/FE-26-filtros-reservas/card.md)) | feito | RF90, RNF35 |
 | 10.4 | Nova apresentação da aba Equipes ([FE-27](../tasks/equipes/FE-27-tela-equipes/card.md)) | feito | RNF33, RNF35 |
 | 10.5 | Equipamento e veículo no calendário ([FE-28](../tasks/reservas/FE-28-calendario-equipamento-veiculo/card.md)) | feito | RF91, ADR 0020 |
-| 10.6 | Login com apresentação animada das categorias ([FE-29](../tasks/ui/FE-29-login-animado/card.md)) | feito | RNF33 |
+| 10.6 | Login com apresentação animada das categorias ([FE-29](../tasks/ui/FE-29-login-animado/card.md)) | feito | RNF36 |
 
 ---
 

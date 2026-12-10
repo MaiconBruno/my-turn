@@ -15,8 +15,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-describe('FE-29: apresentação das categorias no login (RNF33)', () => {
-  it('RNF33: alterna as categorias sozinha e volta à primeira', () => {
+describe('FE-29: apresentação das categorias no login (RNF36)', () => {
+  it('RNF36: alterna as categorias sozinha e volta à primeira', () => {
     vi.useFakeTimers();
     render(<LoginShowcase />);
     expect(pressed()).toHaveAccessibleName('Salas');
@@ -27,7 +27,7 @@ describe('FE-29: apresentação das categorias no login (RNF33)', () => {
     expect(pressed()).toHaveAccessibleName('Salas');
   });
 
-  it('RNF33: escolher uma categoria interrompe a troca automática', () => {
+  it('RNF36: escolher uma categoria interrompe a troca automática', () => {
     vi.useFakeTimers();
     render(<LoginShowcase />);
 
@@ -38,7 +38,7 @@ describe('FE-29: apresentação das categorias no login (RNF33)', () => {
     expect(pressed()).toHaveAccessibleName('Veículos');
   });
 
-  it('RNF33: com redução de movimento, só troca quando a pessoa escolhe', async () => {
+  it('RNF36: com redução de movimento, só troca quando a pessoa escolhe', async () => {
     vi.stubGlobal('matchMedia', () => ({ matches: true }));
     const interval = vi.spyOn(globalThis, 'setInterval');
     render(<LoginShowcase />);

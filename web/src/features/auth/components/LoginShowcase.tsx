@@ -22,7 +22,7 @@ const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /**
- * RNF33: apresentação do login, com os desenhos em 3D das categorias se alternando. Escolher uma
+ * RNF36: apresentação do login, com os desenhos em 3D das categorias se alternando. Escolher uma
  * categoria interrompe a troca automática.
  */
 export function LoginShowcase() {

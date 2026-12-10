@@ -20,6 +20,8 @@ describe('minhas reservas e reservas da equipe', () => {
 
     expect(await screen.findByText(/participação \(reserva de Lia\)/)).toBeInTheDocument();
     expect(screen.queryByLabelText('Mostrar')).not.toBeInTheDocument();
+    // RF77: pedir as equipes daria 403 e geraria recusa na auditoria.
+    expect(calls.map((call) => call.path)).not.toContain('/teams/options');
 
     await user.selectOptions(screen.getByLabelText('Período'), 'past');
     await waitFor(() => {

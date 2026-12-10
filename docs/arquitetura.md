@@ -125,8 +125,7 @@ falqon/
 ├── markdown/                 # acompanhamento do trabalho
 │   ├── roadmap.md            # o que falta, por fase, com status e ligação a UC/RF
 │   ├── history.md            # o que já foi feito, uma entrada por alteração ou definição
-│   ├── pull-requests.md      # PRs abertos, em develop e em main
-│   └── pendencias.md         # o que depende da pessoa responsável e limites conhecidos
+│   └── pull-requests.md      # PRs abertos, em develop e em main
 ├── docker/                   # apoio ao compose, inclusive o ambiente do E2E (ADR 0014)
 ├── e2e/                      # testes de ponta a ponta (ADR 0009)
 ├── api/
