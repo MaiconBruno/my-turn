@@ -16,7 +16,7 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 **Documentação** — RF35, UC17 e roadmap da FE-11; os demais não precisaram mudar.
 
-**Pendente** — revisão do PR.
+**Pendente** — revisão do PR #61 (registrado em `pull-requests.md`).
 
 ---
 
