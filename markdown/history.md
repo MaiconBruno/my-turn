@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — ADR 0014 aceita e PR #73 em `develop`
+
+**O que foi feito** — a pedido da pessoa responsável: a ADR 0014 passou de "proposta" para "aceita", e o PR #73 foi mergeado em `develop`.
+
+**Decisões e ADRs** — ADR 0014 aceita.
+
+**Arquivos principais** — `docs/adr/0014-ambiente-proprio-para-o-e2e.md`, `docs/adr/README.md`.
+
+**Documentação** — a ADR, o índice, `pendencias.md` e o controle de PRs.
+
+**Pendente** — capturas de tela novas para o README; validação para promover `develop` para `main`.
+
 ## 2026-12-10 — Documentação central atualizada
 
 **O que foi feito** — a pedido da pessoa responsável, a documentação foi conferida com o código: README (estado das fases, listas e mapa, comandos, portas do E2E, subida sem `make migrate`, contagem de requisitos), arquitetura (pastas e rotas), versão da modelagem, glossário, tela de equipes no UC25, rotas e pastas nos `CLAUDE.md` de `web/` e `api/`, e limites conhecidos em `pendencias.md`.
