@@ -6,13 +6,31 @@ O sistema responde a três perguntas do dia a dia: *o que está livre agora*, *q
 
 ## O sistema em imagens
 
+As telas estão separadas pelo perfil que as usa. Cada um vê só o que lhe cabe.
+
+### Colaborador
+
 Quem precisa de um lugar ou de um recurso escolhe a categoria, a data e o horário e, nas salas e estações, vê o **mapa do espaço** antes de confirmar. Depois acompanha, altera ou cancela as próprias reservas.
 
-| Sala compartilhada | Sala individual | Catálogo |
+| Início | Catálogo de salas | Mapa de sala compartilhada |
 | :---: | :---: | :---: |
-| ![Mapa da sala com 12 lugares](docs/preview/06d-mapa-de-lugares.png) | ![Mapa da cabine de uma pessoa](docs/preview/06e-mapa-sala-individual.png) | ![Salas com andar, capacidade e descrição](docs/preview/04b-catalogo-salas.png) |
-| **Próximas reservas** | **Minhas reservas** | **Alterar reserva** |
-| ![Início com as próximas reservas](docs/preview/03-inicio-colaborador.png) | ![Reservas confirmadas e canceladas](docs/preview/07-minhas-reservas.png) | ![Alteração e cancelamento de reserva](docs/preview/08-detalhe-reserva.png) |
+| ![Início com as próximas reservas](docs/preview/03-inicio-colaborador.png) | ![Salas com andar, capacidade e descrição](docs/preview/04b-catalogo-salas.png) | ![Mapa da sala com 12 lugares](docs/preview/06d-mapa-de-lugares.png) |
+| **Mapa de sala individual** | **Minhas reservas** | **Alterar reserva** |
+| ![Mapa da cabine de uma pessoa](docs/preview/06e-mapa-sala-individual.png) | ![Reservas confirmadas e aguardando aprovação](docs/preview/07-minhas-reservas.png) | ![Alteração e cancelamento de reserva](docs/preview/08-detalhe-reserva.png) |
+
+### Gerente
+
+O gerente aprova ou recusa reservas das equipes dele, acompanha a agenda do time e cuida das pessoas e das equipes.
+
+| Início | Pendências | Reservas da equipe |
+| :---: | :---: | :---: |
+| ![Início do gerente](docs/preview/11-inicio-gerente.png) | ![Reservas para aprovar, transferências e passagens](docs/preview/12-aprovacoes-pendentes.png) | ![Reservas da equipe com o nome de quem reservou](docs/preview/20-reservas-da-equipe.png) |
+| **Equipes** | **Detalhe da equipe** | **Usuários e convites** |
+| ![Cartões das equipes](docs/preview/13-equipes.png) | ![Colaboradores, gerentes e integração](docs/preview/21-detalhe-equipe.png) | ![Lista de usuários e convites](docs/preview/14-usuarios.png) |
+
+### Administrador
+
+<!-- Administrador: 6 capturas pendentes (15 a 17 e mais 3); aguardam senha de teste atual do admin. -->
 
 <sub>Capturas do ambiente de desenvolvimento, com dados fictícios, feitas sobre a versão atual da interface. Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 

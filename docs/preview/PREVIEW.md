@@ -52,6 +52,8 @@ Uma sala individual usa o mesmo mapa, com um lugar só:
 | <img src="11-inicio-gerente.png" alt="Início do gerente"> | <img src="12-aprovacoes-pendentes.png" alt="Pendências"> |
 | **Equipes** | **Usuários e convites** |
 | <img src="13-equipes.png" alt="Equipes"> | <img src="14-usuarios.png" alt="Usuários"> |
+| **Reservas da equipe** | **Detalhe da equipe** |
+| <img src="20-reservas-da-equipe.png" alt="Reservas da equipe"> | <img src="21-detalhe-equipe.png" alt="Detalhe da equipe"> |
 
 ## 6. Administrador
 

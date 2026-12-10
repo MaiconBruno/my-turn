@@ -6,6 +6,18 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — README com as imagens separadas por perfil
+
+**O que foi feito** — a pedido da pessoa responsável, a seção "O sistema em imagens" do README foi separada em colaborador, gerente e administrador, com seis imagens em cada. Colaborador e gerente estão completos. Para o gerente, foram capturadas duas telas novas: reservas da equipe (20) e detalhe da equipe (21). O administrador ainda não tem as seis capturas; falta a senha de teste atual do admin.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `README.md`, `docs/preview/PREVIEW.md`, `docs/preview/20-reservas-da-equipe.png`, `docs/preview/21-detalhe-equipe.png`.
+
+**Documentação** — README e PREVIEW alinhados à nova divisão por perfil.
+
+**Pendente** — seis capturas do administrador (15 a 17 e mais três), com senha de teste atual do admin.
+
 ## 2026-12-10 — Celular conferido e INF-06 (Cloudflare) finalizada
 
 **O que foi feito** — a pedido da pessoa responsável: a conferência em celular real (320 a 414 px) está ok, e a publicação no Cloudflare Pages (INF-06, roadmap 8.6) está finalizada. Saíram do README e de `pendencias.md` como pendência; FE-16 foi para "feito".
