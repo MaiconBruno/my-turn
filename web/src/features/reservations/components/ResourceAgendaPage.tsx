@@ -74,7 +74,12 @@ export function ResourceAgendaPage({ resourceId, view, date, onChange }: Props) 
                 date={date}
                 entries={agenda.data.entries}
                 businessHours={agenda.data.businessHours}
-                units={resource?.quantity}
+                // RF87: na mesa compartilhada, as unidades são os lugares.
+                units={
+                  resource?.occupancyMode === 'shared_seats'
+                    ? resource.capacity
+                    : resource?.quantity
+                }
                 onChange={onChange}
                 renderEntry={entry}
               />

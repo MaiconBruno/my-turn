@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { fakeApi, manager, refuse } from '@/test/admin';
 import { renderRoute } from '@/test/render';
-import { booking, camera, car, me, meeting, room } from '@/test/reservations';
+import { booking, camera, car, me, meeting, room, resource } from '@/test/reservations';
 
 const teams = [
   { id: 't1', name: 'Dados', managers: [], members: [] },
@@ -135,6 +135,18 @@ describe('agenda do recurso', () => {
     await waitFor(() => {
       expect(router.state.location.search).toEqual({ visao: 'dia', data: '2030-01-07' });
     });
+  });
+
+  it('RF87: a agenda da mesa compartilhada conta os lugares livres', async () => {
+    const table = resource('m1', 'Mesa', {
+      category: 'workstation',
+      occupancyMode: 'shared_seats',
+      capacity: 4,
+    });
+    fakeApi({ '/resources/m1/agenda': { ...agenda, resource: table } }, {}, me);
+    await renderRoute('/recursos/m1?data=2030-01-07&visao=dia');
+
+    expect(await screen.findByText(/de 4 livres/)).toBeInTheDocument();
   });
 
   it('ADR 0019: a tela do recurso mostra só a agenda', async () => {

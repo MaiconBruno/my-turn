@@ -8,6 +8,7 @@ import {
   CATEGORY_LABELS,
   fieldsOf,
   resourceSchema,
+  STATION_LABELS,
   toValues,
   type ResourceValues,
 } from '../schemas';
@@ -36,7 +37,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
     defaultValues: toValues(resource),
   });
   const category = useWatch({ control, name: 'category' });
-  const sharedSeats = resource?.occupancyMode === 'shared_seats';
+  const layout = useWatch({ control, name: 'layout' });
 
   return (
     <form
@@ -66,7 +67,17 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
         error={formState.errors.description?.message}
         {...register('description')}
       />
-      {fieldsOf(category, sharedSeats).map((field) =>
+      {category === 'workstation' && (
+        <SelectField
+          id="layout"
+          label="Tipo de estação"
+          // RF87: como a categoria, não muda depois do cadastro.
+          disabled={resource !== undefined}
+          options={Object.entries(STATION_LABELS).map(([value, label]) => ({ value, label }))}
+          {...register('layout')}
+        />
+      )}
+      {fieldsOf(category, layout).map((field) =>
         field === 'bookingMode' ? (
           <SelectField
             key={field}
@@ -82,7 +93,7 @@ export function ResourceForm({ resource, pending, onSubmit, onCancel, onChange }
           <Field
             key={field}
             id={field}
-            label={LABELS[field]}
+            label={field === 'capacity' && category === 'workstation' ? 'Lugares' : LABELS[field]}
             inputMode={field === 'capacity' || field === 'quantity' ? 'numeric' : undefined}
             error={formState.errors[field]?.message}
             {...register(field)}

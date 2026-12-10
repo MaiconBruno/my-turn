@@ -149,6 +149,7 @@ Mensagens que o formulário mostra **antes de chamar a API**, por campo (zod, `w
 | Informe seu nome. | Perfil ou aceite de convite sem nome | UC03 |
 | Informe um e-mail válido. | E-mail com formato inválido (login, convite, recuperação) | UC01, UC02, UC24 |
 | Informe um número a partir de 1. | Quantidade de unidades ou capacidade menor que 1 | RF16, RF27 |
+| Informe um número a partir de 2. | Mesa compartilhada com menos de 2 lugares | RF87, UC10 |
 | O fim precisa ser depois do início. | Reserva por horário com fim antes do início | RF23 |
 | O último dia não pode ser antes do primeiro. | Reserva por dia com período invertido | RF23 |
 | Senha longa demais: o máximo é 72 caracteres, e acentos contam mais. | Nova senha acima de 72 bytes, o limite do algoritmo de hash (a regra de força é o RF78) | RF78 |

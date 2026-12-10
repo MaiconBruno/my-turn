@@ -12,7 +12,7 @@
 
 > **2026-12-09:** o desenho da mesa (lugares A1…An, ocupados e livres) foi entregue no FE-18. Fica aqui o resto abaixo.
 
-Mesa comprida com os lugares (A1…An): ocupados em cinza com quem reservou (conforme visibilidade), livres clicáveis, limite igual ao total de lugares. O clique não escolhe o lugar: inicia a reserva do recurso (ADR 0016).
+Mesa comprida com os lugares (A1…An): ocupados em cinza com quem reservou (conforme visibilidade), livres clicáveis, limite igual ao total de lugares. O lugar não é clicável: a reserva sai pelo botão do período (ADR 0018, que substituiu o clique da ADR 0016).
 
 Também: **criar** a mesa compartilhada pela tela de recursos (o formulário só edita a que já existe) e mostrar os lugares livres na agenda do recurso (`units` em `ResourceAgendaPage`, hoje só para equipamento).
 

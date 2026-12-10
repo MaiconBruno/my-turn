@@ -106,13 +106,41 @@ describe('tela de recursos', () => {
     const { user } = await renderRoute('/recursos');
     await openCategory(user, 'Estações de trabalho');
     await user.click(await screen.findByRole('button', { name: 'Editar Mesa coletiva' }));
-    expect(screen.getByLabelText('Capacidade')).toHaveValue('4');
+    expect(screen.getByLabelText('Lugares')).toHaveValue('4');
+    expect(screen.getByLabelText('Tipo de estação')).toBeDisabled();
     await user.click(screen.getByRole('button', { name: 'Salvar alterações' }));
 
     await waitFor(() => {
       expect(writesOf(calls)[0]).toMatchObject({
         path: '/resources/r3/update-preview',
         body: { location: '1º andar', capacity: 4 },
+      });
+    });
+  });
+
+  it('RF87: cria a mesa compartilhada, com pelo menos 2 lugares', async () => {
+    const calls = fakeApi(reads);
+    const { user } = await renderRoute('/recursos');
+    await user.selectOptions(await screen.findByLabelText('Categoria'), 'workstation');
+    await user.selectOptions(screen.getByLabelText('Tipo de estação'), 'shared_table');
+    await user.type(screen.getByLabelText('Nome'), 'Mesa coletiva');
+    await user.type(screen.getByLabelText('Localização'), '1º andar');
+    await user.type(screen.getByLabelText('Lugares'), '1');
+    await user.click(screen.getByRole('button', { name: 'Cadastrar recurso' }));
+    expect(await screen.findByText('Informe um número a partir de 2.')).toBeInTheDocument();
+
+    await user.clear(screen.getByLabelText('Lugares'));
+    await user.type(screen.getByLabelText('Lugares'), '4');
+    await user.click(screen.getByRole('button', { name: 'Cadastrar recurso' }));
+
+    await waitFor(() => {
+      expect(writesOf(calls)[0]?.body).toEqual({
+        category: 'workstation',
+        name: 'Mesa coletiva',
+        description: '',
+        location: '1º andar',
+        capacity: 4,
+        layout: 'shared_table',
       });
     });
   });
