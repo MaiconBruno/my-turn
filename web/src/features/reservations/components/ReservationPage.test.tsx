@@ -48,7 +48,7 @@ describe('detalhe da reserva', () => {
     );
     const { user } = await renderRoute('/reservas/r1');
 
-    await user.selectOptions(await screen.findByLabelText('Recurso'), 'q1');
+    await user.click(await screen.findByRole('button', { name: 'Câmera (Equipamento)' }));
     await user.clear(screen.getByLabelText('Unidades'));
     await user.type(screen.getByLabelText('Unidades'), '3');
     await user.click(screen.getByRole('button', { name: 'Salvar alteração' }));

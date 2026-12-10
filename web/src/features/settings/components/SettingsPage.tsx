@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Page, Section } from '@/components/shared/Page';
 import { useSettings } from '../queries';
@@ -14,7 +15,7 @@ export function SettingsPage() {
       <ErrorAlert errors={[settings.error]} />
       {!data && !settings.error && (
         <Section title="Funcionamento e limites">
-          <p className="text-muted-foreground">Carregando…</p>
+          <Loading />
         </Section>
       )}
       {data && (

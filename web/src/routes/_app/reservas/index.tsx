@@ -32,6 +32,7 @@ function ReservationsRoute() {
             periodo: scope === 'past' ? 'anteriores' : undefined,
             equipe: teamId,
           },
+          resetScroll: false,
         })
       }
     />

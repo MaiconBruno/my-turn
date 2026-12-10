@@ -112,7 +112,8 @@ Nenhum PR ainda.
 | [#53](https://github.com/MaiconBruno/my-turn/pull/53) | `feat/be31-modo-ocupacao-espaco` | `develop` | BE-31 (ADR 0016, RF87) | em develop | leva também o limite de processos dos testes |
 | [#54](https://github.com/MaiconBruno/my-turn/pull/54) | `feat/be32-ocupacao-do-dia` | `develop` | BE-32 (ADR 0016, RF86, RNF12) | em develop | leitura de ocupação do recurso no dia |
 | [#55](https://github.com/MaiconBruno/my-turn/pull/55) | `feat/fe18-mapa-sala-individual` | `develop` | FE-18 (ADR 0016, RF86) | em develop | mergeado em 2026-12-09; `SpaceMap` e mapa da sala individual, com o `make dev` do #56; a planta vista de cima chegou depois do merge e vai no #57 |
-| [#57](https://github.com/MaiconBruno/my-turn/pull/57) | `feat/fe18-reserva-pelo-mapa` | `develop` | FE-18 (ADR 0018, RF86, RF22, UC13, UC14) | aberto | planta vista de cima sem a lista; período antes do mapa e reserva no próprio mapa, sem lugar clicável; layout da tela do recurso e horários da agenda |
+| [#57](https://github.com/MaiconBruno/my-turn/pull/57) | `feat/fe18-reserva-pelo-mapa` | `develop` | FE-18 (ADR 0018, RF86, RF22, UC13, UC14) | em develop | planta vista de cima sem a lista; período antes do mapa e reserva no próprio mapa, sem lugar clicável; layout da tela do recurso e horários da agenda |
+| [#58](https://github.com/MaiconBruno/my-turn/pull/58) | `feat/ui-ajustes-recursos` | `develop` | FE-23, FE-07 (UC13, UC14, RF21, RNF14, RNF16) | aberto | categorias em cartões, passos com linha de progresso e voltar, mesma disposição das salas nos outros fluxos, carregamento e error boundary |
 
 ## Promoções para `main`
 

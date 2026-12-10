@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { useState } from 'react';
 import { BlockedNotice } from '@/components/shared/BlockedNotice';
@@ -83,7 +84,7 @@ function PeriodMap({
 
   // Falha ao atualizar não apaga o que já está na tela.
   if (occupancy.error && !occupancy.data) return <ErrorAlert errors={[occupancy.error]} />;
-  if (!occupancy.data) return <p className="text-muted-foreground">Carregando…</p>;
+  if (!occupancy.data) return <Loading className="min-h-96 justify-center" />;
 
   const layout = resource.layout ?? 'single';
   const meeting = layout === 'meeting';

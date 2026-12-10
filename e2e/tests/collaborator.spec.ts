@@ -45,7 +45,14 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await admin.getByLabel('Localização').fill('3º andar');
     if (category === 'room') await admin.getByLabel('Capacidade').fill('3');
     await admin.getByRole('button', { name: 'Cadastrar recurso' }).click();
+    // A lista do administrador abre pelos cartões de categoria.
+    await admin
+      .getByRole('button', {
+        name: category === 'room' ? /^Salas:/ : /^Estações de trabalho:/,
+      })
+      .click();
     await expect(admin.getByRole('button', { name: `Inativar ${name}` })).toBeVisible();
+    await admin.getByRole('button', { name: '‹ Voltar às categorias' }).click();
   }
   await open(admin, 'Usuários');
   const gestor = await invite(admin, 'gestor', 'manager');
@@ -75,6 +82,7 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
 
   await test.step('UC13, UC14, UC15: reserva a sala no mapa, com data, horário e participante', async () => {
     await open(caio, 'Recursos');
+    await caio.getByRole('button', { name: /^Salas:/ }).click();
     await caio.getByRole('link', { name: `Ver agenda de ${room}` }).click();
     // ADR 0018: primeiro a data e o horário; o mapa aparece e a reserva sai dali mesmo.
     await pickDay(caio, date);
@@ -117,6 +125,7 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
 
   await test.step('UC13: quem não está na reserva vê só "Ocupado"', async () => {
     await open(lia, 'Recursos');
+    await lia.getByRole('button', { name: /^Salas:/ }).click();
     await lia.getByRole('link', { name: `Ver agenda de ${room}` }).click();
     await lia.goto(`${lia.url()}?visao=dia&data=${date}`);
     await expect(lia.getByText('Ocupado')).toBeVisible();
@@ -126,12 +135,12 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
   await test.step('UC17, UC18: altera e cancela a mesa', async () => {
     await open(caio, 'Reservas');
     await caio.getByRole('link', { name: 'Nova reserva' }).click();
-    await caio
-      .getByLabel('Recurso', { exact: true })
-      .selectOption({ label: `${desk} (Estação de trabalho)` });
+    await caio.getByRole('button', { name: /^Estações de trabalho:/ }).click();
+    await caio.getByRole('button', { name: `${desk} (Estação de trabalho)` }).click();
     await pickDate(caio, 'Data', date);
     await caio.getByLabel('Início').fill('14:00');
     await caio.getByLabel('Fim').fill('15:00');
+    await caio.getByRole('button', { name: 'Continuar' }).click();
     await caio.getByRole('button', { name: 'Reservar' }).click();
     await expect(caio.getByText('Confirmada')).toBeVisible();
 
@@ -139,6 +148,9 @@ test('UC09, UC13, UC14, UC15, UC16, UC17, UC18, UC19, UC20, UC21, UC22, UC24, UC
     await caio.getByRole('button', { name: 'Salvar alteração' }).click();
     await expect(caio.getByText(/16:00/)).toBeVisible();
 
+    // No celular o aviso cobre o rodapé; com o ponteiro em cima ele não some sozinho.
+    await caio.mouse.move(0, 0);
+    await expect(caio.getByText('Reserva alterada.')).toHaveCount(0);
     await caio.getByRole('button', { name: 'Cancelar reserva' }).click();
     await caio.getByRole('button', { name: 'Confirmar cancelamento' }).click();
     await expect(caio.getByText('Cancelada')).toBeVisible();

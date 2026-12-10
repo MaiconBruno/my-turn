@@ -34,7 +34,7 @@ describe('R.6: telas em bento (RNF33)', () => {
   it('RNF33: a nova reserva separa o recurso e os dados em cartões', async () => {
     fakeApi({}, {}, manager);
     await renderRoute('/reservas/nova');
-    expect(await screen.findByRole('region', { name: 'Escolher recurso' })).toBeInTheDocument();
+    expect(await screen.findByRole('region', { name: 'Escolher categoria' })).toBeInTheDocument();
     // Os dados da reserva só aparecem depois de escolher o recurso.
     expect(screen.queryByRole('region', { name: 'Dados da reserva' })).not.toBeInTheDocument();
   });

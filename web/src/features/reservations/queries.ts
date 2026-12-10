@@ -34,6 +34,9 @@ export const useAgenda = (resourceId: string, from: string, to: string) =>
   useQuery({
     queryKey: reservationKeys.agenda(resourceId, from, to),
     queryFn: () => fetchAgenda(resourceId, from, to),
+    // Trocar de dia ou de visão não esvazia a tela; de outro recurso, nada é aproveitado.
+    placeholderData: (previous, query) =>
+      query?.queryKey[2] === resourceId ? previous : undefined,
     ...LIVE,
   });
 

@@ -1,3 +1,4 @@
+import { Loading } from '@/components/shared/Loading';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
@@ -68,7 +69,7 @@ export function TeamsPage() {
           {teams.data ? (
             <p className="text-muted-foreground">Nenhuma equipe. Crie a primeira acima.</p>
           ) : (
-            <p className="text-muted-foreground">Carregando…</p>
+            <Loading />
           )}
         </Section>
       )}

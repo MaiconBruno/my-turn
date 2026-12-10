@@ -2,8 +2,8 @@ import { zodResolver } from '@hookform/resolvers/zod';
 import type { UseMutationResult } from '@tanstack/react-query';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { SelectField } from '@/components/shared/SelectField';
 import { Button } from '@/components/ui/button';
+import { ResourcePicker } from '@/features/resources/components/ResourcePicker';
 import type { Resource } from '@/features/resources/types';
 import { bookingSchema, bookingValues, toPeriod, type BookingValues } from '../schemas';
 import type { Reservation, ReservationChange } from '../types';
@@ -44,15 +44,7 @@ export function ChangeReservationForm({ reservation, resources, change }: Props)
         })(event)
       }
     >
-      <SelectField
-        id="resource"
-        label="Recurso"
-        value={resourceId}
-        onChange={(event) => {
-          setResourceId(event.target.value);
-        }}
-        options={resources.map((item) => ({ value: item.id, label: item.name }))}
-      />
+      <ResourcePicker resources={resources} value={resourceId} onChange={setResourceId} />
       <PeriodFields
         daily={daily}
         equipment={equipment}

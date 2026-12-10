@@ -46,6 +46,7 @@ test('UC02, UC03, UC05, UC10, UC11, UC12, UC23, UC25, UC30, UC34: o admin monta 
     await page.getByLabel('Localização').fill('1º andar');
     await page.getByLabel('Capacidade').fill('4');
     await page.getByRole('button', { name: 'Cadastrar recurso' }).click();
+    await page.getByRole('button', { name: /^Salas:/ }).click();
     await page.getByRole('button', { name: `Inativar Sala ${suffix}` }).click();
     await page.getByRole('alertdialog').getByRole('button', { name: 'Confirmar' }).click();
     await page.getByRole('button', { name: `Reativar Sala ${suffix}` }).click();

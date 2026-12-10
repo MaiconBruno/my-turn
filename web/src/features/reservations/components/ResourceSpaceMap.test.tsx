@@ -88,6 +88,10 @@ describe('mapa do espaço com reserva no período', () => {
       screen.getByRole('heading', { name: '07 de janeiro de 2030 · 10:00 às 11:00' }),
     ).toBeInTheDocument();
     expect(router.state.location.search).toMatchObject({ inicio: '10:00', fim: '11:00' });
+    // FE-23: do passo 4 volta ao 3, sem o período; do 3, aos recursos da categoria.
+    await user.click(screen.getByRole('button', { name: '‹ Voltar à data e horário' }));
+    await user.click(await screen.findByRole('button', { name: '‹ Voltar aos recursos' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Recursos' })).toBeInTheDocument();
   });
 
   it('RF23: fim antes do início avisa e não mostra o mapa', async () => {

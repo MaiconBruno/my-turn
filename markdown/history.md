@@ -6,6 +6,62 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — FE-23: passos centralizados com voltar e "Reservar" no cabeçalho (RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável: a linha de passos ficou centralizada e todo passo depois do primeiro tem um botão para voltar um ("Voltar às categorias", "Voltar aos recursos", "Voltar à data e horário"; na sala e na estação, voltar do passo 4 limpa o horário). Os botões "Trocar recurso" e "Voltar" da nova reserva saíram, substituídos por esse. Na tela de veículo e equipamento, "Reservar" foi para o cabeçalho do cartão "Escolher data", à direita do título. PR #58 aberto e registrado em `pull-requests.md`.
+
+**Decisões e ADRs** — nenhuma ADR nova.
+
+**Arquivos principais** — `Steps.tsx`, `BentoCard.tsx`, `ResourceAgendaPage.tsx`, `NewReservationForm.tsx`, `NewReservationPage.tsx`, `CatalogPage.tsx` e testes.
+
+**Documentação** — histórico e `pull-requests.md`; nada mais precisou mudar.
+
+**Pendente** — revisão do PR #58, E2E dos passos no celular (FE-23) e leitor de tela.
+
+---
+
+## 2026-12-09 — FE-23: mesma disposição das salas nos outros fluxos (UC13, UC14, RNF14)
+
+**O que foi feito** — a pedido da pessoa responsável: na tela de veículo e de equipamento, o recurso fica à esquerda (40%) e o calendário à direita (60%), com "Reservar" abaixo do calendário (saiu do cartão do recurso). Na nova reserva, passos 3 e 4, o recurso fica num cartão à esquerda (com "Trocar recurso" no passo 3) e data, horário ou confirmação à direita, com o botão embaixo, centralizado. Sala e estação não mudaram; no celular as colunas empilham, o recurso primeiro.
+
+**Decisões e ADRs** — nenhuma ADR nova.
+
+**Arquivos principais** — `ResourceAgendaPage.tsx`, `NewReservationForm.tsx`.
+
+**Documentação** — só este histórico; nada mais precisou mudar.
+
+**Pendente** — na nova reserva a data segue num campo que abre o calendário; commit e PR desta branch.
+
+---
+
+## 2026-12-09 — FE-23: linha de progresso, tela sem pulo ao filtrar, carregamento e erros (RNF16, UC13)
+
+**O que foi feito** — a pedido da pessoa responsável: os passos viraram uma linha de progresso que se preenche, com os concluídos marcados. Corrigido o pulo ao clicar no calendário e nos filtros: a navegação por filtro não volta mais ao topo (`resetScroll: false`) e a agenda mantém o período anterior, esmaecido, enquanto o novo chega (`placeholderData`), sem sumir com os cartões. Carregamento com esqueleto num componente só (`Loading`), nas telas e dentro dos cartões. Error boundary por cartão (`ErrorBoundary`, dentro do `BentoCard`) e por rota (`defaultErrorComponent`), com a mensagem `INTERNAL_ERROR` do catálogo e "Tentar novamente"; nenhum log novo. E2E: o passo de cancelamento espera o aviso sair, porque no celular ele cobria o botão.
+
+**Decisões e ADRs** — nenhuma ADR nova.
+
+**Arquivos principais** — `Steps.tsx`, `Loading.tsx`, `ErrorBoundary.tsx`, `ErrorFallback.tsx`, `RouteFallback.tsx` e testes, `router.tsx`, `BentoCard.tsx`, `QueryList.tsx`, `features/reservations/queries.ts`, rotas com filtro, `e2e/tests/collaborator.spec.ts`.
+
+**Documentação** — só este histórico; `README.md`, `CLAUDE.md`, `docs/` e roadmaps não precisaram mudar (o FE-23 segue em revisão).
+
+**Pendente** — E2E próprio no celular para os passos (FE-23), leitor de tela, commit e PR desta branch.
+
+---
+
+## 2026-12-09 — FE-23: categorias, recursos e passos do início ao fim (UC13, UC14, UC17, RF21)
+
+**O que foi feito** — a pedido da pessoa responsável (cartões em grade em todas as listas de recursos; depois, cartões de categoria com passos até o fim). Em `/recursos` (catálogo e administrador) e em `/reservas/nova`, primeiro aparecem os cartões de categoria com a quantidade de recursos; ao clicar, os recursos dela em cartões, com "Voltar às categorias". A categoria fica na URL (`categoria`) e substitui o campo "Filtrar por categoria". Passos visíveis: Categoria, Recurso, Data e horário, Confirmar (`components/shared/Steps.tsx`), no catálogo, na nova reserva e na tela do recurso (onde o mapa com período marca o passo 4). A nova reserva é um formulário só em duas etapas (data e horário; confirmação com resumo, participantes e "em nome de"), para os valores e a chave do pedido (RNF07) sobreviverem ao "Voltar". Na alteração de reserva, o campo "Recurso" virou cartões agrupados por categoria. Resumo do recurso saiu para `ResourceSummary.tsx`, com singular corrigido ("Até 1 pessoa"). PR #57 mergeado, registrado em `pull-requests.md`.
+
+**Decisões e ADRs** — nenhuma ADR nova; só tela, sem regra nem chamada nova à API.
+
+**Arquivos principais** — `CategoryCards.tsx`, `ResourceBrowser.tsx`, `ResourcePicker.tsx`, `ResourceCard.tsx`, `Steps.tsx`, `NewReservationPage.tsx`, `NewReservationForm.tsx`, rotas de `/recursos` e `/reservas/nova`; `CategoryFilter.tsx` removido. Testes de componente e E2E ajustados.
+
+**Documentação** — cards e roadmaps do FE-23 e FE-07, `markdown/roadmap.md` (9.8) e `pull-requests.md`. `README.md`, `CLAUDE.md`, `docs/` e ADRs não precisaram mudar.
+
+**Pendente** — E2E no celular (FE-23), leitor de tela, commit e PR desta branch.
+
+---
+
 ## 2026-12-09 — FE-18: calendário e recurso ao lado do mapa, e horários da agenda mais legíveis (RF22, RF86)
 
 **O que foi feito** — a pedido da pessoa responsável, para caber mais sem rolar: à esquerda (40%), o cartão do recurso e, embaixo, o cartão "Escolher data" com o calendário ocupando a largura do cartão (células mais baixas) e, na sala e na estação, o início e o fim abaixo dele; à direita (60%), só o mapa da sala. As duas colunas terminam na mesma altura (o cartão do calendário estica e o mapa fica centralizado no dele), sem vão. No celular vêm o recurso, a data e o horário, e depois o mapa. (A disposição foi acertada com a pessoa responsável em três rodadas no mesmo dia.) O cartão do recurso ficou melhor: selo do tipo (e "Inativo"), local, capacidade (lugares na mesa, pessoas na sala), modelo, placa e unidades com ícone, e a descrição. Na agenda (`components/shared/agenda/Agenda.tsx`, vale também para a vitrine `/componentes`): no mês, o horário fica em cima e quem reservou embaixo (lado a lado, a célula estreita deixava o nome com largura zero e só o horário aparecia); na semana e no dia, cada ocupação é uma faixa translúcida com barra à esquerda e o horário em negrito, com as linhas das horas aparecendo por trás para mostrar de onde a onde vai; com detalhes, cor da marca, e só "ocupado" (RF40), cinza.
