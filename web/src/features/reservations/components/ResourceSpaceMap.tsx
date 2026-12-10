@@ -133,6 +133,16 @@ function PeriodMap({
   const places = resource.category === 'room' ? (resource.capacity ?? 1) - 1 : 0;
   const onBehalf = user?.role !== 'collaborator';
 
+  // RF32: na sala de reunião livre, as cadeiras acompanham quem entra na reserva: o dono primeiro.
+  const holder = owner[0] ?? user;
+  const joining =
+    meeting && bookable && free && holder ? [holder, ...participants].map((one) => one.name) : [];
+  const drawn = seats.map((seat, index): Seat => {
+    const name = joining[index];
+    if (name === undefined) return seat;
+    return { ...seat, state: 'chosen', details: [name], people: [name] };
+  });
+
   const reserve = () => {
     const body = {
       resourceId: resource.id,
@@ -234,7 +244,7 @@ function PeriodMap({
     </div>
   );
 
-  return <SpaceMap label="Mapa do espaço" layout={layout} seats={seats} footer={footer} />;
+  return <SpaceMap label="Mapa do espaço" layout={layout} seats={drawn} footer={footer} />;
 }
 
 interface FieldsProps {

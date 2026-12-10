@@ -6,6 +6,20 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — FE-20: cadeiras da sala de reunião acompanham os participantes (UC14, UC15, RF32, RF86)
+
+**O que foi feito** — na sala de reunião livre, o mapa mostra o dono (a própria pessoa ou o "em nome de") e os participantes escolhidos ocupando as cadeiras, com o estado "Nesta reserva, a confirmar" em texto e na legenda. O total de cadeiras segue sendo a capacidade. Só tela; nenhuma regra nem chamada nova.
+
+**Decisões e ADRs** — o card falava em "slots que aparecem"; como o desenho já tem uma cadeira por lugar (FE-18), elas passam a ser preenchidas, sem surgir nem sumir.
+
+**Arquivos principais** — `SpaceMap.tsx`, `ResourceSpaceMap.tsx` e testes.
+
+**Documentação** — RF86 e roadmaps da FE-20.
+
+**Pendente** — revisão do PR #66.
+
+---
+
 ## 2026-12-10 — FE-19: mesa compartilhada criada pela tela (UC10, UC13, RF87)
 
 **O que foi feito** — no cadastro de recurso, estação de trabalho ganhou "Tipo de estação" (individual ou mesa compartilhada) e, na mesa, "Lugares" (mínimo 2); o tipo não muda na edição. A agenda do recurso mostra os lugares livres da mesa. E2E novo do cadastro à reserva no mapa.

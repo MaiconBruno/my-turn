@@ -259,6 +259,42 @@ describe('mapa do espaço com reserva no período', () => {
     expect(writesOf(calls)[0]?.body).toMatchObject({ participantIds: ['p1'] });
   });
 
+  it('RF32: as cadeiras acompanham o dono e os participantes, até a capacidade', async () => {
+    const { rendered } = open([], { extra: { ...MEETING, capacity: 3 }, total: 3 });
+    const { user } = await rendered;
+
+    // Só o dono.
+    expect(await seat('Lugar 1')).toHaveAccessibleName('Lugar 1. Nesta reserva, a confirmar. Caio');
+    expect(await seat('Lugar 2')).toHaveAccessibleName('Lugar 2. Livre');
+    expect(screen.getByText('2 de 3 lugares livres')).toBeInTheDocument();
+
+    await user.type(screen.getByLabelText('Participantes'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+    expect(await seat('Lugar 2')).toHaveAccessibleName('Lugar 2. Nesta reserva, a confirmar. Lia');
+    await user.type(screen.getByLabelText('Participantes'), 'bi');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Bia (sem equipe)' }));
+
+    // Capacidade cheia: a reserva continua possível.
+    expect(screen.getByText('0 de 3 lugares livres')).toBeInTheDocument();
+    expect(await reserve()).toBeEnabled();
+    expect(
+      within(screen.getByRole('list', { name: 'Legenda' })).getByText('Nesta reserva, a confirmar'),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Remover Bia' }));
+    expect(await seat('Lugar 3')).toHaveAccessibleName('Lugar 3. Livre');
+  });
+
+  it('RF24: em nome de outra pessoa, a cadeira do dono é dela', async () => {
+    const { rendered } = open([], { extra: MEETING, total: 4, user: manager });
+    const { user } = await rendered;
+
+    await user.type(await screen.findByLabelText('Reservar em nome de (opcional)'), 'li');
+    await user.click(await screen.findByRole('button', { name: 'Adicionar Lia (Dados)' }));
+
+    expect(await seat('Lugar 1')).toHaveAccessibleName('Lugar 1. Nesta reserva, a confirmar. Lia');
+  });
+
   it('RF32: com reserva no período, a sala de reunião fica toda ocupada', async () => {
     open([entry('10:00', '11:00', { seats: 2, ownerName: 'Lia Souza' })], {
       extra: MEETING,
