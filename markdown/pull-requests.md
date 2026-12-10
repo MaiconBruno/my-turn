@@ -101,6 +101,7 @@ Nenhum PR ainda.
 |---|---|---|---|---|---|
 | [#18](https://github.com/MaiconBruno/my-turn/pull/18) | `app-v1` | `develop` | 8.7 | fechado | sem merge: a branch foi renomeada e o PR reaberto como #19 |
 | [#19](https://github.com/MaiconBruno/my-turn/pull/19) | `feat/versao-piloto` | `develop` | 8.7 | aberto | versão piloto: `make get-account`, log do limite de requisições e `.env.example`; revisão por subagente corrigida no mesmo PR |
+| [#56](https://github.com/MaiconBruno/my-turn/pull/56) | `chore/infra-make-dev` | `feat/fe18-mapa-sala-individual` (empilhado; retargetar para `develop` quando o #55 for mergeado) | `make dev` | aberto | hot-reload com API e front no host |
 
 ---
 
@@ -109,7 +110,8 @@ Nenhum PR ainda.
 | PR | Branch | Destino | Tarefas | Status | Observação |
 |---|---|---|---|---|---|
 | [#53](https://github.com/MaiconBruno/my-turn/pull/53) | `feat/be31-modo-ocupacao-espaco` | `develop` | BE-31 (ADR 0016, RF87) | em develop | leva também o limite de processos dos testes |
-| [#54](https://github.com/MaiconBruno/my-turn/pull/54) | `feat/be32-ocupacao-do-dia` | `develop` | BE-32 (ADR 0016, RF86, RNF12) | aberto | leitura de ocupação do recurso no dia |
+| [#54](https://github.com/MaiconBruno/my-turn/pull/54) | `feat/be32-ocupacao-do-dia` | `develop` | BE-32 (ADR 0016, RF86, RNF12) | em develop | leitura de ocupação do recurso no dia |
+| [#55](https://github.com/MaiconBruno/my-turn/pull/55) | `feat/fe18-mapa-sala-individual` | `develop` | FE-18 (ADR 0016, RF86) | aberto | `SpaceMap` e mapa da sala individual |
 
 ## Promoções para `main`
 

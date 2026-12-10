@@ -121,7 +121,8 @@ describe('seed', () => {
     const first = await totals();
     await seedDev(db.prisma, env);
 
-    expect(first).toEqual([8, 2, 2, 11]);
+    // 12 recursos: a mesa compartilhada entrou para conferir o mapa (FE-18, RF87).
+    expect(first).toEqual([8, 2, 2, 12]);
     await expect(totals()).resolves.toEqual(first);
   });
 

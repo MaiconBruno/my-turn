@@ -200,8 +200,8 @@ Bloquear, desbloquear e anonimizar entram na fase 6, porque dependem do cancelam
 | # | Tarefa | Status | Origem |
 |---|---|---|---|
 | 9.1 | Tipo de espaço e modo de ocupação do recurso ([BE-31](../tasks/recursos/BE-31-modo-ocupacao-espaco/card.md)) | feito | ADR 0016, RF87 |
-| 9.2 | Leitura de ocupação do recurso no dia ([BE-32](../tasks/recursos/BE-32-ocupacao-do-dia/card.md)) | em revisão | ADR 0016, RF86, RNF12 |
-| 9.3 | `SpaceMap` e mapa da sala individual ([FE-18](../tasks/recursos/FE-18-mapa-sala-individual/card.md)) | a fazer | RF86 |
+| 9.2 | Leitura de ocupação do recurso no dia ([BE-32](../tasks/recursos/BE-32-ocupacao-do-dia/card.md)) | feito | ADR 0016, RF86, RNF12 |
+| 9.3 | `SpaceMap` em SVG: cabine, mesa e sala de reunião ([FE-18](../tasks/recursos/FE-18-mapa-sala-individual/card.md)) | em revisão | RF86 |
 | 9.4 | Mapa da mesa compartilhada ([FE-19](../tasks/recursos/FE-19-mapa-mesa-compartilhada/card.md)) | a fazer | RF86, RF87 |
 | 9.5 | Mapa da sala de reunião ([FE-20](../tasks/recursos/FE-20-mapa-sala-reuniao/card.md)) | a fazer | RF32, RF86 |
 | 9.6 | Caixa de periféricos ([FE-21](../tasks/recursos/FE-21-caixa-perifericos/card.md)) | a fazer | RF88 |

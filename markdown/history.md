@@ -6,6 +6,86 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-09 — `make dev`: ajustes da revisão do PR #56
+
+**O que foi feito** — API e Vite escutam só em 127.0.0.1 no `make dev` (variável nova `API_HOST`, padrão `0.0.0.0` no Docker); porta do front passa a 47090 (`DEV_WEB_PORT`), fora do padrão como pede a ADR 0008; o `.env` é lido depois de criado; o Prisma Client é gerado e o seed do primeiro admin roda antes de subir; se um processo cair, o outro é encerrado; o proxy do Vite segue `API_PORT`.
+
+**Arquivos principais** — `Makefile`, `api/src/config/env.validation.ts`, `api/src/main.ts`.
+
+**Documentação** — `README.md`, `CLAUDE.md`, `.env.example`, painel de PRs. **Pendente** — `make seed-dev` e `make get-account` seguem pelo container (registrado no README).
+
+---
+
+## 2026-12-09 — `make dev`: hot-reload com API e front no host
+
+**O que foi feito** — a pedido da pessoa responsável: `make dev` para `api` e `web` do Docker, sobe banco e Mailpit, aplica as migrações e roda no host a API (Nest em modo watch) e o front (Vite em 5173), que recarregam a cada mudança. `Ctrl+C` encerra os dois.
+
+**Decisões e ADRs** — sem ADR. Para o e-mail funcionar com a API no host, `docker/compose.dev.yml` publica o SMTP do Mailpit só em 127.0.0.1, e só no `make dev`; o `make up` segue sem publicar (arquitetura 1.1).
+
+**Arquivos principais** — `Makefile`, `docker/compose.dev.yml`.
+
+**Documentação** — `README.md`, `CLAUDE.md`, `docs/arquitetura.md` (tabela de portas) e `.env.example`.
+
+**Pendente** — nada.
+
+---
+
+## 2026-12-09 — FE-18: teste do seed conta a mesa compartilhada
+
+**O que foi feito** — o teste do `seed-dev` esperava 11 recursos; com a "Mesa Compartilhada Ala Leste" são 12. O commit anterior foi enviado sem o `make check` completo, e o teste falhou.
+
+**Documentação** — nada mudou. **Pendente** — nada.
+
+---
+
+## 2026-12-09 — FE-18: mapas em SVG da cabine, da mesa compartilhada e da sala de reunião (RF86, RF87, RF32)
+
+**O que foi feito** — a pedido da pessoa responsável, o mapa aparece para toda sala e estação, desenhado em SVG conforme o tipo: cabine (mesa e cadeira), mesa compartilhada (lugares A1 a An) e sala de reunião (mesa oval, uma cadeira por lugar). Círculo com as iniciais de quem reservou, "+" no lugar vazio; na cabine e na mesa, clicar no lugar livre abre a reserva; na sala de reunião há uma ação só, para a sala. A lista em texto segue abaixo do desenho.
+
+**Decisões e ADRs** — decisão da pessoa responsável: o mapa mostra o dia inteiro (não um horário escolhido). Na mesa, as reservas são distribuídas pelos lugares (quem começa depois de outra terminar reaproveita o lugar), sem lugar nomeado (ADR 0016). Na sala, só o dono tem nome; os participantes aparecem como círculo genérico (a leitura não traz os nomes). O FE-18 absorveu o desenho do FE-19 e do FE-20; os cards foram ajustados.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`, `occupation.ts` (`assignSeats`), `features/reservations/components/ResourceSpaceMap.tsx`.
+
+**Documentação** — requisitos (RF86), cards e roadmaps do FE-18, FE-19 e FE-20. O `seed-dev` ganhou a "Mesa Compartilhada Ala Leste" (6 lugares) para conferir o desenho.
+
+**Pendente** — conferência visual e em celular; reservas além do total de lugares (em andamento após reduzir a mesa) não aparecem no desenho.
+
+---
+
+## 2026-12-09 — FE-18: círculo com as iniciais de quem reservou (RF86, RF40)
+
+**O que foi feito** — o lugar reservado mostra um círculo por pessoa com as iniciais; sem permissão para o nome, um ícone genérico. O lugar vazio segue sem círculo.
+
+**Decisões e ADRs** — decisão da pessoa responsável: iniciais, não foto (o sistema não tem foto de usuário; seria requisito novo), e só no lugar reservado.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`.
+
+**Documentação** — card do FE-18; nada mais mudou. **Pendente** — conferência visual.
+
+---
+
+## 2026-12-09 — FE-18: ajustes da revisão do PR #55
+
+**O que foi feito** — o que já passou não conta como horário livre, e dia encerrado aparece como "Encerrado" sem link (RF25); "Sua reserva" diz se ainda há horário; recurso inativo é dito em texto; falha ao atualizar não apaga o mapa; teste da sala de reunião passou a provar a ausência do cartão.
+
+**Documentação** — painel de PRs; nada mais mudou. **Pendente** — conferência visual, em celular e com leitor de tela; E2E (FE-24).
+
+---
+
+## 2026-12-09 — FE-18: mapa do espaço e sala individual (RF86, RNF14, RNF32)
+
+**O que foi feito** — componente `SpaceMap` e o mapa da sala ou estação individual na tela do recurso, para o dia escolhido: livre, ocupado ou "sua reserva", com ícone e texto, os horários ocupados e quem reservou quando visível. "Abrir reserva" leva à nova reserva. Entrou na vitrine.
+
+**Decisões e ADRs** — como a ocupação é do dia, o lugar segue "livre" enquanto houver horário dentro do funcionamento e só vira "ocupado" com o dia tomado. Sem ADR nova; confirmar com a pessoa responsável.
+
+**Arquivos principais** — `components/shared/agenda/SpaceMap.tsx`, `features/reservations/components/SingleSpaceMap.tsx`.
+
+**Documentação** — requisitos (RF86); `README.md` e `CLAUDE.md` não precisaram mudar.
+
+**Pendente** — conferência visual, de contraste, em celular e com leitor de tela; E2E (FE-24).
+
+---
+
 ## 2026-12-09 — BE-32: ajustes da revisão do PR #54
 
 **O que foi feito** — teste da visibilidade do nome para o gerente (RF39). A revisão não achou bug.

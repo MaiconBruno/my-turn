@@ -10,7 +10,9 @@ import { Page } from '@/components/shared/Page';
 import { StatusBadge } from '@/components/shared/StatusBadge';
 import { Button } from '@/components/ui/button';
 import { CATEGORY_LABELS } from '@/features/resources/schemas';
+import { formatLongDay } from '@/lib/date';
 import { useAgenda } from '../queries';
+import { ResourceSpaceMap } from './ResourceSpaceMap';
 
 interface Props {
   resourceId: string;
@@ -43,6 +45,8 @@ export function ResourceAgendaPage({ resourceId, view, date, onChange }: Props) 
   const days = daysOf(view, date);
   const agenda = useAgenda(resourceId, days[0] ?? date, days.at(-1) ?? date);
   const resource = agenda.data?.resource;
+  // ADR 0016: sala e estação têm mapa; veículo e equipamento têm telas próprias (FE-21 e FE-22).
+  const mapped = resource?.category === 'room' || resource?.category === 'workstation';
 
   return (
     <Page title={resource?.name ?? 'Agenda'}>
@@ -73,6 +77,20 @@ export function ResourceAgendaPage({ resourceId, view, date, onChange }: Props) 
             }}
           />
         </BentoCard>
+
+        {mapped && (
+          <BentoCard
+            title={`Mapa do espaço em ${formatLongDay(date)}`}
+            span="wide"
+            className="lg:col-span-4"
+          >
+            <ResourceSpaceMap
+              resource={resource}
+              date={date}
+              businessHours={agenda.data?.businessHours ?? []}
+            />
+          </BentoCard>
+        )}
 
         <BentoCard title="Agenda" span="wide" className="lg:col-span-4">
           {!agenda.data && !agenda.error && <p className="text-muted-foreground">Carregando…</p>}

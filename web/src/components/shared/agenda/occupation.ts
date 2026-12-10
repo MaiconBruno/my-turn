@@ -1,5 +1,5 @@
 import { addDays, toInstant, toTime } from '@/lib/date';
-import type { AgendaEntry } from './types';
+import type { AgendaEntry, Opening } from './types';
 
 const startOf = (day: string) => Date.parse(toInstant(day, '00:00'));
 
@@ -26,7 +26,7 @@ export function freeUnits(entries: AgendaEntry[], total: number): number {
 }
 
 /** Horário da ocupação dentro do dia: o que atravessa a meia-noite é cortado nele. */
-export function hoursOn(entry: AgendaEntry, day: string): string {
+export function hoursOn(entry: Pick<AgendaEntry, 'startAt' | 'endAt'>, day: string): string {
   const from = startOf(day);
   const to = startOf(addDays(day, 1));
   const starts = Date.parse(entry.startAt) <= from;
@@ -92,4 +92,42 @@ export function placeOn(entries: AgendaEntry[], day: string): Placed[] {
   }
   close();
   return placed;
+}
+
+/**
+ * O que resta do funcionamento do dia já está tomado? O que passou antes de `since` não conta.
+ * As ocupações vêm em ordem de início.
+ */
+export function coversOpening(
+  periods: Pick<AgendaEntry, 'startAt' | 'endAt'>[],
+  day: string,
+  opening: Pick<Opening, 'opensAt' | 'closesAt'>,
+  since: number,
+): boolean {
+  let covered = Math.max(Date.parse(toInstant(day, opening.opensAt)), since);
+  for (const { startAt, endAt } of periods) {
+    if (Date.parse(startAt) <= covered) covered = Math.max(covered, Date.parse(endAt));
+  }
+  return covered >= Date.parse(toInstant(day, opening.closesAt));
+}
+
+/**
+ * Mesa compartilhada (RF87): distribui as ocupações pelos lugares, sem lugar nomeado. Quem começa
+ * depois de outra terminar reaproveita o lugar; as ocupações vêm em qualquer ordem.
+ */
+export function assignSeats<T extends Pick<AgendaEntry, 'startAt' | 'endAt'>>(periods: T[]): T[][] {
+  const seats: T[][] = [];
+  const ends: number[] = [];
+  const sorted = [...periods].sort((a, b) => Date.parse(a.startAt) - Date.parse(b.startAt));
+  for (const period of sorted) {
+    const index = ends.findIndex((end) => end <= Date.parse(period.startAt));
+    if (index === -1) {
+      seats.push([period]);
+      ends.push(Date.parse(period.endAt));
+    } else {
+      seats[index]?.push(period);
+      ends[index] = Date.parse(period.endAt);
+    }
+  }
+  return seats;
 }

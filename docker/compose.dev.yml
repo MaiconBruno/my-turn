@@ -1,0 +1,6 @@
+# Ajustes do `make dev` (hot-reload), por cima do docker-compose.yml. Só o banco e o Mailpit sobem
+# no Docker; a API roda no host e precisa alcançar o SMTP, publicado só em 127.0.0.1.
+services:
+  mailpit:
+    ports:
+      - '127.0.0.1:${MAILPIT_SMTP_PORT:-47125}:${MAILPIT_SMTP_PORT:-47125}'

@@ -61,7 +61,8 @@ Todas fora do padrão e configuráveis no `.env`. As expostas escutam só em `12
 | `api` (Nest.js) | 47300 | não |
 | `db` (PostgreSQL 16) | 47432 | sim, só em desenvolvimento |
 | `mailpit` (caixa de entrada web) | 47025 | sim |
-| `mailpit` (SMTP) | 47125 | não |
+| `mailpit` (SMTP) | 47125 | não; só no `make dev`, em 127.0.0.1 |
+| front com hot-reload (`make dev`) | 47090 | sim, em 127.0.0.1 |
 
 ## Como rodar
 
@@ -78,6 +79,19 @@ make migrate       # aplica as migrações do banco
 - Contrato da API (Scalar), só em desenvolvimento: <http://localhost:47080/api/docs>; o JSON do OpenAPI fica em `/api/docs/openapi.json` (ADR 0012)
 - Credenciais do primeiro administrador: definidas no `.env` (`SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`). A troca de senha é obrigatória no primeiro acesso.
 - `JWT_SECRET` (mínimo de 32 caracteres) assina o cookie de sessão. Um `.env` criado antes do login precisa receber essa linha.
+
+### Hot-reload (`make dev`)
+
+O `make up` roda as imagens de produção: mudança no código só aparece depois de reconstruir. Para ver cada mudança na hora:
+
+```bash
+make dev   # para api e web do Docker, sobe db e Mailpit, aplica migrações e o seed, e roda os dois no host
+```
+
+- Aplicação: <http://localhost:47090> (`DEV_WEB_PORT` no `.env`). Abra por `localhost`, não `127.0.0.1`: as escritas conferem a origem. O Vite repassa `/api` para a API em `localhost:$API_PORT`.
+- API e Vite escutam só em 127.0.0.1. A API lê o `.env` da raiz (`DATABASE_URL` e `SMTP_HOST` apontando para `localhost`), e os links dos e-mails apontam para o Vite.
+- `Ctrl+C` encerra os dois; se um cair, o outro cai junto. Encerre o `make dev` antes de rodar `make up`, que volta ao ambiente completo.
+- `make seed-dev` e `make get-account` usam o container da API: rode-os com o `make up` no ar.
 
 ### Contas de teste (`make get-account`)
 
@@ -99,6 +113,7 @@ Comandos do `Makefile` (`make` sozinho lista todos):
 | Comando | O que faz |
 |---|---|
 | `make up` / `down` / `logs` | sobe, derruba e acompanha os containers |
+| `make dev` | hot-reload: banco e Mailpit no Docker, API e front no host; ver abaixo |
 | `make migrate` / `seed` / `seed-dev` | migrações, dados iniciais e dados de exemplo, dentro do container da API |
 | `make get-account TESTING=<admin\|manager\|collaborator>` | mostra login e senha de uma conta de teste (ver acima) |
 | `make lint` / `typecheck` / `test` | qualidade e testes, no host |
