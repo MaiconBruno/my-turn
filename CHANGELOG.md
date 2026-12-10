@@ -11,5 +11,3 @@ Primeira versão fechada.
 - Notificações internas, auditoria e configurações.
 - Acesso por convite, com troca e recuperação de senha.
 - Login e "Esqueci minha senha" com apresentação em 3D.
-
-Pendências conhecidas em [markdown/pendencias.md](markdown/pendencias.md).

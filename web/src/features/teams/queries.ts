@@ -36,8 +36,9 @@ export const useTeams = (page = 1) =>
     ...LIVE,
   });
 
-export const useTeamOptions = () =>
-  useQuery({ queryKey: teamKeys.options, queryFn: fetchTeamOptions, ...LIVE });
+/** Só administrador e gerente: para o colaborador a API responde 403 e audita a recusa. */
+export const useTeamOptions = (enabled = true) =>
+  useQuery({ queryKey: teamKeys.options, queryFn: fetchTeamOptions, enabled, ...LIVE });
 
 export const useTeam = (id?: string) =>
   useQuery({

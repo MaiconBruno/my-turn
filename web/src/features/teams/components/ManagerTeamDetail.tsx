@@ -1,6 +1,6 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Pencil } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { ErrorAlert } from '@/components/shared/ErrorAlert';
 import { Field } from '@/components/shared/Field';
@@ -42,9 +42,13 @@ export function ManagerTeamDetail({ team, teamless, managers }: Props) {
   const clear = () => {
     clearErrors(rename, add, send);
   };
-  // O lápis leva o cursor direto para o nome.
+  // O lápis leva o cursor direto para o nome, e ao fechar a edição o foco volta para ele.
+  const pencil = useRef<HTMLButtonElement>(null);
+  const wasEditing = useRef(false);
   useEffect(() => {
     if (editing) setFocus('name');
+    else if (wasEditing.current) pencil.current?.focus();
+    wasEditing.current = editing;
   }, [editing, setFocus]);
   const stopEditing = () => {
     reset();
@@ -66,7 +70,11 @@ export function ManagerTeamDetail({ team, teamless, managers }: Props) {
             onSubmit={(event) =>
               void handleSubmit((values) => {
                 clear();
-                rename.mutate(values.name);
+                rename.mutate(values.name, {
+                  onSuccess: () => {
+                    setEditing(false);
+                  },
+                });
               })(event)
             }
             onKeyDown={(event) => {
@@ -92,11 +100,13 @@ export function ManagerTeamDetail({ team, teamless, managers }: Props) {
           <div className="flex items-center gap-2">
             <h2 className="text-xl font-semibold wrap-anywhere">{team.name}</h2>
             <Button
+              ref={pencil}
               type="button"
               variant="ghost"
               size="icon"
               aria-label="Editar nome da equipe"
               onClick={() => {
+                reset({ name: team.name });
                 setEditing(true);
               }}
             >

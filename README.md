@@ -43,7 +43,7 @@ O administrador cadastra recursos, configura o funcionamento, gerencia usuários
 <sub>Capturas do ambiente de desenvolvimento, com dados fictícios, as da área logada são anteriores ao nome "Falqon My Turn". Clique para ampliar. Percurso completo em [`docs/preview/PREVIEW.md`](docs/preview/PREVIEW.md).</sub>
 
 > **Estado atual: fases 1 a 10 do [roadmap](markdown/roadmap.md) implementadas, em `develop`.**
-> Falta apenas a conferência com leitor de tela (9.3); veja as [pendências](markdown/pendencias.md). As regras que valem estão em [`docs`](docs/).
+> Falta apenas a conferência com leitor de tela (9.3). As regras que valem estão em [`docs`](docs/).
 
 ## O que o sistema faz
 
@@ -195,7 +195,7 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 | Arquivo | Responde |
 |---|---|
 | [`docs/casos-de-uso.md`](docs/casos-de-uso.md) | Atores, 34 casos de uso e todas as regras de negócio |
-| [`docs/requisitos.md`](docs/requisitos.md) | 91 requisitos funcionais e 34 não funcionais, com rastreio aos UC |
+| [`docs/requisitos.md`](docs/requisitos.md) | 91 requisitos funcionais e 35 não funcionais, com rastreio aos UC |
 | [`docs/arquitetura.md`](docs/arquitetura.md) | Estrutura do sistema, stack, pastas, travas, fluxos |
 | [`docs/modelagem.md`](docs/modelagem.md) | UML do banco: entidades, enums, índices e restrições |
 | [`docs/fluxos.md`](docs/fluxos.md) | Diagramas de casos de uso, sequência e estados da reserva |
@@ -204,7 +204,6 @@ Sem Docker, troque o motor do compose: `make up COMPOSE="podman compose"`.
 | [`docs/glossario.md`](docs/glossario.md) | Termo de negócio em português ↔ nome no código em inglês |
 | [`docs/adr/`](docs/adr/) | Decisões de arquitetura, uma por arquivo, com o que foi descartado |
 | [`markdown/roadmap.md`](markdown/roadmap.md) | O que falta, por fase |
-| [`markdown/pendencias.md`](markdown/pendencias.md) | O que depende da pessoa responsável e limites conhecidos |
 | [`markdown/history.md`](markdown/history.md) | O que já foi feito, uma entrada por alteração ou definição |
 | [`markdown/pull-requests.md`](markdown/pull-requests.md) | O que está em revisão, em `develop` e em `main` |
 | [`tasks/`](tasks/README.md) | Board por feature, com o status de cada tarefa |

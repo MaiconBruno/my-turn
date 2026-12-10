@@ -6,6 +6,63 @@ Formato de cada entrada: data · o que foi feito (com UC/RF) · decisões e ADRs
 
 ---
 
+## 2026-12-10 — Conflito da promoção para `main` (PR #79)
+
+**O que foi feito** — o #76 entrou na `main` com squash, e o #79 passou a acusar conflito. Merge da `main` em `develop` mantendo o conteúdo de `develop` (a `main` era idêntica a `develop` no #77), sem alterar arquivo do sistema.
+
+**Decisões e ADRs** — nenhuma. O PR de sincronização e as promoções para `main` entram como merge commit, sem squash.
+
+**Arquivos principais** — `markdown/pull-requests.md`.
+
+**Documentação** — só o histórico e o painel de PRs.
+
+**Pendente** — merge do #79 pela pessoa responsável.
+
+---
+
+## 2026-12-10 — Ajustes da revisão do PR #78
+
+**O que foi feito** — corrigidas as três citações apontadas na revisão: texto do RNF36 (a recuperação de senha mostra cadeado e chave), total de requisitos não funcionais no README e comentário do `SecurityShowcase`.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `docs/requisitos.md`, `README.md`.
+
+**Documentação** — a própria alteração.
+
+**Pendente** — merge do PR #78.
+
+---
+
+## 2026-12-10 — Pendências resolvidas e `markdown/pendencias.md` removido
+
+**O que foi feito** — a pedido da pessoa responsável, resolvido o que dava e apagado o arquivo.
+
+- `/reservas` do colaborador não pede mais `GET /api/teams/options` (some o 403 no console e a "Recusa por regra" na auditoria, RF77).
+- Depois de salvar ou cancelar o nome da equipe, o foco volta ao lápis (UC28, RNF32).
+- O `error_log` do Nginx deixou de registrar os avisos de `/api/`, que levavam token de convite ou de redefinição e o nome buscado (RNF30, RNF31). Conferido num container com a API fora do ar.
+- A apresentação do login, os desenhos 3D e a saudação ganharam requisito (RNF36).
+
+**Ficou em aberto** (antes no arquivo removido)
+
+- Conferir com leitor de tela (FE-18, RNF14) e ver as telas novas: mesa e sala em pé com mais de 8 lugares, caixa de equipamentos, tipo de estação e cadeiras "a confirmar".
+- Login sem botão de pausar a animação (WCAG 2.2.2).
+- Capturas da área logada em `docs/preview/` ainda com o nome "Falqon".
+- Aviso do `pg` sobre `client.query()` concorrente: vem de `@prisma/adapter-pg`, não do código do projeto. Rever antes de ir para o `pg` 9.
+- Anonimização: escapam apelido, só o primeiro nome e grafia sem acento; um nome contido em outro ou usado como palavra comum também é trocado, sem volta. Com milhares de textos, pode passar do tempo da transação e falhar sem alterar nada.
+- Reservas sem filtro só "até uma data".
+- Sala de reunião de 12 lugares mostra "0 de 12" com uma reserva pendente. A sala é exclusiva (ADR 0016); falta a confirmação de que é o esperado.
+
+**Decisões e ADRs** — nenhuma.
+
+**Arquivos principais** — `web/nginx.conf`, `ReservationsPage.tsx`, `ManagerTeamDetail.tsx`, `docs/requisitos.md`.
+
+**Documentação** — requisitos, README, CHANGELOG, arquitetura, plano das pendências, roadmap da FE-17 e painel de PRs.
+
+**Pendente** — a lista acima.
+
+---
+
 ## 2026-12-10 — PR #76 de promoção para `main`
 
 **O que foi feito** — a pedido da pessoa responsável, aberto o PR #76 de `develop` para `main` com a versão 1.0.0.

@@ -4,7 +4,7 @@
 - **Área:** Front-end
 - **Fase:** 10 (Listas, filtros e ajustes de tela)
 - **Roadmap:** 10.6
-- **Origem:** RNF33
+- **Origem:** RNF36
 - **Progresso:** [roadmap.md](roadmap.md)
 
 ## O quê e por quê

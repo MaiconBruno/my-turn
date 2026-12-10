@@ -35,7 +35,7 @@ function Key() {
   );
 }
 
-/** RNF33: cadeado e chave em 3D na recuperação de senha; os desenhos são só reforço visual. */
+/** RNF36: cadeado e chave em 3D na recuperação de senha; os desenhos são só reforço visual. */
 export function SecurityShowcase() {
   return (
     <ShowcasePanel label="Recuperação de acesso">
